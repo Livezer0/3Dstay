@@ -33,7 +33,7 @@ export function FallbackMap({
             type="button"
             onClick={() => onSelectTower(r.tower.id)}
             style={{ left: `${x}%`, top: `${y}%` }}
-            className={`absolute -translate-x-1/2 -translate-y-full rounded-full px-3 py-1 text-sm font-semibold shadow-lg transition hover:scale-110 ${selected ? "z-10 bg-rose-500 text-white" : "bg-white text-neutral-900"}`}
+            className={`absolute -translate-x-1/2 -translate-y-full rounded-full px-3 py-1 text-sm font-semibold shadow-lg transition hover:scale-110 ${selected ? "z-10 bg-orange-500 text-white" : "bg-neutral-900/85 text-white ring-1 ring-white/15"}`}
             aria-label={`${r.tower.name}: ${r.pillLabel}`}
           >
             {r.pillLabel}

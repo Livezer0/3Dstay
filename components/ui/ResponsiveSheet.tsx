@@ -48,13 +48,13 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
-          className="absolute top-1/2 -left-9 flex h-16 w-9 -translate-y-1/2 items-center justify-center rounded-l-xl bg-white text-neutral-700 shadow-lg hover:text-rose-600"
+          className="absolute top-1/2 -left-9 flex h-16 w-9 -translate-y-1/2 items-center justify-center rounded-l-xl bg-neutral-900/90 text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur-xl hover:text-orange-400"
           aria-label={collapsed ? "Expand drawer" : "Collapse drawer"}
           aria-expanded={!collapsed}
         >
           {collapsed ? "‹" : "›"}
         </button>
-        <div className="flex h-full w-full flex-col overflow-hidden bg-white/95 shadow-2xl backdrop-blur">
+        <div className="flex h-full w-full flex-col overflow-hidden border-l border-white/10 bg-neutral-950/85 text-white shadow-2xl backdrop-blur-xl">
           <SheetHeader title={title} subtitle={subtitle} onBack={onBack} />
           <div className="flex-1 overflow-y-auto px-5 pb-6">{children}</div>
         </div>
@@ -92,7 +92,7 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
   return (
     <div
       ref={sheetRef}
-      className={`pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex h-[88dvh] flex-col rounded-t-3xl bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.2)] ${dragY === null ? "transition-[top] duration-300 ease-out" : ""}`}
+      className={`pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex h-[88dvh] flex-col rounded-t-3xl bg-neutral-950/95 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur-xl ${dragY === null ? "transition-[top] duration-300 ease-out" : ""}`}
       style={{ top: dragY !== null ? `${dragY}px` : `calc(100dvh - ${SNAP_VISIBLE[snap]})` }}
       aria-label="Tower details"
     >
@@ -109,7 +109,7 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
           if (e.key === "Enter" || e.key === " ") setSnap((s) => (s === "full" ? "peek" : s === "half" ? "full" : "half"));
         }}
       >
-        <span className="h-1.5 w-12 rounded-full bg-neutral-300" />
+        <span className="h-1.5 w-12 rounded-full bg-white/25" />
       </div>
       <SheetHeader title={title} subtitle={subtitle} onBack={onBack} />
       <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-10">{children}</div>
@@ -124,15 +124,15 @@ function SheetHeader({ title, subtitle, onBack }: { title: ReactNode; subtitle?:
         <button
           type="button"
           onClick={onBack}
-          className="mt-0.5 rounded-full border border-neutral-200 px-2.5 py-1 text-sm text-neutral-600 hover:bg-neutral-100"
+          className="mt-0.5 rounded-full border border-white/15 px-2.5 py-1 text-sm text-neutral-300 hover:bg-white/10"
           aria-label="Back to all towers"
         >
           ←
         </button>
       )}
       <div className="min-w-0">
-        <h2 className="truncate text-lg font-semibold text-neutral-900">{title}</h2>
-        {subtitle && <div className="text-sm text-neutral-500">{subtitle}</div>}
+        <h2 className="truncate text-lg font-semibold text-white">{title}</h2>
+        {subtitle && <div className="text-sm text-neutral-400">{subtitle}</div>}
       </div>
     </div>
   );

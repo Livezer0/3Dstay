@@ -241,17 +241,17 @@ export default function CityStudio(props: CityStudioProps) {
       </div>
       {tilesError && (
         <div className="pointer-events-none absolute inset-x-0 top-64 flex justify-center">
-          <span className="max-w-xl rounded-2xl bg-rose-100/95 px-4 py-2 text-center text-sm text-rose-900">Realistic buildings unavailable ({tilesError}). Check that Map Tiles API is enabled for your Google key. Showing the model city.</span>
+          <span className="max-w-xl rounded-2xl bg-neutral-900/85 px-4 py-2 text-center text-sm text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-xl">Realistic buildings unavailable ({tilesError}). Check that Map Tiles API is enabled for your Google key. Showing the model city.</span>
         </div>
       )}
       {look !== "real" && load.status === "loading" && !district && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
-          <span className="rounded-full bg-black/60 px-4 py-2 text-sm text-white backdrop-blur">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
+          <span className="rounded-full bg-neutral-900/85 px-4 py-2 text-sm text-neutral-200 ring-1 ring-white/10 backdrop-blur-xl">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
         </div>
       )}
       {load.status === "error" && !district && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
-          <span className="max-w-xl rounded-2xl bg-rose-100/95 px-4 py-2 text-center text-sm text-rose-900">{load.message}. Showing your towers only.</span>
+          <span className="max-w-xl rounded-2xl bg-neutral-900/85 px-4 py-2 text-center text-sm text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-xl">{load.message}. Showing your towers only.</span>
         </div>
       )}
       <p className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">

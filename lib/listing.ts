@@ -14,6 +14,13 @@ export const LISTING_COLOR: Record<ListingType, string> = {
   sale: "#3b82f6",
 };
 
+/** Badges on the dark discovery UI. */
+export const LISTING_BADGE_DARK: Record<ListingType, string> = {
+  stay: "bg-emerald-400/15 text-emerald-300",
+  rent: "bg-purple-400/15 text-purple-300",
+  sale: "bg-blue-400/15 text-blue-300",
+};
+
 export const LISTING_BADGE: Record<ListingType, string> = {
   stay: "bg-emerald-100 text-emerald-900",
   rent: "bg-purple-100 text-purple-900",

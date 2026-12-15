@@ -23,7 +23,7 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
   const range = filters.type === "all" ? null : PRICE_RANGE[filters.type];
 
   return (
-    <div className="pointer-events-auto w-full max-w-3xl rounded-2xl bg-white/95 p-2 shadow-xl ring-1 ring-black/5 backdrop-blur md:p-3">
+    <div className="pointer-events-auto w-full max-w-3xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
       <div className="flex items-center gap-2">
         <div className="flex flex-1 gap-1 overflow-x-auto" role="radiogroup" aria-label="Area">
           {AREA_OPTIONS.map((area) => (
@@ -34,7 +34,7 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
               aria-checked={filters.area === area}
               onClick={() => set({ area })}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
-                filters.area === area ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"
+                filters.area === area ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"
               }`}
             >
               {area}
@@ -44,15 +44,15 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
         <button
           type="button"
           onClick={() => setExpanded((e) => !e)}
-          className="shrink-0 rounded-full border border-neutral-200 px-3 py-1.5 text-sm font-medium text-neutral-700 md:hidden"
+          className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${expanded ? "border-orange-500 text-orange-300" : "border-white/15 text-neutral-300 hover:bg-white/10"}`}
           aria-expanded={expanded}
           aria-controls="filter-details"
         >
-          {expanded ? "Done" : "Filters"}
+          {expanded ? "Done" : "Dates & price"}
         </button>
       </div>
 
-      <div className="mt-2 flex gap-1 overflow-x-auto" role="radiogroup" aria-label="Listing type">
+      <div className="mt-1.5 flex gap-1 overflow-x-auto" role="radiogroup" aria-label="Listing type">
         {TYPE_OPTIONS.map((t) => (
           <button
             key={t}
@@ -61,7 +61,7 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
             aria-checked={filters.type === t}
             onClick={() => set({ type: t, maxPrice: null })}
             className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition ${
-              filters.type === t ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 text-neutral-700 hover:bg-neutral-100"
+              filters.type === t ? "border-white/30 bg-white/15 text-white" : "border-white/10 text-neutral-300 hover:bg-white/10"
             }`}
           >
             {t !== "all" && <span className="h-2.5 w-2.5 rounded-full" style={{ background: LISTING_COLOR[t] }} aria-hidden />}
@@ -72,10 +72,10 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
 
       <div
         id="filter-details"
-        className={`${expanded ? "grid" : "hidden"} mt-2 grid-cols-2 gap-2 md:mt-3 md:grid md:grid-cols-[1fr_1fr_auto_1.4fr] md:items-end md:gap-3`}
+        className={`${expanded ? "grid" : "hidden"} mt-2 grid-cols-2 gap-2 border-t border-white/10 pt-2 md:mt-3 md:grid-cols-[1fr_1fr_auto_1.4fr] md:items-end md:gap-3 md:pt-3`}
       >
         {showStayFields && (<>
-        <label className="flex flex-col text-xs font-medium text-neutral-500">
+        <label className="flex flex-col text-xs font-medium text-neutral-400">
           Check-in
           <input
             type="date"
@@ -86,33 +86,33 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
               const checkOut = checkIn && (!filters.checkOut || filters.checkOut <= checkIn) ? addDays(checkIn, 1) : filters.checkOut;
               set({ checkIn, checkOut });
             }}
-            className="mt-1 rounded-lg border border-neutral-200 px-2 py-1.5 text-sm text-neutral-900"
+            className="mt-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-sm text-white"
           />
         </label>
-        <label className="flex flex-col text-xs font-medium text-neutral-500">
+        <label className="flex flex-col text-xs font-medium text-neutral-400">
           Check-out
           <input
             type="date"
             min={filters.checkIn ? addDays(filters.checkIn, 1) : addDays(today, 1)}
             value={filters.checkOut ?? ""}
             onChange={(e) => set({ checkOut: e.target.value || null })}
-            className="mt-1 rounded-lg border border-neutral-200 px-2 py-1.5 text-sm text-neutral-900"
+            className="mt-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-sm text-white"
           />
         </label>
-        <div className="flex flex-col text-xs font-medium text-neutral-500">
+        <div className="flex flex-col text-xs font-medium text-neutral-400">
           Guests
-          <div className="mt-1 flex items-center gap-2 rounded-lg border border-neutral-200 px-2 py-1">
-            <button type="button" aria-label="Fewer guests" onClick={() => set({ guests: Math.max(1, filters.guests - 1) })} className="h-6 w-6 rounded-full border border-neutral-300 text-neutral-700 disabled:opacity-40" disabled={filters.guests <= 1}>−</button>
-            <span className="w-4 text-center text-sm text-neutral-900" aria-live="polite">{filters.guests}</span>
-            <button type="button" aria-label="More guests" onClick={() => set({ guests: Math.min(8, filters.guests + 1) })} className="h-6 w-6 rounded-full border border-neutral-300 text-neutral-700 disabled:opacity-40" disabled={filters.guests >= 8}>+</button>
+          <div className="mt-1 flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-2 py-1">
+            <button type="button" aria-label="Fewer guests" onClick={() => set({ guests: Math.max(1, filters.guests - 1) })} className="h-6 w-6 rounded-full border border-white/20 text-neutral-200 disabled:opacity-40" disabled={filters.guests <= 1}>−</button>
+            <span className="w-4 text-center text-sm text-white" aria-live="polite">{filters.guests}</span>
+            <button type="button" aria-label="More guests" onClick={() => set({ guests: Math.min(8, filters.guests + 1) })} className="h-6 w-6 rounded-full border border-white/20 text-neutral-200 disabled:opacity-40" disabled={filters.guests >= 8}>+</button>
           </div>
         </div>
         </>)}
         {range && filters.type !== "all" ? (
-          <label className={`flex flex-col text-xs font-medium text-neutral-500 ${showStayFields ? "" : "col-span-2 md:col-span-4"}`}>
+          <label className={`flex flex-col text-xs font-medium text-neutral-400 ${showStayFields ? "" : "col-span-2 md:col-span-4"}`}>
             <span className="flex justify-between">
               <span>Max {filters.type === "stay" ? "nightly rate" : filters.type === "rent" ? "monthly rent" : "price"}</span>
-              <span className="text-neutral-900">{filters.maxPrice === null ? "Any" : priceLabel(filters.type, filters.maxPrice, true)}</span>
+              <span className="text-white">{filters.maxPrice === null ? "Any" : priceLabel(filters.type, filters.maxPrice, true)}</span>
             </span>
             <input
               type="range"
@@ -124,12 +124,12 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
                 const v = Number(e.target.value);
                 set({ maxPrice: v >= range.max ? null : v });
               }}
-              className="mt-2 accent-rose-500"
+              className="mt-2 accent-orange-500"
               aria-valuetext={filters.maxPrice === null ? "Any price" : priceLabel(filters.type, filters.maxPrice)}
             />
           </label>
         ) : (
-          <p className="self-center text-xs text-neutral-500">Pick a listing type to filter by price.</p>
+          <p className="self-center text-xs text-neutral-400">Pick a listing type to filter by price.</p>
         )}
       </div>
       <p className="sr-only" aria-live="polite">{resultCount} towers match your filters</p>

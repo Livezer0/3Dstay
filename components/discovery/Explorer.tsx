@@ -15,19 +15,25 @@ import { TowerDetails, TowerList } from "./TowerPanels";
 // mapbox-gl touches `window` on import: load it only in the browser.
 const StayMap = dynamic(() => import("@/components/map/StayMap"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-neutral-900" />,
 });
 
 const GoogleStayMap = dynamic(() => import("@/components/map/GoogleStayMap"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-neutral-900" />,
 });
 
 // three.js scene: browser only.
 const CityStudio = dynamic(() => import("@/components/studio/CityStudio"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-neutral-900" />,
 });
+
+/** Dark glass UI (matches the studio's Clean look; orange is the one accent). */
+export const GLASS = "rounded-2xl bg-neutral-900/80 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl";
+const PILL = "rounded-full bg-neutral-900/80 shadow-lg ring-1 ring-white/10 backdrop-blur-xl";
+const ACTIVE = "bg-orange-500 text-white";
+const INACTIVE = "text-neutral-300 hover:bg-white/10";
 
 const PRESETS: LightPreset[] = ["day", "dusk", "night"];
 const PRESET_ICON: Record<LightPreset, string> = { day: "☀️", dusk: "🌇", night: "🌙" };
@@ -35,7 +41,7 @@ const PRESET_ICON: Record<LightPreset, string> = { day: "☀️", dusk: "🌇", 
 export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data: DiscoveryData; googleMapsKey: string | null; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
-  const [lightPreset, setLightPreset] = useState<LightPreset>("dusk");
+  const [lightPreset, setLightPreset] = useState<LightPreset>("day");
   const [homeSignal, setHomeSignal] = useState(0);
   const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
   const [showLabels, setShowLabels] = useState(false);
@@ -59,7 +65,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   const hasControls = view === "studio" || provider !== "fallback";
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-slate-900">
+    <div className="relative h-[100dvh] w-full overflow-hidden bg-neutral-950 text-white">
       {view === "studio" ? (
         <CityStudio
           area={studioArea}
@@ -101,30 +107,30 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       )}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 md:right-[400px] md:p-4">
-        <div className="pointer-events-auto flex w-full max-w-3xl items-center justify-between rounded-2xl bg-white/90 px-4 py-2 shadow-lg backdrop-blur">
-          <Link href="/" className="font-semibold tracking-tight text-neutral-900">
-            Manila<span className="text-rose-500">3D</span> Stays
+        <div className={`pointer-events-auto flex w-full max-w-3xl items-center justify-between px-4 py-2 ${GLASS}`}>
+          <Link href="/" className="font-semibold tracking-tight text-white">
+            Manila<span className="text-orange-500">3D</span> Stays
           </Link>
-          <nav className="flex gap-4 text-sm font-medium text-neutral-600">
-            <Link href="/trips" className="hover:text-neutral-900">Trips</Link>
-            <Link href="/host" className="hover:text-neutral-900">Host</Link>
+          <nav className="flex gap-4 text-sm font-medium text-neutral-400">
+            <Link href="/trips" className="hover:text-white">Trips</Link>
+            <Link href="/host" className="hover:text-white">Host</Link>
           </nav>
         </div>
         <FilterBar filters={filters} onChange={setFilters} resultCount={results.length} />
         {dataMode === "mock" && (
-          <span className="pointer-events-auto rounded-full bg-amber-100/95 px-3 py-1 text-xs font-medium text-amber-900 shadow">
+          <span className="pointer-events-auto rounded-full bg-amber-400/15 px-3 py-1 text-xs font-medium text-amber-300 ring-1 ring-amber-300/20 backdrop-blur">
             Demo data · add Supabase keys to go live
           </span>
         )}
         {googleError && (
-          <span className="pointer-events-auto max-w-xl rounded-2xl bg-rose-100/95 px-3 py-1 text-center text-xs font-medium text-rose-900 shadow">
+          <span className="pointer-events-auto max-w-xl rounded-2xl bg-rose-500/15 px-3 py-1 text-center text-xs font-medium text-rose-300 ring-1 ring-rose-300/20 backdrop-blur">
             Google 3D unavailable: {googleError} {mapboxToken ? "Showing Mapbox instead." : ""}
           </span>
         )}
       </div>
 
       <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 md:right-[416px] md:bottom-6">
-        <div className="flex self-end overflow-hidden rounded-full bg-white shadow-lg" role="radiogroup" aria-label="View">
+        <div className={`flex self-end overflow-hidden ${PILL}`} role="radiogroup" aria-label="View">
           {(["studio", "map"] as const).map((v) => (
             <button
               key={v}
@@ -132,7 +138,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
               role="radio"
               aria-checked={view === v}
               onClick={() => setView(v)}
-              className={`px-3 py-2 text-sm font-medium ${view === v ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"}`}
+              className={`px-3 py-2 text-sm font-medium ${view === v ? ACTIVE : INACTIVE}`}
             >
               {v === "studio" ? "3D Studio" : "Map"}
             </button>
@@ -141,7 +147,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
         {hasControls && (
           <>
             {(view === "studio" || provider === "mapbox") && (
-            <div className="flex overflow-hidden rounded-full bg-white shadow-lg" role="radiogroup" aria-label="Lighting">
+            <div className={`flex overflow-hidden ${PILL}`} role="radiogroup" aria-label="Lighting">
               {PRESETS.map((p) => (
                 <button
                   key={p}
@@ -149,7 +155,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
                   role="radio"
                   aria-checked={lightPreset === p}
                   onClick={() => setLightPreset(p)}
-                  className={`px-3 py-2 text-sm capitalize ${lightPreset === p ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"}`}
+                  className={`px-3 py-2 text-sm capitalize ${lightPreset === p ? ACTIVE : INACTIVE}`}
                   title={p}
                 >
                   <span aria-hidden>{PRESET_ICON[p]}</span>
@@ -163,7 +169,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
                 type="button"
                 aria-pressed={showLabels}
                 onClick={() => setShowLabels((v) => !v)}
-                className="self-end rounded-full bg-white px-3 py-2 text-sm font-medium text-neutral-700 shadow-lg hover:bg-neutral-100"
+                className={`self-end px-3 py-2 text-sm font-medium text-neutral-300 hover:text-white ${PILL}`}
               >
                 {showLabels ? "Hide street labels" : "Show street labels"}
               </button>
@@ -174,7 +180,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
                 onSelectTowerNone();
                 setHomeSignal((n) => n + 1);
               }}
-              className="self-end rounded-full bg-white px-3 py-2 text-sm font-medium text-neutral-700 shadow-lg hover:bg-neutral-100"
+              className={`self-end px-3 py-2 text-sm font-medium text-neutral-300 hover:text-white ${PILL}`}
             >
               Reset view
             </button>

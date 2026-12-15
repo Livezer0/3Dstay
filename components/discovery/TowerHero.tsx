@@ -17,16 +17,16 @@ export function TowerHero({ result, selectedFloor }: { result: TowerResult; sele
 
   return (
     <div className="pointer-events-none absolute bottom-10 left-16 z-10 hidden max-w-md md:block">
-      <p className="text-xs font-semibold tracking-[0.3em] text-white/80 uppercase drop-shadow">
+      <p className="text-xs font-semibold tracking-[0.3em] text-orange-400 uppercase drop-shadow">
         {tower.district} · {tower.city}
       </p>
       <h2 className="mt-1 text-5xl leading-none font-extrabold tracking-tight text-white uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
         {tower.name}
       </h2>
-      <div className="mt-4 rounded-2xl border border-white/25 bg-black/35 p-4 text-white shadow-2xl backdrop-blur-md">
+      <div className="mt-4 rounded-2xl bg-neutral-900/80 p-4 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
         <div className="flex items-baseline justify-between text-sm text-white/80">
           <span>{tower.total_floors} floors</span>
-          {selectedFloor !== null && <span className="font-semibold text-amber-300">Floor {selectedFloor} selected</span>}
+          {selectedFloor !== null && <span className="font-semibold text-orange-400">Floor {selectedFloor} selected</span>}
         </div>
         <ul className="mt-3 space-y-2">
           {byType.map((x) => (

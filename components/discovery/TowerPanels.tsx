@@ -4,18 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { floorHeightMeters, type Filters, type TowerResult } from "@/lib/filters";
 import { vacantFloors } from "@/lib/floors";
-import { LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, unitPriceLabel } from "@/lib/listing";
+import { LISTING_BADGE_DARK, LISTING_COLOR, LISTING_LABEL, unitPriceLabel } from "@/lib/listing";
 import { formatPhp, quote } from "@/lib/pricing";
 import { LISTING_TYPES } from "@/lib/types";
 import type { NearbyPoi, StayListing } from "@/lib/types";
 
 const POI_ICON: Record<NearbyPoi["kind"], string> = { mall: "🛍️", transit: "🚆", park: "🌳", landmark: "📍" };
 
-export function PoiTags({ pois }: { pois: NearbyPoi[] }) {
+export function PoiTags({ pois, dark = false }: { pois: NearbyPoi[]; dark?: boolean }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {pois.map((p) => (
-        <li key={p.name} className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
+        <li key={p.name} className={`rounded-full px-2.5 py-1 text-xs font-medium ${dark ? "bg-white/5 text-neutral-300 ring-1 ring-white/10" : "bg-emerald-50 text-emerald-800"}`}>
           <span aria-hidden>{POI_ICON[p.kind]}</span> {p.name} · {p.minutes} min {p.mode === "walk" ? "walk" : "ride"}
         </li>
       ))}
@@ -25,20 +25,20 @@ export function PoiTags({ pois }: { pois: NearbyPoi[] }) {
 
 export function TowerList({ results, onSelect }: { results: TowerResult[]; onSelect: (id: string) => void }) {
   if (results.length === 0) {
-    return <p className="py-8 text-center text-sm text-neutral-500">No towers match. Try other dates, fewer guests or a higher price.</p>;
+    return <p className="py-8 text-center text-sm text-neutral-400">No towers match. Try other dates, fewer guests or a higher price.</p>;
   }
   return (
-    <ul className="divide-y divide-neutral-100">
+    <ul className="divide-y divide-white/5">
       {results.map((r) => (
         <li key={r.tower.id}>
-          <button type="button" onClick={() => onSelect(r.tower.id)} className="flex w-full items-center justify-between gap-3 py-3 text-left hover:bg-neutral-50">
+          <button type="button" onClick={() => onSelect(r.tower.id)} className="group flex w-full items-center justify-between gap-3 rounded-lg px-2 py-3 text-left hover:bg-white/5">
             <div className="min-w-0">
-              <p className="truncate font-medium text-neutral-900">{r.tower.name}</p>
-              <p className="text-sm text-neutral-500">
+              <p className="truncate font-medium text-white">{r.tower.name}</p>
+              <p className="text-sm text-neutral-400">
                 {r.tower.area} · {r.listings.length} listing{r.listings.length === 1 ? "" : "s"} · {r.tower.total_floors} floors
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-neutral-900 px-3 py-1 text-sm font-semibold text-white">{r.pillLabel}</span>
+            <span className="shrink-0 rounded-md bg-white/10 px-2.5 py-1 text-sm font-semibold text-white ring-1 ring-white/10 group-hover:bg-orange-500 group-hover:ring-orange-400">{r.pillLabel}</span>
           </button>
         </li>
       ))}
@@ -70,23 +70,23 @@ export function FloorChart({
   const byFloor = new Map(vacancies.map((v) => [v.floor, v]));
   const rowPx = Math.max(3, Math.min(8, Math.floor(220 / totalFloors)));
   return (
-    <div className="flex gap-4 rounded-2xl bg-slate-900 p-4 text-white">
-      <div className="flex flex-col-reverse gap-px rounded-md bg-slate-700 p-1" aria-hidden>
+    <div className="flex gap-4 rounded-2xl bg-white/5 p-4 text-white ring-1 ring-white/10">
+      <div className="flex flex-col-reverse gap-px rounded-md bg-black/30 p-1" aria-hidden>
         {Array.from({ length: totalFloors }, (_, i) => {
           const floor = i + 1;
           const v = byFloor.get(floor);
           return (
             <div
               key={floor}
-              className={`w-14 rounded-[1px] ${floor === selectedFloor ? "bg-amber-400" : v ? "" : "bg-slate-500/60"}`}
+              className={`w-14 rounded-[1px] ${floor === selectedFloor ? "bg-orange-500" : v ? "" : "bg-white/15"}`}
               style={{ height: rowPx, background: floor !== selectedFloor && v ? v.color : undefined }}
             />
           );
         })}
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-end gap-1.5">
-        <p className="text-xs text-slate-300">{totalFloors} floors · tap a floor to see its units</p>
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300" aria-label="Legend">
+        <p className="text-xs text-neutral-400">{totalFloors} floors · tap a floor to see its units</p>
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-neutral-400" aria-label="Legend">
           {LISTING_TYPES.map((t) => (
             <li key={t} className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: LISTING_COLOR[t] }} />{LISTING_LABEL[t]}</li>
           ))}
@@ -98,7 +98,7 @@ export function FloorChart({
             onClick={() => onSelectFloor(v.floor)}
             aria-pressed={v.floor === selectedFloor}
             className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-sm transition ${
-              v.floor === selectedFloor ? "bg-amber-400 text-slate-900" : "bg-white/10 hover:bg-white/20"
+              v.floor === selectedFloor ? "bg-orange-500 text-white" : "bg-white/5 hover:bg-white/10"
             }`}
           >
             <span className="flex items-center gap-2 font-medium">
@@ -135,8 +135,8 @@ export function TowerDetails({
   return (
     <div className="space-y-4">
       <FloorChart totalFloors={tower.total_floors} listings={result.listings} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} />
-      <PoiTags pois={tower.nearby_pois} />
-      <p className="text-sm text-neutral-600">
+      <PoiTags pois={tower.nearby_pois} dark />
+      <p className="text-sm text-neutral-400">
         {result.listings.length} listing{result.listings.length === 1 ? "" : "s"}
         {hasDates ? " (stays available for your dates)" : ""}, highest floor first{selectedFloor !== null ? ` (floor ${selectedFloor} first)` : ""}.
       </p>
@@ -150,29 +150,29 @@ export function TowerDetails({
             <li key={unit.id}>
               <Link
                 href={unitHref(listing, filters)}
-                className={`group flex gap-3 rounded-2xl border p-2.5 transition hover:shadow-md ${
-                  unit.floor_number === selectedFloor ? "border-amber-400 bg-amber-50 ring-2 ring-amber-200" : "border-neutral-200 hover:border-neutral-300"
+                className={`group flex gap-3 rounded-2xl border p-2.5 transition hover:shadow-lg ${
+                  unit.floor_number === selectedFloor ? "border-orange-500 bg-orange-500/10 ring-1 ring-orange-500/40" : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/5"
                 }`}
               >
-                <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-neutral-100">
+                <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-white/5">
                   <Image src={unit.photos[0] ?? "/stays/living.svg"} alt="" fill sizes="112px" unoptimized className="object-cover transition group-hover:scale-105" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-semibold text-neutral-900">{unit.title}</p>
+                  <p className="line-clamp-2 text-sm font-semibold text-white">{unit.title}</p>
                   <div className="mt-1 flex flex-wrap gap-1">
-                    <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${LISTING_BADGE[unit.listing_type]}`}>{LISTING_LABEL[unit.listing_type]}</span>
-                    <span className="rounded-md bg-sky-50 px-1.5 py-0.5 text-[11px] font-medium text-sky-800">
+                    <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${LISTING_BADGE_DARK[unit.listing_type]}`}>{LISTING_LABEL[unit.listing_type]}</span>
+                    <span className="rounded-md bg-white/5 px-1.5 py-0.5 text-[11px] font-medium text-neutral-300">
                       {unit.floor_number}F · ~{floorHeightMeters(unit.floor_number)} m up
                     </span>
-                    <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">🧭 {unit.view_orientation}</span>
+                    <span className="rounded-md bg-white/5 px-1.5 py-0.5 text-[11px] font-medium text-neutral-300">🧭 {unit.view_orientation}</span>
                   </div>
-                  <p className="mt-1.5 text-sm text-neutral-900">
+                  <p className="mt-1.5 text-sm text-white">
                     <span className="font-semibold">{unitPriceLabel(unit)}</span>
-                    <span className="text-neutral-500">
+                    <span className="text-neutral-400">
                       {unit.listing_type === "stay" ? ` · up to ${unit.max_guests}` : unit.floor_area_sqm ? ` · ${unit.floor_area_sqm} sqm` : ""}
                     </span>
                   </p>
-                  {total && <p className="text-xs text-neutral-500">{formatPhp(total.total)} total · {total.nights} night{total.nights === 1 ? "" : "s"}</p>}
+                  {total && <p className="text-xs text-neutral-400">{formatPhp(total.total)} total · {total.nights} night{total.nights === 1 ? "" : "s"}</p>}
                 </div>
               </Link>
             </li>
