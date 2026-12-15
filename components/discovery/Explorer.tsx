@@ -23,6 +23,12 @@ const GoogleStayMap = dynamic(() => import("@/components/map/GoogleStayMap"), {
   loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
 });
 
+// three.js scene: browser only.
+const CityStudio = dynamic(() => import("@/components/studio/CityStudio"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
+});
+
 const PRESETS: LightPreset[] = ["day", "dusk", "night"];
 const PRESET_ICON: Record<LightPreset, string> = { day: "☀️", dusk: "🌇", night: "🌙" };
 
@@ -33,6 +39,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   const [homeSignal, setHomeSignal] = useState(0);
   const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
   const [showLabels, setShowLabels] = useState(false);
+  const [view, setView] = useState<"studio" | "map">("studio");
   const [googleError, setGoogleError] = useState<string | null>(null);
   const provider: "google" | "mapbox" | "fallback" = googleMapsKey && !googleError ? "google" : mapboxToken ? "mapbox" : "fallback";
 
@@ -48,9 +55,24 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   };
   const onSelectFloor = useCallback((floor: number) => setSelectedFloor((f) => (f === floor ? null : floor)), []);
 
+  const studioArea = selected?.tower.area ?? (filters.area !== "All" ? filters.area : "Makati");
+  const hasControls = view === "studio" || provider !== "fallback";
+
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-slate-900">
-      {provider === "google" && googleMapsKey ? (
+      {view === "studio" ? (
+        <CityStudio
+          area={studioArea}
+          allTowers={data.towers}
+          results={results}
+          selectedTowerId={selected?.tower.id ?? null}
+          selectedFloor={selectedFloor}
+          lightPreset={lightPreset}
+          homeSignal={homeSignal}
+          onSelectTower={onSelectTower}
+          onSelectFloor={onSelectFloor}
+        />
+      ) : provider === "google" && googleMapsKey ? (
         <GoogleStayMap
           apiKey={googleMapsKey}
           results={results}
@@ -101,9 +123,23 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       </div>
 
       <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 md:right-[416px] md:bottom-6">
-        {provider !== "fallback" && (
+        <div className="flex self-end overflow-hidden rounded-full bg-white shadow-lg" role="radiogroup" aria-label="View">
+          {(["studio", "map"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={view === v}
+              onClick={() => setView(v)}
+              className={`px-3 py-2 text-sm font-medium ${view === v ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"}`}
+            >
+              {v === "studio" ? "3D Studio" : "Map"}
+            </button>
+          ))}
+        </div>
+        {hasControls && (
           <>
-            {provider === "mapbox" && (
+            {(view === "studio" || provider === "mapbox") && (
             <div className="flex overflow-hidden rounded-full bg-white shadow-lg" role="radiogroup" aria-label="Lighting">
               {PRESETS.map((p) => (
                 <button
@@ -121,7 +157,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
               ))}
             </div>
             )}
-            {provider === "google" && (
+            {view === "map" && provider === "google" && (
               <button
                 type="button"
                 aria-pressed={showLabels}
@@ -145,7 +181,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
         )}
       </div>
 
-      {selected && provider !== "fallback" && <TowerHero result={selected} selectedFloor={selectedFloor} />}
+      {selected && hasControls && <TowerHero result={selected} selectedFloor={selectedFloor} />}
 
       <ResponsiveSheet
         focusKey={selected?.tower.id ?? null}
