@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Manila Bay sunset view">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs>
+<rect width="800" height="560" fill="url(#s)"/><circle cx="560" cy="300" r="70" fill="#fef3c7" opacity=".9"/><rect y="320" width="800" height="240" fill="#1e3a8a" opacity=".85"/><path d="M0 330 Q200 320 400 335 T800 330 V360 H0Z" fill="#f59e0b" opacity=".35"/><rect y="470" width="800" height="90" fill="#334155"/><rect y="460" width="800" height="12" fill="#94a3b8"/>
+<text x="24" y="536" font-family="system-ui,sans-serif" font-size="22" fill="#fff" opacity=".85">Manila Bay sunset view</text>
+</svg>
