@@ -4,9 +4,37 @@ function isReal(value: string | undefined): value is string {
   return Boolean(value && !/your-|pk\.your|placeholder|example/i.test(value));
 }
 
+/**
+ * Supabase clients need the bare project URL (https://<ref>.supabase.co). People often paste
+ * it with "/rest/v1/" or a trailing slash, which makes Supabase answer
+ * "Invalid path specified in request URL". Keep only the origin.
+ */
+function normalizeSupabaseUrl(raw: string | undefined): string | undefined {
+  if (!raw) return raw;
+  try {
+    return new URL(raw.trim()).origin;
+  } catch {
+    return raw.trim();
+  }
+}
+
+/** The dashboard address (supabase.com/dashboard/project/...) is not an API URL. */
+export function supabaseUrlProblem(url: string | undefined = env.supabaseUrl): string | null {
+  if (!url) return null;
+  try {
+    const host = new URL(url).hostname;
+    if (host === "supabase.com" || host.endsWith(".supabase.com")) {
+      return "NEXT_PUBLIC_SUPABASE_URL is the dashboard address. Use the Project URL from Project Settings → API (https://<ref>.supabase.co).";
+    }
+  } catch {
+    return "NEXT_PUBLIC_SUPABASE_URL is not a valid URL.";
+  }
+  return null;
+}
+
 export const env = {
   mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_TOKEN,
-  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  supabaseUrl: normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };

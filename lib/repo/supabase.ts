@@ -1,6 +1,7 @@
 import "server-only";
 import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { rangesOverlap } from "@/lib/dates";
+import { supabaseUrlProblem } from "@/lib/env";
 import { getAdminSupabase, getServerSupabase } from "@/lib/supabase/server";
 import type { BlockedDate, Booking, Tower, Unit } from "@/lib/types";
 import { RepoError, type IcalSyncSummary, type Repo } from "./types";
@@ -19,6 +20,17 @@ function fail(error: PostgrestError | null, fallback = "Database error"): never 
   if (error?.message.includes("not_found")) throw new RepoError("not_found", "Not found");
   if (error?.code === "42501") throw new RepoError("forbidden", "Not allowed");
   if (error?.code === "P0001") throw new RepoError("invalid_transition", error.message);
+  if (error?.message.includes("Invalid path specified")) {
+    throw new RepoError(
+      "db_error",
+      "Supabase rejected the request URL. Set NEXT_PUBLIC_SUPABASE_URL to the bare Project URL (https://<ref>.supabase.co) and restart `npm run dev`.",
+    );
+  }
+  if (error?.code === "PGRST205" || error?.code === "42P01") {
+    throw new RepoError("db_error", "Supabase tables are missing. Run supabase/schema.sql in the Supabase SQL Editor.");
+  }
+  const urlProblem = supabaseUrlProblem();
+  if (urlProblem) throw new RepoError("db_error", urlProblem);
   throw new RepoError("db_error", error?.message ?? fallback);
 }
 
