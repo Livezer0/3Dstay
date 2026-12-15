@@ -247,6 +247,20 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- Table privileges
+-- Newer Supabase projects no longer grant table access to the API roles automatically,
+-- which shows up as "permission denied" (42501). Grant explicitly; RLS below still
+-- decides which ROWS each role can see or change.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.towers, public.units, public.blocked_dates to anon, authenticated;
+grant insert, update, delete on public.units, public.blocked_dates to authenticated;
+grant select, insert on public.bookings to authenticated;
+grant select on public.profiles to authenticated;
+grant all on all tables in schema public to service_role;
+grant execute on function public.create_booking(uuid, text, text, text, integer, date, date, text) to anon, authenticated, service_role;
+
+-- ---------------------------------------------------------------------------
 -- Row Level Security
 -- ---------------------------------------------------------------------------
 alter table public.profiles      enable row level security;
@@ -377,6 +391,9 @@ begin
   returning * into b;
   return b;
 end $$;
+
+grant execute on function public.get_bookings_by_tokens(uuid[]) to anon, authenticated, service_role;
+grant execute on function public.update_booking_status(uuid, uuid, payment_status, text) to anon, authenticated, service_role;
 
 -- Guests (signed in or not) may upload ID documents but never list or read them.
 drop policy if exists guest_ids_insert on storage.objects;
