@@ -509,13 +509,19 @@ class Materials:
             base, lit = tex_condo(c, 100 + i)
             self.condo.append(material(f"facade_condo_{i}", image=make_image(f"condo_{i}", base), emit=make_image(f"condo_{i}_lit", lit), rough=0.7))
         self.office = []
-        for i, c in enumerate(["#6f8494", "#7b8a93", "#9aa5ad", "#58697a"]):
+        for i, c in enumerate(["#6f8494", "#4d6f78", "#3f5f66", "#2f4a5e", "#6d8a8f", "#7b8a93"]):
             base, lit = tex_office(c, 200 + i)
             self.office.append(material(f"facade_office_{i}", image=make_image(f"office_{i}", base), emit=make_image(f"office_{i}_lit", lit), rough=0.18, metal=0.35))
         self.house = []
         for i, c in enumerate(["#e9e6df", "#dcd9d2", "#ece5d6", "#d3d6d6", "#e8dcd0", "#f1f0ec", "#c9c9c4"]):
             base, lit = tex_house(c, 300 + i)
             self.house.append(material(f"facade_house_{i}", image=make_image(f"house_{i}", base), emit=make_image(f"house_{i}_lit", lit), rough=0.9))
+        self.house_pastel = []
+        for i, c in enumerate(["#9fd3a8", "#8fc1e3", "#f0b6c0", "#f3dc8a", "#7fd1c7"]):
+            base, lit = tex_house(c, 400 + i)
+            self.house_pastel.append(material(f"facade_house_p{i}", image=make_image(f"house_p{i}", base), emit=make_image(f"house_p{i}_lit", lit), rough=0.9))
+        self.crown_gold = material("crown_gold", color="#b8955a", rough=0.35, metal=0.8)
+        self.crown_metal = material("crown_metal", color="#8d949a", rough=0.4, metal=0.6)
         self.roof_flat = material("roof_concrete", color="#b3b4b2", rough=0.95)
         self.roof_metal = [material(f"roof_metal_{i}", color=c, rough=0.55, metal=0.3)
                            for i, c in enumerate(["#9b5a4c", "#8a4e3c", "#6f7f86", "#9fa4a6", "#c4c6c4", "#5f7a78"])]
@@ -574,7 +580,33 @@ def min_height(t):
         return 0.0
 
 
-def is_office(t, rng):
+# Official heights (m, to the architectural top) of Makati's tallest towers. OpenStreetMap often
+# lacks them; matched by name (any alias, case-insensitive, contained in the OSM name tags).
+LANDMARK_HEIGHTS = [
+    (("estate makati",), 276.8),
+    (("park central",), 276.0),
+    (("pbcom", "philippine bank of communications"), 258.6),
+    (("trump tower",), 250.7),
+    (("shang salcedo",), 249.8),
+    (("century spire",), 245.0),
+    (("gramercy",), 243.9),
+    (("discovery primea",), 238.8),
+    (("alphaland makati place", "makati place"), 220.0),
+    (("gt international", "gt tower"), 217.2),
+]
+
+
+def landmark_height(t):
+    names = " | ".join(str(t.get(k, "")) for k in ("name", "name:en", "alt_name", "official_name", "old_name")).lower()
+    if not names.strip(" |"):
+        return None
+    for aliases, height in LANDMARK_HEIGHTS:
+        if any(a in names for a in aliases):
+            return height
+    return None
+
+
+def is_office(t, rng, h=0.0):
     kind = t.get("building", "")
     name = t.get("name", "").lower()
     if kind in ("office",) or t.get("building:material") == "glass" or "office" in t:
@@ -585,7 +617,8 @@ def is_office(t, rng):
         return False
     if any(w in name for w in ("tower", "center", "centre", "corporate", "plaza", "building", "bank")):
         return True
-    return rng.random() < 0.35
+    # Makati's skyline is about half glass: tall unknown towers are glass more often.
+    return rng.random() < (0.55 if h >= 60 else 0.35)
 
 
 def add_building(mb, roofs, mats, ring, h, minh, t, oid):
@@ -595,32 +628,58 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid):
     if t.get("roof:shape") == "dome":
         pass
     if h >= 24:  # high-rise
-        office = is_office(t, rng)
+        office = is_office(t, rng, h)
         facade = rng.choice(mats.office) if office else rng.choice(mats.condo)
         tile = (6.0, 2 * FLOOR_M) if office else (8.0, 2 * FLOOR_M)
         uoff = rng.random() * 20
+        base = minh
         if area > 1500 and h > 60:
             podium = min(5, int(h / FLOOR_M / 4)) * FLOOR_M
             mb.prism(ring, minh, podium, rng.choice(mats.condo), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
-            tower = scale_ring(ring, 0.72)
-            mb.prism(tower, podium, h, facade, mats.roof_flat, tile=tile, u_off=uoff)
-            top_ring = tower
+            body = scale_ring(ring, 0.72)
+            base = podium
         else:
-            mb.prism(ring, minh, h, facade, mats.roof_flat, tile=tile, u_off=uoff)
-            top_ring = ring
-        # rooftop mechanical crown / water tank
-        crown = scale_ring(top_ring, 0.45)
-        if abs(ring_area(crown)) > 10:
-            mb.prism(crown, h, h + (6 if h > 100 else 4), mats.concrete, mats.roof_flat)
-        if h > 150:
-            cx, cy = centroid(top_ring)
-            mb.box(cx, cy, h + 4, 1.2, 1.2, 18, mats.concrete)  # spire
-        return
+            body = ring
+        # Tall towers end in a real-style top: setbacks, a pyramid cap, a roof frame or a plant room.
+        crown_kind = "plant"
+        if h > 90:
+            crown_kind = rng.choices(["setback", "pyramid", "frame", "plant"], weights=[3, 3, 2, 2])[0]
+        if crown_kind == "setback":
+            mid, upper = scale_ring(body, 0.84), scale_ring(body, 0.66)
+            mb.prism(body, base, h * 0.86, facade, mats.roof_flat, tile=tile, u_off=uoff)
+            mb.prism(mid, h * 0.86, h * 0.94, facade, mats.roof_flat, tile=tile, u_off=uoff)
+            mb.prism(upper, h * 0.94, h, facade, mats.roof_flat, tile=tile, u_off=uoff)
+            top_ring = upper
+        else:
+            mb.prism(body, base, h, facade, mats.roof_flat, tile=tile, u_off=uoff)
+            top_ring = body
+        cx, cy = centroid(top_ring)
+        if crown_kind == "pyramid":
+            cap = mats.crown_gold if rng.random() < 0.2 else rng.choice([mats.crown_metal, mats.concrete])
+            rise = min(28.0, max(8.0, h * 0.09))
+            cring = scale_ring(top_ring, 0.92)
+            for i in range(len(cring)):
+                (x1, y1), (x2, y2) = cring[i], cring[(i + 1) % len(cring)]
+                roofs.face([(x1, y1, h), (x2, y2, h), (cx, cy, h + rise)], [(0, 0), (1, 0), (0.5, 1)], cap)
+            if rng.random() < 0.6:
+                mb.box(cx, cy, h + rise - 1, 0.9, 0.9, 14 + rng.random() * 12, mats.crown_metal)  # spire
+        elif crown_kind == "frame":
+            # parapet frame: open walls rising above the roof
+            mb.prism(scale_ring(top_ring, 1.0), h, h + 7, mats.crown_metal, None)
+            mb.prism(scale_ring(top_ring, 0.45), h, h + 4, mats.concrete, mats.roof_flat)
+        else:
+            plant = scale_ring(top_ring, 0.45)
+            if abs(ring_area(plant)) > 10:
+                mb.prism(plant, h, h + (6 if h > 100 else 4), mats.concrete, mats.roof_flat)
+            if h > 150 and crown_kind != "setback":
+                mb.box(cx, cy, h + 4, 1.2, 1.2, 18, mats.concrete)  # antenna
+        return None
     # low-rise
     rect = min_rect(ring) if len(ring) >= 4 else None
     rectangular = rect is not None and rect[5] > 0 and area / rect[5] > 0.85
     house_like = kind in ("house", "residential", "detached", "terrace", "yes", "hut", "semidetached_house", "shed")
-    facade = rng.choice(mats.house)
+    # Most walls are plain concrete; about 1 in 7 is painted a bright pastel.
+    facade = rng.choice(mats.house_pastel) if rng.random() < 0.15 else rng.choice(mats.house)
     if kind in ("commercial", "retail", "office", "apartments", "school", "hospital", "public", "government") or area > 800:
         facade = rng.choice(mats.condo[:3])
     if rectangular and house_like and area < 500 and h < 12:
@@ -655,9 +714,14 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid):
             roofs.quad((*b1, z0), (*b2, z0), (*r1, z1), (*r2, z1), roofm)
             roofs.face([(*b2, z0), (*a1, z0), (*r1, z1)], [(0, 0), (1, 0), (0.5, 1)], roofm)
             roofs.face([(*a2, z0), (*b1, z0), (*r2, z1)], [(0, 0), (1, 0), (0.5, 1)], roofm)
-        return
+        return (cx, cy, hl, hs, ang)
     roofm = mats.roof_flat if (area > 300 or rng.random() < 0.5) else mats.roof_metal[rng.randrange(len(mats.roof_metal))]
     mb.prism(ring, minh, h, facade, roofm, tile=(5.0, 3.0), u_off=rng.random() * 5)
+    if area < 400 and h < 12:
+        cx, cy = centroid(ring)
+        r = math.sqrt(area) / 2
+        return (cx, cy, r, r, 0.0)
+    return None
 
 
 def ribbon(mb, pts, width, z, mat, v_len=12.0, sides=0.0):
@@ -765,7 +829,7 @@ def build(data, bounds, mats):
     land_mb.flat([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0, mats.ground, scale=8.0)
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
-    parks, street_roads, tree_nodes = [], [], []
+    parks, street_roads, tree_nodes, house_spots = [], [], [], []
     def add_shape(t, pts, oid):
         """Build one way or multipolygon ring into the right layer."""
         try:
@@ -773,8 +837,14 @@ def build(data, bounds, mats):
                 ring = clean_ring(pts)
                 if ring:
                     h = building_height(t)
+                    known = landmark_height(t)
+                    if known and h >= 24:
+                        h = known - 6  # the crown and spire make up the rest
+                        counts["landmarks"] = counts.get("landmarks", 0) + 1
                     minh = min(min_height(t), h - 1)
-                    add_building(b_mb, r_mb, mats, ring, h, max(0.0, minh), t, oid)
+                    spot = add_building(b_mb, r_mb, mats, ring, h, max(0.0, minh), t, oid)
+                    if spot:
+                        house_spots.append(spot)
                     counts["buildings"] += 1
             elif t.get("highway") in ROAD_WIDTH:
                 kind = t["highway"]
@@ -889,6 +959,17 @@ def build(data, bounds, mats):
                 trees += 1
                 nxt += 16.0
             run += seg
+    # Village trees: beside about a third of the houses (rich villages sit under a tree canopy).
+    for cx, cy, hl, hs, ang in house_spots:
+        if trees >= cap + 6000:
+            break
+        if rng.random() > 0.35:
+            continue
+        c, s_ = math.cos(ang), math.sin(ang)
+        u = (hl + rng.uniform(1.8, 3.0)) * rng.choice([-1, 1])
+        v = rng.uniform(-hs, hs)
+        add_tree(tree_mb, mats, cx + u * c - v * s_, cy + u * s_ + v * c, rng, palm=rng.random() < 0.2)
+        trees += 1
     counts["trees"] = trees
 
     objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, bridge_mb, rail_mb, b_mb, r_mb, tree_mb)]

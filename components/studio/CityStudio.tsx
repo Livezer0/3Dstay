@@ -39,7 +39,7 @@ const GLASS_M = FLOOR_HEIGHT_M - SLAB_M;
 const LIFT_M = 9; // gap opened above the selected floor (cutaway)
 
 const LIGHT: Record<LightPreset, { sun: [number, number, number]; sunColor: string; sunI: number; hemi: number; fog: string; ground: string; windows: number; sky: boolean }> = {
-  day: { sun: [900, 1400, 500], sunColor: "#ffffff", sunI: 3.2, hemi: 1.1, fog: "#c9d6e3", ground: "#9aa093", windows: 0, sky: true },
+  day: { sun: [900, 1400, 500], sunColor: "#ffffff", sunI: 3.2, hemi: 1.1, fog: "#b8cde4", ground: "#9aa093", windows: 0, sky: true },
   dusk: { sun: [-1400, 260, -500], sunColor: "#ffb068", sunI: 2.6, hemi: 0.55, fog: "#d9a88a", ground: "#7d7a72", windows: 0.45, sky: true },
   night: { sun: [500, 900, -700], sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.18, fog: "#0b1020", ground: "#1d2126", windows: 1.3, sky: false },
 };
