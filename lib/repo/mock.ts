@@ -1,0 +1,239 @@
+import "server-only";
+import { DEMO_HOST_ID, MOCK_TOWERS, MOCK_UNITS, mockBlockedDates } from "@/data/mock-stays";
+import { isRangeFree, nightsBetween, rangesOverlap } from "@/lib/dates";
+import { PAYOUT_HOLD_MS, transition } from "@/lib/payout";
+import { quote } from "@/lib/pricing";
+import type { BlockedDate, Booking, Tower, Unit } from "@/lib/types";
+import { RepoError, type IcalSyncSummary, type NewBookingInput, type NewUnitInput, type Repo } from "./types";
+
+interface MockState {
+  towers: Tower[];
+  units: Unit[];
+  blocks: BlockedDate[];
+  bookings: Booking[];
+}
+
+// Persist across dev hot reloads / route module instances.
+const g = globalThis as typeof globalThis & { __manila3dMock?: MockState };
+
+function state(): MockState {
+  g.__manila3dMock ??= {
+    towers: structuredClone(MOCK_TOWERS),
+    units: structuredClone(MOCK_UNITS),
+    blocks: mockBlockedDates(),
+    bookings: [],
+  };
+  return g.__manila3dMock;
+}
+
+const clone = <T,>(v: T): T => structuredClone(v);
+
+function mustUnit(id: string): Unit {
+  const unit = state().units.find((u) => u.id === id);
+  if (!unit) throw new RepoError("not_found", "Unit not found");
+  return unit;
+}
+
+export const mockRepo: Repo = {
+  mode: "mock",
+
+  async listTowers() {
+    return clone(state().towers);
+  },
+  async getTower(id) {
+    return clone(state().towers.find((t) => t.id === id) ?? null);
+  },
+  async listUnits() {
+    return clone(state().units);
+  },
+  async getUnit(id) {
+    return clone(state().units.find((u) => u.id === id) ?? null);
+  },
+  async listBlocks(unitIds) {
+    const all = state().blocks;
+    return clone(unitIds ? all.filter((b) => unitIds.includes(b.unit_id)) : all);
+  },
+
+  async uploadIdDocument(file) {
+    // Mock mode keeps only metadata; the file itself is discarded.
+    return `mock://guest-ids/${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, "_")}`;
+  },
+
+  async createBooking(input: NewBookingInput) {
+    const s = state();
+    const unit = mustUnit(input.unitId);
+    if (input.guests > unit.max_guests) throw new RepoError("too_many_guests", `Max ${unit.max_guests} guests`);
+    const blocked = s.blocks
+      .filter((b) => b.unit_id === unit.id)
+      .map((b) => ({ start: b.start_date, end: b.end_date }));
+    if (!isRangeFree(input.checkIn, input.checkOut, blocked)) {
+      throw new RepoError("dates_unavailable", "Those dates were just booked or blocked");
+    }
+    const q = quote(unit.nightly_rate_php, unit.cleaning_fee_php, input.checkIn, input.checkOut);
+    const booking: Booking = {
+      id: crypto.randomUUID(),
+      unit_id: unit.id,
+      guest_id: null,
+      guest_name: input.guestName,
+      guest_email: input.guestEmail,
+      guest_phone: input.guestPhone,
+      guests: input.guests,
+      check_in: input.checkIn,
+      check_out: input.checkOut,
+      nights: nightsBetween(input.checkIn, input.checkOut),
+      nightly_rate_php: unit.nightly_rate_php,
+      cleaning_fee_php: unit.cleaning_fee_php,
+      platform_fee_php: q.platformFee,
+      total_php: q.total,
+      payment_status: "pending_payment",
+      guest_id_doc_url: input.idDocumentPath,
+      pmo_pass_generated: false,
+      access_token: crypto.randomUUID(),
+      paid_at: null,
+      checked_in_at: null,
+      payout_released_at: null,
+      disputed_at: null,
+      dispute_reason: null,
+      created_at: new Date().toISOString(),
+    };
+    // Synchronous section: check + insert happen without an await in between.
+    s.bookings.push(booking);
+    s.blocks.push({
+      id: crypto.randomUUID(),
+      unit_id: unit.id,
+      external_uid: booking.id,
+      start_date: booking.check_in,
+      end_date: booking.check_out,
+      source: "native",
+      booking_id: booking.id,
+      note: "Manila3D Stays booking",
+    });
+    return clone(booking);
+  },
+
+  async getBookingsByTokens(tokens) {
+    return clone(state().bookings.filter((b) => tokens.includes(b.access_token)));
+  },
+
+  async applyGuestAction(bookingId, token, action, reason) {
+    const booking = state().bookings.find((b) => b.id === bookingId && b.access_token === token);
+    if (!booking) throw new RepoError("not_found", "Booking not found");
+    const result = transition(booking, action, new Date(), reason);
+    if (!result.ok) throw new RepoError("invalid_transition", result.error);
+    Object.assign(booking, result.patch);
+    return clone(booking);
+  },
+
+  async releaseDuePayouts(now) {
+    const released: Booking[] = [];
+    for (const b of state().bookings) {
+      if (b.payment_status !== "checked_in" || !b.checked_in_at) continue;
+      if (now.getTime() - new Date(b.checked_in_at).getTime() < PAYOUT_HOLD_MS) continue;
+      const r = transition(b, "release", now);
+      if (r.ok) {
+        Object.assign(b, r.patch);
+        released.push(clone(b));
+      }
+    }
+    return released;
+  },
+
+  async currentHostId() {
+    return DEMO_HOST_ID;
+  },
+  async listUnitsByHost(hostId) {
+    return clone(state().units.filter((u) => u.host_id === hostId));
+  },
+  async createUnit(input: NewUnitInput) {
+    const s = state();
+    const tower = s.towers.find((t) => t.id === input.towerId);
+    if (!tower) throw new RepoError("not_found", "Tower not found");
+    const unit: Unit = {
+      id: `${tower.id}-${crypto.randomUUID().slice(0, 8)}`,
+      tower_id: tower.id,
+      host_id: input.hostId,
+      title: input.title,
+      floor_number: input.floorNumber,
+      view_orientation: input.viewOrientation,
+      bedrooms: input.bedrooms,
+      nightly_rate_php: input.nightlyRatePhp,
+      cleaning_fee_php: input.cleaningFeePhp,
+      max_guests: input.maxGuests,
+      amenities: input.amenities,
+      photos: ["/stays/living.svg", "/stays/bedroom.svg", "/stays/view-city.svg"],
+      airbnb_ical_url: input.airbnbIcalUrl,
+      last_synced_at: null,
+      sync_status: "never",
+      sync_error: null,
+    };
+    s.units.push(unit);
+    return clone(unit);
+  },
+
+  async addManualBlock(unitId, start, end, note) {
+    const s = state();
+    mustUnit(unitId);
+    // Same rule as the DB exclusion constraint: platform-owned blocks never overlap.
+    const clash = s.blocks.find(
+      (b) => b.unit_id === unitId && b.source !== "airbnb_ical" && rangesOverlap(start, end, b.start_date, b.end_date),
+    );
+    if (clash) throw new RepoError("dates_unavailable", "Overlaps an existing booking or block");
+    const id = crypto.randomUUID();
+    const block: BlockedDate = {
+      id, unit_id: unitId, external_uid: id, start_date: start, end_date: end, source: "manual", booking_id: null, note,
+    };
+    s.blocks.push(block);
+    return clone(block);
+  },
+
+  async deleteManualBlock(unitId, blockId) {
+    const s = state();
+    const idx = s.blocks.findIndex((b) => b.id === blockId && b.unit_id === unitId);
+    if (idx < 0) throw new RepoError("not_found", "Block not found");
+    if (s.blocks[idx].source !== "manual") {
+      throw new RepoError("forbidden", "Only manual blocks can be removed here");
+    }
+    s.blocks.splice(idx, 1);
+  },
+
+  async replaceIcalBlocks(unitId, events) {
+    const s = state();
+    mustUnit(unitId);
+    const summary: IcalSyncSummary = { added: 0, updated: 0, removed: 0, conflicts: [] };
+    const seen = new Set<string>();
+    for (const ev of events) {
+      seen.add(ev.uid);
+      const existing = s.blocks.find(
+        (b) => b.unit_id === unitId && b.source === "airbnb_ical" && b.external_uid === ev.uid,
+      );
+      if (existing) {
+        if (existing.start_date !== ev.start || existing.end_date !== ev.end) summary.updated++;
+        existing.start_date = ev.start;
+        existing.end_date = ev.end;
+        existing.note = ev.summary;
+      } else {
+        s.blocks.push({
+          id: crypto.randomUUID(), unit_id: unitId, external_uid: ev.uid, start_date: ev.start, end_date: ev.end,
+          source: "airbnb_ical", booking_id: null, note: ev.summary,
+        });
+        summary.added++;
+      }
+      const native = s.blocks.find(
+        (b) => b.unit_id === unitId && b.source === "native" && rangesOverlap(ev.start, ev.end, b.start_date, b.end_date),
+      );
+      if (native) summary.conflicts.push(ev.uid);
+    }
+    const before = s.blocks.length;
+    s.blocks = s.blocks.filter((b) => !(b.unit_id === unitId && b.source === "airbnb_ical" && !seen.has(b.external_uid)));
+    summary.removed = before - s.blocks.length;
+    return summary;
+  },
+
+  async setUnitSync(unitId, status, error) {
+    const unit = mustUnit(unitId);
+    unit.sync_status = status;
+    unit.sync_error = error;
+    if (status === "ok") unit.last_synced_at = new Date().toISOString();
+    return clone(unit);
+  },
+};

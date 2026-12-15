@@ -1,0 +1,113 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useCallback, useMemo, useState } from "react";
+import type { LightPreset } from "@/components/map/camera";
+import { ResponsiveSheet } from "@/components/ui/ResponsiveSheet";
+import { DEFAULT_FILTERS, filterTowers, type Filters } from "@/lib/filters";
+import type { DiscoveryData } from "@/lib/types";
+import { FallbackMap } from "./FallbackMap";
+import { FilterBar } from "./FilterBar";
+import { TowerDetails, TowerList } from "./TowerPanels";
+
+// mapbox-gl touches `window` on import: load it only in the browser.
+const StayMap = dynamic(() => import("@/components/map/StayMap"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
+});
+
+const PRESETS: LightPreset[] = ["day", "dusk", "night"];
+const PRESET_ICON: Record<LightPreset, string> = { day: "☀️", dusk: "🌇", night: "🌙" };
+
+export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
+  const [lightPreset, setLightPreset] = useState<LightPreset>("dusk");
+  const [homeSignal, setHomeSignal] = useState(0);
+
+  const results = useMemo(() => filterTowers(data, filters), [data, filters]);
+  const selected = results.find((r) => r.tower.id === selectedTowerId) ?? null;
+  const onSelectTower = useCallback((id: string) => setSelectedTowerId(id), []);
+
+  return (
+    <div className="relative h-[100dvh] w-full overflow-hidden bg-slate-900">
+      {mapboxToken ? (
+        <StayMap
+          accessToken={mapboxToken}
+          results={results}
+          selectedTowerId={selected?.tower.id ?? null}
+          lightPreset={lightPreset}
+          homeSignal={homeSignal}
+          onSelectTower={onSelectTower}
+        />
+      ) : (
+        <FallbackMap results={results} selectedTowerId={selected?.tower.id ?? null} onSelectTower={onSelectTower} />
+      )}
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 md:right-[400px] md:p-4">
+        <div className="pointer-events-auto flex w-full max-w-3xl items-center justify-between rounded-2xl bg-white/90 px-4 py-2 shadow-lg backdrop-blur">
+          <Link href="/" className="font-semibold tracking-tight text-neutral-900">
+            Manila<span className="text-rose-500">3D</span> Stays
+          </Link>
+          <nav className="flex gap-4 text-sm font-medium text-neutral-600">
+            <Link href="/trips" className="hover:text-neutral-900">Trips</Link>
+            <Link href="/host" className="hover:text-neutral-900">Host</Link>
+          </nav>
+        </div>
+        <FilterBar filters={filters} onChange={setFilters} resultCount={results.length} />
+        {dataMode === "mock" && (
+          <span className="pointer-events-auto rounded-full bg-amber-100/95 px-3 py-1 text-xs font-medium text-amber-900 shadow">
+            Demo data · add Supabase keys to go live
+          </span>
+        )}
+      </div>
+
+      <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 md:right-[416px] md:bottom-6">
+        {mapboxToken && (
+          <>
+            <div className="flex overflow-hidden rounded-full bg-white shadow-lg" role="radiogroup" aria-label="Lighting">
+              {PRESETS.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  role="radio"
+                  aria-checked={lightPreset === p}
+                  onClick={() => setLightPreset(p)}
+                  className={`px-3 py-2 text-sm capitalize ${lightPreset === p ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"}`}
+                  title={p}
+                >
+                  <span aria-hidden>{PRESET_ICON[p]}</span>
+                  <span className="sr-only">{p}</span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedTowerId(null);
+                setHomeSignal((n) => n + 1);
+              }}
+              className="self-end rounded-full bg-white px-3 py-2 text-sm font-medium text-neutral-700 shadow-lg hover:bg-neutral-100"
+            >
+              Reset view
+            </button>
+          </>
+        )}
+      </div>
+
+      <ResponsiveSheet
+        focusKey={selected?.tower.id ?? null}
+        onBack={selected ? () => setSelectedTowerId(null) : undefined}
+        title={selected ? selected.tower.name : `${results.length} tower${results.length === 1 ? "" : "s"} in Metro Manila`}
+        subtitle={
+          selected
+            ? `${selected.tower.district}, ${selected.tower.city} · ${selected.tower.total_floors} floors`
+            : "Tap a price pill to fly to the building"
+        }
+      >
+        {selected ? <TowerDetails result={selected} filters={filters} /> : <TowerList results={results} onSelect={onSelectTower} />}
+      </ResponsiveSheet>
+    </div>
+  );
+}

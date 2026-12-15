@@ -1,0 +1,235 @@
+import "server-only";
+import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
+import { rangesOverlap } from "@/lib/dates";
+import { getAdminSupabase, getServerSupabase } from "@/lib/supabase/server";
+import type { BlockedDate, Booking, Tower, Unit } from "@/lib/types";
+import { RepoError, type IcalSyncSummary, type Repo } from "./types";
+
+const GUEST_ACTION_STATUS = {
+  pay: "paid_held_in_escrow",
+  check_in: "checked_in",
+  dispute: "disputed",
+} as const;
+
+function fail(error: PostgrestError | null, fallback = "Database error"): never {
+  if (error?.code === "23P01" || error?.message.includes("dates_unavailable")) {
+    throw new RepoError("dates_unavailable", "Those dates were just booked or blocked");
+  }
+  if (error?.message.includes("too_many_guests")) throw new RepoError("too_many_guests", "Too many guests");
+  if (error?.message.includes("not_found")) throw new RepoError("not_found", "Not found");
+  if (error?.code === "42501") throw new RepoError("forbidden", "Not allowed");
+  if (error?.code === "P0001") throw new RepoError("invalid_transition", error.message);
+  throw new RepoError("db_error", error?.message ?? fallback);
+}
+
+/** Rows come back untyped (no generated Database types); narrow to our domain types here only. */
+function rows<T>(data: unknown): T[] {
+  return Array.isArray(data) ? (data as T[]) : [];
+}
+function row<T>(data: unknown): T {
+  if (!data) throw new RepoError("not_found", "Not found");
+  return data as T;
+}
+
+async function db(): Promise<SupabaseClient> {
+  return getServerSupabase();
+}
+
+export const supabaseRepo: Repo = {
+  mode: "supabase",
+
+  async listTowers() {
+    const { data, error } = await (await db()).from("towers").select("id,name,area,district,city,lat,lng,total_floors,nearby_pois").order("name");
+    if (error) fail(error);
+    return rows<Tower>(data);
+  },
+  async getTower(id) {
+    const { data, error } = await (await db()).from("towers").select("id,name,area,district,city,lat,lng,total_floors,nearby_pois").eq("id", id).maybeSingle();
+    if (error) fail(error);
+    return (data as Tower | null) ?? null;
+  },
+  async listUnits() {
+    const { data, error } = await (await db()).from("units").select("*").order("nightly_rate_php");
+    if (error) fail(error);
+    return rows<Unit>(data);
+  },
+  async getUnit(id) {
+    const { data, error } = await (await db()).from("units").select("*").eq("id", id).maybeSingle();
+    if (error) fail(error);
+    return (data as Unit | null) ?? null;
+  },
+  async listBlocks(unitIds) {
+    let q = (await db()).from("blocked_dates").select("*");
+    if (unitIds) q = q.in("unit_id", unitIds);
+    const { data, error } = await q;
+    if (error) fail(error);
+    return rows<BlockedDate>(data);
+  },
+
+  async uploadIdDocument(file) {
+    const client = getAdminSupabase() ?? (await db());
+    const ext = (file.name.split(".").pop() ?? "bin").replace(/[^\w]/g, "").slice(0, 5);
+    const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await client.storage.from("guest-ids").upload(path, file, { contentType: file.type, upsert: false });
+    if (error) throw new RepoError("storage_failed", `ID upload failed: ${error.message}`);
+    return `storage://guest-ids/${path}`;
+  },
+
+  async createBooking(input) {
+    const { data, error } = await (await db()).rpc("create_booking", {
+      p_unit_id: input.unitId,
+      p_guest_name: input.guestName,
+      p_guest_email: input.guestEmail,
+      p_guest_phone: input.guestPhone,
+      p_guests: input.guests,
+      p_check_in: input.checkIn,
+      p_check_out: input.checkOut,
+      p_guest_id_doc_url: input.idDocumentPath,
+    });
+    if (error) fail(error);
+    return row<Booking>(data);
+  },
+
+  async getBookingsByTokens(tokens) {
+    if (tokens.length === 0) return [];
+    const { data, error } = await (await db()).rpc("get_bookings_by_tokens", { p_tokens: tokens });
+    if (error) fail(error);
+    return rows<Booking>(data);
+  },
+
+  async applyGuestAction(bookingId, token, action, reason) {
+    const { data, error } = await (await db()).rpc("update_booking_status", {
+      p_id: bookingId,
+      p_token: token,
+      p_status: GUEST_ACTION_STATUS[action],
+      p_dispute_reason: reason ?? null,
+    });
+    if (error) fail(error);
+    return row<Booking>(data);
+  },
+
+  async releaseDuePayouts(now) {
+    const admin = getAdminSupabase();
+    if (!admin) throw new RepoError("forbidden", "SUPABASE_SERVICE_ROLE_KEY is required to release payouts");
+    const cutoff = new Date(now.getTime() - 24 * 3_600_000).toISOString();
+    const { data, error } = await admin
+      .from("bookings")
+      .update({ payment_status: "payout_released", payout_released_at: now.toISOString() })
+      .eq("payment_status", "checked_in")
+      .lte("checked_in_at", cutoff)
+      .select("*");
+    if (error) fail(error);
+    return rows<Booking>(data);
+  },
+
+  async currentHostId() {
+    const { data } = await (await db()).auth.getUser();
+    return data.user?.id ?? null;
+  },
+  async listUnitsByHost(hostId) {
+    const { data, error } = await (await db()).from("units").select("*").eq("host_id", hostId).order("created_at");
+    if (error) fail(error);
+    return rows<Unit>(data);
+  },
+  async createUnit(input) {
+    const { data, error } = await (await db())
+      .from("units")
+      .insert({
+        tower_id: input.towerId,
+        host_id: input.hostId,
+        title: input.title,
+        floor_number: input.floorNumber,
+        view_orientation: input.viewOrientation,
+        bedrooms: input.bedrooms,
+        nightly_rate_php: input.nightlyRatePhp,
+        cleaning_fee_php: input.cleaningFeePhp,
+        max_guests: input.maxGuests,
+        amenities: input.amenities,
+        photos: ["/stays/living.svg", "/stays/bedroom.svg", "/stays/view-city.svg"],
+        airbnb_ical_url: input.airbnbIcalUrl,
+      })
+      .select("*")
+      .single();
+    if (error) fail(error);
+    return row<Unit>(data);
+  },
+
+  async addManualBlock(unitId, start, end, note) {
+    const id = crypto.randomUUID();
+    const { data, error } = await (await db())
+      .from("blocked_dates")
+      .insert({ id, unit_id: unitId, external_uid: id, start_date: start, end_date: end, source: "manual", note })
+      .select("*")
+      .single();
+    if (error) fail(error);
+    return row<BlockedDate>(data);
+  },
+
+  async deleteManualBlock(unitId, blockId) {
+    const { data, error } = await (await db())
+      .from("blocked_dates")
+      .delete()
+      .eq("id", blockId)
+      .eq("unit_id", unitId)
+      .eq("source", "manual")
+      .select("id");
+    if (error) fail(error);
+    if (rows<{ id: string }>(data).length === 0) throw new RepoError("not_found", "Manual block not found");
+  },
+
+  async replaceIcalBlocks(unitId, events) {
+    // Host session when called from the dashboard; service role when called by cron.
+    const client = getAdminSupabase() ?? (await db());
+    const { data: existingData, error: readErr } = await client
+      .from("blocked_dates")
+      .select("*")
+      .eq("unit_id", unitId);
+    if (readErr) fail(readErr);
+    const existing = rows<BlockedDate>(existingData);
+    const imported = new Map(existing.filter((b) => b.source === "airbnb_ical").map((b) => [b.external_uid, b]));
+    const native = existing.filter((b) => b.source === "native");
+
+    const summary: IcalSyncSummary = { added: 0, updated: 0, removed: 0, conflicts: [] };
+    for (const ev of events) {
+      const prev = imported.get(ev.uid);
+      if (!prev) summary.added++;
+      else if (prev.start_date !== ev.start || prev.end_date !== ev.end) summary.updated++;
+      if (native.some((b) => rangesOverlap(ev.start, ev.end, b.start_date, b.end_date))) summary.conflicts.push(ev.uid);
+    }
+
+    if (events.length > 0) {
+      // Upsert keyed strictly by (unit_id, source, external_uid) — the iCal UID.
+      const { error } = await client.from("blocked_dates").upsert(
+        events.map((ev) => ({
+          unit_id: unitId,
+          external_uid: ev.uid,
+          start_date: ev.start,
+          end_date: ev.end,
+          source: "airbnb_ical",
+          note: ev.summary,
+          updated_at: new Date().toISOString(),
+        })),
+        { onConflict: "unit_id,source,external_uid" },
+      );
+      if (error) fail(error);
+    }
+
+    const keep = new Set(events.map((e) => e.uid));
+    const stale = [...imported.values()].filter((b) => !keep.has(b.external_uid)).map((b) => b.id);
+    if (stale.length > 0) {
+      const { error } = await client.from("blocked_dates").delete().in("id", stale);
+      if (error) fail(error);
+    }
+    summary.removed = stale.length;
+    return summary;
+  },
+
+  async setUnitSync(unitId, status, error) {
+    const client = getAdminSupabase() ?? (await db());
+    const patch: Record<string, string | null> = { sync_status: status, sync_error: error };
+    if (status === "ok") patch.last_synced_at = new Date().toISOString();
+    const { data, error: dbErr } = await client.from("units").update(patch).eq("id", unitId).select("*").single();
+    if (dbErr) fail(dbErr);
+    return row<Unit>(data);
+  },
+};
