@@ -122,9 +122,60 @@ def overpass_query(bounds):
         f'way["waterway"~"^(riverbank|river|canal|stream|drain)$"]({bb});'
         f'way["leisure"~"^(park|garden|golf_course|pitch|playground)$"]({bb});'
         f'way["landuse"~"^(grass|recreation_ground|village_green|forest|meadow|cemetery|reservoir)$"]({bb});'
+        f'way["amenity"="grave_yard"]({bb});'
+        # Big areas (cemeteries, large parks, wide rivers, complex buildings) are multipolygon relations.
+        f'relation["type"="multipolygon"]["building"]({bb});'
+        f'relation["type"="multipolygon"]["natural"~"^(water|wood|scrub|grassland|beach|sand)$"]({bb});'
+        f'relation["type"="multipolygon"]["waterway"="riverbank"]({bb});'
+        f'relation["type"="multipolygon"]["leisure"~"^(park|garden|golf_course|pitch|playground)$"]({bb});'
+        f'relation["type"="multipolygon"]["landuse"~"^(grass|recreation_ground|village_green|forest|meadow|cemetery|reservoir)$"]({bb});'
+        f'relation["type"="multipolygon"]["amenity"="grave_yard"]({bb});'
         f'node["natural"="tree"]({bb});'
         f");out tags geom;"
     )
+
+
+def assemble_rings(lines):
+    """Join a multipolygon's outer member ways (lists of (lat, lon)) into closed rings."""
+    key = lambda p: (round(p[0], 7), round(p[1], 7))  # noqa: E731
+    pool = [list(l) for l in lines if len(l) >= 2]
+    rings = []
+    while pool:
+        cur = pool.pop(0)
+        while key(cur[0]) != key(cur[-1]):
+            for i, seg in enumerate(pool):
+                if key(seg[0]) == key(cur[-1]):
+                    cur += seg[1:]
+                elif key(seg[-1]) == key(cur[-1]):
+                    cur += seg[-2::-1]
+                elif key(seg[-1]) == key(cur[0]):
+                    cur = seg[:-1] + cur
+                elif key(seg[0]) == key(cur[0]):
+                    cur = seg[:0:-1] + cur
+                else:
+                    continue
+                pool.pop(i)
+                break
+            else:
+                break  # open ring (member outside the download): close it as is
+        if len(cur) >= 3:
+            rings.append(cur)
+    return rings
+
+
+def element_shapes(el):
+    """Point lists (lat, lon) for a way, or each outer ring of a multipolygon relation."""
+    if el.get("type") == "way":
+        geom = el.get("geometry") or []
+        return [[(g["lat"], g["lon"]) for g in geom if g]] if len(geom) >= 2 else []
+    if el.get("type") == "relation":
+        outers = [
+            [(g["lat"], g["lon"]) for g in m.get("geometry") or [] if g]
+            for m in el.get("members", [])
+            if m.get("type") == "way" and m.get("role", "outer") in ("outer", "")
+        ]
+        return assemble_rings(outers)
+    return []
 
 
 def check_overpass(data):
@@ -715,18 +766,8 @@ def build(data, bounds, mats):
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
     parks, street_roads, tree_nodes = [], [], []
-    elements = data.get("elements", [])
-    for el in elements:
-        t = el.get("tags", {}) or {}
-        if el.get("type") == "node":
-            if t.get("natural") == "tree" and "lat" in el:
-                tree_nodes.append(local(el["lat"], el["lon"]))
-            continue
-        geom = el.get("geometry")
-        if el.get("type") != "way" or not geom or len(geom) < 2:
-            continue
-        pts = [local(g["lat"], g["lon"]) for g in geom]
-        oid = int(el.get("id", 0))
+    def add_shape(t, pts, oid):
+        """Build one way or multipolygon ring into the right layer."""
         try:
             if "building" in t:
                 ring = clean_ring(pts)
@@ -747,7 +788,7 @@ def build(data, bounds, mats):
                 except ValueError:
                     layer = 0
                 if t.get("tunnel") in ("yes", "building_passage") or layer < 0:
-                    continue
+                    return
                 elevated = t.get("bridge") not in (None, "no") or layer >= 1
                 mat = mats.road_lined if kind in LINED_ROADS else mats.road_plain
                 if elevated:
@@ -766,7 +807,7 @@ def build(data, bounds, mats):
                 except ValueError:
                     layer = 0
                 if t.get("tunnel") == "yes":
-                    continue
+                    return
                 if t.get("bridge") not in (None, "no") or layer >= 1 or t["railway"] in ("light_rail", "subway", "monorail"):
                     z = 12.0
                     ribbon(rail_mb, pts, 8.5, z, mats.rail, sides=1.8)
@@ -787,25 +828,37 @@ def build(data, bounds, mats):
                     pass
                 ribbon(water_mb, pts, width, 0.05, mats.water, v_len=40)
                 counts["water"] += 1
-            elif t.get("leisure") or t.get("landuse") or t.get("natural"):
+            elif t.get("leisure") or t.get("landuse") or t.get("natural") or t.get("amenity") == "grave_yard":
                 ring = clean_ring(pts)
                 if ring:
                     land_mb.flat(ring, 0.03, mats.park, scale=8.0)
-                    parks.append((ring, t.get("leisure") or t.get("landuse") or t.get("natural")))
+                    parks.append((ring, t.get("leisure") or t.get("landuse") or t.get("natural") or "cemetery"))
                     counts["parks"] += 1
         except Exception as ex:  # noqa: BLE001 - one bad way must not stop the city
             log("skipped way", oid, ex)
 
+    elements = data.get("elements", [])
+    for el in elements:
+        t = el.get("tags", {}) or {}
+        if el.get("type") == "node":
+            if t.get("natural") == "tree" and "lat" in el:
+                tree_nodes.append(local(el["lat"], el["lon"]))
+            continue
+        oid = int(el.get("id", 0))
+        for shape in element_shapes(el):
+            add_shape(t, [local(lat, lon) for lat, lon in shape], oid)
+
+
     # Trees: mapped trees, then parks, then street trees (deterministic, capped).
     rng = random.Random(7)
-    cap = 7000
+    cap = 12000
     for x, y in tree_nodes[:cap]:
         add_tree(tree_mb, mats, x, y, rng)
     trees = min(len(tree_nodes), cap)
     for ring, kind in parks:
         if trees >= cap:
             break
-        step = {"forest": 9, "wood": 9, "golf_course": 28, "pitch": 999}.get(kind, 15)
+        step = {"forest": 9, "wood": 9, "cemetery": 11, "golf_course": 28, "pitch": 999}.get(kind, 15)
         xs, ys = [p[0] for p in ring], [p[1] for p in ring]
         gx = min(xs)
         while gx < max(xs) and trees < cap:

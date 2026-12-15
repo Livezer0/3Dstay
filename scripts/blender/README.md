@@ -70,7 +70,8 @@ git add public/models && git commit -m "Add Makati 3D district" && git push
 | `--overpass URL` | Try this Overpass server first. |
 | `--no-draco` | Skip compression (bigger file). |
 
-The download is cached in `.cache/blender/<district>.osm.json`. Delete that file to fetch fresh map data.
+The download is cached in `.cache/blender/<district>.osm.json`. Delete that file to fetch fresh map data
+(needed after a script update that downloads more kinds of map data, e.g. big parks and cemeteries).
 
 ## If something goes wrong
 
