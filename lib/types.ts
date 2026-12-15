@@ -24,16 +24,27 @@ export interface Tower {
 
 export type SyncStatus = "never" | "ok" | "error";
 
+/** stay = nightly staycation (bookable online); rent = long-term monthly; sale = unit for sale. */
+export const LISTING_TYPES = ["stay", "rent", "sale"] as const;
+export type ListingType = (typeof LISTING_TYPES)[number];
+
 export interface Unit {
   id: string;
   tower_id: string;
   host_id: string;
   title: string;
+  listing_type: ListingType;
   floor_number: number;
   view_orientation: string;
   bedrooms: number;
-  nightly_rate_php: number;
+  floor_area_sqm: number | null;
+  /** Set for stays only. */
+  nightly_rate_php: number | null;
   cleaning_fee_php: number;
+  /** Set for long-term rentals only. */
+  monthly_rent_php: number | null;
+  /** Set for units for sale only. */
+  sale_price_php: number | null;
   max_guests: number;
   amenities: string[];
   photos: string[];
@@ -106,6 +117,17 @@ export interface StayListing {
 export interface DiscoveryData {
   towers: Tower[];
   listings: StayListing[];
+}
+
+export interface Inquiry {
+  id: string;
+  unit_id: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  preferred_viewing_date: string | null;
+  created_at: string;
 }
 
 export interface BookingWithUnit {

@@ -3,14 +3,15 @@ import { DEMO_HOST_ID, MOCK_TOWERS, MOCK_UNITS, mockBlockedDates } from "@/data/
 import { isRangeFree, nightsBetween, rangesOverlap } from "@/lib/dates";
 import { PAYOUT_HOLD_MS, transition } from "@/lib/payout";
 import { quote } from "@/lib/pricing";
-import type { BlockedDate, Booking, Tower, Unit } from "@/lib/types";
-import { RepoError, type IcalSyncSummary, type NewBookingInput, type NewUnitInput, type Repo } from "./types";
+import type { BlockedDate, Booking, Inquiry, Tower, Unit } from "@/lib/types";
+import { RepoError, type IcalSyncSummary, type NewBookingInput, type NewInquiryInput, type NewUnitInput, type Repo } from "./types";
 
 interface MockState {
   towers: Tower[];
   units: Unit[];
   blocks: BlockedDate[];
   bookings: Booking[];
+  inquiries: Inquiry[];
 }
 
 // Persist across dev hot reloads / route module instances.
@@ -22,6 +23,7 @@ function state(): MockState {
     units: structuredClone(MOCK_UNITS),
     blocks: mockBlockedDates(),
     bookings: [],
+    inquiries: [],
   };
   return g.__manila3dMock;
 }
@@ -62,6 +64,10 @@ export const mockRepo: Repo = {
   async createBooking(input: NewBookingInput) {
     const s = state();
     const unit = mustUnit(input.unitId);
+    if (unit.listing_type !== "stay" || unit.nightly_rate_php === null) {
+      throw new RepoError("not_bookable", "This unit is not a staycation; send an inquiry instead");
+    }
+    const nightlyRate = unit.nightly_rate_php;
     if (input.guests > unit.max_guests) throw new RepoError("too_many_guests", `Max ${unit.max_guests} guests`);
     const blocked = s.blocks
       .filter((b) => b.unit_id === unit.id)
@@ -69,7 +75,7 @@ export const mockRepo: Repo = {
     if (!isRangeFree(input.checkIn, input.checkOut, blocked)) {
       throw new RepoError("dates_unavailable", "Those dates were just booked or blocked");
     }
-    const q = quote(unit.nightly_rate_php, unit.cleaning_fee_php, input.checkIn, input.checkOut);
+    const q = quote(nightlyRate, unit.cleaning_fee_php, input.checkIn, input.checkOut);
     const booking: Booking = {
       id: crypto.randomUUID(),
       unit_id: unit.id,
@@ -81,7 +87,7 @@ export const mockRepo: Repo = {
       check_in: input.checkIn,
       check_out: input.checkOut,
       nights: nightsBetween(input.checkIn, input.checkOut),
-      nightly_rate_php: unit.nightly_rate_php,
+      nightly_rate_php: nightlyRate,
       cleaning_fee_php: unit.cleaning_fee_php,
       platform_fee_php: q.platformFee,
       total_php: q.total,
@@ -138,6 +144,26 @@ export const mockRepo: Repo = {
     return released;
   },
 
+  async createInquiry(input: NewInquiryInput) {
+    const unit = mustUnit(input.unitId);
+    if (unit.listing_type === "stay") throw new RepoError("not_bookable", "Staycations are booked, not inquired about");
+    state().inquiries.push({
+      id: crypto.randomUUID(),
+      unit_id: unit.id,
+      name: input.name,
+      email: input.email,
+      phone: input.phone,
+      message: input.message,
+      preferred_viewing_date: input.preferredViewingDate,
+      created_at: new Date().toISOString(),
+    });
+  },
+  async listInquiries(unitIds) {
+    return clone(
+      state().inquiries.filter((q) => unitIds.includes(q.unit_id)).sort((a, b) => b.created_at.localeCompare(a.created_at)),
+    );
+  },
+
   async currentHostId() {
     return DEMO_HOST_ID;
   },
@@ -153,11 +179,15 @@ export const mockRepo: Repo = {
       tower_id: tower.id,
       host_id: input.hostId,
       title: input.title,
+      listing_type: input.listingType,
       floor_number: input.floorNumber,
       view_orientation: input.viewOrientation,
       bedrooms: input.bedrooms,
+      floor_area_sqm: input.floorAreaSqm,
       nightly_rate_php: input.nightlyRatePhp,
       cleaning_fee_php: input.cleaningFeePhp,
+      monthly_rent_php: input.monthlyRentPhp,
+      sale_price_php: input.salePricePhp,
       max_guests: input.maxGuests,
       amenities: input.amenities,
       photos: ["/stays/living.svg", "/stays/bedroom.svg", "/stays/view-city.svg"],

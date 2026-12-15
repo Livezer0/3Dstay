@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { PoiTags } from "@/components/discovery/TowerPanels";
+import { UnitFacts, UnitGallery } from "@/components/unit/UnitShowcase";
 import { formatDate, isRangeFree } from "@/lib/dates";
-import { floorHeightMeters } from "@/lib/filters";
 import { saveToken } from "@/lib/guest-tokens";
 import { formatPhp, quote } from "@/lib/pricing";
 import type { Booking, DateRange, Tower, Unit } from "@/lib/types";
@@ -13,6 +11,8 @@ import { AvailabilityCalendar } from "./AvailabilityCalendar";
 
 export interface UnitBookingProps {
   unit: Unit;
+  /** The unit's nightly rate (stays always have one). */
+  nightlyRate: number;
   tower: Tower;
   blocked: DateRange[];
   initialCheckIn: string | null;
@@ -26,7 +26,7 @@ function isFieldErrors(v: unknown): v is FieldErrors {
   return typeof v === "object" && v !== null && Object.values(v).every((x) => typeof x === "string");
 }
 
-export function UnitBooking({ unit, tower, blocked, initialCheckIn, initialCheckOut, initialGuests }: UnitBookingProps) {
+export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn, initialCheckOut, initialGuests }: UnitBookingProps) {
   const router = useRouter();
   const validInitial =
     initialCheckIn && initialCheckOut && initialCheckOut > initialCheckIn && isRangeFree(initialCheckIn, initialCheckOut, blocked);
@@ -35,12 +35,11 @@ export function UnitBooking({ unit, tower, blocked, initialCheckIn, initialCheck
     checkOut: validInitial ? initialCheckOut : null,
   });
   const [guests, setGuests] = useState(initialGuests);
-  const [photo, setPhoto] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-  const q = range.checkIn && range.checkOut ? quote(unit.nightly_rate_php, unit.cleaning_fee_php, range.checkIn, range.checkOut) : null;
+  const q = range.checkIn && range.checkOut ? quote(nightlyRate, unit.cleaning_fee_php, range.checkIn, range.checkOut) : null;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -79,57 +78,12 @@ export function UnitBooking({ unit, tower, blocked, initialCheckIn, initialCheck
   const inputCls = "mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-900 focus:outline-none";
 
   return (
-    <div className="mt-4">
-      <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{unit.title}</h1>
-      <p className="mt-1 text-neutral-600">
-        {tower.name} · {tower.district}, {tower.city}
-      </p>
-
-      {/* Gallery */}
-      <div className="mt-5 grid gap-2 md:grid-cols-[2fr_1fr]">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-neutral-200">
-          <Image src={unit.photos[photo] ?? "/stays/living.svg"} alt={`${unit.title} photo ${photo + 1}`} fill priority sizes="(min-width: 768px) 66vw, 100vw" unoptimized className="object-cover" />
-        </div>
-        <div className="grid grid-cols-3 gap-2 md:grid-cols-1">
-          {unit.photos.map((src, i) => (
-            <button
-              key={src + i}
-              type="button"
-              onClick={() => setPhoto(i)}
-              className={`relative aspect-[16/10] overflow-hidden rounded-2xl ring-2 md:aspect-auto ${i === photo ? "ring-neutral-900" : "ring-transparent"}`}
-              aria-label={`Show photo ${i + 1}`}
-            >
-              <Image src={src} alt="" fill sizes="200px" unoptimized className="object-cover" />
-            </button>
-          ))}
-        </div>
-      </div>
+    <div>
+      <UnitGallery unit={unit} tower={tower} />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_400px]">
         <div className="space-y-8">
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-sky-100 px-3 py-1 text-sm font-medium text-sky-900">
-              🏙️ Floor {unit.floor_number} of {tower.total_floors} · ~{floorHeightMeters(unit.floor_number)} m up
-            </span>
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900">🧭 {unit.view_orientation}</span>
-            <span className="rounded-full bg-neutral-100 px-3 py-1 text-sm font-medium text-neutral-800">
-              {unit.bedrooms === 0 ? "Studio" : `${unit.bedrooms} bedroom${unit.bedrooms > 1 ? "s" : ""}`} · up to {unit.max_guests} guests
-            </span>
-          </div>
-
-          <section>
-            <h2 className="mb-3 text-lg font-semibold">Nearby</h2>
-            <PoiTags pois={tower.nearby_pois} />
-          </section>
-
-          <section>
-            <h2 className="mb-3 text-lg font-semibold">Amenities</h2>
-            <ul className="grid grid-cols-2 gap-2 text-sm text-neutral-700 sm:grid-cols-3">
-              {unit.amenities.map((a) => (
-                <li key={a} className="flex items-center gap-2"><span className="text-emerald-600" aria-hidden>✓</span>{a}</li>
-              ))}
-            </ul>
-          </section>
+          <UnitFacts unit={unit} tower={tower} />
 
           <section>
             <h2 className="mb-3 text-lg font-semibold">Availability</h2>
@@ -143,7 +97,7 @@ export function UnitBooking({ unit, tower, blocked, initialCheckIn, initialCheck
         {/* Booking card */}
         <form onSubmit={onSubmit} className="h-fit space-y-4 rounded-3xl border border-neutral-200 bg-white p-5 shadow-lg lg:sticky lg:top-6" noValidate>
           <p className="text-xl">
-            <span className="font-semibold">{formatPhp(unit.nightly_rate_php)}</span>
+            <span className="font-semibold">{formatPhp(nightlyRate)}</span>
             <span className="text-base text-neutral-500"> / night</span>
           </p>
 

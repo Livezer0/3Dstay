@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { floorHeightMeters, type Filters, type TowerResult } from "@/lib/filters";
 import { vacantFloors } from "@/lib/floors";
+import { LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, unitPriceLabel } from "@/lib/listing";
 import { formatPhp, quote } from "@/lib/pricing";
+import { LISTING_TYPES } from "@/lib/types";
 import type { NearbyPoi, StayListing } from "@/lib/types";
 
 const POI_ICON: Record<NearbyPoi["kind"], string> = { mall: "🛍️", transit: "🚆", park: "🌳", landmark: "📍" };
@@ -33,10 +35,10 @@ export function TowerList({ results, onSelect }: { results: TowerResult[]; onSel
             <div className="min-w-0">
               <p className="truncate font-medium text-neutral-900">{r.tower.name}</p>
               <p className="text-sm text-neutral-500">
-                {r.tower.area} · {r.listings.length} unit{r.listings.length === 1 ? "" : "s"} · {r.tower.total_floors} floors
+                {r.tower.area} · {r.listings.length} listing{r.listings.length === 1 ? "" : "s"} · {r.tower.total_floors} floors
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-neutral-900 px-3 py-1 text-sm font-semibold text-white">{formatPhp(r.minRate)}</span>
+            <span className="shrink-0 rounded-full bg-neutral-900 px-3 py-1 text-sm font-semibold text-white">{r.pillLabel}</span>
           </button>
         </li>
       ))}
@@ -76,14 +78,19 @@ export function FloorChart({
           return (
             <div
               key={floor}
-              style={{ height: rowPx }}
-              className={`w-14 rounded-[1px] ${floor === selectedFloor ? "bg-amber-400" : v ? "bg-emerald-400" : "bg-slate-500/60"}`}
+              className={`w-14 rounded-[1px] ${floor === selectedFloor ? "bg-amber-400" : v ? "" : "bg-slate-500/60"}`}
+              style={{ height: rowPx, background: floor !== selectedFloor && v ? v.color : undefined }}
             />
           );
         })}
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-end gap-1.5">
         <p className="text-xs text-slate-300">{totalFloors} floors · tap a floor to see its units</p>
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300" aria-label="Legend">
+          {LISTING_TYPES.map((t) => (
+            <li key={t} className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: LISTING_COLOR[t] }} />{LISTING_LABEL[t]}</li>
+          ))}
+        </ul>
         {[...vacancies].reverse().map((v) => (
           <button
             key={v.floor}
@@ -94,9 +101,12 @@ export function FloorChart({
               v.floor === selectedFloor ? "bg-amber-400 text-slate-900" : "bg-white/10 hover:bg-white/20"
             }`}
           >
-            <span className="font-medium">Floor {v.floor}</span>
+            <span className="flex items-center gap-2 font-medium">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: v.color }} aria-hidden />
+              Floor {v.floor}
+            </span>
             <span className="text-xs opacity-80">
-              {v.units} unit{v.units === 1 ? "" : "s"} · {formatPhp(v.minRate)}
+              {v.units} unit{v.units === 1 ? "" : "s"} · {v.label}
             </span>
           </button>
         ))}
@@ -127,13 +137,13 @@ export function TowerDetails({
       <FloorChart totalFloors={tower.total_floors} listings={result.listings} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} />
       <PoiTags pois={tower.nearby_pois} />
       <p className="text-sm text-neutral-600">
-        {result.listings.length} available unit{result.listings.length === 1 ? "" : "s"}
-        {hasDates ? " for your dates" : ""}, sorted by price{selectedFloor !== null ? ` (floor ${selectedFloor} first)` : ""}.
+        {result.listings.length} listing{result.listings.length === 1 ? "" : "s"}
+        {hasDates ? " (stays available for your dates)" : ""}, highest floor first{selectedFloor !== null ? ` (floor ${selectedFloor} first)` : ""}.
       </p>
       <ul className="space-y-3">
         {listings.map((listing) => {
           const { unit } = listing;
-          const total = hasDates && filters.checkIn && filters.checkOut
+          const total = unit.listing_type === "stay" && unit.nightly_rate_php !== null && hasDates && filters.checkIn && filters.checkOut
             ? quote(unit.nightly_rate_php, unit.cleaning_fee_php, filters.checkIn, filters.checkOut)
             : null;
           return (
@@ -150,14 +160,17 @@ export function TowerDetails({
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-sm font-semibold text-neutral-900">{unit.title}</p>
                   <div className="mt-1 flex flex-wrap gap-1">
+                    <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${LISTING_BADGE[unit.listing_type]}`}>{LISTING_LABEL[unit.listing_type]}</span>
                     <span className="rounded-md bg-sky-50 px-1.5 py-0.5 text-[11px] font-medium text-sky-800">
                       {unit.floor_number}F · ~{floorHeightMeters(unit.floor_number)} m up
                     </span>
                     <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">🧭 {unit.view_orientation}</span>
                   </div>
                   <p className="mt-1.5 text-sm text-neutral-900">
-                    <span className="font-semibold">{formatPhp(unit.nightly_rate_php)}</span>
-                    <span className="text-neutral-500"> / night · up to {unit.max_guests}</span>
+                    <span className="font-semibold">{unitPriceLabel(unit)}</span>
+                    <span className="text-neutral-500">
+                      {unit.listing_type === "stay" ? ` · up to ${unit.max_guests}` : unit.floor_area_sqm ? ` · ${unit.floor_area_sqm} sqm` : ""}
+                    </span>
                   </p>
                   {total && <p className="text-xs text-neutral-500">{formatPhp(total.total)} total · {total.nights} night{total.nights === 1 ? "" : "s"}</p>}
                 </div>

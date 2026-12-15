@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { UnitBooking } from "@/components/booking/UnitBooking";
+import { UnitInquiry } from "@/components/unit/UnitInquiry";
 import { isIsoDate } from "@/lib/dates";
 import { getRepo } from "@/lib/repo";
 
-export const metadata: Metadata = { title: "Book a stay — Manila3D Stays" };
+export const metadata: Metadata = { title: "Unit details — Manila3D Stays" };
 
 export default function UnitPage(props: PageProps<"/units/[unitId]">) {
   return (
@@ -29,6 +30,9 @@ async function UnitLoader({ params, searchParams }: PageProps<"/units/[unitId]">
   if (!unit) notFound();
   const [tower, blocks] = await Promise.all([repo.getTower(unit.tower_id), repo.listBlocks([unit.id])]);
   if (!tower) notFound();
+  if (unit.listing_type !== "stay" || unit.nightly_rate_php === null) {
+    return <UnitInquiry unit={unit} tower={tower} />;
+  }
 
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const checkIn = one(sp.checkIn);
@@ -38,6 +42,7 @@ async function UnitLoader({ params, searchParams }: PageProps<"/units/[unitId]">
   return (
     <UnitBooking
       unit={unit}
+      nightlyRate={unit.nightly_rate_php}
       tower={tower}
       blocked={blocks.map((b) => ({ start: b.start_date, end: b.end_date }))}
       initialCheckIn={isIsoDate(checkIn) ? checkIn : null}

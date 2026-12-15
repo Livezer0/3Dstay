@@ -1,7 +1,6 @@
 "use client";
 
 import type { TowerResult } from "@/lib/filters";
-import { formatPhp } from "@/lib/pricing";
 
 /** Shown when NEXT_PUBLIC_MAPBOX_TOKEN is missing: a schematic map so the app still works. */
 export function FallbackMap({
@@ -35,9 +34,9 @@ export function FallbackMap({
             onClick={() => onSelectTower(r.tower.id)}
             style={{ left: `${x}%`, top: `${y}%` }}
             className={`absolute -translate-x-1/2 -translate-y-full rounded-full px-3 py-1 text-sm font-semibold shadow-lg transition hover:scale-110 ${selected ? "z-10 bg-rose-500 text-white" : "bg-white text-neutral-900"}`}
-            aria-label={`${r.tower.name}, from ${formatPhp(r.minRate)} per night`}
+            aria-label={`${r.tower.name}: ${r.pillLabel}`}
           >
-            {formatPhp(r.minRate)}
+            {r.pillLabel}
           </button>
         );
       })}

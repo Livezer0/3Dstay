@@ -6,6 +6,7 @@
 - Next.js App Router, TypeScript `strict` mode. Never use `any` (use `unknown` + narrowing).
 - Tailwind CSS for all styling.
 - Mapbox GL JS (`mapbox-gl`) with style `mapbox://styles/mapbox/standard`.
+- Map provider order: Google Maps photorealistic 3D (`maps3d`, `components/map/GoogleStayMap.tsx`) when `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is set; on any load/key failure fall back to Mapbox, then to the offline `FallbackMap`.
 - Supabase via `@supabase/supabase-js` + `@supabase/ssr`. When Supabase env keys are missing or placeholders, the app falls back to `data/mock-stays.ts` (in-memory store) so it runs immediately.
 
 ## Commands
@@ -14,7 +15,7 @@
 - `npm run lint` — linting
 
 ## SSR safety
-- Import `mapbox-gl` and create map instances ONLY inside `"use client"` components, loaded via `next/dynamic` with `ssr: false`. SSR must never reference `window`.
+- Import `mapbox-gl` / load Google Maps and create map instances ONLY inside `"use client"` components, loaded via `next/dynamic` with `ssr: false`. SSR must never reference `window`.
 
 ## Default map camera
 - center `[121.0244, 14.5547]` (Makati/BGC), zoom `15.2`, pitch `60`, bearing `-20`.

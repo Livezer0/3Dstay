@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { addDays, formatDate, manilaToday } from "@/lib/dates";
 import { formatPhp } from "@/lib/pricing";
-import type { BlockedDate, Tower, Unit } from "@/lib/types";
+import { LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, unitPriceLabel } from "@/lib/listing";
+import { LISTING_TYPES, type BlockedDate, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
 
 interface HostData {
   mode: "mock" | "supabase";
   towers: Tower[];
   units: Unit[];
   blocks: BlockedDate[];
+  inquiries: Inquiry[];
 }
 
 type LoadState = { kind: "loading" } | { kind: "signed_out" } | { kind: "error"; message: string } | { kind: "ready"; data: HostData };
@@ -96,6 +98,7 @@ export function HostDashboard() {
                 unit={u}
                 tower={data.towers.find((t) => t.id === u.tower_id)}
                 blocks={data.blocks.filter((b) => b.unit_id === u.id)}
+                inquiries={data.inquiries.filter((q) => q.unit_id === u.id)}
                 now={now}
                 onChanged={load}
               />
@@ -114,7 +117,41 @@ const SOURCE_STYLE: Record<BlockedDate["source"], { label: string; cls: string }
   airbnb_ical: { label: "Airbnb (imported)", cls: "bg-rose-100 text-rose-900" },
 };
 
-function UnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; now: number; onChanged: () => Promise<void> }) {
+function UnitRow({ unit, tower, blocks, inquiries, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; now: number; onChanged: () => Promise<void> }) {
+  if (unit.listing_type !== "stay") return <InquiryUnitRow unit={unit} tower={tower} inquiries={inquiries} />;
+  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} now={now} onChanged={onChanged} />;
+}
+
+function InquiryUnitRow({ unit, tower, inquiries }: { unit: Unit; tower?: Tower; inquiries: Inquiry[] }) {
+  return (
+    <li className="rounded-3xl border border-neutral-200 bg-white p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${LISTING_BADGE[unit.listing_type]}`}>{LISTING_LABEL[unit.listing_type]}</span>
+          <Link href={`/units/${encodeURIComponent(unit.id)}`} className="mt-1 block text-lg font-semibold hover:underline">{unit.title}</Link>
+          <p className="text-sm text-neutral-600">{tower?.name ?? unit.tower_id} · Floor {unit.floor_number} · {unitPriceLabel(unit)}{unit.floor_area_sqm ? ` · ${unit.floor_area_sqm} sqm` : ""}</p>
+        </div>
+        <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700">{inquiries.length} inquir{inquiries.length === 1 ? "y" : "ies"}</span>
+      </div>
+      {inquiries.length > 0 ? (
+        <ul className="mt-4 divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
+          {inquiries.map((q) => (
+            <li key={q.id} className="py-3 text-sm">
+              <p className="font-medium">{q.name} · <a className="underline" href={`mailto:${q.email}`}>{q.email}</a> · <a className="underline" href={`tel:${q.phone.replace(/\s/g, "")}`}>{q.phone}</a></p>
+              {q.preferred_viewing_date && <p className="text-neutral-600">Viewing: {formatDate(q.preferred_viewing_date, { weekday: "short", month: "short", day: "numeric" })}</p>}
+              {q.message && <p className="mt-1 text-neutral-700">“{q.message}”</p>}
+              <p className="text-xs text-neutral-400">{new Date(q.created_at).toLocaleString("en-PH")}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm text-neutral-500">No inquiries yet.</p>
+      )}
+    </li>
+  );
+}
+
+function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; now: number; onChanged: () => Promise<void> }) {
   const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -171,7 +208,7 @@ function UnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href={`/units/${encodeURIComponent(unit.id)}`} className="text-lg font-semibold hover:underline">{unit.title}</Link>
-          <p className="text-sm text-neutral-600">{tower?.name ?? unit.tower_id} · Floor {unit.floor_number} · {formatPhp(unit.nightly_rate_php)}/night + {formatPhp(unit.cleaning_fee_php)} cleaning</p>
+          <p className="text-sm text-neutral-600">{tower?.name ?? unit.tower_id} · Floor {unit.floor_number} · {unitPriceLabel(unit)} + {formatPhp(unit.cleaning_fee_php)} cleaning</p>
         </div>
         <span
           className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.tone === "ok" ? "bg-emerald-100 text-emerald-900" : badge.tone === "error" ? "bg-rose-100 text-rose-900" : "bg-neutral-100 text-neutral-700"}`}
@@ -238,6 +275,7 @@ function UnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: 
 
 function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => Promise<void> }) {
   const [towerId, setTowerId] = useState<string | null>(null);
+  const [listingType, setListingType] = useState<ListingType>("stay");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const tower = towers.find((t) => t.id === towerId);
@@ -254,7 +292,11 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         towerId,
+        listingType,
         title: get("title"),
+        floorAreaSqm: get("floorAreaSqm"),
+        monthlyRentPhp: get("monthlyRentPhp"),
+        salePricePhp: get("salePricePhp"),
         floorNumber: get("floorNumber"),
         nightlyRatePhp: get("nightlyRatePhp"),
         cleaningFeePhp: get("cleaningFeePhp"),
@@ -296,6 +338,23 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
           <p className="rounded-xl bg-sky-50 px-3 py-2 font-mono text-xs text-sky-900 sm:col-span-2">
             📍 {tower.name}: lat {tower.lat.toFixed(4)}, lng {tower.lng.toFixed(4)} (auto-filled)
           </p>
+          <fieldset className="sm:col-span-2">
+            <legend className="mb-1 text-sm">Listing type</legend>
+            <div className="flex flex-wrap gap-2">
+              {LISTING_TYPES.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setListingType(t)}
+                  aria-pressed={listingType === t}
+                  className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium ${listingType === t ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300"}`}
+                >
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: LISTING_COLOR[t] }} aria-hidden />
+                  {LISTING_LABEL[t]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
           <label className="text-sm sm:col-span-2">Listing title<input name="title" required maxLength={120} placeholder="1BR with sunset balcony" className={input} /></label>
           <label className="text-sm">Floor number (1–{tower.total_floors})<input name="floorNumber" type="number" required min={1} max={tower.total_floors} className={input} /></label>
           <label className="text-sm">View orientation
@@ -303,13 +362,26 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
               {VIEW_OPTIONS.map((v) => <option key={v}>{v}</option>)}
             </select>
           </label>
-          <label className="text-sm">Nightly rate (₱)<input name="nightlyRatePhp" type="number" required min={500} step={50} placeholder="3200" className={input} /></label>
-          <label className="text-sm">Cleaning fee (₱)<input name="cleaningFeePhp" type="number" required min={0} step={50} placeholder="500" className={input} /></label>
+          {listingType === "stay" && (
+            <>
+              <label className="text-sm">Nightly rate (₱)<input name="nightlyRatePhp" type="number" required min={500} step={50} placeholder="3200" className={input} /></label>
+              <label className="text-sm">Cleaning fee (₱)<input name="cleaningFeePhp" type="number" required min={0} step={50} placeholder="500" className={input} /></label>
+            </>
+          )}
+          {listingType === "rent" && (
+            <label className="text-sm">Monthly rent (₱)<input name="monthlyRentPhp" type="number" required min={5000} step={500} placeholder="35000" className={input} /></label>
+          )}
+          {listingType === "sale" && (
+            <label className="text-sm">Selling price (₱)<input name="salePricePhp" type="number" required min={500000} step={10000} placeholder="9500000" className={input} /></label>
+          )}
+          <label className="text-sm">Floor area (sqm){listingType === "stay" ? ", optional" : ""}<input name="floorAreaSqm" type="number" min={10} max={2000} required={listingType !== "stay"} placeholder="42" className={input} /></label>
           <label className="text-sm">Max guests<input name="maxGuests" type="number" required min={1} max={20} defaultValue={2} className={input} /></label>
           <label className="text-sm">Bedrooms (0 = studio)<input name="bedrooms" type="number" required min={0} max={10} defaultValue={1} className={input} /></label>
-          <label className="text-sm sm:col-span-2">Airbnb calendar export URL (.ics), optional
-            <input name="airbnbIcalUrl" type="url" placeholder="https://www.airbnb.com/calendar/ical/12345.ics?s=…" className={input} />
-          </label>
+          {listingType === "stay" && (
+            <label className="text-sm sm:col-span-2">Airbnb calendar export URL (.ics), optional
+              <input name="airbnbIcalUrl" type="url" placeholder="https://www.airbnb.com/calendar/ical/12345.ics?s=…" className={input} />
+            </label>
+          )}
           {error && <p role="alert" className="text-sm text-rose-600 sm:col-span-2">{error}</p>}
           <button type="submit" disabled={saving} className="rounded-xl bg-rose-500 py-2.5 font-semibold text-white disabled:opacity-50 sm:col-span-2">{saving ? "Saving…" : "Add unit"}</button>
         </form>

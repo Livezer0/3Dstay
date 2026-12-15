@@ -3,7 +3,7 @@ import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { rangesOverlap } from "@/lib/dates";
 import { supabaseUrlProblem } from "@/lib/env";
 import { getAdminSupabase, getServerSupabase } from "@/lib/supabase/server";
-import type { BlockedDate, Booking, Tower, Unit } from "@/lib/types";
+import type { BlockedDate, Booking, Inquiry, Tower, Unit } from "@/lib/types";
 import { RepoError, type IcalSyncSummary, type Repo } from "./types";
 
 const GUEST_ACTION_STATUS = {
@@ -16,6 +16,7 @@ function fail(error: PostgrestError | null, fallback = "Database error"): never 
   if (error?.code === "23P01" || error?.message.includes("dates_unavailable")) {
     throw new RepoError("dates_unavailable", "Those dates were just booked or blocked");
   }
+  if (error?.message.includes("not_bookable")) throw new RepoError("not_bookable", "This unit can't be booked online; send an inquiry instead");
   if (error?.message.includes("too_many_guests")) throw new RepoError("too_many_guests", "Too many guests");
   if (error?.message.includes("not_found")) throw new RepoError("not_found", "Not found");
   if (error?.code === "42501") throw new RepoError("forbidden", "Not allowed");
@@ -134,6 +135,25 @@ export const supabaseRepo: Repo = {
     return rows<Booking>(data);
   },
 
+  async createInquiry(input) {
+    // Insert without returning the row: the public may write inquiries but never read them.
+    const { error } = await (await db()).from("inquiries").insert({
+      unit_id: input.unitId,
+      name: input.name,
+      email: input.email,
+      phone: input.phone,
+      message: input.message,
+      preferred_viewing_date: input.preferredViewingDate,
+    });
+    if (error) fail(error);
+  },
+  async listInquiries(unitIds) {
+    if (unitIds.length === 0) return [];
+    const { data, error } = await (await db()).from("inquiries").select("*").in("unit_id", unitIds).order("created_at", { ascending: false });
+    if (error) fail(error);
+    return rows<Inquiry>(data);
+  },
+
   async currentHostId() {
     const { data } = await (await db()).auth.getUser();
     return data.user?.id ?? null;
@@ -150,11 +170,15 @@ export const supabaseRepo: Repo = {
         tower_id: input.towerId,
         host_id: input.hostId,
         title: input.title,
+        listing_type: input.listingType,
         floor_number: input.floorNumber,
         view_orientation: input.viewOrientation,
         bedrooms: input.bedrooms,
+        floor_area_sqm: input.floorAreaSqm,
         nightly_rate_php: input.nightlyRatePhp,
         cleaning_fee_php: input.cleaningFeePhp,
+        monthly_rent_php: input.monthlyRentPhp,
+        sale_price_php: input.salePricePhp,
         max_guests: input.maxGuests,
         amenities: input.amenities,
         photos: ["/stays/living.svg", "/stays/bedroom.svg", "/stays/view-city.svg"],

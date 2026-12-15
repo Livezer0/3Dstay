@@ -10,8 +10,9 @@ export async function GET() {
     const repo = getRepo();
     const hostId = await requireHost(repo);
     const [towers, units] = await Promise.all([repo.listTowers(), repo.listUnitsByHost(hostId)]);
-    const blocks = units.length ? await repo.listBlocks(units.map((u) => u.id)) : [];
-    return Response.json({ mode: repo.mode, towers, units, blocks });
+    const ids = units.map((u) => u.id);
+    const [blocks, inquiries] = ids.length ? await Promise.all([repo.listBlocks(ids), repo.listInquiries(ids)]) : [[], []];
+    return Response.json({ mode: repo.mode, towers, units, blocks, inquiries });
   } catch (err) {
     return handleError(err);
   }
@@ -27,23 +28,32 @@ export async function POST(request: Request) {
     const towerId = str(body.towerId, 100);
     const tower = towerId ? await repo.getTower(towerId) : null;
     const title = str(body.title, 120);
+    const listingType = body.listingType === "rent" || body.listingType === "sale" ? body.listingType : body.listingType === "stay" || body.listingType === undefined ? "stay" : null;
     const floorNumber = int(body.floorNumber, 1, tower?.total_floors ?? 200);
-    const nightlyRatePhp = int(body.nightlyRatePhp, 500, 200_000);
-    const cleaningFeePhp = int(body.cleaningFeePhp, 0, 20_000);
+    const nightlyRatePhp = listingType === "stay" ? int(body.nightlyRatePhp, 500, 200_000) : null;
+    const cleaningFeePhp = listingType === "stay" ? int(body.cleaningFeePhp, 0, 20_000) : 0;
+    const monthlyRentPhp = listingType === "rent" ? int(body.monthlyRentPhp, 5_000, 2_000_000) : null;
+    const salePricePhp = listingType === "sale" ? int(body.salePricePhp, 500_000, 2_000_000_000) : null;
+    const areaRaw = body.floorAreaSqm;
+    const floorAreaSqm = areaRaw === undefined || areaRaw === null || areaRaw === "" ? null : int(areaRaw, 10, 2_000);
     const maxGuests = int(body.maxGuests, 1, 20);
     const bedrooms = int(body.bedrooms, 0, 10);
     const viewOrientation = str(body.viewOrientation, 80);
-    const icalRaw = typeof body.airbnbIcalUrl === "string" ? body.airbnbIcalUrl.trim() : "";
+    const icalRaw = listingType === "stay" && typeof body.airbnbIcalUrl === "string" ? body.airbnbIcalUrl.trim() : "";
     const amenities = Array.isArray(body.amenities)
       ? body.amenities.filter((a): a is string => typeof a === "string" && a.length <= 40).slice(0, 30)
       : [];
 
     const fields: Record<string, string> = {};
     if (!tower) fields.towerId = "Pick a tower";
+    if (!listingType) fields.listingType = "Pick stay, rent or sale";
     if (!title) fields.title = "Add a listing title";
     if (!floorNumber) fields.floorNumber = tower ? `Floor must be 1–${tower.total_floors}` : "Enter a floor";
-    if (!nightlyRatePhp) fields.nightlyRatePhp = "Nightly rate must be ₱500–₱200,000";
-    if (cleaningFeePhp === null) fields.cleaningFeePhp = "Cleaning fee must be ₱0–₱20,000";
+    if (listingType === "stay" && !nightlyRatePhp) fields.nightlyRatePhp = "Nightly rate must be ₱500–₱200,000";
+    if (listingType === "stay" && cleaningFeePhp === null) fields.cleaningFeePhp = "Cleaning fee must be ₱0–₱20,000";
+    if (listingType === "rent" && !monthlyRentPhp) fields.monthlyRentPhp = "Monthly rent must be ₱5,000–₱2,000,000";
+    if (listingType === "sale" && !salePricePhp) fields.salePricePhp = "Sale price must be at least ₱500,000";
+    if (areaRaw !== undefined && areaRaw !== null && areaRaw !== "" && !floorAreaSqm) fields.floorAreaSqm = "Floor area must be 10–2,000 sqm";
     if (!maxGuests) fields.maxGuests = "Guests must be 1–20";
     if (bedrooms === null) fields.bedrooms = "Bedrooms must be 0–10";
     if (!viewOrientation) fields.viewOrientation = "Pick a view orientation";
@@ -54,13 +64,13 @@ export async function POST(request: Request) {
         fields.airbnbIcalUrl = e instanceof Error ? e.message : "Invalid URL";
       }
     }
-    if (Object.keys(fields).length > 0 || !tower || !title || !floorNumber || !nightlyRatePhp || cleaningFeePhp === null || !maxGuests || bedrooms === null || !viewOrientation) {
+    if (Object.keys(fields).length > 0 || !tower || !listingType || !title || !floorNumber || cleaningFeePhp === null || !maxGuests || bedrooms === null || !viewOrientation) {
       return jsonError("Please fix the highlighted fields", 422, { fields });
     }
 
     const unit = await repo.createUnit({
-      towerId: tower.id, hostId, title, floorNumber, viewOrientation, bedrooms,
-      nightlyRatePhp, cleaningFeePhp, maxGuests, amenities, airbnbIcalUrl: icalRaw || null,
+      towerId: tower.id, hostId, title, listingType, floorNumber, viewOrientation, bedrooms, floorAreaSqm,
+      nightlyRatePhp, cleaningFeePhp, monthlyRentPhp, salePricePhp, maxGuests, amenities, airbnbIcalUrl: icalRaw || null,
     });
     return Response.json({ unit }, { status: 201 });
   } catch (err) {

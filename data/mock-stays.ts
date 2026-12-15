@@ -3,7 +3,7 @@
  * Tower coordinates are approximate building locations (verify before launch).
  * Mirrors the seed rows in supabase/schema.sql.
  */
-import type { BlockedDate, Tower, Unit } from "@/lib/types";
+import type { BlockedDate, ListingType, Tower, Unit } from "@/lib/types";
 import { addDays, manilaToday } from "@/lib/dates";
 
 export const DEMO_HOST_ID = "00000000-0000-4000-8000-000000000001";
@@ -137,32 +137,58 @@ const SEEDS: Seed[] = [
   ["forbeswood-heights", "Studio for BGC weekenders", 17, "W · Makati skyline sunset", 0, 2700, 500, 2, ["Pool access", "Netflix"], P("view-city", "living", "bedroom")],
 ];
 
+/** A few units are long-term rentals or for sale (index in SEEDS -> type + title). */
+const NON_STAY: Record<number, { type: Exclude<ListingType, "stay">; title: string }> = {
+  2: { type: "rent", title: "Furnished 2BR for long-term lease" },
+  8: { type: "sale", title: "High-floor 1BR with Makati skyline · for sale" },
+  12: { type: "sale", title: "Penthouse-level loft · for sale" },
+  15: { type: "rent", title: "2BR near Century City · 1-year lease" },
+  17: { type: "rent", title: "Designer studio · monthly lease" },
+  18: { type: "sale", title: "2BR sky suite with balcony · for sale" },
+  20: { type: "rent", title: "1BR with BGC skyline · monthly lease" },
+  22: { type: "sale", title: "2BR family home in Forbestown · for sale" },
+};
+
+const AREA_SQM = [26, 40, 68]; // studio, 1BR, 2BR
+const PRICE_PER_SQM: Record<string, number> = { "Pasay MOA": 165_000, Makati: 215_000, BGC: 270_000 };
+
 export const MOCK_UNITS: Unit[] = SEEDS.map(
-  ([towerId, title, floor, view, bedrooms, rate, cleaning, maxGuests, extras, photos], i) => ({
-    id: `${towerId}-u${String(i + 1).padStart(2, "0")}`,
-    tower_id: towerId,
-    host_id: i % 3 === 2 ? OTHER_HOST_ID : DEMO_HOST_ID,
-    title,
-    floor_number: floor,
-    view_orientation: view,
-    bedrooms,
-    nightly_rate_php: rate,
-    cleaning_fee_php: cleaning,
-    max_guests: maxGuests,
-    amenities: [...BASE_AMENITIES, ...extras],
-    photos,
-    // A few demo units point at the local demo feed so iCal sync can be tried offline.
-    airbnb_ical_url: i % 4 === 0 ? `/api/ical/demo-airbnb/${towerId}-u${String(i + 1).padStart(2, "0")}` : null,
-    last_synced_at: null,
-    sync_status: "never",
-    sync_error: null,
-  }),
+  ([towerId, title, floor, view, bedrooms, rate, cleaning, maxGuests, extras, photos], i) => {
+    const id = `${towerId}-u${String(i + 1).padStart(2, "0")}`;
+    const area = AREA_SQM[Math.min(bedrooms, 2)] + (i % 4);
+    const tower = MOCK_TOWERS.find((t) => t.id === towerId);
+    const other = i in NON_STAY ? NON_STAY[i] : undefined;
+    const type: ListingType = other?.type ?? "stay";
+    return {
+      id,
+      tower_id: towerId,
+      host_id: i % 3 === 2 ? OTHER_HOST_ID : DEMO_HOST_ID,
+      title: other?.title ?? title,
+      listing_type: type,
+      floor_number: floor,
+      view_orientation: view,
+      bedrooms,
+      floor_area_sqm: area,
+      nightly_rate_php: type === "stay" ? rate : null,
+      cleaning_fee_php: type === "stay" ? cleaning : 0,
+      monthly_rent_php: type === "rent" ? Math.round((rate * 11) / 1000) * 1000 : null,
+      sale_price_php: type === "sale" ? Math.round((area * (PRICE_PER_SQM[tower?.area ?? "Makati"] ?? 200_000)) / 50_000) * 50_000 : null,
+      max_guests: maxGuests,
+      amenities: [...BASE_AMENITIES, ...extras],
+      photos,
+      // A few demo stays point at the local demo feed so iCal sync can be tried offline.
+      airbnb_ical_url: type === "stay" && i % 4 === 0 ? `/api/ical/demo-airbnb/${id}` : null,
+      last_synced_at: null,
+      sync_status: "never",
+      sync_error: null,
+    };
+  },
 );
 
 /** Seed some existing blocks relative to today so calendars show real gaps. */
 export function mockBlockedDates(today: string = manilaToday()): BlockedDate[] {
   const out: BlockedDate[] = [];
-  MOCK_UNITS.forEach((u, i) => {
+  MOCK_UNITS.filter((u) => u.listing_type === "stay").forEach((u, i) => {
     const a = addDays(today, 2 + (i % 5));
     out.push({
       id: `seed-manual-${u.id}`,

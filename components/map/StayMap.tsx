@@ -5,7 +5,6 @@ import mapboxgl, { type GeoJSONSource, type Map as MapboxMap, type Marker, type 
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { TowerResult } from "@/lib/filters";
 import { floorStack, vacantFloors } from "@/lib/floors";
-import { formatPhp } from "@/lib/pricing";
 import { DEFAULT_CAMERA, type LightPreset } from "./camera";
 
 export interface StayMapProps {
@@ -76,12 +75,7 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
         source: HIGHLIGHT_SOURCE,
         slot: "middle",
         paint: {
-          "fill-extrusion-color": [
-            "case",
-            ["get", "selected"], "#f59e0b",
-            ["get", "vacant"], "#22c55e",
-            "#e2e8f0",
-          ],
+          "fill-extrusion-color": ["case", ["get", "selected"], "#f59e0b", ["get", "color"]],
           "fill-extrusion-base": ["get", "base"],
           "fill-extrusion-height": ["get", "top"],
           "fill-extrusion-opacity": 0.92,
@@ -98,8 +92,8 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
         map.getCanvas().style.cursor = vacant ? "pointer" : "";
         const units = Number(props.units);
         const text = vacant
-          ? `Floor ${floor} · ${units} unit${units === 1 ? "" : "s"} available · from ${formatPhp(Number(props.minRate))}`
-          : `Floor ${floor} · no available units`;
+          ? `Floor ${floor} · ${units} listing${units === 1 ? "" : "s"} · ${String(props.label)}`
+          : `Floor ${floor} · nothing listed`;
         popup.setLngLat(e.lngLat).setText(text).addTo(map);
       });
       map.on("mouseleave", HIGHLIGHT_LAYER, () => {
@@ -144,8 +138,8 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
         entry = { marker, el };
         store.set(r.tower.id, entry);
       }
-      entry.el.textContent = formatPhp(r.minRate);
-      entry.el.setAttribute("aria-label", `${r.tower.name}, from ${formatPhp(r.minRate)} per night`);
+      entry.el.textContent = r.pillLabel;
+      entry.el.setAttribute("aria-label", `${r.tower.name}: ${r.pillLabel}`);
       const selected = r.tower.id === selectedTowerId;
       entry.el.classList.toggle("is-selected", selected);
       entry.el.style.zIndex = selected ? "10" : "1";

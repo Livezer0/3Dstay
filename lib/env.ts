@@ -34,10 +34,15 @@ export function supabaseUrlProblem(url: string | undefined = env.supabaseUrl): s
 
 export const env = {
   mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_TOKEN,
+  googleMapsKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   supabaseUrl: normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };
+
+export function isGoogleMapsConfigured(): boolean {
+  return isReal(env.googleMapsKey) && env.googleMapsKey.startsWith("AIza");
+}
 
 export function isMapboxConfigured(): boolean {
   return isReal(env.mapboxToken) && env.mapboxToken.startsWith("pk.");

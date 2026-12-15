@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { addDays, manilaToday } from "@/lib/dates";
-import { PRICE_CEILING, type Filters } from "@/lib/filters";
-import { formatPhp } from "@/lib/pricing";
-import { AREAS } from "@/lib/types";
+import type { Filters } from "@/lib/filters";
+import { LISTING_COLOR, LISTING_LABEL, PRICE_RANGE, priceLabel } from "@/lib/listing";
+import { AREAS, LISTING_TYPES, type ListingType } from "@/lib/types";
 
 export interface FilterBarProps {
   filters: Filters;
@@ -13,11 +13,14 @@ export interface FilterBarProps {
 }
 
 const AREA_OPTIONS = ["All", ...AREAS] as const;
+const TYPE_OPTIONS: (ListingType | "all")[] = ["all", ...LISTING_TYPES];
 
 export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
   const [expanded, setExpanded] = useState(false);
   const today = manilaToday();
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
+  const showStayFields = filters.type === "all" || filters.type === "stay";
+  const range = filters.type === "all" ? null : PRICE_RANGE[filters.type];
 
   return (
     <div className="pointer-events-auto w-full max-w-3xl rounded-2xl bg-white/95 p-2 shadow-xl ring-1 ring-black/5 backdrop-blur md:p-3">
@@ -49,10 +52,29 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
         </button>
       </div>
 
+      <div className="mt-2 flex gap-1 overflow-x-auto" role="radiogroup" aria-label="Listing type">
+        {TYPE_OPTIONS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            role="radio"
+            aria-checked={filters.type === t}
+            onClick={() => set({ type: t, maxPrice: null })}
+            className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition ${
+              filters.type === t ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 text-neutral-700 hover:bg-neutral-100"
+            }`}
+          >
+            {t !== "all" && <span className="h-2.5 w-2.5 rounded-full" style={{ background: LISTING_COLOR[t] }} aria-hidden />}
+            {t === "all" ? "All listings" : LISTING_LABEL[t]}
+          </button>
+        ))}
+      </div>
+
       <div
         id="filter-details"
         className={`${expanded ? "grid" : "hidden"} mt-2 grid-cols-2 gap-2 md:mt-3 md:grid md:grid-cols-[1fr_1fr_auto_1.4fr] md:items-end md:gap-3`}
       >
+        {showStayFields && (<>
         <label className="flex flex-col text-xs font-medium text-neutral-500">
           Check-in
           <input
@@ -85,22 +107,30 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
             <button type="button" aria-label="More guests" onClick={() => set({ guests: Math.min(8, filters.guests + 1) })} className="h-6 w-6 rounded-full border border-neutral-300 text-neutral-700 disabled:opacity-40" disabled={filters.guests >= 8}>+</button>
           </div>
         </div>
-        <label className="flex flex-col text-xs font-medium text-neutral-500">
-          <span className="flex justify-between">
-            <span>Max nightly price</span>
-            <span className="text-neutral-900">{filters.maxPrice >= PRICE_CEILING ? "Any" : formatPhp(filters.maxPrice)}</span>
-          </span>
-          <input
-            type="range"
-            min={1500}
-            max={PRICE_CEILING}
-            step={100}
-            value={filters.maxPrice}
-            onChange={(e) => set({ maxPrice: Number(e.target.value) })}
-            className="mt-2 accent-rose-500"
-            aria-valuetext={filters.maxPrice >= PRICE_CEILING ? "Any price" : formatPhp(filters.maxPrice)}
-          />
-        </label>
+        </>)}
+        {range && filters.type !== "all" ? (
+          <label className={`flex flex-col text-xs font-medium text-neutral-500 ${showStayFields ? "" : "col-span-2 md:col-span-4"}`}>
+            <span className="flex justify-between">
+              <span>Max {filters.type === "stay" ? "nightly rate" : filters.type === "rent" ? "monthly rent" : "price"}</span>
+              <span className="text-neutral-900">{filters.maxPrice === null ? "Any" : priceLabel(filters.type, filters.maxPrice, true)}</span>
+            </span>
+            <input
+              type="range"
+              min={range.min}
+              max={range.max}
+              step={range.step}
+              value={filters.maxPrice ?? range.max}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                set({ maxPrice: v >= range.max ? null : v });
+              }}
+              className="mt-2 accent-rose-500"
+              aria-valuetext={filters.maxPrice === null ? "Any price" : priceLabel(filters.type, filters.maxPrice)}
+            />
+          </label>
+        ) : (
+          <p className="self-center text-xs text-neutral-500">Pick a listing type to filter by price.</p>
+        )}
       </div>
       <p className="sr-only" aria-live="polite">{resultCount} towers match your filters</p>
     </div>

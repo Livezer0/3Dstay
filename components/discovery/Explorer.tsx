@@ -17,15 +17,22 @@ const StayMap = dynamic(() => import("@/components/map/StayMap"), {
   loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
 });
 
+const GoogleStayMap = dynamic(() => import("@/components/map/GoogleStayMap"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-slate-800" />,
+});
+
 const PRESETS: LightPreset[] = ["day", "dusk", "night"];
 const PRESET_ICON: Record<LightPreset, string> = { day: "☀️", dusk: "🌇", night: "🌙" };
 
-export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
+export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data: DiscoveryData; googleMapsKey: string | null; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
   const [lightPreset, setLightPreset] = useState<LightPreset>("dusk");
   const [homeSignal, setHomeSignal] = useState(0);
   const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
+  const [googleError, setGoogleError] = useState<string | null>(null);
+  const provider: "google" | "mapbox" | "fallback" = googleMapsKey && !googleError ? "google" : mapboxToken ? "mapbox" : "fallback";
 
   const results = useMemo(() => filterTowers(data, filters), [data, filters]);
   const selected = results.find((r) => r.tower.id === selectedTowerId) ?? null;
@@ -41,7 +48,18 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-slate-900">
-      {mapboxToken ? (
+      {provider === "google" && googleMapsKey ? (
+        <GoogleStayMap
+          apiKey={googleMapsKey}
+          results={results}
+          selectedTowerId={selected?.tower.id ?? null}
+          selectedFloor={selectedFloor}
+          homeSignal={homeSignal}
+          onSelectTower={onSelectTower}
+          onSelectFloor={onSelectFloor}
+          onError={setGoogleError}
+        />
+      ) : provider === "mapbox" && mapboxToken ? (
         <StayMap
           accessToken={mapboxToken}
           results={results}
@@ -72,11 +90,17 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
             Demo data · add Supabase keys to go live
           </span>
         )}
+        {googleError && (
+          <span className="pointer-events-auto max-w-xl rounded-2xl bg-rose-100/95 px-3 py-1 text-center text-xs font-medium text-rose-900 shadow">
+            Google 3D unavailable: {googleError} {mapboxToken ? "Showing Mapbox instead." : ""}
+          </span>
+        )}
       </div>
 
       <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 md:right-[416px] md:bottom-6">
-        {mapboxToken && (
+        {provider !== "fallback" && (
           <>
+            {provider === "mapbox" && (
             <div className="flex overflow-hidden rounded-full bg-white shadow-lg" role="radiogroup" aria-label="Lighting">
               {PRESETS.map((p) => (
                 <button
@@ -93,6 +117,7 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
                 </button>
               ))}
             </div>
+            )}
             <button
               type="button"
               onClick={() => {

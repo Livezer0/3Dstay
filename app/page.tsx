@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Explorer } from "@/components/discovery/Explorer";
 import { getDiscoveryData } from "@/lib/discovery";
-import { env, isMapboxConfigured, isSupabaseConfigured } from "@/lib/env";
+import { env, isGoogleMapsConfigured, isMapboxConfigured, isSupabaseConfigured } from "@/lib/env";
 
 export default function HomePage() {
   return (
@@ -16,6 +16,7 @@ async function Discovery() {
   return (
     <Explorer
       data={data}
+      googleMapsKey={isGoogleMapsConfigured() ? (env.googleMapsKey ?? null) : null}
       mapboxToken={isMapboxConfigured() ? (env.mapboxToken ?? null) : null}
       dataMode={isSupabaseConfigured() ? "supabase" : "mock"}
     />

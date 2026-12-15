@@ -51,6 +51,7 @@ export async function POST(request: Request) {
     const repo = getRepo();
     const unit = await repo.getUnit(unitId);
     if (!unit) return jsonError("Unit not found", 404);
+    if (unit.listing_type !== "stay") return jsonError("This unit can't be booked online; send an inquiry instead", 422);
     if (guests > unit.max_guests) return jsonError(`This unit sleeps up to ${unit.max_guests}`, 422, { fields: { guests: `Max ${unit.max_guests} guests` } });
 
     // Pre-check availability (the DB / store re-checks atomically on insert).

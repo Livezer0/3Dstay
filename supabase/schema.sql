@@ -26,6 +26,10 @@ do $$ begin
   create type sync_status as enum ('never', 'ok', 'error');
 exception when duplicate_object then null; end $$;
 
+do $$ begin
+  create type listing_type as enum ('stay', 'rent', 'sale');
+exception when duplicate_object then null; end $$;
+
 -- ---------------------------------------------------------------------------
 -- profiles (1:1 with auth.users)
 -- ---------------------------------------------------------------------------
@@ -80,11 +84,15 @@ create table if not exists public.units (
   tower_id          text not null references public.towers (id) on delete restrict,
   host_id           uuid not null references public.profiles (id) on delete cascade,
   title             text not null,
+  listing_type      listing_type not null default 'stay',
   floor_number      integer not null check (floor_number > 0),
   view_orientation  text not null,
   bedrooms          integer not null default 1 check (bedrooms >= 0),
-  nightly_rate_php  integer not null check (nightly_rate_php > 0),
+  floor_area_sqm    numeric(7,2) check (floor_area_sqm > 0),
+  nightly_rate_php  integer check (nightly_rate_php > 0),          -- stays only
   cleaning_fee_php  integer not null default 0 check (cleaning_fee_php >= 0),
+  monthly_rent_php  integer check (monthly_rent_php > 0),          -- long-term rentals only
+  sale_price_php    bigint check (sale_price_php > 0),             -- units for sale only
   max_guests        integer not null check (max_guests > 0),
   amenities         text[] not null default '{}',
   photos            text[] not null default '{}',
@@ -94,6 +102,21 @@ create table if not exists public.units (
   sync_error        text,
   created_at        timestamptz not null default now()
 );
+-- Upgrade path for databases created before listing types existed (safe to re-run).
+alter table public.units add column if not exists listing_type listing_type not null default 'stay';
+alter table public.units add column if not exists floor_area_sqm numeric(7,2) check (floor_area_sqm > 0);
+alter table public.units add column if not exists monthly_rent_php integer check (monthly_rent_php > 0);
+alter table public.units add column if not exists sale_price_php bigint check (sale_price_php > 0);
+alter table public.units alter column nightly_rate_php drop not null;
+
+-- Each listing type must carry its own price.
+alter table public.units drop constraint if exists units_price_matches_type;
+alter table public.units add constraint units_price_matches_type check (
+     (listing_type = 'stay' and nightly_rate_php is not null)
+  or (listing_type = 'rent' and monthly_rent_php is not null)
+  or (listing_type = 'sale' and sale_price_php is not null)
+);
+
 create index if not exists units_tower_idx on public.units (tower_id);
 create index if not exists units_host_idx on public.units (host_id);
 
@@ -222,6 +245,7 @@ declare
 begin
   select * into u from public.units where id = p_unit_id for update;
   if not found then raise exception 'unit_not_found'; end if;
+  if u.listing_type <> 'stay' or u.nightly_rate_php is null then raise exception 'not_bookable'; end if;
   if n <= 0 then raise exception 'invalid_dates'; end if;
   if p_guests > u.max_guests then raise exception 'too_many_guests'; end if;
   if exists (
@@ -247,6 +271,21 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- inquiries (long-term rentals and units for sale are inquired about, not booked)
+-- ---------------------------------------------------------------------------
+create table if not exists public.inquiries (
+  id                      uuid primary key default gen_random_uuid(),
+  unit_id                 uuid not null references public.units (id) on delete cascade,
+  name                    text not null check (length(name) between 1 and 120),
+  email                   text not null check (length(email) between 3 and 200),
+  phone                   text not null check (length(phone) between 7 and 30),
+  message                 text not null default '' check (length(message) <= 2000),
+  preferred_viewing_date  date,
+  created_at              timestamptz not null default now()
+);
+create index if not exists inquiries_unit_idx on public.inquiries (unit_id, created_at desc);
+
+-- ---------------------------------------------------------------------------
 -- Table privileges
 -- Newer Supabase projects no longer grant table access to the API roles automatically,
 -- which shows up as "permission denied" (42501). Grant explicitly; RLS below still
@@ -257,6 +296,8 @@ grant select on public.towers, public.units, public.blocked_dates to anon, authe
 grant insert, update, delete on public.units, public.blocked_dates to authenticated;
 grant select, insert on public.bookings to authenticated;
 grant select on public.profiles to authenticated;
+grant insert on public.inquiries to anon, authenticated;
+grant select on public.inquiries to authenticated;
 grant all on all tables in schema public to service_role;
 grant execute on function public.create_booking(uuid, text, text, text, integer, date, date, text) to anon, authenticated, service_role;
 
@@ -268,6 +309,19 @@ alter table public.towers        enable row level security;
 alter table public.units         enable row level security;
 alter table public.bookings      enable row level security;
 alter table public.blocked_dates enable row level security;
+alter table public.inquiries     enable row level security;
+
+-- inquiries: anyone may send one about a rent/sale unit; only that unit's host can read them.
+drop policy if exists inquiries_public_insert on public.inquiries;
+create policy inquiries_public_insert on public.inquiries
+  for insert to anon, authenticated with check (
+    exists (select 1 from public.units u where u.id = unit_id and u.listing_type in ('rent', 'sale'))
+  );
+drop policy if exists inquiries_host_read on public.inquiries;
+create policy inquiries_host_read on public.inquiries
+  for select using (
+    exists (select 1 from public.units u where u.id = unit_id and u.host_id = auth.uid())
+  );
 
 -- profiles: users read/update their own row.
 drop policy if exists profiles_select_own on public.profiles;
