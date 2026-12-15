@@ -19,6 +19,8 @@ export interface GoogleStayMapProps {
   selectedFloor: number | null;
   /** Increment to fly the camera back to the default Makati/BGC view. */
   homeSignal: number;
+  /** false = clean photoreal view (no street/place labels), true = labels on top. */
+  showLabels: boolean;
   onSelectTower: (towerId: string) => void;
   onSelectFloor: (floor: number) => void;
   onError: (message: string) => void;
@@ -82,6 +84,30 @@ interface Libs {
   marker: google.maps.MarkerLibrary;
 }
 
+/** "#a855f7" + 0.4 → "rgba(168, 85, 247, 0.4)" */
+function rgba(hex: string, alpha: number): string {
+  const v = parseInt(hex.slice(1), 16);
+  return `rgba(${(v >> 16) & 255}, ${(v >> 8) & 255}, ${v & 255}, ${alpha})`;
+}
+
+/** Square footprint around a tower (half-size in degrees of latitude), at a height above ground. */
+function square(lat: number, lng: number, altitude: number, half: number): google.maps.LatLngAltitudeLiteral[] {
+  const dLng = half / Math.cos((lat * Math.PI) / 180);
+  return [
+    { lat: lat - half, lng: lng - dLng, altitude },
+    { lat: lat - half, lng: lng + dLng, altitude },
+    { lat: lat + half, lng: lng + dLng, altitude },
+    { lat: lat + half, lng: lng - dLng, altitude },
+  ];
+}
+
+const INTRO_CAMERA: google.maps.maps3d.CameraOptions = {
+  center: HOME_CAMERA.center,
+  range: 9000,
+  tilt: 35,
+  heading: DEFAULT_CAMERA.bearing - 60,
+};
+
 function towerColor(r: TowerResult): string {
   const types = new Set(r.listings.map((l) => l.unit.listing_type));
   if (types.size !== 1) return MIXED_COLOR;
@@ -89,7 +115,7 @@ function towerColor(r: TowerResult): string {
   return LISTING_COLOR[only];
 }
 
-export default function GoogleStayMap({ apiKey, results, selectedTowerId, selectedFloor, homeSignal, onSelectTower, onSelectFloor, onError }: GoogleStayMapProps) {
+export default function GoogleStayMap({ apiKey, results, selectedTowerId, selectedFloor, homeSignal, showLabels, onSelectTower, onSelectFloor, onError }: GoogleStayMapProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<google.maps.maps3d.Map3DElement | null>(null);
   const [libs, setLibs] = useState<Libs | null>(null);
@@ -121,9 +147,10 @@ export default function GoogleStayMap({ apiKey, results, selectedTowerId, select
           google.maps.importLibrary("marker") as Promise<google.maps.MarkerLibrary>,
         ]);
         if (cancelled) return;
+        // Start high and swing in, like a drone shot, then settle on the default view.
         const map = new maps3d.Map3DElement({
-          ...HOME_CAMERA,
-          mode: maps3d.MapMode.HYBRID,
+          ...INTRO_CAMERA,
+          mode: maps3d.MapMode.SATELLITE,
           defaultUIHidden: true,
           gestureHandling: "GREEDY",
         });
@@ -141,6 +168,7 @@ export default function GoogleStayMap({ apiKey, results, selectedTowerId, select
           if (e.isSteady) stopWatchdog();
         });
         host.appendChild(map);
+        map.flyCameraTo({ endCamera: HOME_CAMERA, durationMillis: 5000 });
         mapRef.current = map;
         setLibs({ maps3d, marker });
       } catch (e) {
@@ -156,6 +184,12 @@ export default function GoogleStayMap({ apiKey, results, selectedTowerId, select
       mapRef.current = null;
     };
   }, [apiKey]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !libs) return;
+    map.mode = showLabels ? libs.maps3d.MapMode.HYBRID : libs.maps3d.MapMode.SATELLITE;
+  }, [libs, showLabels]);
 
   // Tower pins: one per tower with matching listings, hovering above the roof.
   useEffect(() => {
@@ -193,16 +227,40 @@ export default function GoogleStayMap({ apiKey, results, selectedTowerId, select
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !libs) return;
-    const { Marker3DInteractiveElement, Polyline3DElement } = libs.maps3d;
+    const { Marker3DInteractiveElement, Polyline3DElement, Polygon3DElement } = libs.maps3d;
     const { PinElement } = libs.marker;
     for (const el of floorLayer.current) el.remove();
     floorLayer.current = [];
     if (!selected) return;
     const { lat, lng } = selected.tower;
+    const roof = selected.tower.total_floors * FLOOR_HEIGHT_M;
+
+    // Glass column around the whole tower so it stands out from the city.
+    const glass = new Polygon3DElement({
+      outerCoordinates: square(lat, lng, roof + 4, 0.00021),
+      altitudeMode: "RELATIVE_TO_GROUND",
+      extruded: true,
+      fillColor: "rgba(255, 255, 255, 0.10)",
+      strokeColor: "rgba(255, 255, 255, 0.75)",
+      strokeWidth: 1.5,
+      drawsOccludedSegments: false,
+    });
+    map.append(glass);
+    floorLayer.current.push(glass);
+
     for (const v of vacantFloors(selected.listings)) {
       const isSel = v.floor === selectedFloor;
       const altitude = floorHeightMeters(v.floor);
       const color = isSel ? "#f59e0b" : v.color;
+      // Colored glowing plate at the vacant floor, with a bright outline.
+      const plate = new Polygon3DElement({
+        outerCoordinates: square(lat, lng, altitude, 0.00023),
+        altitudeMode: "RELATIVE_TO_GROUND",
+        fillColor: rgba(color, isSel ? 0.75 : 0.5),
+        strokeColor: color,
+        strokeWidth: 2,
+        drawsOccludedSegments: true,
+      });
       const line = new Polyline3DElement({
         path: ring(lat, lng, altitude),
         altitudeMode: "RELATIVE_TO_GROUND",
@@ -223,8 +281,8 @@ export default function GoogleStayMap({ apiKey, results, selectedTowerId, select
       });
       m.append(pin);
       m.addEventListener("gmp-click", () => callbacks.current.onSelectFloor(v.floor));
-      map.append(line, m);
-      floorLayer.current.push(line, m);
+      map.append(plate, line, m);
+      floorLayer.current.push(plate, line, m);
     }
   }, [libs, selected, selectedFloor]);
 
@@ -240,13 +298,13 @@ export default function GoogleStayMap({ apiKey, results, selectedTowerId, select
     if (!map || !libs || !target) return;
     const camera: google.maps.maps3d.CameraOptions = {
       center: { lat: target.tower.lat, lng: target.tower.lng, altitude: (target.tower.total_floors * FLOOR_HEIGHT_M) / 2 },
-      range: Math.max(380, target.tower.total_floors * FLOOR_HEIGHT_M * 2.4),
-      tilt: 67,
+      range: Math.max(320, target.tower.total_floors * FLOOR_HEIGHT_M * 2.1),
+      tilt: 72,
       heading: map.heading ?? DEFAULT_CAMERA.bearing,
     };
     map.stopCameraAnimation();
-    map.flyCameraTo({ endCamera: camera, durationMillis: 2200 });
-    const orbit = () => map.flyCameraAround({ camera, durationMillis: 90_000, rounds: 1 });
+    map.flyCameraTo({ endCamera: camera, durationMillis: 3200 });
+    const orbit = () => map.flyCameraAround({ camera, durationMillis: 120_000, rounds: 1 });
     map.addEventListener("gmp-animationend", orbit, { once: true });
     return () => map.removeEventListener("gmp-animationend", orbit);
   }, [libs, selectedId]);

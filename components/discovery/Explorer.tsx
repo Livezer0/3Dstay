@@ -9,6 +9,7 @@ import { DEFAULT_FILTERS, filterTowers, type Filters } from "@/lib/filters";
 import type { DiscoveryData } from "@/lib/types";
 import { FallbackMap } from "./FallbackMap";
 import { FilterBar } from "./FilterBar";
+import { TowerHero } from "./TowerHero";
 import { TowerDetails, TowerList } from "./TowerPanels";
 
 // mapbox-gl touches `window` on import: load it only in the browser.
@@ -31,6 +32,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   const [lightPreset, setLightPreset] = useState<LightPreset>("dusk");
   const [homeSignal, setHomeSignal] = useState(0);
   const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
+  const [showLabels, setShowLabels] = useState(false);
   const [googleError, setGoogleError] = useState<string | null>(null);
   const provider: "google" | "mapbox" | "fallback" = googleMapsKey && !googleError ? "google" : mapboxToken ? "mapbox" : "fallback";
 
@@ -55,6 +57,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           selectedTowerId={selected?.tower.id ?? null}
           selectedFloor={selectedFloor}
           homeSignal={homeSignal}
+          showLabels={showLabels}
           onSelectTower={onSelectTower}
           onSelectFloor={onSelectFloor}
           onError={setGoogleError}
@@ -118,6 +121,16 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
               ))}
             </div>
             )}
+            {provider === "google" && (
+              <button
+                type="button"
+                aria-pressed={showLabels}
+                onClick={() => setShowLabels((v) => !v)}
+                className="self-end rounded-full bg-white px-3 py-2 text-sm font-medium text-neutral-700 shadow-lg hover:bg-neutral-100"
+              >
+                {showLabels ? "Hide street labels" : "Show street labels"}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -131,6 +144,8 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           </>
         )}
       </div>
+
+      {selected && provider !== "fallback" && <TowerHero result={selected} selectedFloor={selectedFloor} />}
 
       <ResponsiveSheet
         focusKey={selected?.tower.id ?? null}
