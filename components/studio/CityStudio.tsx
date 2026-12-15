@@ -2,7 +2,7 @@
 
 import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityData, type Pt } from "@/lib/city";
@@ -10,6 +10,7 @@ import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import type { Area, Tower } from "@/lib/types";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
+import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import GoogleTiles from "./GoogleTiles";
 
 /**
@@ -48,10 +49,26 @@ export default function CityStudio(props: CityStudioProps) {
   const [lookPref, setLookPref] = useState<Look>("real");
   const [tilesError, setTilesError] = useState<string | null>(null);
   const look: Look = googleMapsKey && !tilesError && lookPref === "real" ? "real" : "model";
-  // The cutaway gap only works on our own models; real scanned buildings cannot be split.
-  const lift = look === "model" ? LIFT_M : 0;
   const [loaded, setLoaded] = useState<{ area: Area; load: Load } | null>(null);
   const load: Load = loaded?.area === area ? loaded.load : { status: "loading" };
+
+  // A Blender-built district (public/models/<slug>.glb), when one has been generated.
+  const [districtState, setDistrictState] = useState<{ area: Area; meta: DistrictMeta | null } | null>(null);
+  const district = districtState?.area === area ? districtState.meta : null;
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/models/${DISTRICT_SLUG[area]}.json`)
+      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
+      .then((m) => !cancelled && setDistrictState({ area, meta: isDistrictMeta(m) ? m : null }))
+      .catch(() => !cancelled && setDistrictState({ area, meta: null }));
+    return () => {
+      cancelled = true;
+    };
+  }, [area]);
+
+  // The cutaway gap only works on our own tower models; scanned or Blender-built buildings cannot be split,
+  // so there the listed floors are drawn as glowing bands around the real building.
+  const lift = look === "model" && !district ? LIFT_M : 0;
 
   useEffect(() => {
     let cancelled = false;
@@ -165,7 +182,7 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: light.fog }}>
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} look={look} lift={lift} onTilesError={setTilesError} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} look={look} lift={lift} district={district} onTilesError={setTilesError} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
@@ -209,7 +226,7 @@ export default function CityStudio(props: CityStudioProps) {
           <span className="rounded-full bg-black/60 px-4 py-2 text-sm text-white backdrop-blur">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
         </div>
       )}
-      {load.status === "error" && (
+      {load.status === "error" && !district && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
           <span className="max-w-xl rounded-2xl bg-rose-100/95 px-4 py-2 text-center text-sm text-rose-900">{load.message}. Showing your towers only.</span>
         </div>
@@ -237,6 +254,7 @@ interface SceneProps extends CityStudioProps {
   city: CityData | null;
   center: { lat: number; lng: number };
   radius: number;
+  district: DistrictMeta | null;
   towers: PlacedTower[];
   skip: Set<number>;
   hover: Hover | null;
@@ -283,7 +301,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ city, center, radius, towers, skip, hover, onHover, labels, labelEls, look, lift, onTilesError, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, look, lift, district, onTilesError, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
 
@@ -328,6 +346,41 @@ function Scene({ city, center, radius, towers, skip, hover, onHover, labels, lab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedKey, selectedFloor, homeSignal, radius]);
 
+  const procedural = (
+    <>
+      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[radius * 6, radius * 6]} />
+        <meshStandardMaterial color={light.ground} roughness={1} />
+      </mesh>
+      {greenGeo && (
+        <mesh geometry={greenGeo} receiveShadow>
+          <meshStandardMaterial color={lightPreset === "night" ? "#1f3324" : "#6f9a5b"} roughness={1} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
+        </mesh>
+      )}
+      {waterGeo && (
+        <mesh geometry={waterGeo} receiveShadow>
+          <meshStandardMaterial color={lightPreset === "night" ? "#132233" : "#3d6e92"} roughness={0.15} metalness={0.3} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+        </mesh>
+      )}
+      {roadGeo && (
+        <mesh geometry={roadGeo} receiveShadow>
+          <meshStandardMaterial color={lightPreset === "night" ? "#2a2d33" : "#43464c"} roughness={0.95} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} />
+        </mesh>
+      )}
+      {cityGeo && (
+        <>
+          <mesh geometry={cityGeo.walls} castShadow receiveShadow>
+            <meshStandardMaterial map={wallMaps.day} emissiveMap={wallMaps.lit} emissive="#ffffff" emissiveIntensity={light.windows} roughness={0.55} metalness={0.15} />
+          </mesh>
+          <mesh geometry={cityGeo.roofs} castShadow receiveShadow>
+            <meshStandardMaterial color={lightPreset === "night" ? "#3b3f46" : "#bdb7ad"} roughness={0.9} />
+          </mesh>
+        </>
+      )}
+      {!city && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
+    </>
+  );
+
   return (
     <>
       <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
@@ -359,39 +412,12 @@ function Scene({ city, center, radius, towers, skip, hover, onHover, labels, lab
 
       {look === "real" && googleMapsKey ? (
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} />
+      ) : district ? (
+        <Suspense fallback={procedural}>
+          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} />
+        </Suspense>
       ) : (
-        <>
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
-        <planeGeometry args={[radius * 6, radius * 6]} />
-        <meshStandardMaterial color={light.ground} roughness={1} />
-      </mesh>
-      {greenGeo && (
-        <mesh geometry={greenGeo} receiveShadow>
-          <meshStandardMaterial color={lightPreset === "night" ? "#1f3324" : "#6f9a5b"} roughness={1} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
-        </mesh>
-      )}
-      {waterGeo && (
-        <mesh geometry={waterGeo} receiveShadow>
-          <meshStandardMaterial color={lightPreset === "night" ? "#132233" : "#3d6e92"} roughness={0.15} metalness={0.3} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
-        </mesh>
-      )}
-      {roadGeo && (
-        <mesh geometry={roadGeo} receiveShadow>
-          <meshStandardMaterial color={lightPreset === "night" ? "#2a2d33" : "#43464c"} roughness={0.95} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} />
-        </mesh>
-      )}
-      {cityGeo && (
-        <>
-          <mesh geometry={cityGeo.walls} castShadow receiveShadow>
-            <meshStandardMaterial map={wallMaps.day} emissiveMap={wallMaps.lit} emissive="#ffffff" emissiveIntensity={light.windows} roughness={0.55} metalness={0.15} />
-          </mesh>
-          <mesh geometry={cityGeo.roofs} castShadow receiveShadow>
-            <meshStandardMaterial color={lightPreset === "night" ? "#3b3f46" : "#bdb7ad"} roughness={0.9} />
-          </mesh>
-        </>
-      )}
-      {!city && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
-        </>
+        procedural
       )}
 
       {towers.map((t) => (
@@ -401,7 +427,7 @@ function Scene({ city, center, radius, towers, skip, hover, onHover, labels, lab
           selected={t.result.tower.id === selectedTowerId}
           selectedFloor={t.result.tower.id === selectedTowerId ? selectedFloor : null}
           night={lightPreset === "night"}
-          overlay={look === "real"}
+          overlay={look === "real" || district !== null}
           lift={lift}
           hover={hover?.towerId === t.result.tower.id ? hover.floor : null}
           onHover={(floor) => onHover(floor === null ? null : { towerId: t.result.tower.id, floor })}

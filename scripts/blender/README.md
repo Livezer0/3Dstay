@@ -1,0 +1,87 @@
+# Build a 3D Metro Manila district with Blender
+
+Blender runs without a screen in your Codespace. `build_district.py` downloads one district from
+OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and styles it:
+
+- condos: painted concrete, balconies, podium and rooftop crown;
+- offices: glass curtain walls;
+- houses: colored walls with gabled or hipped tin roofs;
+- roads: lane markings, plus flyovers on pillars;
+- rail: elevated guideways;
+- also water, parks and street trees;
+- windows light up at dusk and night.
+
+The script saves `public/models/<district>.glb` plus a `.json` file. When those exist, the website's
+**3D Studio → Model** view shows them automatically, and each listed tower's vacant floors glow on top
+of the building.
+
+The buildings follow their real footprints and heights from OpenStreetMap, styled by building type.
+They are not photo-exact copies; for that, use the **Realistic** (Google) view.
+
+## Step 1: install Blender (once, about 3 minutes)
+
+In the Codespace terminal, from the project folder:
+
+```bash
+bash scripts/blender/install-blender.sh
+```
+
+**Done when** the last lines show `Blender 4.2.x` and `Done.`
+
+## Step 2: build a district (2 to 5 minutes each)
+
+```bash
+blender -b -P scripts/blender/build_district.py -- --district makati
+```
+
+**Done when** the output ends with a line like:
+`[manila3d] wrote …/public/models/makati.glb (25.3 MB) in 140s`
+
+The other districts are built the same way:
+
+```bash
+blender -b -P scripts/blender/build_district.py -- --district bgc
+```
+
+```bash
+blender -b -P scripts/blender/build_district.py -- --district pasay-moa
+```
+
+## Step 3: look at it
+
+Run `npm run dev`. In the site, open **3D Studio**, choose the district (e.g. **Makati**) and click
+**Model** (bottom right).
+
+**Done when** you see the styled city. Use the sun and moon buttons to check that windows light up at
+night.
+
+## Step 4: put it on the live site
+
+```bash
+git add public/models && git commit -m "Add Makati 3D district" && git push
+```
+
+## Options
+
+| Option | What it does |
+| --- | --- |
+| `--bbox S,W,N,E --name ortigas` | Build any other area, e.g. `--bbox 14.578,121.052,14.592,121.066 --name ortigas`. The site only shows the three preset districts for now. |
+| `--input file.json` | Use saved Overpass JSON instead of downloading. |
+| `--no-draco` | Skip compression (bigger file). |
+
+The download is cached in `.cache/blender/<district>.osm.json`. Delete that file to fetch fresh map data.
+
+## If something goes wrong
+
+- **`Could not download OpenStreetMap data`**: the free Overpass servers are busy. Wait a minute and run
+  it again.
+- **`No module named 'numpy'`**: this is the Ubuntu `apt` version of Blender. Use the installer in Step 1
+  instead, or run `sudo apt install python3-numpy`.
+- **`Draco compression unavailable`**: that is fine; the file is just bigger.
+- **The site still shows the plain model**: check that `public/models/makati.json` exists, then hard-refresh
+  the browser.
+
+Not handled yet: the Manila Bay coastline (Pasay MOA shows land where the bay is, unless OpenStreetMap
+maps it as a water area).
+
+Map data © OpenStreetMap contributors (ODbL). The site credits it in the 3D Studio corner.
