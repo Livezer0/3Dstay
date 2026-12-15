@@ -24,3 +24,12 @@ body {
     background: #fff;
   }
 }
+
+/* Floor hover tooltip on the 3D floor stack. */
+.floor-popup .mapboxgl-popup-content {
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}

@@ -25,10 +25,19 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
   const [lightPreset, setLightPreset] = useState<LightPreset>("dusk");
   const [homeSignal, setHomeSignal] = useState(0);
+  const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
 
   const results = useMemo(() => filterTowers(data, filters), [data, filters]);
   const selected = results.find((r) => r.tower.id === selectedTowerId) ?? null;
-  const onSelectTower = useCallback((id: string) => setSelectedTowerId(id), []);
+  const onSelectTower = useCallback((id: string) => {
+    setSelectedTowerId(id);
+    setSelectedFloor(null);
+  }, []);
+  const onSelectTowerNone = () => {
+    setSelectedTowerId(null);
+    setSelectedFloor(null);
+  };
+  const onSelectFloor = useCallback((floor: number) => setSelectedFloor((f) => (f === floor ? null : floor)), []);
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-slate-900">
@@ -39,7 +48,9 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
           selectedTowerId={selected?.tower.id ?? null}
           lightPreset={lightPreset}
           homeSignal={homeSignal}
+          selectedFloor={selectedFloor}
           onSelectTower={onSelectTower}
+          onSelectFloor={onSelectFloor}
         />
       ) : (
         <FallbackMap results={results} selectedTowerId={selected?.tower.id ?? null} onSelectTower={onSelectTower} />
@@ -85,7 +96,7 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
             <button
               type="button"
               onClick={() => {
-                setSelectedTowerId(null);
+                onSelectTowerNone();
                 setHomeSignal((n) => n + 1);
               }}
               className="self-end rounded-full bg-white px-3 py-2 text-sm font-medium text-neutral-700 shadow-lg hover:bg-neutral-100"
@@ -98,7 +109,7 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
 
       <ResponsiveSheet
         focusKey={selected?.tower.id ?? null}
-        onBack={selected ? () => setSelectedTowerId(null) : undefined}
+        onBack={selected ? () => onSelectTowerNone() : undefined}
         title={selected ? selected.tower.name : `${results.length} tower${results.length === 1 ? "" : "s"} in Metro Manila`}
         subtitle={
           selected
@@ -106,7 +117,7 @@ export function Explorer({ data, mapboxToken, dataMode }: { data: DiscoveryData;
             : "Tap a price pill to fly to the building"
         }
       >
-        {selected ? <TowerDetails result={selected} filters={filters} /> : <TowerList results={results} onSelect={onSelectTower} />}
+        {selected ? <TowerDetails result={selected} filters={filters} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} /> : <TowerList results={results} onSelect={onSelectTower} />}
       </ResponsiveSheet>
     </div>
   );

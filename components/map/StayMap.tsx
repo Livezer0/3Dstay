@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import mapboxgl, { type GeoJSONSource, type Map as MapboxMap, type Marker } from "mapbox-gl";
+import mapboxgl, { type GeoJSONSource, type Map as MapboxMap, type Marker, type Popup } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { TowerResult } from "@/lib/filters";
+import { floorStack, vacantFloors } from "@/lib/floors";
 import { formatPhp } from "@/lib/pricing";
-import type { Tower } from "@/lib/types";
 import { DEFAULT_CAMERA, type LightPreset } from "./camera";
 
 export interface StayMapProps {
@@ -15,34 +15,14 @@ export interface StayMapProps {
   lightPreset: LightPreset;
   /** Increment to fly the camera back to the default Makati/BGC view. */
   homeSignal: number;
+  selectedFloor: number | null;
   onSelectTower: (towerId: string) => void;
+  onSelectFloor: (floor: number) => void;
 }
 
 const HIGHLIGHT_SOURCE = "tower-highlight";
 const HIGHLIGHT_LAYER = "tower-highlight-extrusion";
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
-
-/** A ~36 m square footprint around the tower, extruded to its real height. */
-function towerFootprint(tower: Tower): GeoJSON.FeatureCollection {
-  const dLat = 0.00017;
-  const dLng = dLat / Math.cos((tower.lat * Math.PI) / 180);
-  const { lat, lng } = tower;
-  return {
-    type: "FeatureCollection",
-    features: [
-      {
-        type: "Feature",
-        properties: { height: tower.total_floors * 3.1 },
-        geometry: {
-          type: "Polygon",
-          coordinates: [[
-            [lng - dLng, lat - dLat], [lng + dLng, lat - dLat], [lng + dLng, lat + dLat], [lng - dLng, lat + dLat], [lng - dLng, lat - dLat],
-          ]],
-        },
-      },
-    ],
-  };
-}
 
 function pillElement(onClick: () => void): HTMLButtonElement {
   const el = document.createElement("button");
@@ -56,17 +36,19 @@ function pillElement(onClick: () => void): HTMLButtonElement {
   return el;
 }
 
-export default function StayMap({ accessToken, results, selectedTowerId, lightPreset, homeSignal, onSelectTower }: StayMapProps) {
+export default function StayMap({ accessToken, results, selectedTowerId, lightPreset, homeSignal, selectedFloor, onSelectTower, onSelectFloor }: StayMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapboxMap | null>(null);
   const styleReady = useRef(false);
   const markers = useRef(new Map<string, { marker: Marker; el: HTMLButtonElement }>());
   const onSelectRef = useRef(onSelectTower);
+  const onFloorRef = useRef(onSelectFloor);
   const presetRef = useRef(lightPreset);
 
   useEffect(() => {
     onSelectRef.current = onSelectTower;
-  }, [onSelectTower]);
+    onFloorRef.current = onSelectFloor;
+  }, [onSelectTower, onSelectFloor]);
 
   // Create the map once.
   useEffect(() => {
@@ -79,24 +61,54 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
       ...DEFAULT_CAMERA,
       antialias: true,
       config: {
-        basemap: { lightPreset: presetRef.current, show3dObjects: true, showPointOfInterestLabels: false },
+        // show3dFacades: detailed facades where Mapbox has coverage (falls back to plain blocks elsewhere).
+        basemap: { lightPreset: presetRef.current, show3dObjects: true, show3dFacades: true, showPointOfInterestLabels: false },
       },
     });
     map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), "bottom-left");
     map.on("style.load", () => {
       styleReady.current = true;
       map.addSource(HIGHLIGHT_SOURCE, { type: "geojson", data: EMPTY });
+      // Floor stack of the selected tower: green = available units for the current filters.
       map.addLayer({
         id: HIGHLIGHT_LAYER,
         type: "fill-extrusion",
         source: HIGHLIGHT_SOURCE,
         slot: "middle",
         paint: {
-          "fill-extrusion-color": "#f43f5e",
-          "fill-extrusion-height": ["get", "height"],
-          "fill-extrusion-opacity": 0.55,
-          "fill-extrusion-emissive-strength": 0.9,
+          "fill-extrusion-color": [
+            "case",
+            ["get", "selected"], "#f59e0b",
+            ["get", "vacant"], "#22c55e",
+            "#e2e8f0",
+          ],
+          "fill-extrusion-base": ["get", "base"],
+          "fill-extrusion-height": ["get", "top"],
+          "fill-extrusion-opacity": 0.92,
+          "fill-extrusion-vertical-gradient": false,
+          "fill-extrusion-emissive-strength": ["case", ["get", "vacant"], 1, 0.35],
         },
+      });
+      const popup: Popup = new mapboxgl.Popup({ closeButton: false, closeOnClick: false, offset: 12, className: "floor-popup" });
+      map.on("mousemove", HIGHLIGHT_LAYER, (e) => {
+        const props = e.features?.[0]?.properties;
+        if (!props) return;
+        const floor = Number(props.floor);
+        const vacant = props.vacant === true || props.vacant === "true";
+        map.getCanvas().style.cursor = vacant ? "pointer" : "";
+        const units = Number(props.units);
+        const text = vacant
+          ? `Floor ${floor} · ${units} unit${units === 1 ? "" : "s"} available · from ${formatPhp(Number(props.minRate))}`
+          : `Floor ${floor} · no available units`;
+        popup.setLngLat(e.lngLat).setText(text).addTo(map);
+      });
+      map.on("mouseleave", HIGHLIGHT_LAYER, () => {
+        map.getCanvas().style.cursor = "";
+        popup.remove();
+      });
+      map.on("click", HIGHLIGHT_LAYER, (e) => {
+        const props = e.features?.[0]?.properties;
+        if (props && (props.vacant === true || props.vacant === "true")) onFloorRef.current(Number(props.floor));
       });
       map.setConfigProperty("basemap", "lightPreset", presetRef.current);
     });
@@ -140,23 +152,32 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
     }
   }, [results, selectedTowerId]);
 
-  // Fly to + highlight the selected tower.
+  const selectedResult = results.find((r) => r.tower.id === selectedTowerId) ?? null;
+
+  // Draw the selected tower's floor stack (re-drawn when filters or the chosen floor change).
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const tower = results.find((r) => r.tower.id === selectedTowerId)?.tower;
-    const apply = () => {
-      const src = map.getSource<GeoJSONSource>(HIGHLIGHT_SOURCE);
-      src?.setData(tower ? towerFootprint(tower) : EMPTY);
-    };
+    const data = selectedResult
+      ? floorStack(selectedResult.tower, vacantFloors(selectedResult.listings), selectedFloor)
+      : EMPTY;
+    const apply = () => map.getSource<GeoJSONSource>(HIGHLIGHT_SOURCE)?.setData(data);
     if (styleReady.current) apply();
     else map.once("style.load", apply);
+  }, [selectedResult, selectedFloor]);
+
+  // Fly to the selected tower only when the selection itself changes.
+  const selectedTower = selectedResult?.tower ?? null;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const tower = selectedTower;
     if (tower) {
       const desktop = window.matchMedia("(min-width: 768px)").matches;
       map.flyTo({
         center: [tower.lng, tower.lat],
-        zoom: 16.6,
-        pitch: 62,
+        zoom: 17,
+        pitch: 65,
         bearing: map.getBearing(),
         duration: 2200,
         essential: true,
@@ -164,7 +185,7 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
         padding: desktop ? { top: 80, bottom: 40, left: 40, right: 420 } : { top: 120, bottom: 320, left: 20, right: 20 },
       });
     }
-  }, [selectedTowerId, results]);
+  }, [selectedTower]);
 
   // Lighting preset toggle.
   useEffect(() => {

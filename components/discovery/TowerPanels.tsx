@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { floorHeightMeters, type Filters, type TowerResult } from "@/lib/filters";
+import { vacantFloors } from "@/lib/floors";
 import { formatPhp, quote } from "@/lib/pricing";
 import type { NearbyPoi, StayListing } from "@/lib/types";
 
@@ -51,15 +52,83 @@ function unitHref(listing: StayListing, f: Filters): string {
   return `/units/${encodeURIComponent(listing.unit.id)}?${q.toString()}`;
 }
 
-export function TowerDetails({ result, filters }: { result: TowerResult; filters: Filters }) {
-  const { tower, listings } = result;
+/** Side-on diagram of the tower: one row per floor, green where units are available. */
+export function FloorChart({
+  totalFloors,
+  listings,
+  selectedFloor,
+  onSelectFloor,
+}: {
+  totalFloors: number;
+  listings: StayListing[];
+  selectedFloor: number | null;
+  onSelectFloor: (floor: number) => void;
+}) {
+  const vacancies = vacantFloors(listings);
+  const byFloor = new Map(vacancies.map((v) => [v.floor, v]));
+  const rowPx = Math.max(3, Math.min(8, Math.floor(220 / totalFloors)));
+  return (
+    <div className="flex gap-4 rounded-2xl bg-slate-900 p-4 text-white">
+      <div className="flex flex-col-reverse gap-px rounded-md bg-slate-700 p-1" aria-hidden>
+        {Array.from({ length: totalFloors }, (_, i) => {
+          const floor = i + 1;
+          const v = byFloor.get(floor);
+          return (
+            <div
+              key={floor}
+              style={{ height: rowPx }}
+              className={`w-14 rounded-[1px] ${floor === selectedFloor ? "bg-amber-400" : v ? "bg-emerald-400" : "bg-slate-500/60"}`}
+            />
+          );
+        })}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-end gap-1.5">
+        <p className="text-xs text-slate-300">{totalFloors} floors · tap a floor to see its units</p>
+        {[...vacancies].reverse().map((v) => (
+          <button
+            key={v.floor}
+            type="button"
+            onClick={() => onSelectFloor(v.floor)}
+            aria-pressed={v.floor === selectedFloor}
+            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-sm transition ${
+              v.floor === selectedFloor ? "bg-amber-400 text-slate-900" : "bg-white/10 hover:bg-white/20"
+            }`}
+          >
+            <span className="font-medium">Floor {v.floor}</span>
+            <span className="text-xs opacity-80">
+              {v.units} unit{v.units === 1 ? "" : "s"} · {formatPhp(v.minRate)}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function TowerDetails({
+  result,
+  filters,
+  selectedFloor,
+  onSelectFloor,
+}: {
+  result: TowerResult;
+  filters: Filters;
+  selectedFloor: number | null;
+  onSelectFloor: (floor: number) => void;
+}) {
+  const { tower } = result;
+  // Units on the chosen floor first, then the rest by price.
+  const listings = selectedFloor === null
+    ? result.listings
+    : [...result.listings].sort((a, b) => Number(b.unit.floor_number === selectedFloor) - Number(a.unit.floor_number === selectedFloor));
   const hasDates = Boolean(filters.checkIn && filters.checkOut && filters.checkOut > filters.checkIn);
   return (
     <div className="space-y-4">
+      <FloorChart totalFloors={tower.total_floors} listings={result.listings} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} />
       <PoiTags pois={tower.nearby_pois} />
       <p className="text-sm text-neutral-600">
-        {listings.length} available unit{listings.length === 1 ? "" : "s"}
-        {hasDates ? " for your dates" : ""}, sorted by price.
+        {result.listings.length} available unit{result.listings.length === 1 ? "" : "s"}
+        {hasDates ? " for your dates" : ""}, sorted by price{selectedFloor !== null ? ` (floor ${selectedFloor} first)` : ""}.
       </p>
       <ul className="space-y-3">
         {listings.map((listing) => {
@@ -69,7 +138,12 @@ export function TowerDetails({ result, filters }: { result: TowerResult; filters
             : null;
           return (
             <li key={unit.id}>
-              <Link href={unitHref(listing, filters)} className="group flex gap-3 rounded-2xl border border-neutral-200 p-2.5 transition hover:border-neutral-300 hover:shadow-md">
+              <Link
+                href={unitHref(listing, filters)}
+                className={`group flex gap-3 rounded-2xl border p-2.5 transition hover:shadow-md ${
+                  unit.floor_number === selectedFloor ? "border-amber-400 bg-amber-50 ring-2 ring-amber-200" : "border-neutral-200 hover:border-neutral-300"
+                }`}
+              >
                 <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-neutral-100">
                   <Image src={unit.photos[0] ?? "/stays/living.svg"} alt="" fill sizes="112px" unoptimized className="object-cover transition group-hover:scale-105" />
                 </div>
