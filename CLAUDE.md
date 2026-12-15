@@ -1,0 +1,32 @@
+# Manila3D Stays — Claude rules
+
+@AGENTS.md
+
+## Stack (hard rules)
+- Next.js App Router, TypeScript `strict` mode. Never use `any` (use `unknown` + narrowing).
+- Tailwind CSS for all styling.
+- Mapbox GL JS (`mapbox-gl`) with style `mapbox://styles/mapbox/standard`.
+- Supabase via `@supabase/supabase-js` + `@supabase/ssr`. When Supabase env keys are missing or placeholders, the app falls back to `data/mock-stays.ts` (in-memory store) so it runs immediately.
+
+## Commands
+- `npm run dev` — dev server
+- `npm run build` — production typecheck & build (must pass with zero errors)
+- `npm run lint` — linting
+
+## SSR safety
+- Import `mapbox-gl` and create map instances ONLY inside `"use client"` components, loaded via `next/dynamic` with `ssr: false`. SSR must never reference `window`.
+
+## Default map camera
+- center `[121.0244, 14.5547]` (Makati/BGC), zoom `15.2`, pitch `60`, bearing `-20`.
+
+## Mobile-first UI
+- Tower/unit details: collapsible right-hand drawer on desktop (`md:` and up), smooth draggable bottom sheet on mobile.
+
+## iCal sync invariants
+- Parse `VEVENT` blocks strictly by `UID` (never match/dedupe by date range).
+- `DTEND` is exclusive: it is the checkout morning, not a blocked night.
+- Export ONLY native platform bookings and manual host blocks. Never re-export `airbnb_ical` imported events.
+
+## Payout state machine
+- `pending_payment` -> `paid_held_in_escrow` -> `checked_in` -> `payout_released` (24h after check-in) or `disputed`.
+- All transitions go through `lib/payout.ts`; never set `payment_status` directly elsewhere.

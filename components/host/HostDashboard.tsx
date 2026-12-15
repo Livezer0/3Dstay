@@ -1,0 +1,319 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { addDays, formatDate, manilaToday } from "@/lib/dates";
+import { formatPhp } from "@/lib/pricing";
+import type { BlockedDate, Tower, Unit } from "@/lib/types";
+
+interface HostData {
+  mode: "mock" | "supabase";
+  towers: Tower[];
+  units: Unit[];
+  blocks: BlockedDate[];
+}
+
+type LoadState = { kind: "loading" } | { kind: "signed_out" } | { kind: "error"; message: string } | { kind: "ready"; data: HostData };
+
+const VIEW_OPTIONS = [
+  "W · Manila Bay sunset",
+  "E · Makati CBD skyline",
+  "SE · BGC skyline",
+  "N · Rockwell & Pasig River",
+  "NE · Laguna de Bay sunrise",
+  "S · Amenity deck & gardens",
+  "Interior / courtyard",
+];
+
+async function errorMessage(res: Response): Promise<string> {
+  try {
+    const body = (await res.json()) as { error?: string; fields?: Record<string, string> };
+    const fields = body.fields ? Object.values(body.fields).join(" · ") : "";
+    return [body.error, fields].filter(Boolean).join(": ") || `Request failed (${res.status})`;
+  } catch {
+    return `Request failed (${res.status})`;
+  }
+}
+
+export function syncLabel(unit: Unit, now: number): { text: string; tone: "ok" | "error" | "idle" } {
+  if (unit.sync_status === "error") return { text: "Sync error", tone: "error" };
+  if (!unit.last_synced_at) return { text: unit.airbnb_ical_url ? "Not synced yet" : "No Airbnb feed", tone: "idle" };
+  const mins = Math.floor((now - new Date(unit.last_synced_at).getTime()) / 60_000);
+  if (mins < 2) return { text: "Synced just now", tone: "ok" };
+  if (mins < 60) return { text: `Synced ${mins} min ago`, tone: "ok" };
+  const hours = Math.floor(mins / 60);
+  return { text: hours < 24 ? `Synced ${hours}h ago` : `Synced ${Math.floor(hours / 24)}d ago`, tone: "ok" };
+}
+
+export function HostDashboard() {
+  const [state, setState] = useState<LoadState>({ kind: "loading" });
+  // Set on load (not during prerender) so the page shell stays static.
+  const [now, setNow] = useState(0);
+
+  const load = useCallback(async () => {
+    const res = await fetch("/api/host/units", { cache: "no-store" });
+    if (res.status === 401) return setState({ kind: "signed_out" });
+    if (!res.ok) return setState({ kind: "error", message: await errorMessage(res) });
+    setState({ kind: "ready", data: (await res.json()) as HostData });
+    setNow(Date.now());
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load();
+    const t = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  if (state.kind === "loading") return <div className="h-64 animate-pulse rounded-3xl bg-neutral-200" />;
+  if (state.kind === "signed_out") {
+    return (
+      <div className="rounded-3xl border border-neutral-200 bg-white p-8 text-center">
+        <p className="text-neutral-700">Sign in to manage your units.</p>
+        <Link href="/login?next=/host" className="mt-4 inline-block rounded-full bg-neutral-900 px-5 py-2 font-medium text-white">Sign in</Link>
+      </div>
+    );
+  }
+  if (state.kind === "error") return <p role="alert" className="rounded-xl bg-rose-50 p-4 text-rose-700">{state.message}</p>;
+
+  const { data } = state;
+  return (
+    <div className="space-y-10">
+      {data.mode === "mock" && (
+        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Demo mode: you&apos;re signed in as the demo host and changes live in server memory until restart. Units with a demo Airbnb feed can be synced offline.
+        </p>
+      )}
+      <section>
+        <h2 className="mb-4 text-xl font-semibold">Your units ({data.units.length})</h2>
+        {data.units.length === 0 ? (
+          <p className="text-neutral-600">No units yet. Add your first one below.</p>
+        ) : (
+          <ul className="space-y-4">
+            {data.units.map((u) => (
+              <UnitRow
+                key={u.id}
+                unit={u}
+                tower={data.towers.find((t) => t.id === u.tower_id)}
+                blocks={data.blocks.filter((b) => b.unit_id === u.id)}
+                now={now}
+                onChanged={load}
+              />
+            ))}
+          </ul>
+        )}
+      </section>
+      <AddUnitForm towers={data.towers} onCreated={load} />
+    </div>
+  );
+}
+
+const SOURCE_STYLE: Record<BlockedDate["source"], { label: string; cls: string }> = {
+  native: { label: "Manila3D booking", cls: "bg-emerald-100 text-emerald-900" },
+  manual: { label: "Manual block", cls: "bg-neutral-200 text-neutral-800" },
+  airbnb_ical: { label: "Airbnb (imported)", cls: "bg-rose-100 text-rose-900" },
+};
+
+function UnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; now: number; onChanged: () => Promise<void> }) {
+  const [syncing, setSyncing] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [exportUrl, setExportUrl] = useState(`/api/ical/export/${encodeURIComponent(unit.id)}.ics`);
+  const today = manilaToday();
+  const [blockStart, setBlockStart] = useState(addDays(today, 1));
+  const [blockEnd, setBlockEnd] = useState(addDays(today, 2));
+  const badge = syncLabel(unit, now);
+  const upcoming = blocks.filter((b) => b.end_date > today).sort((a, b) => a.start_date.localeCompare(b.start_date));
+
+  useEffect(() => {
+    const base = process.env.NEXT_PUBLIC_SITE_URL && !/localhost/.test(process.env.NEXT_PUBLIC_SITE_URL) ? process.env.NEXT_PUBLIC_SITE_URL : window.location.origin;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setExportUrl(`${base.replace(/\/$/, "")}/api/ical/export/${encodeURIComponent(unit.id)}.ics`);
+  }, [unit.id]);
+
+  async function sync() {
+    setSyncing(true);
+    setMessage(null);
+    const res = await fetch("/api/ical/sync", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unitId: unit.id }) });
+    const body = (await res.json()) as { ok?: boolean; error?: string; summary?: { added: number; updated: number; removed: number; conflicts: string[] } };
+    if (body.ok && body.summary) {
+      const s = body.summary;
+      setMessage(`+${s.added} new, ${s.updated} changed, ${s.removed} removed${s.conflicts.length ? ` · ⚠️ ${s.conflicts.length} overlap a Manila3D booking` : ""}`);
+    } else {
+      setMessage(body.error ?? "Sync failed");
+    }
+    await onChanged();
+    setSyncing(false);
+  }
+
+  async function addBlock(e: FormEvent) {
+    e.preventDefault();
+    setMessage(null);
+    const res = await fetch("/api/host/blocks", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unitId: unit.id, start: blockStart, end: blockEnd, note: "Blocked by host" }) });
+    if (!res.ok) setMessage(await errorMessage(res));
+    await onChanged();
+  }
+
+  async function removeBlock(id: string) {
+    const res = await fetch(`/api/host/blocks?unitId=${encodeURIComponent(unit.id)}&blockId=${encodeURIComponent(id)}`, { method: "DELETE" });
+    if (!res.ok) setMessage(await errorMessage(res));
+    await onChanged();
+  }
+
+  async function copy() {
+    await navigator.clipboard.writeText(exportUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <li className="rounded-3xl border border-neutral-200 bg-white p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <Link href={`/units/${encodeURIComponent(unit.id)}`} className="text-lg font-semibold hover:underline">{unit.title}</Link>
+          <p className="text-sm text-neutral-600">{tower?.name ?? unit.tower_id} · Floor {unit.floor_number} · {formatPhp(unit.nightly_rate_php)}/night + {formatPhp(unit.cleaning_fee_php)} cleaning</p>
+        </div>
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.tone === "ok" ? "bg-emerald-100 text-emerald-900" : badge.tone === "error" ? "bg-rose-100 text-rose-900" : "bg-neutral-100 text-neutral-700"}`}
+          title={unit.sync_error ?? undefined}
+        >
+          {badge.tone === "ok" ? "● " : badge.tone === "error" ? "⚠ " : ""}{badge.text}
+        </span>
+      </div>
+      {unit.sync_status === "error" && unit.sync_error && <p className="mt-1 text-xs text-rose-700">{unit.sync_error}</p>}
+
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="space-y-2 rounded-2xl bg-neutral-50 p-4">
+          <p className="text-sm font-semibold">Import from Airbnb</p>
+          <p className="truncate text-xs text-neutral-600" title={unit.airbnb_ical_url ?? undefined}>{unit.airbnb_ical_url ?? "No Airbnb .ics URL saved for this unit"}</p>
+          <button type="button" onClick={sync} disabled={syncing || !unit.airbnb_ical_url} className="rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-40">
+            {syncing ? "Syncing…" : "Sync now"}
+          </button>
+        </div>
+        <div className="space-y-2 rounded-2xl bg-neutral-50 p-4">
+          <p className="text-sm font-semibold">Export to Airbnb</p>
+          <div className="flex gap-2">
+            <input readOnly value={exportUrl} className="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-2 py-1 font-mono text-xs" aria-label="Export calendar URL" onFocus={(e) => e.currentTarget.select()} />
+            <button type="button" onClick={copy} className="shrink-0 rounded-full bg-rose-500 px-3 py-1 text-sm font-medium text-white">{copied ? "Copied ✓" : "Copy"}</button>
+          </div>
+          <ol className="list-decimal space-y-0.5 pl-5 text-xs text-neutral-700">
+            <li>In Airbnb, open <strong>Listings → Calendar → Availability → Connect calendars</strong>.</li>
+            <li>Choose <strong>Connect another website</strong> and paste the URL above.</li>
+            <li>Name it “Manila3D Stays” and save. Airbnb refreshes it every few hours.</li>
+          </ol>
+          <p className="text-[11px] text-neutral-500">Contains only Manila3D bookings and your manual blocks, never your imported Airbnb dates.</p>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <p className="mb-2 text-sm font-semibold">Upcoming blocked dates</p>
+        {upcoming.length === 0 ? (
+          <p className="text-sm text-neutral-500">Nothing blocked.</p>
+        ) : (
+          <ul className="flex flex-wrap gap-2">
+            {upcoming.map((b) => (
+              <li key={b.id} className={`flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${SOURCE_STYLE[b.source].cls}`}>
+                {formatDate(b.start_date)} → {formatDate(b.end_date)} · {SOURCE_STYLE[b.source].label}
+                {b.source === "manual" && (
+                  <button type="button" onClick={() => removeBlock(b.id)} className="ml-1 rounded-full px-1 hover:bg-black/10" aria-label={`Unblock ${b.start_date} to ${b.end_date}`}>✕</button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        <form onSubmit={addBlock} className="mt-3 flex flex-wrap items-end gap-2 text-sm">
+          <label className="flex flex-col text-xs text-neutral-600">From
+            <input type="date" min={today} value={blockStart} onChange={(e) => { setBlockStart(e.target.value); if (blockEnd <= e.target.value) setBlockEnd(addDays(e.target.value, 1)); }} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
+          </label>
+          <label className="flex flex-col text-xs text-neutral-600">Until (checkout morning)
+            <input type="date" min={addDays(blockStart, 1)} value={blockEnd} onChange={(e) => setBlockEnd(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
+          </label>
+          <button type="submit" className="rounded-full border border-neutral-300 px-4 py-1.5 font-medium hover:bg-neutral-100">Block dates</button>
+        </form>
+      </div>
+      {message && <p className="mt-3 text-sm text-neutral-700" role="status">{message}</p>}
+    </li>
+  );
+}
+
+function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => Promise<void> }) {
+  const [towerId, setTowerId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const tower = towers.find((t) => t.id === towerId);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const get = (k: string) => String(fd.get(k) ?? "");
+    setSaving(true);
+    setError(null);
+    const res = await fetch("/api/host/units", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        towerId,
+        title: get("title"),
+        floorNumber: get("floorNumber"),
+        nightlyRatePhp: get("nightlyRatePhp"),
+        cleaningFeePhp: get("cleaningFeePhp"),
+        maxGuests: get("maxGuests"),
+        bedrooms: get("bedrooms"),
+        viewOrientation: get("viewOrientation"),
+        airbnbIcalUrl: get("airbnbIcalUrl"),
+        amenities: ["Fast Wi-Fi", "Air conditioning", "Smart TV", "Hot shower", "Pool access"],
+      }),
+    });
+    setSaving(false);
+    if (!res.ok) return setError(await errorMessage(res));
+    form.reset();
+    setTowerId(null);
+    await onCreated();
+  }
+
+  const input = "mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm";
+  return (
+    <section className="rounded-3xl border border-neutral-200 bg-white p-5">
+      <h2 className="mb-1 text-xl font-semibold">Add a unit</h2>
+      <p className="mb-4 text-sm text-neutral-600">Pick your tower. Its exact map coordinates are filled in for you.</p>
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {towers.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTowerId(t.id)}
+            aria-pressed={t.id === towerId}
+            className={`rounded-2xl border p-3 text-left text-sm transition ${t.id === towerId ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 hover:border-neutral-400"}`}
+          >
+            <p className="font-medium">{t.name}</p>
+            <p className={`text-xs ${t.id === towerId ? "text-white/70" : "text-neutral-500"}`}>{t.area} · {t.total_floors}F</p>
+          </button>
+        ))}
+      </div>
+      {tower && (
+        <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+          <p className="rounded-xl bg-sky-50 px-3 py-2 font-mono text-xs text-sky-900 sm:col-span-2">
+            📍 {tower.name}: lat {tower.lat.toFixed(4)}, lng {tower.lng.toFixed(4)} (auto-filled)
+          </p>
+          <label className="text-sm sm:col-span-2">Listing title<input name="title" required maxLength={120} placeholder="1BR with sunset balcony" className={input} /></label>
+          <label className="text-sm">Floor number (1–{tower.total_floors})<input name="floorNumber" type="number" required min={1} max={tower.total_floors} className={input} /></label>
+          <label className="text-sm">View orientation
+            <select name="viewOrientation" className={input} defaultValue={VIEW_OPTIONS[0]}>
+              {VIEW_OPTIONS.map((v) => <option key={v}>{v}</option>)}
+            </select>
+          </label>
+          <label className="text-sm">Nightly rate (₱)<input name="nightlyRatePhp" type="number" required min={500} step={50} placeholder="3200" className={input} /></label>
+          <label className="text-sm">Cleaning fee (₱)<input name="cleaningFeePhp" type="number" required min={0} step={50} placeholder="500" className={input} /></label>
+          <label className="text-sm">Max guests<input name="maxGuests" type="number" required min={1} max={20} defaultValue={2} className={input} /></label>
+          <label className="text-sm">Bedrooms (0 = studio)<input name="bedrooms" type="number" required min={0} max={10} defaultValue={1} className={input} /></label>
+          <label className="text-sm sm:col-span-2">Airbnb calendar export URL (.ics), optional
+            <input name="airbnbIcalUrl" type="url" placeholder="https://www.airbnb.com/calendar/ical/12345.ics?s=…" className={input} />
+          </label>
+          {error && <p role="alert" className="text-sm text-rose-600 sm:col-span-2">{error}</p>}
+          <button type="submit" disabled={saving} className="rounded-xl bg-rose-500 py-2.5 font-semibold text-white disabled:opacity-50 sm:col-span-2">{saving ? "Saving…" : "Add unit"}</button>
+        </form>
+      )}
+    </section>
+  );
+}

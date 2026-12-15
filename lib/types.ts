@@ -1,0 +1,115 @@
+export const AREAS = ["BGC", "Makati", "Pasay MOA"] as const;
+export type Area = (typeof AREAS)[number];
+
+export type PoiKind = "mall" | "transit" | "park" | "landmark";
+
+export interface NearbyPoi {
+  name: string;
+  kind: PoiKind;
+  minutes: number;
+  mode: "walk" | "ride";
+}
+
+export interface Tower {
+  id: string;
+  name: string;
+  area: Area;
+  district: string;
+  city: string;
+  lat: number;
+  lng: number;
+  total_floors: number;
+  nearby_pois: NearbyPoi[];
+}
+
+export type SyncStatus = "never" | "ok" | "error";
+
+export interface Unit {
+  id: string;
+  tower_id: string;
+  host_id: string;
+  title: string;
+  floor_number: number;
+  view_orientation: string;
+  bedrooms: number;
+  nightly_rate_php: number;
+  cleaning_fee_php: number;
+  max_guests: number;
+  amenities: string[];
+  photos: string[];
+  airbnb_ical_url: string | null;
+  last_synced_at: string | null;
+  sync_status: SyncStatus;
+  sync_error: string | null;
+}
+
+export type BlockSource = "native" | "airbnb_ical" | "manual";
+
+/** start_date inclusive, end_date exclusive (YYYY-MM-DD). */
+export interface BlockedDate {
+  id: string;
+  unit_id: string;
+  external_uid: string;
+  start_date: string;
+  end_date: string;
+  source: BlockSource;
+  booking_id: string | null;
+  note: string | null;
+}
+
+/** Public, date-only view of a block (no source/notes leaked to guests). */
+export interface DateRange {
+  start: string;
+  end: string;
+}
+
+export type PaymentStatus =
+  | "pending_payment"
+  | "paid_held_in_escrow"
+  | "checked_in"
+  | "payout_released"
+  | "disputed";
+
+export interface Booking {
+  id: string;
+  unit_id: string;
+  guest_id: string | null;
+  guest_name: string;
+  guest_email: string;
+  guest_phone: string;
+  guests: number;
+  check_in: string;
+  check_out: string;
+  nights: number;
+  nightly_rate_php: number;
+  cleaning_fee_php: number;
+  platform_fee_php: number;
+  total_php: number;
+  payment_status: PaymentStatus;
+  guest_id_doc_url: string | null;
+  pmo_pass_generated: boolean;
+  access_token: string;
+  paid_at: string | null;
+  checked_in_at: string | null;
+  payout_released_at: string | null;
+  disputed_at: string | null;
+  dispute_reason: string | null;
+  created_at: string;
+}
+
+/** A unit as shown in discovery: unit + its tower + public availability. */
+export interface StayListing {
+  unit: Unit;
+  blocked: DateRange[];
+}
+
+export interface DiscoveryData {
+  towers: Tower[];
+  listings: StayListing[];
+}
+
+export interface BookingWithUnit {
+  booking: Booking;
+  unit: Unit;
+  tower: Tower;
+}

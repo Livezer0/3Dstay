@@ -1,0 +1,384 @@
+-- Manila3D Stays — PostgreSQL + PostGIS schema for Supabase
+-- Run in the Supabase SQL editor (or `supabase db push`). Idempotent where practical.
+
+create extension if not exists postgis;
+create extension if not exists btree_gist;   -- needed for EXCLUDE (uuid =, daterange &&)
+create extension if not exists pgcrypto;     -- gen_random_uuid()
+
+-- ---------------------------------------------------------------------------
+-- Enums
+-- ---------------------------------------------------------------------------
+do $$ begin
+  create type user_role as enum ('guest', 'host', 'admin');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type payment_status as enum (
+    'pending_payment', 'paid_held_in_escrow', 'checked_in', 'payout_released', 'disputed'
+  );
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type block_source as enum ('native', 'airbnb_ical', 'manual');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type sync_status as enum ('never', 'ok', 'error');
+exception when duplicate_object then null; end $$;
+
+-- ---------------------------------------------------------------------------
+-- profiles (1:1 with auth.users)
+-- ---------------------------------------------------------------------------
+create table if not exists public.profiles (
+  id            uuid primary key references auth.users (id) on delete cascade,
+  full_name     text,
+  phone         text,
+  role          user_role not null default 'guest',
+  kyc_verified  boolean not null default false,
+  created_at    timestamptz not null default now()
+);
+
+-- Auto-create a profile when a user signs up.
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, full_name)
+  values (new.id, coalesce(new.raw_user_meta_data ->> 'full_name', new.email))
+  on conflict (id) do nothing;
+  return new;
+end $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------------------------------------------------------------------------
+-- towers
+-- ---------------------------------------------------------------------------
+create table if not exists public.towers (
+  id            text primary key,                 -- slug, e.g. 'shore-residences'
+  name          text not null,
+  area          text not null check (area in ('BGC', 'Makati', 'Pasay MOA')),
+  district      text not null,
+  city          text not null,
+  lat           double precision not null check (lat between -90 and 90),
+  lng           double precision not null check (lng between -180 and 180),
+  location      geography (point, 4326)
+                generated always as (st_setsrid(st_makepoint(lng, lat), 4326)::geography) stored,
+  total_floors  integer not null check (total_floors > 0),
+  nearby_pois   jsonb not null default '[]'::jsonb, -- [{name, kind, minutes, mode}]
+  created_at    timestamptz not null default now()
+);
+create index if not exists towers_location_gix on public.towers using gist (location);
+
+-- ---------------------------------------------------------------------------
+-- units
+-- ---------------------------------------------------------------------------
+create table if not exists public.units (
+  id                uuid primary key default gen_random_uuid(),
+  tower_id          text not null references public.towers (id) on delete restrict,
+  host_id           uuid not null references public.profiles (id) on delete cascade,
+  title             text not null,
+  floor_number      integer not null check (floor_number > 0),
+  view_orientation  text not null,
+  bedrooms          integer not null default 1 check (bedrooms >= 0),
+  nightly_rate_php  integer not null check (nightly_rate_php > 0),
+  cleaning_fee_php  integer not null default 0 check (cleaning_fee_php >= 0),
+  max_guests        integer not null check (max_guests > 0),
+  amenities         text[] not null default '{}',
+  photos            text[] not null default '{}',
+  airbnb_ical_url   text,
+  last_synced_at    timestamptz,
+  sync_status       sync_status not null default 'never',
+  sync_error        text,
+  created_at        timestamptz not null default now()
+);
+create index if not exists units_tower_idx on public.units (tower_id);
+create index if not exists units_host_idx on public.units (host_id);
+
+-- Floor must exist in the tower.
+create or replace function public.check_unit_floor()
+returns trigger language plpgsql as $$
+declare max_floor integer;
+begin
+  select total_floors into max_floor from public.towers where id = new.tower_id;
+  if new.floor_number > max_floor then
+    raise exception 'floor_number % exceeds tower total_floors %', new.floor_number, max_floor;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists units_floor_check on public.units;
+create trigger units_floor_check
+  before insert or update of floor_number, tower_id on public.units
+  for each row execute function public.check_unit_floor();
+
+-- ---------------------------------------------------------------------------
+-- bookings
+-- check_in / check_out are DATEs; check_out is exclusive (checkout morning).
+-- ---------------------------------------------------------------------------
+create table if not exists public.bookings (
+  id                  uuid primary key default gen_random_uuid(),
+  unit_id             uuid not null references public.units (id) on delete restrict,
+  guest_id            uuid references public.profiles (id) on delete set null, -- null = signed-out guest
+  guest_name          text not null,
+  guest_email         text not null,
+  guest_phone         text not null,
+  guests              integer not null check (guests > 0),
+  check_in            date not null,
+  check_out           date not null,
+  nights              integer generated always as (check_out - check_in) stored,
+  nightly_rate_php    integer not null,
+  cleaning_fee_php    integer not null,
+  platform_fee_php    integer not null default 0,
+  total_php           integer not null check (total_php >= 0),
+  payment_status      payment_status not null default 'pending_payment',
+  guest_id_doc_url    text,
+  pmo_pass_generated  boolean not null default false,
+  access_token        uuid not null default gen_random_uuid(), -- lets signed-out guests view their trip
+  paid_at             timestamptz,
+  checked_in_at       timestamptz,
+  payout_released_at  timestamptz,
+  disputed_at         timestamptz,
+  dispute_reason      text,
+  created_at          timestamptz not null default now(),
+  constraint bookings_dates_valid check (check_out > check_in),
+  -- No two bookings for the same unit may overlap ([check_in, check_out) half-open).
+  constraint bookings_no_overlap exclude using gist (
+    unit_id with =,
+    daterange(check_in, check_out, '[)') with &&
+  )
+);
+create index if not exists bookings_unit_idx on public.bookings (unit_id);
+create index if not exists bookings_guest_idx on public.bookings (guest_id);
+create unique index if not exists bookings_access_token_idx on public.bookings (access_token);
+
+-- Payout state machine enforced in the database as well as in lib/payout.ts.
+create or replace function public.enforce_payment_transition()
+returns trigger language plpgsql as $$
+begin
+  if new.payment_status = old.payment_status then
+    return new;
+  end if;
+  if not (
+       (old.payment_status = 'pending_payment'     and new.payment_status = 'paid_held_in_escrow')
+    or (old.payment_status = 'paid_held_in_escrow' and new.payment_status in ('checked_in', 'disputed'))
+    or (old.payment_status = 'checked_in'          and new.payment_status in ('payout_released', 'disputed'))
+  ) then
+    raise exception 'invalid payment_status transition % -> %', old.payment_status, new.payment_status;
+  end if;
+  if new.payment_status = 'payout_released'
+     and (old.checked_in_at is null or now() < old.checked_in_at + interval '24 hours') then
+    raise exception 'payout can only be released 24 hours after check-in';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists bookings_payment_transition on public.bookings;
+create trigger bookings_payment_transition
+  before update of payment_status on public.bookings
+  for each row execute function public.enforce_payment_transition();
+
+-- ---------------------------------------------------------------------------
+-- blocked_dates
+-- start_date inclusive, end_date exclusive (same convention as iCal DTEND).
+-- ---------------------------------------------------------------------------
+create table if not exists public.blocked_dates (
+  id            uuid primary key default gen_random_uuid(),
+  unit_id       uuid not null references public.units (id) on delete cascade,
+  external_uid  text not null,              -- iCal UID; for native rows the booking id / generated id
+  start_date    date not null,
+  end_date      date not null,
+  source        block_source not null,
+  booking_id    uuid references public.bookings (id) on delete cascade,
+  note          text,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  constraint blocked_dates_valid check (end_date > start_date),
+  -- iCal upserts are keyed strictly by UID, never by date range.
+  constraint blocked_dates_uid_unique unique (unit_id, source, external_uid),
+  -- Platform-owned blocks (native bookings + manual host blocks) can never overlap.
+  -- Imported Airbnb events are excluded from the constraint so a conflicting external
+  -- booking is still recorded (and surfaced to the host) instead of failing the sync.
+  constraint blocked_dates_no_overlap exclude using gist (
+    unit_id with =,
+    daterange(start_date, end_date, '[)') with &&
+  ) where (source <> 'airbnb_ical')
+);
+create index if not exists blocked_dates_unit_idx on public.blocked_dates (unit_id, start_date);
+
+-- Atomic availability check + booking + native block in one transaction.
+-- guest_id is always taken from the caller's session (null for signed-out guests).
+create or replace function public.create_booking(
+  p_unit_id uuid, p_guest_name text, p_guest_email text, p_guest_phone text,
+  p_guests integer, p_check_in date, p_check_out date, p_guest_id_doc_url text
+) returns public.bookings
+language plpgsql security definer set search_path = public as $$
+declare
+  u public.units;
+  b public.bookings;
+  n integer := p_check_out - p_check_in;
+begin
+  select * into u from public.units where id = p_unit_id for update;
+  if not found then raise exception 'unit_not_found'; end if;
+  if n <= 0 then raise exception 'invalid_dates'; end if;
+  if p_guests > u.max_guests then raise exception 'too_many_guests'; end if;
+  if exists (
+    select 1 from public.blocked_dates d
+    where d.unit_id = p_unit_id
+      and daterange(d.start_date, d.end_date, '[)') && daterange(p_check_in, p_check_out, '[)')
+  ) then
+    raise exception 'dates_unavailable' using errcode = '23P01';
+  end if;
+
+  insert into public.bookings (
+    unit_id, guest_id, guest_name, guest_email, guest_phone, guests, check_in, check_out,
+    nightly_rate_php, cleaning_fee_php, platform_fee_php, total_php, guest_id_doc_url
+  ) values (
+    p_unit_id, auth.uid(), p_guest_name, p_guest_email, p_guest_phone, p_guests, p_check_in, p_check_out,
+    u.nightly_rate_php, u.cleaning_fee_php, 0, u.nightly_rate_php * n + u.cleaning_fee_php, p_guest_id_doc_url
+  ) returning * into b;
+
+  insert into public.blocked_dates (unit_id, external_uid, start_date, end_date, source, booking_id, note)
+  values (p_unit_id, b.id::text, p_check_in, p_check_out, 'native', b.id, 'Manila3D Stays booking');
+
+  return b;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Row Level Security
+-- ---------------------------------------------------------------------------
+alter table public.profiles      enable row level security;
+alter table public.towers        enable row level security;
+alter table public.units         enable row level security;
+alter table public.bookings      enable row level security;
+alter table public.blocked_dates enable row level security;
+
+-- profiles: users read/update their own row.
+drop policy if exists profiles_select_own on public.profiles;
+create policy profiles_select_own on public.profiles
+  for select using (auth.uid() = id);
+drop policy if exists profiles_update_own on public.profiles;
+create policy profiles_update_own on public.profiles
+  for update using (auth.uid() = id) with check (auth.uid() = id);
+-- Role and KYC flags are not self-editable: only name/phone columns are updatable by users.
+revoke update on public.profiles from anon, authenticated;
+grant update (full_name, phone) on public.profiles to authenticated;
+
+-- towers: public catalogue, read-only for clients (managed by admins / service role).
+drop policy if exists towers_public_read on public.towers;
+create policy towers_public_read on public.towers for select using (true);
+
+-- units: anyone can browse; hosts manage their own units.
+drop policy if exists units_public_read on public.units;
+create policy units_public_read on public.units for select using (true);
+drop policy if exists units_host_insert on public.units;
+create policy units_host_insert on public.units
+  for insert with check (auth.uid() = host_id);
+drop policy if exists units_host_update on public.units;
+create policy units_host_update on public.units
+  for update using (auth.uid() = host_id) with check (auth.uid() = host_id);
+drop policy if exists units_host_delete on public.units;
+create policy units_host_delete on public.units
+  for delete using (auth.uid() = host_id);
+
+-- bookings: guests see their own; hosts see bookings for their units.
+-- Inserts go through create_booking() (security definer) or the service role.
+drop policy if exists bookings_guest_read on public.bookings;
+create policy bookings_guest_read on public.bookings
+  for select using (auth.uid() = guest_id);
+drop policy if exists bookings_host_read on public.bookings;
+create policy bookings_host_read on public.bookings
+  for select using (
+    exists (select 1 from public.units u where u.id = unit_id and u.host_id = auth.uid())
+  );
+drop policy if exists bookings_guest_insert on public.bookings;
+create policy bookings_guest_insert on public.bookings
+  for insert with check (auth.uid() = guest_id);
+
+-- blocked_dates: availability is public (dates only); hosts manage blocks on their units.
+drop policy if exists blocked_public_read on public.blocked_dates;
+create policy blocked_public_read on public.blocked_dates for select using (true);
+drop policy if exists blocked_host_write on public.blocked_dates;
+create policy blocked_host_write on public.blocked_dates
+  for all using (
+    source <> 'native'
+    and exists (select 1 from public.units u where u.id = unit_id and u.host_id = auth.uid())
+  ) with check (
+    source <> 'native'
+    and exists (select 1 from public.units u where u.id = unit_id and u.host_id = auth.uid())
+  );
+
+-- ---------------------------------------------------------------------------
+-- Storage: private bucket for guest ID documents (PMO lobby authorization)
+-- ---------------------------------------------------------------------------
+insert into storage.buckets (id, name, public)
+values ('guest-ids', 'guest-ids', false)
+on conflict (id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Seed towers (coordinates are approximate building locations; verify before launch)
+-- ---------------------------------------------------------------------------
+insert into public.towers (id, name, area, district, city, lat, lng, total_floors, nearby_pois) values
+  ('shore-residences', 'Shore Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5372, 120.9847, 20,
+   '[{"name":"SM Mall of Asia","kind":"mall","minutes":5,"mode":"walk"},{"name":"SM by the Bay","kind":"landmark","minutes":4,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":9,"mode":"walk"}]'),
+  ('sea-residences', 'Sea Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5339, 120.9849, 15,
+   '[{"name":"SM Mall of Asia","kind":"mall","minutes":6,"mode":"walk"},{"name":"MOA Arena","kind":"landmark","minutes":8,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":10,"mode":"walk"}]'),
+  ('shell-residences', 'Shell Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5384, 120.9893, 17,
+   '[{"name":"SM Mall of Asia","kind":"mall","minutes":8,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":6,"mode":"walk"},{"name":"MRT-3 Taft Ave","kind":"transit","minutes":12,"mode":"ride"}]'),
+  ('air-residences', 'Air Residences', 'Makati', 'Ayala Ave Extension', 'Makati', 14.5583, 121.0122, 52,
+   '[{"name":"Cash & Carry Mall","kind":"mall","minutes":9,"mode":"walk"},{"name":"Ayala Triangle Gardens","kind":"park","minutes":10,"mode":"ride"},{"name":"MRT-3 Ayala","kind":"transit","minutes":12,"mode":"ride"}]'),
+  ('gramercy-residences', 'The Gramercy Residences', 'Makati', 'Century City, Poblacion', 'Makati', 14.5655, 121.0279, 73,
+   '[{"name":"Century City Mall","kind":"mall","minutes":2,"mode":"walk"},{"name":"Poblacion bars","kind":"landmark","minutes":8,"mode":"walk"},{"name":"MRT-3 Buendia","kind":"transit","minutes":10,"mode":"ride"}]'),
+  ('jazz-residences', 'Jazz Residences', 'Makati', 'Bel-Air', 'Makati', 14.5624, 121.0254, 41,
+   '[{"name":"Century City Mall","kind":"mall","minutes":6,"mode":"walk"},{"name":"Rockwell Power Plant Mall","kind":"mall","minutes":12,"mode":"ride"},{"name":"MRT-3 Buendia","kind":"transit","minutes":12,"mode":"ride"}]'),
+  ('one-uptown-residence', 'One Uptown Residence', 'BGC', 'Uptown Bonifacio', 'Taguig', 14.5569, 121.0539, 49,
+   '[{"name":"Uptown Mall","kind":"mall","minutes":2,"mode":"walk"},{"name":"Mitsukoshi BGC","kind":"mall","minutes":7,"mode":"walk"},{"name":"BGC Bus Uptown stop","kind":"transit","minutes":4,"mode":"walk"}]'),
+  ('uptown-parksuites', 'Uptown Parksuites', 'BGC', 'Uptown Bonifacio', 'Taguig', 14.5582, 121.0550, 47,
+   '[{"name":"Uptown Mall","kind":"mall","minutes":3,"mode":"walk"},{"name":"Uptown Parade","kind":"landmark","minutes":3,"mode":"walk"},{"name":"BGC Bus Uptown stop","kind":"transit","minutes":5,"mode":"walk"}]'),
+  ('forbeswood-heights', 'Forbeswood Heights', 'BGC', 'Forbes Town Center', 'Taguig', 14.5531, 121.0451, 20,
+   '[{"name":"Burgos Circle","kind":"park","minutes":3,"mode":"walk"},{"name":"BGC High Street","kind":"mall","minutes":12,"mode":"walk"},{"name":"Market! Market!","kind":"mall","minutes":8,"mode":"ride"}]')
+on conflict (id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Guest-facing RPCs (signed-out guests hold a per-booking access_token)
+-- ---------------------------------------------------------------------------
+create or replace function public.get_bookings_by_tokens(p_tokens uuid[])
+returns setof public.bookings
+language sql stable security definer set search_path = public as $$
+  select * from public.bookings where access_token = any (p_tokens) order by check_in;
+$$;
+
+-- Guest-triggered transitions. Payout release is NOT allowed here (cron/service role only).
+-- 'paid_held_in_escrow' should come from the payment provider webhook in production.
+create or replace function public.update_booking_status(
+  p_id uuid, p_token uuid, p_status payment_status, p_dispute_reason text default null
+) returns public.bookings
+language plpgsql security definer set search_path = public as $$
+declare b public.bookings;
+begin
+  if p_status not in ('paid_held_in_escrow', 'checked_in', 'disputed') then
+    raise exception 'status % cannot be set by guests', p_status;
+  end if;
+  select * into b from public.bookings where id = p_id and access_token = p_token for update;
+  if not found then raise exception 'booking_not_found'; end if;
+  if p_status = 'checked_in' and (now() at time zone 'Asia/Manila')::date < b.check_in then
+    raise exception 'check-in opens on the check-in date';
+  end if;
+  update public.bookings set
+    payment_status     = p_status,
+    paid_at            = case when p_status = 'paid_held_in_escrow' then now() else paid_at end,
+    pmo_pass_generated = pmo_pass_generated or p_status = 'paid_held_in_escrow',
+    checked_in_at      = case when p_status = 'checked_in' then now() else checked_in_at end,
+    disputed_at        = case when p_status = 'disputed' then now() else disputed_at end,
+    dispute_reason     = case when p_status = 'disputed' then left(coalesce(p_dispute_reason, 'No reason given'), 1000) else dispute_reason end
+  where id = p_id
+  returning * into b;
+  return b;
+end $$;
+
+-- Guests (signed in or not) may upload ID documents but never list or read them.
+drop policy if exists guest_ids_insert on storage.objects;
+create policy guest_ids_insert on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'guest-ids');
