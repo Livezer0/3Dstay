@@ -451,31 +451,32 @@ def material(name, color=None, image=None, emit=None, rough=0.8, metal=0.0, alph
 
 
 class Materials:
+    """Palette tuned to an aerial reference photo of Makati: neutral white/grey towers, muted roofs."""
     def __init__(self):
         self.condo = []
-        for i, c in enumerate(["#ece6da", "#f4f2ec", "#d9d4c8", "#e3d3b8", "#cfd6dc"]):
+        for i, c in enumerate(["#f2f2ef", "#e6e7e6", "#d8dadb", "#ecebe6", "#cfd3d6"]):
             base, lit = tex_condo(c, 100 + i)
             self.condo.append(material(f"facade_condo_{i}", image=make_image(f"condo_{i}", base), emit=make_image(f"condo_{i}_lit", lit), rough=0.7))
         self.office = []
-        for i, c in enumerate(["#4f7896", "#5d7f7a", "#8e9aa6", "#3f5f7f"]):
+        for i, c in enumerate(["#6f8494", "#7b8a93", "#9aa5ad", "#58697a"]):
             base, lit = tex_office(c, 200 + i)
-            self.office.append(material(f"facade_office_{i}", image=make_image(f"office_{i}", base), emit=make_image(f"office_{i}_lit", lit), rough=0.12, metal=0.6))
+            self.office.append(material(f"facade_office_{i}", image=make_image(f"office_{i}", base), emit=make_image(f"office_{i}_lit", lit), rough=0.18, metal=0.35))
         self.house = []
-        for i, c in enumerate(["#e8dcc4", "#f0e6a8", "#c8dcc0", "#e6c8b4", "#d4dce6", "#f2f0ea", "#e0b8a0"]):
+        for i, c in enumerate(["#e9e6df", "#dcd9d2", "#ece5d6", "#d3d6d6", "#e8dcd0", "#f1f0ec", "#c9c9c4"]):
             base, lit = tex_house(c, 300 + i)
             self.house.append(material(f"facade_house_{i}", image=make_image(f"house_{i}", base), emit=make_image(f"house_{i}_lit", lit), rough=0.9))
-        self.roof_flat = material("roof_concrete", color="#a9a6a0", rough=0.95)
+        self.roof_flat = material("roof_concrete", color="#b3b4b2", rough=0.95)
         self.roof_metal = [material(f"roof_metal_{i}", color=c, rough=0.55, metal=0.3)
-                           for i, c in enumerate(["#9a3b2e", "#3b5f8a", "#3f7a52", "#8f9499", "#b8bcc0", "#7a4b2e"])]
+                           for i, c in enumerate(["#9b5a4c", "#8a4e3c", "#6f7f86", "#9fa4a6", "#c4c6c4", "#5f7a78"])]
         self.road_lined = material("road_lined", image=make_image("road_lined", tex_road(True, 1)), rough=0.9)
         self.road_plain = material("road_plain", image=make_image("road_plain", tex_road(False, 2)), rough=0.9)
-        self.concrete = material("concrete", color="#bdbab3", rough=0.85)
+        self.concrete = material("concrete", color="#c2c3c1", rough=0.85)
         self.rail = material("rail_guideway", color="#9c9a95", rough=0.8)
-        self.ground = material("ground", image=make_image("ground", tex_ground("#a7a397", 3)), rough=1.0)
-        self.park = material("park", image=make_image("park", tex_ground("#6f9a5b", 4, 0.08)), rough=1.0)
-        self.water = material("water", color="#3d6e8c", rough=0.08, metal=0.2)
+        self.ground = material("ground", image=make_image("ground", tex_ground("#8f918d", 3)), rough=1.0)
+        self.park = material("park", image=make_image("park", tex_ground("#5f7d55", 4, 0.08)), rough=1.0)
+        self.water = material("water", color="#4a6a7c", rough=0.08, metal=0.2)
         self.trunk = material("tree_trunk", color="#6b5240", rough=0.9)
-        self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.85) for i, c in enumerate(["#4f7f3a", "#5e8f45", "#3f6f34"])]
+        self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.85) for i, c in enumerate(["#4a6b3e", "#557548", "#3f5e37"])]
 
 
 # ------------------------------------------------------------------------------------------------
