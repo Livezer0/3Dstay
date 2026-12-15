@@ -177,5 +177,11 @@ export default function StayMap({ accessToken, results, selectedTowerId, lightPr
     if (homeSignal > 0) mapRef.current?.flyTo({ ...DEFAULT_CAMERA, duration: 1800, essential: true });
   }, [homeSignal]);
 
-  return <div ref={containerRef} className="absolute inset-0" aria-label="3D map of Metro Manila stays" />;
+  // mapbox-gl.css gives the container `position: relative`, which would cancel `absolute inset-0`
+  // and collapse it. Position a wrapper instead and let the map container fill it.
+  return (
+    <div className="absolute inset-0">
+      <div ref={containerRef} className="h-full w-full" aria-label="3D map of Metro Manila stays" />
+    </div>
+  );
 }
