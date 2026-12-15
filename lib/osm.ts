@@ -9,7 +9,16 @@ import type { Area, Tower } from "./types";
  * Results are cached in memory and on disk (.cache/), so Overpass is hit once per area.
  * Map data © OpenStreetMap contributors (ODbL).
  */
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+// Public Overpass servers, tried in order (same list as scripts/blender/build_district.py).
+const OVERPASS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://lz4.overpass-api.de/api/interpreter",
+  "https://z.overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.osm.jp/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
 const CACHE_DIR = path.join(process.cwd(), ".cache");
 const memory = new Map<Area, CityData>();
 
@@ -49,11 +58,15 @@ async function queryOverpass(q: string): Promise<unknown> {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Manila3DStays/0.1 (3D city viewer)" },
         body: new URLSearchParams({ data: q }).toString(),
-        signal: AbortSignal.timeout(120_000),
+        signal: AbortSignal.timeout(90_000),
         cache: "no-store",
       });
       if (!res.ok) throw new Error(`Overpass HTTP ${res.status}`);
-      return await res.json();
+      const body: unknown = await res.json();
+      // Busy servers sometimes answer 200 with no data (or a timeout remark): try the next one.
+      const elements = typeof body === "object" && body !== null ? (body as { elements?: unknown }).elements : undefined;
+      if (!Array.isArray(elements) || elements.length === 0) throw new Error(`Overpass returned no data (${url})`);
+      return body;
     } catch (e) {
       last = e;
     }

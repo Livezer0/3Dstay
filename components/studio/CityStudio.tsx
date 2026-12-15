@@ -48,6 +48,7 @@ export default function CityStudio(props: CityStudioProps) {
   const { area, allTowers, googleMapsKey } = props;
   const [lookPref, setLookPref] = useState<Look>("real");
   const [tilesError, setTilesError] = useState<string | null>(null);
+  const [googleAttribution, setGoogleAttribution] = useState("");
   const look: Look = googleMapsKey && !tilesError && lookPref === "real" ? "real" : "model";
   const [loaded, setLoaded] = useState<{ area: Area; load: Load } | null>(null);
   const load: Load = loaded?.area === area ? loaded.load : { status: "loading" };
@@ -182,7 +183,7 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: light.fog }}>
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} look={look} lift={lift} district={district} onTilesError={setTilesError} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} look={look} lift={lift} district={district} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
@@ -231,7 +232,9 @@ export default function CityStudio(props: CityStudioProps) {
           <span className="max-w-xl rounded-2xl bg-rose-100/95 px-4 py-2 text-center text-sm text-rose-900">{load.message}. Showing your towers only.</span>
         </div>
       )}
-      <p className="pointer-events-none absolute bottom-1 left-2 text-[10px] text-white/70 drop-shadow">Buildings © OpenStreetMap contributors</p>
+      <p className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">
+        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors"}
+      </p>
     </div>
   );
 }
@@ -264,6 +267,7 @@ interface SceneProps extends CityStudioProps {
   look: Look;
   lift: number;
   onTilesError: (message: string) => void;
+  onGoogleAttribution: (text: string) => void;
 }
 
 /** Moves the HTML labels to where their 3D anchor points are on screen. */
@@ -301,7 +305,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, look, lift, district, onTilesError, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, look, lift, district, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
 
@@ -411,7 +415,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       </Environment>
 
       {look === "real" && googleMapsKey ? (
-        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} />
+        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : district ? (
         <Suspense fallback={procedural}>
           <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} />

@@ -10,6 +10,7 @@ Options:
     --name NAME                       output name for a custom bbox
     --input FILE.json                 use a saved Overpass JSON instead of downloading
     --out DIR                         output folder (default public/models)
+    --overpass URL                    try this Overpass server first (on top of the built-in list)
     --no-draco                        do not Draco-compress (bigger file, faster to build)
 
 Data: (c) OpenStreetMap contributors, ODbL. Buildings are styled by type (condo, office, house,
@@ -47,7 +48,18 @@ DISTRICTS = {
     "pasay-moa": (14.528, 120.978, 14.5445, 120.996),
 }
 
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+# Public Overpass servers, tried in order (each with retries). Add your own with --overpass URL.
+OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://z.overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.osm.jp/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
+ROUNDS = 3  # passes over the whole server list
+BACKOFF_S = [0, 20, 60]  # wait before each pass
 
 ROAD_WIDTH = {
     "motorway": 22, "trunk": 18, "primary": 14, "secondary": 11, "tertiary": 9,
@@ -69,6 +81,9 @@ def parse_args():
         a = argv[i]
         if a in ("--district", "--bbox", "--name", "--input", "--out"):
             opts[a[2:]] = argv[i + 1]
+            i += 2
+        elif a == "--overpass":
+            OVERPASS.insert(0, argv[i + 1])
             i += 2
         elif a == "--no-draco":
             opts["draco"] = False
@@ -112,28 +127,49 @@ def overpass_query(bounds):
     )
 
 
+def check_overpass(data):
+    """Raise if an Overpass answer is an error page, a timeout, or empty."""
+    if not isinstance(data, dict) or not isinstance(data.get("elements"), list):
+        raise ValueError("not an Overpass JSON answer")
+    remark = str(data.get("remark", ""))
+    if "runtime error" in remark.lower() or "timed out" in remark.lower():
+        raise ValueError(f"server gave up: {remark[:160]}")
+    if not any(el.get("tags", {}).get("building") for el in data["elements"]):
+        raise ValueError(f"answer has no buildings ({len(data['elements'])} elements)")
+
+
 def download(bounds, cache_file):
     if os.path.exists(cache_file):
-        log("using cached OpenStreetMap data", cache_file)
+        log("using cached OpenStreetMap data", cache_file, "(delete it to download fresh data)")
         with open(cache_file) as f:
             return json.load(f)
     body = urllib.parse.urlencode({"data": overpass_query(bounds)}).encode()
-    last = None
-    for url in OVERPASS:
-        try:
-            log("downloading OpenStreetMap data from", url, "(can take a minute)")
-            req = urllib.request.Request(url, data=body, headers={"User-Agent": "Manila3DStays/0.1 (blender city builder)"})
-            with urllib.request.urlopen(req, timeout=240) as r:
-                data = json.loads(r.read().decode())
+    failures = []
+    for rnd in range(ROUNDS):
+        if BACKOFF_S[rnd]:
+            log(f"all servers failed, waiting {BACKOFF_S[rnd]}s before pass {rnd + 1} of {ROUNDS}...")
+            time.sleep(BACKOFF_S[rnd])
+        for url in OVERPASS:
+            try:
+                log(f"downloading OpenStreetMap data from {url} (pass {rnd + 1}, can take a minute)")
+                req = urllib.request.Request(url, data=body, headers={"User-Agent": "Manila3DStays/0.1 (blender city builder)"})
+                with urllib.request.urlopen(req, timeout=240) as r:
+                    data = json.loads(r.read().decode())
+                check_overpass(data)
+            except Exception as e:  # noqa: BLE001 - try the next server
+                failures.append(f"{url}: {e}")
+                log("  failed:", e)
+                continue
+            log(f"  ok: {len(data['elements'])} elements")
             os.makedirs(os.path.dirname(cache_file), exist_ok=True)
             with open(cache_file, "w") as f:
                 json.dump(data, f)
             return data
-        except Exception as e:  # noqa: BLE001 - try the next mirror
-            last = e
-            log("failed:", e)
-    raise SystemExit(f"Could not download OpenStreetMap data: {last}")
-
+    raise SystemExit(
+        "Could not download OpenStreetMap data from any server.\n  "
+        + "\n  ".join(failures[-len(OVERPASS):])
+        + "\nTry again in a few minutes, add a server with --overpass URL, or download the data yourself and use --input FILE.json"
+    )
 
 # ------------------------------------------------------------------------------------------------
 # Geometry helpers

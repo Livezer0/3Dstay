@@ -1,6 +1,6 @@
 "use client";
 
-import { TilesAttributionOverlay, TilesPlugin, TilesRenderer } from "3d-tiles-renderer/r3f";
+import { TilesPlugin, TilesRenderer } from "3d-tiles-renderer/r3f";
 import {
   GLTFExtensionsPlugin,
   GoogleCloudAuthPlugin,
@@ -20,18 +20,78 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
  */
 const DEG = Math.PI / 180;
 
+/**
+ * Google's auth helper parses every response as JSON until it holds a session token. A tile
+ * (.glb) requested before then fails with "Unexpected token 'g', "glTF..." is not valid JSON".
+ * Make sure the session exists first; if it still cannot be read, fetch the tile directly.
+ */
+interface GoogleAuthInternals {
+  apiToken: string;
+  sessionToken: string | null;
+  refreshToken(options: RequestInit): Promise<unknown>;
+  fetch(url: string, options: RequestInit): Promise<unknown>;
+}
+
+class SessionFirstGoogleAuthPlugin extends GoogleCloudAuthPlugin {
+  // Same signature as the library's (undeclared in its typings) fetchData hook.
+  async fetchData(url: string, options: RequestInit): Promise<unknown> {
+    const auth = (this as unknown as { auth: GoogleAuthInternals }).auth;
+    const isTileset = /\.json($|[?#])/.test(url);
+    if (!isTileset && auth.sessionToken === null) {
+      try {
+        await auth.refreshToken(options);
+      } catch {
+        // fall through: the direct fetch below reports the real HTTP error
+      }
+      if (auth.sessionToken === null) {
+        const direct = new URL(url);
+        direct.searchParams.set("key", auth.apiToken);
+        return fetch(direct, options);
+      }
+    }
+    return auth.fetch(url, options);
+  }
+}
+
+function attributionText(tiles: TilesRendererImpl): string {
+  return tiles
+    .getAttributions()
+    .filter((a) => a.type === "string" && typeof a.value === "string")
+    .map((a) => String(a.value))
+    .join(" ")
+    .trim();
+}
+
 export default function GoogleTiles({
   apiKey,
   center,
   onError,
   onGround,
+  onAttribution,
 }: {
   apiKey: string;
   center: { lat: number; lng: number };
   onError: (message: string) => void;
   onGround?: () => void;
+  /** Data providers to credit (Google's per-tile copyright line). */
+  onAttribution?: (text: string) => void;
 }) {
   const draco = useMemo(() => new DRACOLoader().setDecoderPath("/draco/"), []);
+  // TilesPlugin re-creates a plugin whenever an `args` entry changes identity, and a fresh auth
+  // plugin has no session yet. Keep every args array stable across renders.
+  const authArgs = useMemo(() => [{ apiToken: apiKey, autoRefreshToken: true }], [apiKey]);
+  const gltfArgs = useMemo(() => [{ dracoLoader: draco }], [draco]);
+  const frameArgs = useMemo(() => [{ lat: center.lat * DEG, lon: center.lng * DEG, height: 0 }], [center.lat, center.lng]);
+  const lastAttribution = useRef("");
+  const reportAttribution = () => {
+    const tiles = tilesRef.current;
+    if (!tiles || !onAttribution) return;
+    const text = attributionText(tiles);
+    if (text !== lastAttribution.current) {
+      lastAttribution.current = text;
+      onAttribution(text);
+    }
+  };
   const tilesRef = useRef<TilesRendererImpl>(null);
   const shiftRef = useRef<THREE.Group>(null);
   const settled = useRef(false);
@@ -72,14 +132,16 @@ export default function GoogleTiles({
             // A failing root tileset means the key/billing/referrer is not accepted.
             if (!e.tile || String(e.url).includes("root.json")) onError(e.error?.message ?? "Google 3D tiles failed to load");
           }}
-          onTilesLoadEnd={measureGround}
+          onTilesLoadEnd={() => {
+            measureGround();
+            reportAttribution();
+          }}
         >
-          <TilesPlugin plugin={GoogleCloudAuthPlugin} args={[{ apiToken: apiKey, autoRefreshToken: true }]} />
-          <TilesPlugin plugin={GLTFExtensionsPlugin} args={[{ dracoLoader: draco }]} />
+          <TilesPlugin plugin={SessionFirstGoogleAuthPlugin} args={authArgs} />
+          <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />
           <TilesPlugin plugin={TileCompressionPlugin} />
           <TilesPlugin plugin={TilesFadePlugin} />
-          <TilesPlugin plugin={ReorientationPlugin} args={[{ lat: center.lat * DEG, lon: center.lng * DEG, height: 0 }]} />
-          <TilesAttributionOverlay style={{ left: 8, bottom: 18, fontSize: 10, color: "#fff", textShadow: "0 1px 2px #000" }} />
+          <TilesPlugin plugin={ReorientationPlugin} args={frameArgs} />
         </TilesRenderer>
       </group>
     </group>
