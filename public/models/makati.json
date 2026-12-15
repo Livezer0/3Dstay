@@ -1,0 +1,26 @@
+{
+  "name": "makati",
+  "bounds": {
+    "south": 14.552,
+    "west": 121.006,
+    "north": 14.572,
+    "east": 121.034
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 10307,
+    "roads": 2601,
+    "rails": 4,
+    "water": 60,
+    "parks": 62,
+    "trees": 14024,
+    "landmarks": 6
+  },
+  "sizeBytes": 5468700,
+  "generatedAt": "2026-12-15T16:29:36Z",
+  "attribution": "Map data (c) OpenStreetMap contributors"
+}

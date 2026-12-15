@@ -1,0 +1,25 @@
+{
+  "name": "bgc",
+  "bounds": {
+    "south": 14.547,
+    "west": 121.039,
+    "north": 14.5645,
+    "east": 121.061
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 9018,
+    "roads": 1882,
+    "rails": 3,
+    "water": 30,
+    "parks": 271,
+    "trees": 7000
+  },
+  "sizeBytes": 3587904,
+  "generatedAt": "2026-12-15T15:42:28Z",
+  "attribution": "Map data (c) OpenStreetMap contributors"
+}
