@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
+import type { CleanPalette } from "./CityStudio";
 
 /**
  * A district built offline in Blender (scripts/blender/build_district.py) and saved as
@@ -40,11 +41,14 @@ export default function DistrictModel({
   meta,
   center,
   windows,
+  clean,
 }: {
   url: string;
   meta: DistrictMeta;
   center: { lat: number; lng: number };
   windows: number;
+  /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
+  clean: CleanPalette | null;
 }) {
   const gltf = useGLTF(url, "/draco/");
   const scene = gltf.scene;
@@ -70,6 +74,21 @@ export default function DistrictModel({
     });
   }, [scene]);
 
+  // Clean look: clay towers, dark low buildings and ground. Detailed: the original textures.
+  useEffect(() => {
+    scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const data = o.userData as { original?: THREE.Material | THREE.Material[] };
+      const original = data.original ?? o.material;
+      data.original = original;
+      if (!clean) {
+        o.material = original;
+        return;
+      }
+      o.material = Array.isArray(original) ? original.map((m) => clayFor(m.name, clean)) : clayFor(original.name, clean);
+    });
+  }, [scene, clean]);
+
   // Lit windows (materials with an emissive map) follow the light preset.
   useEffect(() => {
     scene.traverse((o) => {
@@ -82,7 +101,7 @@ export default function DistrictModel({
         m.emissiveIntensity = windows;
       }
     });
-  }, [scene, windows]);
+  }, [scene, windows, clean]);
 
   return <primitive object={scene} position={[offset[0], 0, offset[1]]} />;
 }
@@ -90,4 +109,30 @@ export default function DistrictModel({
 function materialsOf(mesh: THREE.Mesh): THREE.MeshStandardMaterial[] {
   const list: THREE.Material[] = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
   return list.filter((m): m is THREE.MeshStandardMaterial => m instanceof THREE.MeshStandardMaterial);
+}
+
+const clayCache = new Map<string, THREE.MeshStandardMaterial>();
+/** The clean-look material for one of the Blender script's material names. */
+function clayFor(name: string, p: CleanPalette): THREE.MeshStandardMaterial {
+  const n = name.toLowerCase();
+  const color =
+    n.startsWith("facade_condo") || n.startsWith("facade_office") || n === "roof_concrete" || n === "concrete"
+      ? p.clay
+      : n.startsWith("road")
+        ? p.road
+        : n === "ground"
+          ? p.ground
+          : n === "park" || n.startsWith("tree")
+            ? p.green
+            : n === "water"
+              ? p.water
+              : p.low;
+  const offset = n.startsWith("road") || n === "water" ? -2 : n === "park" ? -1 : 0;
+  const key = `${color}:${offset}`;
+  let m = clayCache.get(key);
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, polygonOffset: offset !== 0, polygonOffsetFactor: offset, polygonOffsetUnits: offset });
+    clayCache.set(key, m);
+  }
+  return m;
 }
