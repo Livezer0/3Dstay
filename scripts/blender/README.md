@@ -67,14 +67,16 @@ git add public/models && git commit -m "Add Makati 3D district" && git push
 | --- | --- |
 | `--bbox S,W,N,E --name ortigas` | Build any other area, e.g. `--bbox 14.578,121.052,14.592,121.066 --name ortigas`. The site only shows the three preset districts for now. |
 | `--input file.json` | Use saved Overpass JSON instead of downloading. |
+| `--overpass URL` | Try this Overpass server first. |
 | `--no-draco` | Skip compression (bigger file). |
 
 The download is cached in `.cache/blender/<district>.osm.json`. Delete that file to fetch fresh map data.
 
 ## If something goes wrong
 
-- **`Could not download OpenStreetMap data`**: the free Overpass servers are busy. Wait a minute and run
-  it again.
+- **`Could not download OpenStreetMap data`**: the script already tried 7 free Overpass servers 3 times.
+  Wait a few minutes and run it again, or add a server you know works with `--overpass URL`, or download
+  the data yourself and pass `--input file.json`.
 - **`No module named 'numpy'`**: this is the Ubuntu `apt` version of Blender. Use the installer in Step 1
   instead, or run `sudo apt install python3-numpy`.
 - **`Draco compression unavailable`**: that is fine; the file is just bigger.
