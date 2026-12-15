@@ -1,11 +1,13 @@
 "use client";
 
 import { useGLTF } from "@react-three/drei";
-import { useEffect, useMemo } from "react";
+import type { ThreeEvent } from "@react-three/fiber";
+import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
-import type { CleanPalette } from "./CityStudio";
+import { describeBuilding, FootprintIndex, parseBuildingsFile } from "./buildingIndex";
+import type { BuildingHover, CleanPalette } from "./CityStudio";
 
 /**
  * A district built offline in Blender (scripts/blender/build_district.py) and saved as
@@ -42,6 +44,7 @@ export default function DistrictModel({
   center,
   windows,
   clean,
+  onBuildingHover,
 }: {
   url: string;
   meta: DistrictMeta;
@@ -49,6 +52,7 @@ export default function DistrictModel({
   windows: number;
   /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
   clean: CleanPalette | null;
+  onBuildingHover: BuildingHover;
 }) {
   const gltf = useGLTF(url, "/draco/");
   const scene = gltf.scene;
@@ -57,11 +61,31 @@ export default function DistrictModel({
     [center, meta.origin.lat, meta.origin.lng],
   );
 
-  // One-time setup: shadows, and flat ground layers pushed back so nothing flickers.
+  // Building names for the hover tooltip (<slug>.buildings.json, written next to the .glb).
+  const [index, setIndex] = useState<{ url: string; index: FootprintIndex } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(url.replace(/\.glb$/, ".buildings.json"))
+      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
+      .then((v) => !cancelled && setIndex({ url, index: new FootprintIndex(parseBuildingsFile(v)) }))
+      .catch(() => !cancelled && setIndex(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [url]);
+  const names = index?.url === url ? index.index : null;
+
+  // One-time setup: shadows, flat ground layers pushed back so nothing flickers,
+  // and hover raycasts only against buildings and roofs (with a bounds tree, so they stay fast).
   useEffect(() => {
     scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       const name = o.name.toLowerCase();
+      if (isBuildingMesh(o)) {
+        if (!o.geometry.boundsTree) o.geometry.computeBoundsTree();
+      } else {
+        o.raycast = () => {};
+      }
       o.castShadow = !name.startsWith("land") && !name.startsWith("water") && !name.startsWith("roads");
       o.receiveShadow = true;
       for (const m of materialsOf(o)) {
@@ -103,7 +127,27 @@ export default function DistrictModel({
     });
   }, [scene, windows, clean]);
 
-  return <primitive object={scene} position={[offset[0], 0, offset[1]]} />;
+  const hoverBuilding = (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation();
+    const p = scene.worldToLocal(e.point.clone());
+    const b = names?.find(p.x, p.z);
+    onBuildingHover(b ? describeBuilding(b) : null, e.nativeEvent.clientX, e.nativeEvent.clientY);
+  };
+
+  return (
+    <primitive
+      object={scene}
+      position={[offset[0], 0, offset[1]]}
+      onPointerMove={hoverBuilding}
+      onPointerOut={(e: ThreeEvent<PointerEvent>) => onBuildingHover(null, e.nativeEvent.clientX, e.nativeEvent.clientY)}
+    />
+  );
+}
+
+/** The Blender script's "Buildings" and "Roofs" objects (a multi-material mesh is split into child meshes). */
+function isBuildingMesh(o: THREE.Object3D): boolean {
+  const re = /^(buildings|roofs)/i;
+  return re.test(o.name) || (o.parent !== null && re.test(o.parent.name));
 }
 
 function materialsOf(mesh: THREE.Mesh): THREE.MeshStandardMaterial[] {

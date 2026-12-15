@@ -12,6 +12,12 @@ export interface CityBuilding {
   h: number;
   /** Closed footprint ring (first point not repeated). */
   pts: Pt[];
+  /** OpenStreetMap name, when the building has one. */
+  name?: string;
+  /** OSM building=* value, e.g. "apartments", "office". */
+  kind?: string;
+  /** Floors, when OSM records them. */
+  levels?: number;
 }
 
 export interface CityRoad {

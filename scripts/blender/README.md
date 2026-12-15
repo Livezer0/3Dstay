@@ -12,8 +12,12 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
 - windows light up at dusk and night.
 
 The script saves `public/models/<district>.glb` plus a `.json` file. When those exist, the website's
-**3D Studio → Model** view shows them automatically, and each listed tower's vacant floors glow on top
-of the building.
+3D Studio shows them automatically (the **Clean** and **Detailed** looks), and each listed tower's
+vacant floors glow on top of the building.
+
+It also saves `public/models/<district>.buildings.json` (every building's name, type, height and
+outline: hovering a building in the studio shows its name) and `docs/buildings/<district>.md`, a list of
+every named building in the district, tallest first, with the skyscrapers on top.
 
 The buildings follow their real footprints and heights from OpenStreetMap, styled by building type.
 They are not photo-exact copies; for that, use the **Realistic** (Google) view.
@@ -49,16 +53,17 @@ blender -b -P scripts/blender/build_district.py -- --district pasay-moa
 
 ## Step 3: look at it
 
-Run `npm run dev`. In the site, open **3D Studio**, choose the district (e.g. **Makati**) and click
-**Model** (bottom right).
+Run `npm run dev`. In the site, open **3D Studio** and choose the district (e.g. **Makati**). Try
+**Clean** and **Detailed** (bottom right).
 
-**Done when** you see the styled city. Use the sun and moon buttons to check that windows light up at
+**Done when** you see the styled city, and hovering a tower shows its name. Buildings without a name in
+OpenStreetMap show their type instead (for example "Condominium · ~24 floors"). Use the sun and moon buttons to check that windows light up at
 night.
 
 ## Step 4: put it on the live site
 
 ```bash
-git add public/models && git commit -m "Add Makati 3D district" && git push
+git add public/models docs/buildings && git commit -m "Add Makati 3D district" && git push
 ```
 
 ## Options

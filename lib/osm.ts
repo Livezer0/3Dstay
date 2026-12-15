@@ -77,7 +77,7 @@ async function queryOverpass(q: string): Promise<unknown> {
 export async function getCity(area: Area, towers: Tower[]): Promise<CityData> {
   const hit = memory.get(area);
   if (hit) return hit;
-  const file = path.join(CACHE_DIR, `city-v2-${area.replace(/\W+/g, "-").toLowerCase()}.json`);
+  const file = path.join(CACHE_DIR, `city-v3-${area.replace(/\W+/g, "-").toLowerCase()}.json`);
   try {
     const cached = JSON.parse(await readFile(file, "utf8")) as CityData;
     memory.set(area, cached);
@@ -103,7 +103,16 @@ export async function getCity(area: Area, towers: Tower[]): Promise<CityData> {
     if (tags.building) {
       if (pts.length < 4) continue;
       pts.pop(); // closed ring: drop the repeated first point
-      buildings.push({ id: el.id, h: Math.round(buildingHeight(tags) * 10) / 10, pts });
+      const levels = parseFloat(tags["building:levels"] ?? "");
+      const name = tags.name ?? tags["name:en"] ?? tags.alt_name;
+      buildings.push({
+        id: el.id,
+        h: Math.round(buildingHeight(tags) * 10) / 10,
+        pts,
+        ...(name ? { name } : {}),
+        ...(tags.building && tags.building !== "yes" ? { kind: tags.building } : {}),
+        ...(Number.isFinite(levels) && levels > 0 ? { levels: Math.round(levels) } : {}),
+      });
     } else if (tags.natural === "water" || tags.waterway === "riverbank" || tags.leisure || tags.landuse || tags.natural) {
       if (pts.length < 4) continue;
       pts.pop();

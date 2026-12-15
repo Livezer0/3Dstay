@@ -509,9 +509,9 @@ class Materials:
             base, lit = tex_condo(c, 100 + i)
             self.condo.append(material(f"facade_condo_{i}", image=make_image(f"condo_{i}", base), emit=make_image(f"condo_{i}_lit", lit), rough=0.7))
         self.office = []
-        for i, c in enumerate(["#6f8494", "#4d6f78", "#3f5f66", "#2f4a5e", "#6d8a8f", "#7b8a93"]):
+        for i, c in enumerate(["#7f9fb0", "#6c93a0", "#5f8a94", "#557a92", "#86a2ad", "#8fa3b3"]):
             base, lit = tex_office(c, 200 + i)
-            self.office.append(material(f"facade_office_{i}", image=make_image(f"office_{i}", base), emit=make_image(f"office_{i}_lit", lit), rough=0.18, metal=0.35))
+            self.office.append(material(f"facade_office_{i}", image=make_image(f"office_{i}", base), emit=make_image(f"office_{i}_lit", lit), rough=0.25, metal=0.12))
         self.house = []
         for i, c in enumerate(["#e9e6df", "#dcd9d2", "#ece5d6", "#d3d6d6", "#e8dcd0", "#f1f0ec", "#c9c9c4"]):
             base, lit = tex_house(c, 300 + i)
@@ -830,7 +830,9 @@ def build(data, bounds, mats):
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
     parks, street_roads, tree_nodes, house_spots = [], [], [], []
-    def add_shape(t, pts, oid):
+    records = []  # one per building, for the hover names and the building list
+
+    def add_shape(t, pts, oid, otype="way"):
         """Build one way or multipolygon ring into the right layer."""
         try:
             if "building" in t:
@@ -838,7 +840,9 @@ def build(data, bounds, mats):
                 if ring:
                     h = building_height(t)
                     known = landmark_height(t)
+                    total = h
                     if known and h >= 24:
+                        total = known
                         h = known - 6  # the crown and spire make up the rest
                         counts["landmarks"] = counts.get("landmarks", 0) + 1
                     minh = min(min_height(t), h - 1)
@@ -846,6 +850,7 @@ def build(data, bounds, mats):
                     if spot:
                         house_spots.append(spot)
                     counts["buildings"] += 1
+                    records.append(building_record(t, ring, total, oid, otype))
             elif t.get("highway") in ROAD_WIDTH:
                 kind = t["highway"]
                 try:
@@ -916,7 +921,7 @@ def build(data, bounds, mats):
             continue
         oid = int(el.get("id", 0))
         for shape in element_shapes(el):
-            add_shape(t, [local(lat, lon) for lat, lon in shape], oid)
+            add_shape(t, [local(lat, lon) for lat, lon in shape], oid, el.get("type", "way"))
 
 
     # Trees: mapped trees, then parks, then street trees (deterministic, capped).
@@ -973,7 +978,102 @@ def build(data, bounds, mats):
     counts["trees"] = trees
 
     objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, bridge_mb, rail_mb, b_mb, r_mb, tree_mb)]
-    return [o for o in objs if o], counts
+    return [o for o in objs if o], counts, records
+
+
+def building_name(t):
+    for k in ("name", "name:en", "alt_name", "official_name"):
+        v = str(t.get(k, "")).strip()
+        if v:
+            return v
+    return None
+
+
+def building_record(t, ring, h, oid, otype):
+    """Name, type, height and footprint of one building. The footprint is in the glb's own
+    frame ([x, z] meters, z = -north), so the app can look up the building under the mouse."""
+    rec = {"h": round(h, 1), "p": [v for x, y in ring for v in (round(x, 1), round(-y, 1))], "id": f"{otype}/{oid}"}
+    name = building_name(t)
+    if name:
+        rec["n"] = name
+    kind = t.get("building", "yes")
+    if kind and kind != "yes":
+        rec["k"] = kind
+    try:
+        lv = int(float(str(t.get("building:levels", "")).split()[0]))
+        if lv > 0:
+            rec["l"] = lv
+    except (ValueError, IndexError):
+        pass
+    if h >= 24 and landmark_height(t):
+        rec["src"] = "published"
+    elif t.get("height"):
+        rec["src"] = "osm-height"
+    elif "l" in rec:
+        rec["src"] = "osm-levels"
+    return rec
+
+
+def write_building_list(records, path, title, attribution):
+    """A readable list of every named building, tallest first, with skyscrapers on top."""
+    named = sorted((r for r in records if r.get("n")), key=lambda r: -r["h"])
+    # A name can cover several outlines (podium + tower): keep the tallest of each.
+    seen, rows = set(), []
+    for r in named:
+        key = r["n"].lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(r)
+
+    src_label = {"osm-height": "OSM height", "osm-levels": "OSM floors", "published": "published"}
+
+    def table(items):
+        out = ["| # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |",
+               "|---|---|---|---|---|---|---|"]
+        for i, r in enumerate(items, 1):
+            floors = str(r["l"]) if "l" in r else f"~{max(1, round(r['h'] / FLOOR_M))}"
+            name = r["n"].replace("|", "/")
+            out.append(f"| {i} | {name} | {r.get('k', '')} | {r['h']:.0f} | {floors} | "
+                       f"{src_label.get(r.get('src', ''), 'estimate')} | [{r['id']}](https://www.openstreetmap.org/{r['id']}) |")
+        return out
+
+    sky = [r for r in rows if r["h"] >= 150]
+    high = [r for r in rows if 60 <= r["h"] < 150]
+    mid = [r for r in rows if 24 <= r["h"] < 60]
+    low = sorted((r for r in rows if r["h"] < 24), key=lambda r: r["n"].lower())
+    lines = [
+        f"# Buildings of {title}",
+        "",
+        f"Generated by `scripts/blender/build_district.py` on {time.strftime('%Y-%m-%d')} from OpenStreetMap.",
+        f"{len(records)} buildings in the area, {len(rows)} with a name. Rebuild the district to refresh this list.",
+        "",
+        "Heights come from OpenStreetMap's `height` tag, from its floor count, from published figures for",
+        "known landmarks, or are estimates (marked `estimate`, floors marked `~`). Missing or wrong names can",
+        "be fixed on openstreetmap.org and will show up after the next rebuild.",
+        "",
+        f"## Skyscrapers (150 m and taller): {len(sky)}",
+        "",
+        *(table(sky) if sky else ["None recorded."]),
+        "",
+        f"## High-rises (60 to 150 m): {len(high)}",
+        "",
+        *(table(high) if high else ["None recorded."]),
+        "",
+        f"## Mid-rises (24 to 60 m): {len(mid)}",
+        "",
+        *(table(mid) if mid else ["None recorded."]),
+        "",
+        f"## Other named buildings: {len(low)}",
+        "",
+        *([", ".join(r["n"] for r in low)] if low else ["None recorded."]),
+        "",
+        f"_{attribution}_",
+        "",
+    ]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write("\n".join(lines))
 
 
 def main():
@@ -996,7 +1096,7 @@ def main():
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = Materials()
-    objs, counts = build(data, opts["bounds"], mats)
+    objs, counts, records = build(data, opts["bounds"], mats)
     log("built", counts, "objects:", [o.name for o in objs])
 
     glb = os.path.join(out_dir, f"{opts['name']}.glb")
@@ -1026,6 +1126,14 @@ def main():
     }
     with open(os.path.join(out_dir, f"{opts['name']}.json"), "w") as f:
         json.dump(meta, f, indent=2)
+    # Hover names: every building's name, type, height and footprint.
+    with open(os.path.join(out_dir, f"{opts['name']}.buildings.json"), "w") as f:
+        json.dump({"frame": "glb local meters, [x, z] pairs, z = -north", "attribution": meta["attribution"],
+                   "buildings": records}, f, separators=(",", ":"))
+    md = os.path.join(root, "docs", "buildings", f"{opts['name']}.md")
+    title = {"bgc": "BGC", "pasay-moa": "Pasay MOA"}.get(opts["name"], opts["name"].replace("-", " ").title())
+    write_building_list(records, md, title, meta["attribution"])
+    log(f"named buildings: {sum(1 for r in records if r.get('n'))} of {len(records)}; list written to {md}")
     log(f"wrote {glb} ({meta['sizeBytes'] / 1e6:.1f} MB) in {time.time() - t0:.0f}s")
 
 

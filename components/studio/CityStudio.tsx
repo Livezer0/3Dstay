@@ -2,13 +2,14 @@
 
 import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityData, type Pt } from "@/lib/city";
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import type { Area, Tower } from "@/lib/types";
+import { describeBuilding, FootprintIndex, withBoundsTree, type HoverInfo } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import GoogleTiles from "./GoogleTiles";
@@ -149,6 +150,25 @@ export default function CityStudio(props: CityStudioProps) {
     return { towers: placed, skip: skipIds };
   }, [results, area, center, city]);
 
+  // Building-name tooltip under the mouse. Written straight to the DOM so hovering never re-renders the scene.
+  const tipRef = useRef<HTMLDivElement>(null);
+  const onBuildingHover = useCallback<BuildingHover>((info, clientX, clientY) => {
+    const el = tipRef.current;
+    if (!el) return;
+    if (!info) {
+      el.style.display = "none";
+      return;
+    }
+    const box = el.parentElement?.getBoundingClientRect();
+    const x = clientX - (box?.left ?? 0);
+    const y = clientY - (box?.top ?? 0);
+    const [title, detail] = Array.from(el.children);
+    if (title) title.textContent = info.title;
+    if (detail) detail.textContent = info.detail;
+    el.style.display = "block";
+    el.style.transform = `translate(${x + 16}px, ${y + 18}px)`;
+  }, []);
+
   // Screen-space labels (projected from 3D each frame by <LabelProjector/>).
   const [hover, setHover] = useState<Hover | null>(null);
   const labelEls = useRef(new Map<string, HTMLDivElement>());
@@ -207,7 +227,7 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
@@ -223,6 +243,10 @@ export default function CityStudio(props: CityStudioProps) {
             <div className={`-translate-x-1/2 -translate-y-1/2 ${l.interactive ? "pointer-events-auto" : ""}`}>{l.node}</div>
           </div>
         ))}
+      </div>
+      <div ref={tipRef} className="pointer-events-none absolute top-0 left-0 z-20 max-w-xs rounded-lg bg-neutral-900/90 px-3 py-2 shadow-2xl ring-1 ring-white/15 backdrop-blur" style={{ display: "none" }}>
+        <p className="text-sm font-semibold text-white" />
+        <p className="text-xs text-neutral-300" />
       </div>
       <div className="absolute right-3 bottom-[20.5rem] z-10 flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur md:right-[416px] md:bottom-[12rem]" role="radiogroup" aria-label="Building look">
         {(googleMapsKey ? (["real", "clean", "model"] as const) : (["clean", "model"] as const)).map((l) => (
@@ -264,6 +288,9 @@ export default function CityStudio(props: CityStudioProps) {
 type Look = "real" | "clean" | "model";
 const LOOK_LABEL: Record<Look, string> = { real: "Realistic", clean: "Clean", model: "Detailed" };
 
+/** Shows (or hides, with null) the building-name tooltip at a pointer position. */
+export type BuildingHover = (info: HoverInfo | null, clientX: number, clientY: number) => void;
+
 interface Hover {
   towerId: string;
   floor: number;
@@ -288,6 +315,7 @@ interface SceneProps extends CityStudioProps {
   onHover: (h: Hover | null) => void;
   labels: Label[];
   labelEls: RefObject<Map<string, HTMLDivElement>>;
+  onBuildingHover: BuildingHover;
   look: Look;
   lift: number;
   onTilesError: (message: string) => void;
@@ -329,12 +357,12 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
 
 
-  const cityGeo = useMemo(() => (city ? buildCity(city.buildings.filter((b) => !skip.has(b.id))) : null), [city, skip]);
+  const cityGeo = useMemo(() => (city ? withBoundsTree(buildCity(city.buildings.filter((b) => !skip.has(b.id)))) : null), [city, skip]);
   const roadGeo = useMemo(() => (city ? buildRoads(city.roads, 0.8) : null), [city]);
   useEffect(() => () => {
     cityGeo?.roofs.dispose();
@@ -353,7 +381,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
   const cleanGeo = useMemo(() => {
     if (!city || !isClean) return null;
     const keep = city.buildings.filter((b) => !skip.has(b.id));
-    return { tall: buildCity(keep.filter((b) => b.h >= TALL_M)), low: buildCity(keep.filter((b) => b.h < TALL_M)) };
+    return { tall: withBoundsTree(buildCity(keep.filter((b) => b.h >= TALL_M))), low: withBoundsTree(buildCity(keep.filter((b) => b.h < TALL_M))) };
   }, [city, skip, isClean]);
   useEffect(() => () => {
     if (!cleanGeo) return;
@@ -362,6 +390,15 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       g.walls.dispose();
     }
   }, [cleanGeo]);
+
+  // Hover: name the OpenStreetMap building under the mouse.
+  const cityIndex = useMemo(() => (city ? new FootprintIndex(city.buildings.filter((b) => !skip.has(b.id))) : null), [city, skip]);
+  const hoverCity = (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation();
+    const b = cityIndex?.find(e.point.x, e.point.z);
+    onBuildingHover(b ? describeBuilding(b) : null, e.nativeEvent.clientX, e.nativeEvent.clientY);
+  };
+  const leaveCity = (e: ThreeEvent<PointerEvent>) => onBuildingHover(null, e.nativeEvent.clientX, e.nativeEvent.clientY);
 
   const wallMaps = useMemo(() => ({ day: windowTexture(false), lit: windowTexture(true) }), []);
   useEffect(() => () => {
@@ -411,14 +448,14 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </mesh>
       )}
       {cityGeo && (
-        <>
+        <group onPointerMove={hoverCity} onPointerOut={leaveCity}>
           <mesh geometry={cityGeo.walls} castShadow receiveShadow>
             <meshStandardMaterial map={wallMaps.day} emissiveMap={wallMaps.lit} emissive="#ffffff" emissiveIntensity={light.windows} roughness={0.55} metalness={0.15} />
           </mesh>
           <mesh geometry={cityGeo.roofs} castShadow receiveShadow>
             <meshStandardMaterial color={lightPreset === "night" ? "#3b3f46" : "#bdb7ad"} roughness={0.9} />
           </mesh>
-        </>
+        </group>
       )}
       {!city && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
     </>
@@ -447,7 +484,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </mesh>
       )}
       {cleanGeo && (
-        <>
+        <group onPointerMove={hoverCity} onPointerOut={leaveCity}>
           <mesh geometry={cleanGeo.low.walls} castShadow receiveShadow>
             <meshStandardMaterial color={clean.low} roughness={0.95} />
           </mesh>
@@ -460,7 +497,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
           <mesh geometry={cleanGeo.tall.roofs} castShadow receiveShadow>
             <meshStandardMaterial color={clean.clay} roughness={0.85} />
           </mesh>
-        </>
+        </group>
       )}
     </>
   );
@@ -507,7 +544,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : district ? (
         <Suspense fallback={cleanCity ?? procedural}>
-          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} />
+          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} onBuildingHover={onBuildingHover} />
         </Suspense>
       ) : (
         cleanCity ?? procedural
