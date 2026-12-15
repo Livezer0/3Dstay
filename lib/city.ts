@@ -22,6 +22,11 @@ export interface CityRoad {
   pts: Pt[];
 }
 
+export interface CityArea {
+  kind: "green" | "water";
+  pts: Pt[];
+}
+
 export interface CityData {
   area: Area;
   center: { lat: number; lng: number };
@@ -29,6 +34,8 @@ export interface CityData {
   radius: number;
   buildings: CityBuilding[];
   roads: CityRoad[];
+  /** Parks, golf courses, grass and water (older caches may not have it). */
+  areas?: CityArea[];
   source: "openstreetmap" | "none";
 }
 

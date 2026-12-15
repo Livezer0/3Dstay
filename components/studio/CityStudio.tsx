@@ -9,7 +9,7 @@ import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityDa
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import type { Area, Tower } from "@/lib/types";
-import { buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
+import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 
 /**
  * 3D Studio: a real 3D scene (not map imagery). Context buildings and roads come from
@@ -156,7 +156,7 @@ export default function CityStudio(props: CityStudioProps) {
 
   return (
     <div className="absolute inset-0" style={{ background: light.fog }}>
-      <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 1, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
+      <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
         <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -254,12 +254,18 @@ function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, s
 
 
   const cityGeo = useMemo(() => (city ? buildCity(city.buildings.filter((b) => !skip.has(b.id))) : null), [city, skip]);
-  const roadGeo = useMemo(() => (city ? buildRoads(city.roads, 0.15) : null), [city]);
+  const roadGeo = useMemo(() => (city ? buildRoads(city.roads, 0.8) : null), [city]);
   useEffect(() => () => {
     cityGeo?.roofs.dispose();
     cityGeo?.walls.dispose();
   }, [cityGeo]);
   useEffect(() => () => roadGeo?.dispose(), [roadGeo]);
+  const greenGeo = useMemo(() => (city?.areas ? buildAreas(city.areas.filter((a) => a.kind === "green"), 0.3) : null), [city]);
+  const waterGeo = useMemo(() => (city?.areas ? buildAreas(city.areas.filter((a) => a.kind === "water"), 0.5) : null), [city]);
+  useEffect(() => () => {
+    greenGeo?.dispose();
+    waterGeo?.dispose();
+  }, [greenGeo, waterGeo]);
 
   const wallMaps = useMemo(() => ({ day: windowTexture(false), lit: windowTexture(true) }), []);
   useEffect(() => () => {
@@ -320,9 +326,19 @@ function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, s
         <planeGeometry args={[radius * 6, radius * 6]} />
         <meshStandardMaterial color={light.ground} roughness={1} />
       </mesh>
+      {greenGeo && (
+        <mesh geometry={greenGeo} receiveShadow>
+          <meshStandardMaterial color={lightPreset === "night" ? "#1f3324" : "#6f9a5b"} roughness={1} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
+        </mesh>
+      )}
+      {waterGeo && (
+        <mesh geometry={waterGeo} receiveShadow>
+          <meshStandardMaterial color={lightPreset === "night" ? "#132233" : "#3d6e92"} roughness={0.15} metalness={0.3} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+        </mesh>
+      )}
       {roadGeo && (
         <mesh geometry={roadGeo} receiveShadow>
-          <meshStandardMaterial color={lightPreset === "night" ? "#2a2d33" : "#43464c"} roughness={0.95} polygonOffset polygonOffsetFactor={-1} />
+          <meshStandardMaterial color={lightPreset === "night" ? "#2a2d33" : "#43464c"} roughness={0.95} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} />
         </mesh>
       )}
       {cityGeo && (

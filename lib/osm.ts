@@ -1,7 +1,7 @@
 import "server-only";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { areaBounds, toLocal, type CityBuilding, type CityData, type CityRoad, type Pt } from "./city";
+import { areaBounds, toLocal, type CityArea, type CityBuilding, type CityData, type CityRoad, type Pt } from "./city";
 import type { Area, Tower } from "./types";
 
 /**
@@ -64,7 +64,7 @@ async function queryOverpass(q: string): Promise<unknown> {
 export async function getCity(area: Area, towers: Tower[]): Promise<CityData> {
   const hit = memory.get(area);
   if (hit) return hit;
-  const file = path.join(CACHE_DIR, `city-${area.replace(/\W+/g, "-").toLowerCase()}.json`);
+  const file = path.join(CACHE_DIR, `city-v2-${area.replace(/\W+/g, "-").toLowerCase()}.json`);
   try {
     const cached = JSON.parse(await readFile(file, "utf8")) as CityData;
     memory.set(area, cached);
@@ -76,12 +76,13 @@ export async function getCity(area: Area, towers: Tower[]): Promise<CityData> {
   const b = areaBounds(towers, area);
   const bbox = `${b.south},${b.west},${b.north},${b.east}`;
   const roadKinds = Object.keys(ROAD_WIDTH).join("|");
-  const q = `[out:json][timeout:110];(way["building"](${bbox});way["highway"~"^(${roadKinds})$"](${bbox}););out tags geom;`;
+  const q = `[out:json][timeout:110];(way["building"](${bbox});way["highway"~"^(${roadKinds})$"](${bbox});way["leisure"~"^(park|garden|golf_course|pitch|playground)$"](${bbox});way["landuse"~"^(grass|recreation_ground|village_green|forest|meadow|cemetery)$"](${bbox});way["natural"~"^(water|wood|scrub|grassland)$"](${bbox});way["waterway"="riverbank"](${bbox}););out tags geom;`;
   const json = await queryOverpass(q);
   const elements: unknown[] = Array.isArray((json as { elements?: unknown }).elements) ? (json as { elements: unknown[] }).elements : [];
 
   const buildings: CityBuilding[] = [];
   const roads: CityRoad[] = [];
+  const areas: CityArea[] = [];
   for (const el of elements) {
     if (!isOsmWay(el) || !el.geometry || el.geometry.length < 2) continue;
     const tags = el.tags ?? {};
@@ -90,6 +91,10 @@ export async function getCity(area: Area, towers: Tower[]): Promise<CityData> {
       if (pts.length < 4) continue;
       pts.pop(); // closed ring: drop the repeated first point
       buildings.push({ id: el.id, h: Math.round(buildingHeight(tags) * 10) / 10, pts });
+    } else if (tags.natural === "water" || tags.waterway === "riverbank" || tags.leisure || tags.landuse || tags.natural) {
+      if (pts.length < 4) continue;
+      pts.pop();
+      areas.push({ kind: tags.natural === "water" || tags.waterway === "riverbank" ? "water" : "green", pts });
     } else if (tags.highway && ROAD_WIDTH[tags.highway]) {
       const lanes = parseFloat(tags.lanes ?? "");
       const w = Number.isFinite(lanes) && lanes > 0 ? Math.max(lanes * 3.3, ROAD_WIDTH[tags.highway] * 0.6) : ROAD_WIDTH[tags.highway];
@@ -97,7 +102,7 @@ export async function getCity(area: Area, towers: Tower[]): Promise<CityData> {
     }
   }
 
-  const city: CityData = { area, center: b.center, radius: Math.round(b.radius), buildings, roads, source: "openstreetmap" };
+  const city: CityData = { area, center: b.center, radius: Math.round(b.radius), buildings, roads, areas, source: "openstreetmap" };
   memory.set(area, city);
   await mkdir(CACHE_DIR, { recursive: true });
   await writeFile(file, JSON.stringify(city));

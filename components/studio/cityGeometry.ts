@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { CityBuilding, CityRoad, Pt } from "@/lib/city";
+import type { CityArea, CityBuilding, CityRoad, Pt } from "@/lib/city";
 
 /**
  * Turns footprints into three.js geometry. A shape's (x, y) is (worldX, -worldZ); the extrusion
@@ -84,14 +84,43 @@ export function buildRoads(roads: CityRoad[], y: number): THREE.BufferGeometry {
       const bz = z2 + uz * half;
       const nx = -uz * half;
       const nz = ux * half;
-      pos.push(ax + nx, y, az + nz, ax - nx, y, az - nz, bx + nx, y, bz + nz);
-      pos.push(bx + nx, y, bz + nz, ax - nx, y, az - nz, bx - nx, y, bz - nz);
+      // Counter-clockwise seen from above, so the ribbon faces up (+Y) and is not culled.
+      pos.push(ax + nx, y, az + nz, bx + nx, y, bz + nz, ax - nx, y, az - nz);
+      pos.push(bx + nx, y, bz + nz, bx - nx, y, bz - nz, ax - nx, y, az - nz);
     }
   }
+  return flat(pos);
+}
+
+function flat(pos: number[]): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
+  const up = new Float32Array(pos.length);
+  for (let i = 1; i < up.length; i += 3) up[i] = 1;
+  g.setAttribute("normal", new THREE.BufferAttribute(up, 3));
+  g.computeBoundingSphere();
   return g;
+}
+
+/** Parks or water as flat polygons at height y. */
+export function buildAreas(areas: CityArea[], y: number): THREE.BufferGeometry {
+  const pos: number[] = [];
+  for (const a of areas) {
+    if (a.pts.length < 3) continue;
+    const contour = a.pts.map(([x, z]) => new THREE.Vector2(x, z));
+    if (THREE.ShapeUtils.isClockWise(contour)) contour.reverse();
+    let tris: number[][];
+    try {
+      tris = THREE.ShapeUtils.triangulateShape(contour, []);
+    } catch {
+      continue;
+    }
+    for (const [i, j, k] of tris) {
+      // (x, z) counter-clockwise in the xz plane is clockwise from above: emit i, k, j.
+      for (const idx of [i, k, j]) pos.push(contour[idx].x, y, contour[idx].y);
+    }
+  }
+  return flat(pos);
 }
 
 /** Facade texture: a grid of windows. `lit` makes the emissive version used at night. */
