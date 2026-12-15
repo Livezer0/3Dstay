@@ -10,6 +10,7 @@ import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import type { Area, Tower } from "@/lib/types";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
+import GoogleTiles from "./GoogleTiles";
 
 /**
  * 3D Studio: a real 3D scene (not map imagery). Context buildings and roads come from
@@ -18,6 +19,8 @@ import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } fr
  */
 export interface CityStudioProps {
   area: Area;
+  /** When set, the studio shows Google's photorealistic (real, textured) buildings. */
+  googleMapsKey: string | null;
   allTowers: Tower[];
   results: TowerResult[];
   selectedTowerId: string | null;
@@ -41,7 +44,12 @@ const LIGHT: Record<LightPreset, { sun: [number, number, number]; sunColor: stri
 };
 
 export default function CityStudio(props: CityStudioProps) {
-  const { area, allTowers } = props;
+  const { area, allTowers, googleMapsKey } = props;
+  const [lookPref, setLookPref] = useState<Look>("real");
+  const [tilesError, setTilesError] = useState<string | null>(null);
+  const look: Look = googleMapsKey && !tilesError && lookPref === "real" ? "real" : "model";
+  // The cutaway gap only works on our own models; real scanned buildings cannot be split.
+  const lift = look === "model" ? LIFT_M : 0;
   const [loaded, setLoaded] = useState<{ area: Area; load: Load } | null>(null);
   const load: Load = loaded?.area === area ? loaded.load : { status: "loading" };
 
@@ -105,10 +113,10 @@ export default function CityStudio(props: CityStudioProps) {
   const labels: Label[] = [];
   for (const t of towers) {
     const isSel = t.result.tower.id === selectedTowerId;
-    const lift = isSel && selectedFloor !== null ? LIFT_M : 0;
+    const towerLift = isSel && selectedFloor !== null ? lift : 0;
     labels.push({
       key: `tower:${t.result.tower.id}`,
-      at: [t.pos[0], t.height + lift + 18, t.pos[1]],
+      at: [t.pos[0], t.height + towerLift + 18, t.pos[1]],
       interactive: true,
       node: (
         <button
@@ -125,7 +133,7 @@ export default function CityStudio(props: CityStudioProps) {
       if (v) {
         labels.push({
           key: `floor:${t.result.tower.id}`,
-          at: [t.pos[0], (selectedFloor - 1) * FLOOR_HEIGHT_M + LIFT_M / 2 + 2, t.pos[1]],
+          at: [t.pos[0], (selectedFloor - 1) * FLOOR_HEIGHT_M + lift / 2 + (lift ? 2 : 6), t.pos[1]],
           interactive: false,
           node: (
             <div className="rounded-xl border border-amber-300/70 bg-black/75 px-3 py-2 text-center whitespace-nowrap text-white shadow-2xl backdrop-blur">
@@ -157,7 +165,7 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: light.fog }}>
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} look={look} lift={lift} onTilesError={setTilesError} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
@@ -174,7 +182,29 @@ export default function CityStudio(props: CityStudioProps) {
           </div>
         ))}
       </div>
-      {load.status === "loading" && (
+      {googleMapsKey && (
+        <div className="absolute right-3 bottom-[20.5rem] z-10 flex overflow-hidden rounded-full bg-white shadow-lg md:right-[416px] md:bottom-[12rem]" role="radiogroup" aria-label="Building look">
+          {(["real", "model"] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              role="radio"
+              aria-checked={look === l}
+              disabled={l === "real" && tilesError !== null}
+              onClick={() => setLookPref(l)}
+              className={`px-3 py-2 text-sm font-medium disabled:opacity-40 ${look === l ? "bg-neutral-900 text-white" : "text-neutral-700 hover:bg-neutral-100"}`}
+            >
+              {l === "real" ? "Realistic" : "Model"}
+            </button>
+          ))}
+        </div>
+      )}
+      {tilesError && (
+        <div className="pointer-events-none absolute inset-x-0 top-64 flex justify-center">
+          <span className="max-w-xl rounded-2xl bg-rose-100/95 px-4 py-2 text-center text-sm text-rose-900">Realistic buildings unavailable ({tilesError}). Check that Map Tiles API is enabled for your Google key. Showing the model city.</span>
+        </div>
+      )}
+      {look === "model" && load.status === "loading" && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
           <span className="rounded-full bg-black/60 px-4 py-2 text-sm text-white backdrop-blur">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
         </div>
@@ -188,6 +218,8 @@ export default function CityStudio(props: CityStudioProps) {
     </div>
   );
 }
+
+type Look = "real" | "model";
 
 interface Hover {
   towerId: string;
@@ -211,6 +243,9 @@ interface SceneProps extends CityStudioProps {
   onHover: (h: Hover | null) => void;
   labels: Label[];
   labelEls: RefObject<Map<string, HTMLDivElement>>;
+  look: Look;
+  lift: number;
+  onTilesError: (message: string) => void;
 }
 
 /** Moves the HTML labels to where their 3D anchor points are on screen. */
@@ -248,7 +283,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ city, center, radius, towers, skip, hover, onHover, labels, labelEls, look, lift, onTilesError, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
 
@@ -283,7 +318,7 @@ function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, s
       const [x, z] = selected.pos;
       const h = selected.height;
       // Aim at the selected floor (or the tower's upper half) from a 3/4 view.
-      const fy = selectedFloor !== null ? (selectedFloor - 1) * FLOOR_HEIGHT_M + LIFT_M / 2 : h * 0.62;
+      const fy = selectedFloor !== null ? (selectedFloor - 1) * FLOOR_HEIGHT_M + lift / 2 : h * 0.62;
       const d = selectedFloor !== null ? 150 : h * 1.15 + 120;
       void c.setLookAt(x + d, fy + d * (selectedFloor !== null ? 0.35 : 0.22), z + d, x, fy, z, true);
     } else {
@@ -322,6 +357,10 @@ function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, s
         <Lightformer intensity={0.6} rotation-x={Math.PI / 2} position={[0, 80, 0]} scale={[300, 300, 1]} color="#9fb7d6" />
       </Environment>
 
+      {look === "real" && googleMapsKey ? (
+        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} />
+      ) : (
+        <>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <planeGeometry args={[radius * 6, radius * 6]} />
         <meshStandardMaterial color={light.ground} roughness={1} />
@@ -352,6 +391,8 @@ function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, s
         </>
       )}
       {!city && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
+        </>
+      )}
 
       {towers.map((t) => (
         <TowerModel
@@ -360,6 +401,8 @@ function Scene({ city, radius, towers, skip, hover, onHover, labels, labelEls, s
           selected={t.result.tower.id === selectedTowerId}
           selectedFloor={t.result.tower.id === selectedTowerId ? selectedFloor : null}
           night={lightPreset === "night"}
+          overlay={look === "real"}
+          lift={lift}
           hover={hover?.towerId === t.result.tower.id ? hover.floor : null}
           onHover={(floor) => onHover(floor === null ? null : { towerId: t.result.tower.id, floor })}
           onSelectTower={onSelectTower}
@@ -390,6 +433,19 @@ function vacantMat(color: string, strong: boolean): THREE.MeshStandardMaterial {
   return m;
 }
 
+// Invisible floor volumes (still clickable/hoverable) around a real building.
+const pickMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+const bandMats = new Map<string, THREE.MeshBasicMaterial>();
+function bandMat(color: string, opacity: number): THREE.MeshBasicMaterial {
+  const key = `${color}:${opacity}`;
+  let m = bandMats.get(key);
+  if (!m) {
+    m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
+    bandMats.set(key, m);
+  }
+  return m;
+}
+
 function scaleAbout(pts: Pt[], c: Pt, k: number): Pt[] {
   return pts.map(([x, z]) => [c[0] + (x - c[0]) * k, c[1] + (z - c[1]) * k]);
 }
@@ -399,6 +455,8 @@ function TowerModel({
   selected,
   selectedFloor,
   night,
+  overlay,
+  lift,
   hover,
   onHover,
   onSelectTower,
@@ -408,6 +466,9 @@ function TowerModel({
   selected: boolean;
   selectedFloor: number | null;
   night: boolean;
+  /** Realistic look: draw see-through floor bands around the real building instead of a model. */
+  overlay: boolean;
+  lift: number;
   hover: number | null;
   onHover: (floor: number | null) => void;
   onSelectTower: (id: string) => void;
@@ -420,6 +481,7 @@ function TowerModel({
       glass: extrudeFootprint(scaleAbout(footprint, pos, 0.97), GLASS_M),
       slab: extrudeFootprint(footprint, SLAB_M),
       core: extrudeFootprint(scaleAbout(footprint, pos, 0.6), height),
+      band: extrudeFootprint(scaleAbout(footprint, pos, 1.07), FLOOR_HEIGHT_M * 0.8),
     }),
     [footprint, pos, height],
   );
@@ -434,7 +496,7 @@ function TowerModel({
     floorRefs.current.forEach((g, i) => {
       if (!g) return;
       const floor = i + 1;
-      const target = i * FLOOR_HEIGHT_M + (selectedFloor !== null && floor > selectedFloor ? LIFT_M : 0);
+      const target = i * FLOOR_HEIGHT_M + (selectedFloor !== null && floor > selectedFloor ? lift : 0);
       g.position.y += (target - g.position.y) * k;
     });
   });
@@ -447,22 +509,38 @@ function TowerModel({
 
   return (
     <group>
-      <mesh geometry={geos.core}>
-        <meshStandardMaterial color={night ? "#20242b" : "#3b4350"} roughness={0.8} />
-      </mesh>
+      {!overlay && (
+        <mesh geometry={geos.core}>
+          <meshStandardMaterial color={night ? "#20242b" : "#3b4350"} roughness={0.8} />
+        </mesh>
+      )}
       {Array.from({ length: floors }, (_, i) => {
         const floor = i + 1;
         const v = vacancy.get(floor);
         const isSel = floor === selectedFloor;
-        const mat = isSel ? vacantMat("#f59e0b", true) : v ? vacantMat(v.color, selected) : hover === floor ? hoverMat : glassMat;
+        const mat = overlay
+          ? isSel
+            ? bandMat("#f59e0b", 0.85)
+            : v
+              ? bandMat(v.color, selected ? 0.7 : 0.5)
+              : hover === floor
+                ? bandMat("#ffffff", 0.45)
+                : pickMat
+          : isSel
+            ? vacantMat("#f59e0b", true)
+            : v
+              ? vacantMat(v.color, selected)
+              : hover === floor
+                ? hoverMat
+                : glassMat;
         return (
           <group key={floor} ref={(g) => { floorRefs.current[i] = g; }} position={[0, i * FLOOR_HEIGHT_M, 0]}>
-            <mesh geometry={geos.slab} material={slabMat} castShadow receiveShadow />
+            {!overlay && <mesh geometry={geos.slab} material={slabMat} castShadow receiveShadow />}
             <mesh
-              geometry={geos.glass}
+              geometry={overlay ? geos.band : geos.glass}
               material={mat}
-              position={[0, SLAB_M, 0]}
-              castShadow
+              position={[0, overlay ? FLOOR_HEIGHT_M * 0.1 : SLAB_M, 0]}
+              castShadow={!overlay}
               onClick={pick(floor)}
               onPointerOver={(e) => {
                 e.stopPropagation();

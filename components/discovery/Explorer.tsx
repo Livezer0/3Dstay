@@ -63,6 +63,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       {view === "studio" ? (
         <CityStudio
           area={studioArea}
+          googleMapsKey={googleMapsKey}
           allTowers={data.towers}
           results={results}
           selectedTowerId={selected?.tower.id ?? null}
