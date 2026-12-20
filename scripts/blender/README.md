@@ -29,9 +29,11 @@ The buildings follow their real footprints and heights from OpenStreetMap, style
 **Photo styles.** `styles/<district>.json` gives some buildings their real look: wall colour, glass
 tint, window pattern (curtain wall, ribbon windows, punched windows, balconies or vertical fins) and
 podium colour. These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
-Commons) in the Livezer0/3dpic repository. `styles/makati.json` covers 161 Makati buildings,
-keyed by OpenStreetMap way id (`"way/123"`). To restyle a building, edit its entry; to add one, copy an
-entry and change the id. Buildings without an entry keep the generic style. Only colours and patterns
+Commons) in the Livezer0/3dpic repository and the photo finder (`docs/buildings/<district>-photo-finder.html`).
+`styles/makati.json` covers 176 Makati buildings, keyed by OpenStreetMap way id (`"way/123"`). To restyle a
+building, edit its entry; to add one, copy an entry and change the id. A tower without an entry takes its
+colour from its OpenStreetMap `building:colour` tag when a mapper set one (counted as `osm_coloured` in the
+log; blue or teal towers become glass); the rest keep the generic style. Only colours and patterns
 are used: no photo goes into the model. The result still isn't a photo-exact copy; for that, use the
 **Realistic** (Google) view.
 

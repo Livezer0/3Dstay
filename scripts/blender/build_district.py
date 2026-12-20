@@ -26,6 +26,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import time
 import urllib.parse
@@ -775,6 +776,42 @@ def is_office(t, rng, h=0.0):
     return rng.random() < (0.55 if h >= 60 else 0.35)
 
 
+# Colour names OpenStreetMap mappers use in building:colour, as typical facade tones.
+OSM_COLOURS = {
+    "white": "#eeeeea", "cream": "#e8e0c8", "beige": "#d8cdb3", "tan": "#c9b08a", "yellow": "#d9c27a", "gold": "#c9a65a",
+    "orange": "#d08a4a", "brown": "#8a6a50", "red": "#a5524a", "maroon": "#7a3b36", "pink": "#d8a5a0",
+    "silver": "#b9bec3", "lightgrey": "#c8c9c7", "lightgray": "#c8c9c7", "grey": "#9a9c9e", "gray": "#9a9c9e",
+    "darkgrey": "#5e6064", "darkgray": "#5e6064", "black": "#2a2c2e",
+    "lightblue": "#9fb7c8", "blue": "#4f6e94", "darkblue": "#2f3f5f", "navy": "#2f3f5f", "teal": "#4f8a8c",
+    "turquoise": "#5fa3a3", "lightgreen": "#9cc0a4", "green": "#5e8a6a", "darkgreen": "#3d5a45",
+}
+
+
+def osm_colour(v):
+    v = (v or "").strip().lower().replace(" ", "").replace("_", "")
+    if re.fullmatch(r"#[0-9a-f]{6}", v):
+        return v
+    if re.fullmatch(r"#[0-9a-f]{3}", v):
+        return "#" + "".join(ch * 2 for ch in v[1:])
+    return OSM_COLOURS.get(v)
+
+
+def osm_tag_style(t, h):
+    """A facade style from the building's own OpenStreetMap colour tags, for towers without a photo style."""
+    if h < 24:
+        return None
+    col = osm_colour(t.get("building:colour") or t.get("building:facade:colour"))
+    mat = (t.get("building:material") or t.get("building:facade:material") or "").lower()
+    if col is None:
+        return None
+    r, g, b = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    bluish = b > r + 0.08 and b >= g - 0.02
+    if mat == "glass" or (not mat and bluish):  # a blue or teal tower in Makati is nearly always a glass curtain wall
+        return {"facade": "glass", "glass": col, "pattern": "curtain"}
+    office = t.get("building") in ("office", "commercial") or "office" in t
+    return {"facade": "concrete", "wall": col, "pattern": "ribbon" if office else "punched"}
+
+
 SHOP_KINDS = ("commercial", "retail", "mixed_use", "kiosk", "supermarket")
 
 
@@ -1191,6 +1228,10 @@ def build(data, bounds, mats, styles=None):
                     style = styles.get(f"{otype}/{oid}")
                     if style:
                         counts["styled"] = counts.get("styled", 0) + 1
+                    else:
+                        style = osm_tag_style(t, h)
+                        if style:
+                            counts["osm_coloured"] = counts.get("osm_coloured", 0) + 1
                     spot = add_building(b_mb, r_mb, mats, ring, h, max(0.0, minh), t, oid, style)
                     if spot:
                         house_spots.append(spot)
