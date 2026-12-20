@@ -2,11 +2,11 @@
 
 import { useGLTF } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
-import { describeBuilding, FootprintIndex, focusFor, parseBuildingsFile, type BuildingPick } from "./buildingIndex";
+import { describeBuilding, focusFor, type BuildingPick, type FootprintIndex } from "./buildingIndex";
 import type { BuildingHover, CleanPalette } from "./CityStudio";
 
 /**
@@ -44,6 +44,7 @@ export default function DistrictModel({
   center,
   windows,
   clean,
+  names,
   onBuildingHover,
   onBuildingPick,
 }: {
@@ -53,6 +54,8 @@ export default function DistrictModel({
   windows: number;
   /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
   clean: CleanPalette | null;
+  /** Building outlines from <slug>.buildings.json, in the model's own coordinates (loaded by the studio). */
+  names: FootprintIndex | null;
   onBuildingHover: BuildingHover;
   onBuildingPick: BuildingPick;
 }) {
@@ -63,19 +66,6 @@ export default function DistrictModel({
     [center, meta.origin.lat, meta.origin.lng],
   );
 
-  // Building names for the hover tooltip (<slug>.buildings.json, written next to the .glb).
-  const [index, setIndex] = useState<{ url: string; index: FootprintIndex } | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch(url.replace(/\.glb$/, ".buildings.json"))
-      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
-      .then((v) => !cancelled && setIndex({ url, index: new FootprintIndex(parseBuildingsFile(v)) }))
-      .catch(() => !cancelled && setIndex(null));
-    return () => {
-      cancelled = true;
-    };
-  }, [url]);
-  const names = index?.url === url ? index.index : null;
 
   // One-time setup: shadows, flat ground layers pushed back so nothing flickers,
   // and hover raycasts only against buildings and roofs (with a bounds tree, so they stay fast).

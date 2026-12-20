@@ -9,7 +9,7 @@ import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityDa
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import type { Area, Tower } from "@/lib/types";
-import { describeBuilding, FootprintIndex, focusFor, withBoundsTree, type BuildingPick, type Focus, type HoverInfo } from "./buildingIndex";
+import { describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import GoogleTiles from "./GoogleTiles";
@@ -123,15 +123,52 @@ export default function CityStudio(props: CityStudioProps) {
   const light = LIGHT[props.lightPreset];
   const { results, selectedTowerId, selectedFloor, onSelectTower } = props;
 
-  // Listed towers in this area; reuse the real OSM footprint under each tower when there is one.
+  // Building outlines of the Blender district (<slug>.buildings.json): hover names, clicks and tower placement.
+  const namesUrl = district ? `/models/${DISTRICT_SLUG[area]}.buildings.json` : null;
+  const [namesState, setNamesState] = useState<{ url: string; items: NamedFootprint[] } | null>(null);
+  useEffect(() => {
+    if (!namesUrl) return;
+    let cancelled = false;
+    fetch(namesUrl)
+      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
+      .then((v) => !cancelled && setNamesState({ url: namesUrl, items: parseBuildingsFile(v) }))
+      .catch(() => !cancelled && setNamesState({ url: namesUrl, items: [] }));
+    return () => {
+      cancelled = true;
+    };
+  }, [namesUrl]);
+  const districtItems = namesState && namesState.url === namesUrl ? namesState.items : null;
+  const districtIndex = useMemo(() => (districtItems ? new FootprintIndex(districtItems) : null), [districtItems]);
+  // The same outlines in studio coordinates (the model is placed at this offset).
+  const districtWorld = useMemo(() => {
+    if (!districtItems || !district) return null;
+    const [ox, oz] = toLocal(center, district.origin.lat, district.origin.lng);
+    return districtItems.map((b) => ({ ...b, pts: b.pts.map(([x, z]): Pt => [x + ox, z + oz]) }));
+  }, [districtItems, district, center]);
+
+  // Listed towers in this area, placed on their real building. Over a Blender district or Google's
+  // buildings the floors are spread over the real building's height, so the top floor meets its roof.
   const { towers, skip } = useMemo(() => {
     const skipIds = new Set<number>();
     const placed: PlacedTower[] = results
       .filter((r) => r.tower.area === area)
       .map((r) => {
-        const pos = toLocal(center, r.tower.lat, r.tower.lng);
+        const pin = toLocal(center, r.tower.lat, r.tower.lng);
+        const floors = r.tower.total_floors;
+        const real = districtWorld ? matchBuilding(districtWorld, pin, r.tower.name) : null;
+        if (real) {
+          const fh = real.h / floors;
+          return { result: r, pos: centroid(real.pts), footprint: real.pts, fh, height: real.h, onReal: true };
+        }
+        const pos = pin;
         let footprint = defaultFootprint(pos);
-        if (city) {
+        let fh = FLOOR_HEIGHT_M;
+        const named = city ? matchBuilding(city.buildings, pin, r.tower.name) : null;
+        if (named) {
+          footprint = named.pts;
+          skipIds.add(named.id);
+          if (look === "real") fh = named.h / floors;
+        } else if (city) {
           let best: { id: number; pts: Pt[]; d: number } | null = null;
           for (const b of city.buildings) {
             const a = polygonArea(b.pts);
@@ -146,10 +183,10 @@ export default function CityStudio(props: CityStudioProps) {
             skipIds.add(best.id);
           }
         }
-        return { result: r, pos: centroid(footprint), footprint, height: r.tower.total_floors * FLOOR_HEIGHT_M };
+        return { result: r, pos: centroid(footprint), footprint, fh, height: floors * fh, onReal: false };
       });
     return { towers: placed, skip: skipIds };
-  }, [results, area, center, city]);
+  }, [results, area, center, city, districtWorld, look]);
 
   // Orbit focus: click any building and the camera rotates around it. A focus only holds while the
   // view it was picked in lasts (same area, tower, floor and reset count), so those changes clear it.
@@ -203,7 +240,7 @@ export default function CityStudio(props: CityStudioProps) {
       if (v) {
         labels.push({
           key: `floor:${t.result.tower.id}`,
-          at: [t.pos[0], (selectedFloor - 1) * FLOOR_HEIGHT_M + lift / 2 + (lift ? 2 : 6), t.pos[1]],
+          at: [t.pos[0], (selectedFloor - 1) * t.fh + lift / 2 + (lift ? 2 : 6), t.pos[1]],
           interactive: false,
           node: (
             <div className="rounded-xl border border-amber-300/70 bg-black/75 px-3 py-2 text-center whitespace-nowrap text-white shadow-2xl backdrop-blur">
@@ -220,7 +257,7 @@ export default function CityStudio(props: CityStudioProps) {
       const v = vacantFloors(t.result.listings).find((x) => x.floor === hover.floor);
       labels.push({
         key: `hover:${t.result.tower.id}`,
-        at: [t.pos[0], (hover.floor - 1) * FLOOR_HEIGHT_M + 1.5, t.pos[1]],
+        at: [t.pos[0], (hover.floor - 1) * t.fh + 1.5, t.pos[1]],
         interactive: false,
         node: (
           <span className="rounded-md bg-black/75 px-2 py-0.5 text-xs whitespace-nowrap text-white">
@@ -235,7 +272,7 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
@@ -338,6 +375,8 @@ interface SceneProps extends CityStudioProps {
   onBuildingHover: BuildingHover;
   focus: Focus | null;
   onFocus: BuildingPick;
+  /** Hover/click lookup for the Blender district's buildings (model coordinates). */
+  districtIndex: FootprintIndex | null;
   look: Look;
   lift: number;
   onTilesError: (message: string) => void;
@@ -371,7 +410,11 @@ interface PlacedTower {
   result: TowerResult;
   pos: Pt;
   footprint: Pt[];
+  /** Height of one floor in meters: the standard 3.1 m, or the real building's height / its floors. */
+  fh: number;
   height: number;
+  /** Stands on a building of the Blender district, so only floor bands are drawn around it. */
+  onReal: boolean;
 }
 
 function defaultFootprint([x, z]: Pt): Pt[] {
@@ -379,7 +422,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
 
@@ -445,7 +488,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       const [x, z] = selected.pos;
       const h = selected.height;
       // Aim at the selected floor (or the tower's upper half) from a 3/4 view.
-      const fy = selectedFloor !== null ? (selectedFloor - 1) * FLOOR_HEIGHT_M + lift / 2 : h * 0.62;
+      const fy = selectedFloor !== null ? (selectedFloor - 1) * selected.fh + lift / 2 : h * 0.62;
       const d = selectedFloor !== null ? 150 : h * 1.15 + 120;
       void c.setLookAt(x + d, fy + d * (selectedFloor !== null ? 0.35 : 0.22), z + d, x, fy, z, true);
     } else {
@@ -592,7 +635,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : district ? (
         <Suspense fallback={cleanCity ?? procedural}>
-          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
         </Suspense>
       ) : (
         cleanCity ?? procedural
@@ -605,8 +648,8 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
           selected={t.result.tower.id === selectedTowerId}
           selectedFloor={t.result.tower.id === selectedTowerId ? selectedFloor : null}
           night={lightPreset === "night"}
-          overlay={look !== "model" || district !== null}
-          clean={clean ? { clay: clean.clay, body: look === "clean" && !district } : null}
+          overlay={look !== "model" || t.onReal}
+          clean={clean ? { clay: clean.clay, body: look === "clean" && !t.onReal } : null}
           lift={lift}
           hover={hover?.towerId === t.result.tower.id ? hover.floor : null}
           onHover={(floor) => onHover(floor === null ? null : { towerId: t.result.tower.id, floor })}
@@ -650,11 +693,11 @@ function outlineGeometry(pts: Pt[], h: number): THREE.BufferGeometry {
 }
 
 /** Wireframe "representation" of a tower: one outline per floor plus the vertical corners. */
-function floorRings(pts: Pt[], floors: number): THREE.BufferGeometry {
+function floorRings(pts: Pt[], floors: number, fh: number): THREE.BufferGeometry {
   const pos: number[] = [];
-  const top = floors * FLOOR_HEIGHT_M;
+  const top = floors * fh;
   for (let f = 0; f <= floors; f++) {
-    const y = f * FLOOR_HEIGHT_M + 0.05;
+    const y = f * fh + 0.05;
     for (let i = 0; i < pts.length; i++) {
       const [ax, az] = pts[i];
       const [bx, bz] = pts[(i + 1) % pts.length];
@@ -725,19 +768,19 @@ function TowerModel({
   onSelectTower: (id: string) => void;
   onSelectFloor: (floor: number) => void;
 }) {
-  const { result, footprint, pos, height } = tower;
+  const { result, footprint, pos, height, fh } = tower;
   const floors = result.tower.total_floors;
   const geos = useMemo(
     () => ({
       glass: extrudeFootprint(scaleAbout(footprint, pos, 0.97), GLASS_M),
       slab: extrudeFootprint(footprint, SLAB_M),
       core: extrudeFootprint(scaleAbout(footprint, pos, 0.6), height),
-      band: extrudeFootprint(scaleAbout(footprint, pos, 1.07), FLOOR_HEIGHT_M * 0.8),
+      band: extrudeFootprint(scaleAbout(footprint, pos, 1.07), fh * 0.8),
       body: extrudeFootprint(footprint, height),
     }),
-    [footprint, pos, height],
+    [footprint, pos, height, fh],
   );
-  const rings = useMemo(() => (clean && selected ? floorRings(scaleAbout(footprint, pos, 1.04), floors) : null), [clean, selected, footprint, pos, floors]);
+  const rings = useMemo(() => (clean && selected ? floorRings(scaleAbout(footprint, pos, 1.04), floors, fh) : null), [clean, selected, footprint, pos, floors, fh]);
   useEffect(() => () => rings?.dispose(), [rings]);
   useEffect(() => () => Object.values(geos).forEach((g) => g.dispose()), [geos]);
 
@@ -750,7 +793,7 @@ function TowerModel({
     floorRefs.current.forEach((g, i) => {
       if (!g) return;
       const floor = i + 1;
-      const target = i * FLOOR_HEIGHT_M + (selectedFloor !== null && floor > selectedFloor ? lift : 0);
+      const target = i * fh + (selectedFloor !== null && floor > selectedFloor ? lift : 0);
       g.position.y += (target - g.position.y) * k;
     });
   });
@@ -798,12 +841,12 @@ function TowerModel({
                 ? hoverMat
                 : glassMat;
         return (
-          <group key={floor} ref={(g) => { floorRefs.current[i] = g; }} position={[0, i * FLOOR_HEIGHT_M, 0]}>
+          <group key={floor} ref={(g) => { floorRefs.current[i] = g; }} position={[0, i * fh, 0]}>
             {!overlay && <mesh geometry={geos.slab} material={slabMat} castShadow receiveShadow />}
             <mesh
               geometry={overlay ? geos.band : geos.glass}
               material={mat}
-              position={[0, overlay ? FLOOR_HEIGHT_M * 0.1 : SLAB_M, 0]}
+              position={[0, overlay ? fh * 0.1 : SLAB_M, 0]}
               castShadow={!overlay}
               onClick={pick(floor)}
               onPointerOver={(e) => {

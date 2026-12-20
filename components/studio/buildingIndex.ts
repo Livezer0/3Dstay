@@ -190,6 +190,43 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
   return out;
 }
 
+function nameKey(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/\b(the|at|of|tower|towers|residence|residences|condominium|condo|building|bldg)\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * The real building a listed tower stands in: one with the same name within 600 m (the tallest
+ * part, when OpenStreetMap splits it into podium and tower), else the tall building under its map
+ * pin or right beside it. Footprints and pos are in the same frame.
+ */
+export function matchBuilding<T extends NamedFootprint>(items: readonly T[], pos: Pt, name: string): T | null {
+  const want = nameKey(name);
+  let best: T | null = null;
+  let bestScore = Infinity;
+  for (const b of items) {
+    const area = polygonArea(b.pts);
+    if (area < 150 || area > 15000) continue;
+    const c = centroid(b.pts);
+    const d = pointInPolygon(pos, b.pts) ? 0 : Math.hypot(c[0] - pos[0], c[1] - pos[1]);
+    if (d > 600) continue;
+    const have = b.name ? nameKey(b.name) : "";
+    const short = Math.min(have.length, want.length);
+    const named = short >= 3 && (have === want || (short >= 5 && (have.includes(want) || want.includes(have))));
+    let score: number;
+    if (named) score = -b.h; // the named tower, tallest part first
+    else if (d < 45 && b.h >= 24) score = 1000 + d; // a high-rise under the pin
+    else continue;
+    if (score < bestScore) {
+      best = b;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
 /** Gives merged city meshes a bounds tree so hover raycasts stay fast. */
 export function withBoundsTree<T extends { roofs: THREE.BufferGeometry; walls: THREE.BufferGeometry }>(g: T): T {
   g.roofs.computeBoundsTree();
