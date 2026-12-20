@@ -1,12 +1,13 @@
 {
  "district": "makati",
- "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set. A further 10 buildings were added and 10 corrected from the Wikipedia/Commons photos in the makati_T001_T309_multi_building_photos set (photos showing the actual tower, not demolished or nearby buildings).",
+ "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set. A further 10 buildings were added and 10 corrected from the Wikipedia/Commons photos in the makati_T001_T309_multi_building_photos set (photos showing the actual tower, not demolished or nearby buildings). Entries with a \"photo\" field name the Commons photo found with docs/buildings/makati-photo-finder.html.",
  "keys": {
   "facade": "glass | concrete",
   "wall": "main wall or frame colour",
   "glass": "window tint",
   "pattern": "curtain | ribbon | punched | balcony | fins",
-  "podium": "colour of the lower floors"
+  "podium": "colour of the lower floors",
+  "photo": "the photo the style was read from (optional)"
  },
  "buildings": {
   "way/27323722": {
@@ -1144,6 +1145,22 @@
    "glass": "#6f9a8c",
    "pattern": "punched",
    "podium": "#b9b2a0"
+  },
+  "way/703806510": {
+   "name": "The Estate Makati",
+   "facade": "glass",
+   "wall": "#6d6f75",
+   "glass": "#2b3238",
+   "pattern": "curtain",
+   "photo": "Commons: File:Estate Makati Oct 2026.jpg (CC0, Chino Sator)"
+  },
+  "way/27649869": {
+   "name": "Pacific Star Building",
+   "facade": "concrete",
+   "wall": "#e6e6e2",
+   "glass": "#2a2f38",
+   "pattern": "punched",
+   "photo": "Commons: File:Makati cityscape at morning.jpg (CC BY 4.0, JGBlue1509)"
   }
  }
 }

@@ -1,6 +1,6 @@
 ﻿code,name,has_photo_style,height_m,floors,type,osm_id,lat,lon,openstreetmap,mapillary_street_photos
 T001,The Stratford Residences,,312,74,construction,way/301875277,14.566509,121.027253,https://www.openstreetmap.org/way/301875277,https://www.mapillary.com/app/?lat=14.566509&lng=121.027253&z=18
-T002,The Estate Makati,,277,54,construction,way/703806510,14.553220,121.027069,https://www.openstreetmap.org/way/703806510,https://www.mapillary.com/app/?lat=14.553220&lng=121.027069&z=18
+T002,The Estate Makati,yes,277,54,construction,way/703806510,14.553220,121.027069,https://www.openstreetmap.org/way/703806510,https://www.mapillary.com/app/?lat=14.553220&lng=121.027069&z=18
 T003,North Tower,yes,276,69,construction,way/914506295,14.559527,121.027409,https://www.openstreetmap.org/way/914506295,https://www.mapillary.com/app/?lat=14.559527&lng=121.027409&z=18
 T004,PBCom Tower,yes,259,~81,,way/27323722,14.558478,121.019178,https://www.openstreetmap.org/way/27323722,https://www.mapillary.com/app/?lat=14.558478&lng=121.019178&z=18
 T005,Trump Tower at Century City,yes,251,57,apartments,way/368314130,14.565174,121.028301,https://www.openstreetmap.org/way/368314130,https://www.mapillary.com/app/?lat=14.565174&lng=121.028301&z=18
@@ -293,7 +293,7 @@ T291,Mayfair Mansion,,26,8,,way/35982654,14.554435,121.020289,https://www.openst
 T292,ODC International Plaza,,26,8,,way/35583597,14.554543,121.015606,https://www.openstreetmap.org/way/35583597,https://www.mapillary.com/app/?lat=14.554543&lng=121.015606&z=18
 T293,Office of the Solicitor General,yes,26,8,public,way/35582804,14.554478,121.015183,https://www.openstreetmap.org/way/35582804,https://www.mapillary.com/app/?lat=14.554478&lng=121.015183&z=18
 T294,Optima,yes,26,8,,way/35583598,14.554330,121.015691,https://www.openstreetmap.org/way/35583598,https://www.mapillary.com/app/?lat=14.554330&lng=121.015691&z=18
-T295,Pacific Star Building,,26,8,office,way/27649869,14.561282,121.026996,https://www.openstreetmap.org/way/27649869,https://www.mapillary.com/app/?lat=14.561282&lng=121.026996&z=18
+T295,Pacific Star Building,yes,26,8,office,way/27649869,14.561282,121.026996,https://www.openstreetmap.org/way/27649869,https://www.mapillary.com/app/?lat=14.561282&lng=121.026996&z=18
 T296,Paseo Parkview Suites,,26,8,,way/32947216,14.558786,121.022724,https://www.openstreetmap.org/way/32947216,https://www.mapillary.com/app/?lat=14.558786&lng=121.022724&z=18
 T297,Pilar Building,yes,26,8,office,way/35569374,14.552629,121.015449,https://www.openstreetmap.org/way/35569374,https://www.mapillary.com/app/?lat=14.552629&lng=121.015449&z=18
 T298,Pioneer House,yes,26,8,retail,way/35677016,14.554055,121.019818,https://www.openstreetmap.org/way/35677016,https://www.mapillary.com/app/?lat=14.554055&lng=121.019818&z=18

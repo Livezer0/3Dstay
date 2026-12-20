@@ -1,7 +1,7 @@
 MAKATI BUILDINGS: PHOTO CHECKLIST
 =================================
 All 10308 buildings in the Makati model. 902 have a name (309 towers of 24 m and up,
-593 smaller ones) and are listed below, tallest first. 176 of them already have a photo style
+593 smaller ones) and are listed below, tallest first. 178 of them already have a photo style
 from the Livezer0/3dpic photos: they are ticked [x], and a better photo of them is still welcome.
 The 9383 buildings without a name are in makati-all-buildings.csv (same folder), with
 the same links, tallest first.
@@ -27,13 +27,13 @@ LINKS ON EACH ENTRY
 - "Street photos" opens Mapillary at the building (free street-level photos).
 
 
-PART 1: TOWERS, 24 M AND TALLER (309; 133 still need a photo)
+PART 1: TOWERS, 24 M AND TALLER (309; 131 still need a photo)
 ------------------------------------------------------------
 [ ] T001  The Stratford Residences
         312 m, 74 floors · construction   id: way/301875277
         Where: https://www.openstreetmap.org/way/301875277
         Street photos: https://www.mapillary.com/app/?lat=14.566509&lng=121.027253&z=18
-[ ] T002  The Estate Makati
+[x] T002  The Estate Makati   (has photo style)
         277 m, 54 floors · construction   id: way/703806510
         Where: https://www.openstreetmap.org/way/703806510
         Street photos: https://www.mapillary.com/app/?lat=14.553220&lng=121.027069&z=18
@@ -1205,7 +1205,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 133 still need a photo)
         26 m, 8 floors   id: way/35583598
         Where: https://www.openstreetmap.org/way/35583598
         Street photos: https://www.mapillary.com/app/?lat=14.554330&lng=121.015691&z=18
-[ ] T295  Pacific Star Building
+[x] T295  Pacific Star Building   (has photo style)
         26 m, 8 floors · office   id: way/27649869
         Where: https://www.openstreetmap.org/way/27649869
         Street photos: https://www.mapillary.com/app/?lat=14.561282&lng=121.026996&z=18

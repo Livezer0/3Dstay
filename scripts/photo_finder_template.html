@@ -59,17 +59,24 @@
       <option value="3" selected>3 photos each</option>
       <option value="5">5 photos each</option>
     </select>
-    <label class="meta"><input type="checkbox" id="near" checked> Also try photos taken near the building (check these)</label>
+    <input type="password" id="mly" placeholder="Mapillary token (optional)" autocomplete="off" style="width:210px">
+    <a class="meta" style="color:#58a6ff" href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">get a free token</a>
+    <label class="meta"><input type="checkbox" id="near"> Also try Commons photos taken near the building (often wrong)</label>
     <input type="search" id="q" placeholder="Filter by code or name">
     <button class="primary" id="go">1. Find photos</button>
     <button id="zip" disabled>2. Download zip (<span id="nz">0</span> photos)</button>
   </div>
   <div class="bar"><div id="prog"></div></div>
-  <div id="status">Press "1. Find photos". It is slow on purpose (Wikimedia asks for gentle use); you can keep working meanwhile.</div>
+  <div id="status">Press "1. Find photos". It is slow on purpose (Wikimedia asks for gentle use); you can keep working meanwhile.
+    With a Mapillary token it also picks street photos that point at each building.</div>
   <div class="stats" id="stats"></div>
   <details><summary>How to use</summary>
     <p>1. Press Find photos and wait. 2. Click any photo that does not show the building's outside to cross it out
       (yellow labels are photos taken nearby: check them). 3. Press Download zip and upload the zip to Claude.</p>
+    <p>Mapillary: register free at mapillary.com, open the developer dashboard, register an app and copy its
+      "Client Token" (starts with MLY|) into the box. The token stays in this page only: it is not saved or put in the zip.
+      Street photos are picked when they were taken 15-90 m from the building with the camera facing it; trees or
+      buses can still be in the way, so check them.</p>
     <p>You can add your own photos with "+ Add your own" on a card. Please don't add Google Street View or Google Earth
       screenshots, or photos copied from news or property sites: only free photos, or ones you took.</p>
   </details>
@@ -87,6 +94,44 @@ BUILDINGS.forEach(b => state[b.c] = { status: "idle", photos: [], note: "" });
 let running = false, stopFlag = false;
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+function bearing(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, y = Math.sin((lon2 - lon1) * r) * Math.cos(lat2 * r);
+  const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon2 - lon1) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+const angDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+let mlyBad = false;
+// Mapillary street photos (CC BY-SA 4.0) taken 15-90 m from the building, camera within 30 degrees of it
+async function mapillaryFor(b, need, token) {
+  const d = 0.0008;
+  const u = "https://graph.mapillary.com/images?" + new URLSearchParams({ access_token: token, limit: "200",
+    fields: "id,thumb_1024_url,computed_compass_angle,compass_angle,computed_geometry,geometry,creator,is_pano,sequence",
+    bbox: [b.lon - d, b.lat - d, b.lon + d, b.lat + d].map(v => v.toFixed(6)).join(",") });
+  let j;
+  try {
+    const r = await fetch(u);
+    if (r.status === 401 || r.status === 403) { mlyBad = true; return []; }
+    if (!r.ok) return [];
+    j = await r.json();
+  } catch (e) { return []; }
+  const picks = [];
+  for (const im of j.data || []) {
+    if (im.is_pano || !im.thumb_1024_url) continue;
+    const g = (im.computed_geometry || im.geometry || {}).coordinates; if (!g) continue;
+    const dd = dist(g[1], g[0], b.lat, b.lon); if (dd < 15 || dd > 90) continue;
+    const cam = im.computed_compass_angle ?? im.compass_angle; if (cam == null) continue;
+    const toB = bearing(g[1], g[0], b.lat, b.lon), off = angDiff(toB, cam);
+    if (off <= 30) picks.push({ im, d: dd, off, toB, score: off + dd / 3 });
+  }
+  picks.sort((x, y) => x.score - y.score);
+  const out = [], seqs = new Set(), dirs = []; // one per drive, from different sides
+  for (const p of picks) {
+    if (seqs.has(p.im.sequence) || dirs.some(x => angDiff(x, p.toB) < 40)) continue;
+    seqs.add(p.im.sequence); dirs.push(p.toB); out.push(p);
+    if (out.length >= need) break;
+  }
+  return out;
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function api(host, params) {
   const u = `https://${host}/w/api.php?` + new URLSearchParams({ ...params, format: "json", origin: "*" });
@@ -153,8 +198,7 @@ async function fileInfo(titles) {
   return out;
 }
 
-async function processBuilding(b, per, useNear) {
-  const s = state[b.c]; s.status = "loading"; render(b.c);
+async function commonsFor(b, s, per, useNear) {
   const cands = []; // [title, how, warn]
   const add = (titles, how, warn = false) => titles.forEach(t => { if (!REJECT.test(t) && !cands.some(c => c[0] === t)) cands.push([t, how, warn]); });
   const wd = await wikidataFor(b);
@@ -184,6 +228,24 @@ async function processBuilding(b, per, useNear) {
     } catch (e) { /* skip */ }
     await sleep(150);
   }
+}
+async function processBuilding(b, per, useNear) {
+  const s = state[b.c]; s.status = "loading"; render(b.c);
+  if (!s.commonsDone) { s.commonsDone = true; await commonsFor(b, s, per, useNear); }
+  const token = document.getElementById("mly").value.trim();
+  if (s.photos.length < per && token && !mlyBad && !stopFlag && !s.mlyDone) {
+    s.mlyDone = true;
+    for (const p of await mapillaryFor(b, per - s.photos.length, token)) {
+      try {
+        const r = await fetch(p.im.thumb_1024_url); if (!r.ok) continue;
+        const bytes = new Uint8Array(await r.arrayBuffer());
+        s.photos.push({ bytes, blob: URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" })), title: "Mapillary image " + p.im.id,
+          how: `Mapillary, ${Math.round(p.d)} m, facing it`, warn: false, on: true, page: "https://www.mapillary.com/app/?pKey=" + p.im.id,
+          license: "CC BY-SA 4.0", artist: (p.im.creator || {}).username || "" });
+        render(b.c);
+      } catch (e) { /* skip */ }
+    }
+  }
   s.status = s.photos.length ? "found" : "missing";
   if (!s.photos.length && !s.note) s.note = "No free photo found. Your own photo is welcome.";
 }
@@ -199,14 +261,15 @@ function cardHtml(b) {
   let k = 0;
   const ph = s.photos.map((p, i) => `<div class="ph ${p.on ? "" : "off"}" onclick="toggle('${b.c}',${i})" title="${esc(p.title)} (${esc(p.license)})">
       <img src="${p.blob}" alt=""><span class="slot">${p.on ? b.c + (k++ ? LETTERS[k - 1] : "") : "off"}</span>
-      <a href="${esc(p.page)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Commons</a>
+      <a href="${esc(p.page)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">open</a>
       <span class="how ${p.warn ? "warn" : ""}">${esc(p.how)}</span></div>`).join("");
   const empty = { idle: "Not searched yet", loading: "Searching…", missing: "No free photo found" }[s.status] || "";
   return `<div class="head"><div><span class="code">${b.c}</span>${esc(b.n)}<div class="meta">${b.h} m · <a style="color:#58a6ff" href="https://www.openstreetmap.org/${b.id}" target="_blank" rel="noopener">map</a>${s.note ? " · " + esc(s.note) : ""}</div></div>
     <span class="tag ${b.s ? "done" : "need"}">${b.s ? "has style" : "needs photo"}</span></div>
     <div class="strip">${ph || `<span class="empty">${empty}</span>`}</div>
     <div class="foot"><label>+ Add your own<input type="file" accept="image/*" multiple hidden onchange="addOwn('${b.c}',this.files)"></label>
-    <a href="https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(b.n + " Makati")}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Search Commons</a></div>`;
+    <a href="https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(b.n + " Makati")}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Search Commons</a>
+    <a href="https://www.mapillary.com/app/?lat=${b.lat}&lng=${b.lon}&z=18" target="_blank" rel="noopener">Mapillary here</a></div>`;
 }
 function render(code) {
   if (code) { const el = document.getElementById("c_" + code); if (el) { el.className = "card " + (state[code].status === "found" ? "found" : state[code].status === "missing" ? "missing" : ""); el.innerHTML = cardHtml(BUILDINGS.find(b => b.c === code)); } stats(); return; }
@@ -236,7 +299,9 @@ document.getElementById("go").onclick = async () => {
   if (running) { stopFlag = true; btn.textContent = "Stopping…"; return; }
   running = true; stopFlag = false; btn.textContent = "Stop";
   const per = +document.getElementById("per").value, near = document.getElementById("near").checked;
-  const list = targets().filter(b => state[b.c].status === "idle" || state[b.c].status === "missing");
+  const hasToken = !!document.getElementById("mly").value.trim();
+  const list = targets().filter(b => state[b.c].status === "idle" || state[b.c].status === "missing" ||
+    (hasToken && !state[b.c].mlyDone && state[b.c].photos.length < per));
   let done = 0, idx = 0;
   async function worker() {
     while (idx < list.length && !stopFlag) {
@@ -249,8 +314,8 @@ document.getElementById("go").onclick = async () => {
   }
   await Promise.all([worker(), worker()]);
   running = false; btn.textContent = "1. Find photos (continue)";
-  document.getElementById("status").textContent = stopFlag ? "Stopped. Press again to continue." :
-    "Done. Cross out photos that don't show the building's outside, then press Download zip.";
+  document.getElementById("status").textContent = (mlyBad ? "Mapillary refused the token (check it is the Client Token, MLY|...). " : "") +
+    (stopFlag ? "Stopped. Press again to continue." : "Done. Cross out photos that don't show the building's outside, then press Download zip.");
 };
 ["scope", "q"].forEach(id => document.getElementById(id).addEventListener("input", () => render()));
 
@@ -275,7 +340,7 @@ function zip(files) {
 }
 const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
 document.getElementById("zip").onclick = () => {
-  const files = [], rep = [["Code", "Name", "OSM_id", "Slot", "Saved_File", "Commons_File", "Commons_Page", "License", "Author", "Found_by", "Note"].join(",")];
+  const files = [], rep = [["Code", "Name", "OSM_id", "Slot", "Saved_File", "Photo", "Photo_Page", "License", "Author", "Found_by", "Note"].join(",")];
   BUILDINGS.forEach(b => {
     state[b.c].photos.filter(p => p.on).forEach((p, i) => {
       const fn = fileName(b, i);
