@@ -1,13 +1,13 @@
 ﻿code,name,has_photo_style,height_m,floors,type,osm_id,lat,lon,openstreetmap,mapillary_street_photos
 T001,The Stratford Residences,,312,74,construction,way/301875277,14.566509,121.027253,https://www.openstreetmap.org/way/301875277,https://www.mapillary.com/app/?lat=14.566509&lng=121.027253&z=18
 T002,The Estate Makati,,277,54,construction,way/703806510,14.553220,121.027069,https://www.openstreetmap.org/way/703806510,https://www.mapillary.com/app/?lat=14.553220&lng=121.027069&z=18
-T003,North Tower,,276,69,construction,way/914506295,14.559527,121.027409,https://www.openstreetmap.org/way/914506295,https://www.mapillary.com/app/?lat=14.559527&lng=121.027409&z=18
+T003,North Tower,yes,276,69,construction,way/914506295,14.559527,121.027409,https://www.openstreetmap.org/way/914506295,https://www.mapillary.com/app/?lat=14.559527&lng=121.027409&z=18
 T004,PBCom Tower,yes,259,~81,,way/27323722,14.558478,121.019178,https://www.openstreetmap.org/way/27323722,https://www.mapillary.com/app/?lat=14.558478&lng=121.019178&z=18
 T005,Trump Tower at Century City,yes,251,57,apartments,way/368314130,14.565174,121.028301,https://www.openstreetmap.org/way/368314130,https://www.mapillary.com/app/?lat=14.565174&lng=121.028301&z=18
 T006,Century Spire Residence,,245,60,residential,way/1331269502,14.566373,121.028156,https://www.openstreetmap.org/way/1331269502,https://www.mapillary.com/app/?lat=14.566373&lng=121.028156&z=18
 T007,The Gramercy Residences,,244,73,residential,way/119300655,14.565598,121.028403,https://www.openstreetmap.org/way/119300655,https://www.mapillary.com/app/?lat=14.565598&lng=121.028403&z=18
 T008,GT Tower International,,217,~68,office,way/1061369099,14.559987,121.016931,https://www.openstreetmap.org/way/1061369099,https://www.mapillary.com/app/?lat=14.559987&lng=121.016931&z=18
-T009,South Tower,,217,57,construction,way/914506294,14.558946,121.027128,https://www.openstreetmap.org/way/914506294,https://www.mapillary.com/app/?lat=14.558946&lng=121.027128&z=18
+T009,South Tower,yes,217,57,construction,way/914506294,14.558946,121.027128,https://www.openstreetmap.org/way/914506294,https://www.mapillary.com/app/?lat=14.558946&lng=121.027128&z=18
 T010,Knightsbridge Residences,,210,60,residential,way/253778125,14.567349,121.027674,https://www.openstreetmap.org/way/253778125,https://www.mapillary.com/app/?lat=14.567349&lng=121.027674&z=18
 T011,Philamlife Tower,,200,47,commercial,way/22788808,14.557421,121.021766,https://www.openstreetmap.org/way/22788808,https://www.mapillary.com/app/?lat=14.557421&lng=121.021766&z=18
 T012,Milano Residences,,196,53,residential,way/532010558,14.567064,121.027301,https://www.openstreetmap.org/way/532010558,https://www.mapillary.com/app/?lat=14.567064&lng=121.027301&z=18
@@ -133,7 +133,7 @@ T131,Ramon Cojuangco Building,,56,15,office,way/27787251,14.554102,121.023564,ht
 T132,The Flats at Amorsolo,yes,56,15,dormitory,way/1068373262,14.558248,121.013842,https://www.openstreetmap.org/way/1068373262,https://www.mapillary.com/app/?lat=14.558248&lng=121.013842&z=18
 T133,iAcademy,,56,15,,way/262829343,14.559709,121.008081,https://www.openstreetmap.org/way/262829343,https://www.mapillary.com/app/?lat=14.559709&lng=121.008081&z=18
 T134,Robinsons Summit Center,yes,54,~17,office,way/35893550,14.557588,121.020708,https://www.openstreetmap.org/way/35893550,https://www.mapillary.com/app/?lat=14.557588&lng=121.020708&z=18
-T135,Pryce Center,,54,17,,way/38317829,14.562348,121.011137,https://www.openstreetmap.org/way/38317829,https://www.mapillary.com/app/?lat=14.562348&lng=121.011137&z=18
+T135,Pryce Center,yes,54,17,,way/38317829,14.562348,121.011137,https://www.openstreetmap.org/way/38317829,https://www.mapillary.com/app/?lat=14.562348&lng=121.011137&z=18
 T136,Allied Bank Center,yes,52,14,office,way/29018300,14.554983,121.023210,https://www.openstreetmap.org/way/29018300,https://www.mapillary.com/app/?lat=14.554983&lng=121.023210&z=18
 T137,Bankmer,yes,52,14,,way/34128573,14.555441,121.022699,https://www.openstreetmap.org/way/34128573,https://www.mapillary.com/app/?lat=14.555441&lng=121.022699&z=18
 T138,Cordova,yes,52,14,residential,way/32947939,14.558608,121.022085,https://www.openstreetmap.org/way/32947939,https://www.mapillary.com/app/?lat=14.558608&lng=121.022085&z=18
@@ -147,7 +147,7 @@ T145,SGV II,yes,52,14,,way/35895371,14.555530,121.022467,https://www.openstreetm
 T146,Sage House,,52,14,office,way/36785752,14.556046,121.017556,https://www.openstreetmap.org/way/36785752,https://www.mapillary.com/app/?lat=14.556046&lng=121.017556&z=18
 T147,Telecom Plaza,yes,52,14,,way/35938023,14.561313,121.018538,https://www.openstreetmap.org/way/35938023,https://www.mapillary.com/app/?lat=14.561313&lng=121.018538&z=18
 T148,The Valero Tower,yes,52,14,office,way/35909198,14.559120,121.020261,https://www.openstreetmap.org/way/35909198,https://www.mapillary.com/app/?lat=14.559120&lng=121.020261&z=18
-T149,Valero Telepark,,52,14,office,way/35893538,14.559523,121.018723,https://www.openstreetmap.org/way/35893538,https://www.mapillary.com/app/?lat=14.559523&lng=121.018723&z=18
+T149,Valero Telepark,yes,52,14,office,way/35893538,14.559523,121.018723,https://www.openstreetmap.org/way/35893538,https://www.mapillary.com/app/?lat=14.559523&lng=121.018723&z=18
 T150,Asian Mansion I,,51,16,,way/35963018,14.555192,121.020750,https://www.openstreetmap.org/way/35963018,https://www.mapillary.com/app/?lat=14.555192&lng=121.020750&z=18
 T151,Luz Building,,51,16,commercial,way/35585521,14.553420,121.016665,https://www.openstreetmap.org/way/35585521,https://www.mapillary.com/app/?lat=14.553420&lng=121.016665&z=18
 T152,Port Royal Place,,51,16,,way/36524216,14.555098,121.018027,https://www.openstreetmap.org/way/36524216,https://www.mapillary.com/app/?lat=14.555098&lng=121.018027&z=18
@@ -171,7 +171,7 @@ T169,Liroville Apartments,yes,45,12,apartments,way/35344927,14.559270,121.022431
 T170,Makati City Building II,yes,45,12,,way/291200710,14.569588,121.027587,https://www.openstreetmap.org/way/291200710,https://www.mapillary.com/app/?lat=14.569588&lng=121.027587&z=18
 T171,Noble Square,yes,45,12,office,way/34128569,14.555805,121.021997,https://www.openstreetmap.org/way/34128569,https://www.mapillary.com/app/?lat=14.555805&lng=121.021997&z=18
 T172,One Valero Suites,,45,12,apartments,way/309399098,14.567547,121.029333,https://www.openstreetmap.org/way/309399098,https://www.mapillary.com/app/?lat=14.567547&lng=121.029333&z=18
-T173,PDCP Bank Centre,,45,12,,way/35912248,14.559961,121.019750,https://www.openstreetmap.org/way/35912248,https://www.mapillary.com/app/?lat=14.559961&lng=121.019750&z=18
+T173,PDCP Bank Centre,yes,45,12,,way/35912248,14.559961,121.019750,https://www.openstreetmap.org/way/35912248,https://www.mapillary.com/app/?lat=14.559961&lng=121.019750&z=18
 T174,Pacifica Corporate Center,,45,12,office,way/36969698,14.554472,121.013481,https://www.openstreetmap.org/way/36969698,https://www.mapillary.com/app/?lat=14.554472&lng=121.013481&z=18
 T175,Pacquiao Mansion,,45,12,,way/35912250,14.561343,121.019506,https://www.openstreetmap.org/way/35912250,https://www.mapillary.com/app/?lat=14.561343&lng=121.019506&z=18
 T176,Prince Plaza I,yes,45,12,office,way/35982721,14.554042,121.022309,https://www.openstreetmap.org/way/35982721,https://www.mapillary.com/app/?lat=14.554042&lng=121.022309&z=18

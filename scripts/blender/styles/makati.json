@@ -1,6 +1,6 @@
 {
  "district": "makati",
- "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model.",
+ "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set.",
  "keys": {
   "facade": "glass | concrete",
   "wall": "main wall or frame colour",
@@ -463,7 +463,8 @@
    "name": "Allied Bank Center",
    "facade": "concrete",
    "wall": "#e5e3dc",
-   "pattern": "ribbon"
+   "pattern": "ribbon",
+   "glass": "#4c5860"
   },
   "way/32947939": {
    "name": "Cordova",
@@ -1030,6 +1031,41 @@
    "facade": "concrete",
    "wall": "#e3c3bc",
    "pattern": "balcony"
+  },
+  "way/914506295": {
+   "name": "North Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#4a5a66",
+   "wall": "#8e9aa3"
+  },
+  "way/914506294": {
+   "name": "South Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#4a5a66",
+   "wall": "#8e9aa3"
+  },
+  "way/38317829": {
+   "name": "Pryce Center",
+   "facade": "concrete",
+   "wall": "#e6e5e1",
+   "pattern": "ribbon",
+   "glass": "#5f7f86"
+  },
+  "way/35893538": {
+   "name": "Valero Telepark",
+   "facade": "concrete",
+   "wall": "#e4e5e3",
+   "pattern": "punched",
+   "glass": "#7ea59c"
+  },
+  "way/35912248": {
+   "name": "PDCP Bank Centre",
+   "facade": "concrete",
+   "wall": "#d9d9d6",
+   "pattern": "ribbon",
+   "glass": "#3a4248"
   }
  }
 }
