@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
-import { describeBuilding, FootprintIndex, parseBuildingsFile } from "./buildingIndex";
+import { describeBuilding, FootprintIndex, focusFor, parseBuildingsFile, type BuildingPick } from "./buildingIndex";
 import type { BuildingHover, CleanPalette } from "./CityStudio";
 
 /**
@@ -45,6 +45,7 @@ export default function DistrictModel({
   windows,
   clean,
   onBuildingHover,
+  onBuildingPick,
 }: {
   url: string;
   meta: DistrictMeta;
@@ -53,6 +54,7 @@ export default function DistrictModel({
   /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
   clean: CleanPalette | null;
   onBuildingHover: BuildingHover;
+  onBuildingPick: BuildingPick;
 }) {
   const gltf = useGLTF(url, "/draco/");
   const scene = gltf.scene;
@@ -134,14 +136,33 @@ export default function DistrictModel({
     onBuildingHover(b ? describeBuilding(b) : null, e.nativeEvent.clientX, e.nativeEvent.clientY);
   };
 
+  const pickBuilding = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 5) return; // a drag to rotate, not a click
+    const b = names?.find(...localXZ(scene, e.point));
+    if (!b) return;
+    e.stopPropagation();
+    // The footprint is stored in the model's own frame; the outline and camera need world meters.
+    const v = new THREE.Vector3();
+    onBuildingPick(focusFor(b, b.pts.map(([x, z]) => {
+      scene.localToWorld(v.set(x, 0, z));
+      return [v.x, v.z];
+    })));
+  };
+
   return (
     <primitive
       object={scene}
       position={[offset[0], 0, offset[1]]}
+      onClick={pickBuilding}
       onPointerMove={hoverBuilding}
       onPointerOut={(e: ThreeEvent<PointerEvent>) => onBuildingHover(null, e.nativeEvent.clientX, e.nativeEvent.clientY)}
     />
   );
+}
+
+function localXZ(scene: THREE.Object3D, world: THREE.Vector3): [number, number] {
+  const p = scene.worldToLocal(world.clone());
+  return [p.x, p.z];
 }
 
 /** The Blender script's "Buildings" and "Roofs" objects (a multi-material mesh is split into child meshes). */

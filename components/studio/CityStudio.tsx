@@ -9,7 +9,7 @@ import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityDa
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import type { Area, Tower } from "@/lib/types";
-import { describeBuilding, FootprintIndex, withBoundsTree, type HoverInfo } from "./buildingIndex";
+import { describeBuilding, FootprintIndex, focusFor, withBoundsTree, type BuildingPick, type Focus, type HoverInfo } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import GoogleTiles from "./GoogleTiles";
@@ -18,6 +18,7 @@ import GoogleTiles from "./GoogleTiles";
  * 3D Studio: a real 3D scene (not map imagery). Context buildings and roads come from
  * OpenStreetMap; listed towers are modelled floor by floor and are fully interactive.
  * Orbit with the mouse (left = rotate, right = pan, wheel = zoom), axis gizmo top-left.
+ * Click any building to make it the centre the camera rotates around.
  */
 export interface CityStudioProps {
   area: Area;
@@ -150,6 +151,13 @@ export default function CityStudio(props: CityStudioProps) {
     return { towers: placed, skip: skipIds };
   }, [results, area, center, city]);
 
+  // Orbit focus: click any building and the camera rotates around it. A focus only holds while the
+  // view it was picked in lasts (same area, tower, floor and reset count), so those changes clear it.
+  const [focusPick, setFocusPick] = useState<(Focus & { key: string }) | null>(null);
+  const focusKey = `${area}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}|${props.homeSignal}`;
+  const focus = focusPick?.key === focusKey ? focusPick : null;
+  const onFocus = useCallback((f: Focus) => setFocusPick({ ...f, key: focusKey }), [focusKey]);
+
   // Building-name tooltip under the mouse. Written straight to the DOM so hovering never re-renders the scene.
   const tipRef = useRef<HTMLDivElement>(null);
   const onBuildingHover = useCallback<BuildingHover>((info, clientX, clientY) => {
@@ -227,7 +235,7 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
       <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
@@ -247,7 +255,19 @@ export default function CityStudio(props: CityStudioProps) {
       <div ref={tipRef} className="pointer-events-none absolute top-0 left-0 z-20 max-w-xs rounded-lg bg-neutral-900/90 px-3 py-2 shadow-2xl ring-1 ring-white/15 backdrop-blur" style={{ display: "none" }}>
         <p className="text-sm font-semibold text-white" />
         <p className="text-xs text-neutral-300" />
+        <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
+      {focus && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-44 z-10 flex justify-center md:bottom-24">
+          <span className="pointer-events-auto flex items-center gap-2 rounded-full bg-neutral-900/90 py-1.5 pr-1.5 pl-4 text-sm text-white shadow-xl ring-1 ring-orange-400/50 backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-orange-500" />
+            Rotating around <span className="max-w-[14rem] truncate font-semibold">{focus.name}</span>
+            <button type="button" onClick={() => setFocusPick(null)} className="rounded-full px-2 py-0.5 text-neutral-300 hover:bg-white/10 hover:text-white" aria-label="Stop rotating around this building">
+              ✕
+            </button>
+          </span>
+        </div>
+      )}
       <div className="absolute right-3 bottom-[20.5rem] z-10 flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur md:right-[416px] md:bottom-[12rem]" role="radiogroup" aria-label="Building look">
         {(googleMapsKey ? (["real", "clean", "model"] as const) : (["clean", "model"] as const)).map((l) => (
           <button
@@ -316,6 +336,8 @@ interface SceneProps extends CityStudioProps {
   labels: Label[];
   labelEls: RefObject<Map<string, HTMLDivElement>>;
   onBuildingHover: BuildingHover;
+  focus: Focus | null;
+  onFocus: BuildingPick;
   look: Look;
   lift: number;
   onTilesError: (message: string) => void;
@@ -357,7 +379,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
 
@@ -399,6 +421,13 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
     onBuildingHover(b ? describeBuilding(b) : null, e.nativeEvent.clientX, e.nativeEvent.clientY);
   };
   const leaveCity = (e: ThreeEvent<PointerEvent>) => onBuildingHover(null, e.nativeEvent.clientX, e.nativeEvent.clientY);
+  const pickCity = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > CLICK_PX) return; // that was a drag to rotate, not a click
+    const b = cityIndex?.find(e.point.x, e.point.z);
+    if (!b) return;
+    e.stopPropagation();
+    onFocus(focusFor(b, b.pts));
+  };
 
   const wallMaps = useMemo(() => ({ day: windowTexture(false), lit: windowTexture(true) }), []);
   useEffect(() => () => {
@@ -426,6 +455,25 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedKey, selectedFloor, homeSignal, radius]);
 
+  // A clicked building becomes the orbit centre: keep the current viewing angle, fly the target to
+  // the middle of the building and pull the camera in or out to frame it.
+  const focusId = focus ? `${focus.x.toFixed(1)},${focus.z.toFixed(1)}` : null;
+  useEffect(() => {
+    const c = controls.current;
+    if (!c || !focus) return;
+    const pos = c.getPosition(new THREE.Vector3());
+    const off = pos.sub(c.getTarget(new THREE.Vector3()));
+    const len = off.length() || 1;
+    const d = Math.min(Math.max(len, focus.h + 70), focus.h * 1.6 + 320);
+    off.multiplyScalar(d / len);
+    const ty = focus.h * 0.5;
+    void c.setLookAt(focus.x + off.x, ty + off.y, focus.z + off.z, focus.x, ty, focus.z, true);
+    // focusId captures the building.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusId]);
+  const focusGeo = useMemo(() => (focus ? outlineGeometry(focus.pts, focus.h) : null), [focus]);
+  useEffect(() => () => focusGeo?.dispose(), [focusGeo]);
+
   const procedural = (
     <>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
@@ -448,7 +496,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </mesh>
       )}
       {cityGeo && (
-        <group onPointerMove={hoverCity} onPointerOut={leaveCity}>
+        <group onPointerMove={hoverCity} onPointerOut={leaveCity} onClick={pickCity}>
           <mesh geometry={cityGeo.walls} castShadow receiveShadow>
             <meshStandardMaterial map={wallMaps.day} emissiveMap={wallMaps.lit} emissive="#ffffff" emissiveIntensity={light.windows} roughness={0.55} metalness={0.15} />
           </mesh>
@@ -484,7 +532,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </mesh>
       )}
       {cleanGeo && (
-        <group onPointerMove={hoverCity} onPointerOut={leaveCity}>
+        <group onPointerMove={hoverCity} onPointerOut={leaveCity} onClick={pickCity}>
           <mesh geometry={cleanGeo.low.walls} castShadow receiveShadow>
             <meshStandardMaterial color={clean.low} roughness={0.95} />
           </mesh>
@@ -544,7 +592,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : district ? (
         <Suspense fallback={cleanCity ?? procedural}>
-          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} onBuildingHover={onBuildingHover} />
+          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
         </Suspense>
       ) : (
         cleanCity ?? procedural
@@ -567,6 +615,12 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         />
       ))}
 
+      {focusGeo && (
+        <lineSegments geometry={focusGeo} renderOrder={2}>
+          <lineBasicMaterial color={ACCENT} transparent opacity={0.95} depthTest={false} />
+        </lineSegments>
+      )}
+
       <LabelProjector labels={labels} labelEls={labelEls} />
       <CameraControls ref={controls} makeDefault minDistance={40} maxDistance={radius * 4} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
       <GizmoHelper alignment="top-left" margin={[80, 330]}>
@@ -574,6 +628,25 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       </GizmoHelper>
     </>
   );
+}
+
+/** Pointer travel (px) between press and release above which a click counts as a drag. */
+const CLICK_PX = 5;
+
+/** Orange box outline of a focused building: base, roof and corners. */
+function outlineGeometry(pts: Pt[], h: number): THREE.BufferGeometry {
+  const pos: number[] = [];
+  for (const y of [0.3, h]) {
+    for (let i = 0; i < pts.length; i++) {
+      const [ax, az] = pts[i];
+      const [bx, bz] = pts[(i + 1) % pts.length];
+      pos.push(ax, y, az, bx, y, bz);
+    }
+  }
+  for (const [x, z] of pts) pos.push(x, 0.3, z, x, h, z);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  return g;
 }
 
 /** Wireframe "representation" of a tower: one outline per floor plus the vertical corners. */

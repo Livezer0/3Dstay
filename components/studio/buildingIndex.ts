@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
-import { pointInPolygon, polygonArea, type Pt } from "@/lib/city";
+import { centroid, pointInPolygon, polygonArea, type Pt } from "@/lib/city";
 
 // Fast raycasts (hover) against the merged city meshes: a mesh with a bounds tree is
 // tested in microseconds; meshes without one fall back to three's normal raycast.
@@ -129,13 +129,34 @@ const KIND_LABEL: Record<string, string> = {
   transportation: "Transport building",
 };
 
+/** A building the camera orbits around: name, footprint ([x, z] world meters), centre and height. */
+export interface Focus {
+  name: string;
+  pts: Pt[];
+  x: number;
+  z: number;
+  h: number;
+}
+
+/** Turns a clicked building (footprint already in world meters) into an orbit focus. */
+export function focusFor(b: NamedFootprint, pts: Pt[]): Focus {
+  const [x, z] = centroid(pts);
+  return { name: describeBuilding(b).title, pts, x, z, h: b.h };
+}
+
+/** Called when a building is clicked (not dragged) in the studio. */
+export type BuildingPick = (f: Focus) => void;
+
 export function describeBuilding(b: NamedFootprint): HoverInfo {
   const kind = b.kind && b.kind !== "yes" ? (KIND_LABEL[b.kind] ?? capitalize(b.kind.replace(/_/g, " "))) : "Building";
-  const floors = b.levels ?? Math.max(1, Math.round(b.h / 3.2));
+  // OpenStreetMap's floor count is sometimes only the podium's (PBCom Tower: 7); ignore one far below the height.
+  const estimate = Math.max(1, Math.round(b.h / 3.2));
+  const levels = b.levels && b.levels >= estimate * 0.6 ? b.levels : undefined;
+  const floors = levels ?? estimate;
   const tag = b.h >= 150 ? "Skyscraper · " : b.h >= 60 ? "High-rise · " : "";
   return {
     title: b.name ?? kind,
-    detail: `${tag}${b.name ? `${kind} · ` : ""}${b.levels ? "" : "~"}${floors} floor${floors === 1 ? "" : "s"} · ${Math.round(b.h)} m`,
+    detail: `${tag}${b.name ? `${kind} · ` : ""}${levels ? "" : "~"}${floors} floor${floors === 1 ? "" : "s"} · ${Math.round(b.h)} m`,
   };
 }
 
