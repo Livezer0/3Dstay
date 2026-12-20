@@ -1,0 +1,1035 @@
+{
+ "district": "makati",
+ "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins",
+  "podium": "colour of the lower floors"
+ },
+ "buildings": {
+  "way/27323722": {
+   "name": "PBCom Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#8fa3b0"
+  },
+  "way/368314130": {
+   "name": "Trump Tower at Century City",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#9fb6c4",
+   "podium": "#eeeeea"
+  },
+  "way/35893545": {
+   "name": "LKG Tower",
+   "facade": "concrete",
+   "wall": "#8c8f91",
+   "pattern": "ribbon",
+   "podium": "#7d8083"
+  },
+  "way/35982644": {
+   "name": "The Shang Grand Tower",
+   "facade": "concrete",
+   "wall": "#b59a84",
+   "pattern": "punched"
+  },
+  "way/1061945408": {
+   "name": "Makati Commerce Tower",
+   "facade": "glass",
+   "pattern": "fins",
+   "glass": "#7f9aa6"
+  },
+  "way/35893548": {
+   "name": "Tower 6789",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#5e7280"
+  },
+  "way/29018268": {
+   "name": "Tower One & Exchange Plaza",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#55636e"
+  },
+  "way/115951431": {
+   "name": "I’M Hotel",
+   "facade": "concrete",
+   "wall": "#b8bcbf",
+   "pattern": "punched"
+  },
+  "way/925194483": {
+   "name": "Century Diamond Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#8fa1aa"
+  },
+  "way/368385871": {
+   "name": "Zuellig Building",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#8fa9b8"
+  },
+  "way/35992834": {
+   "name": "Greenbelt Parkplace",
+   "facade": "concrete",
+   "wall": "#ece6d8",
+   "pattern": "balcony"
+  },
+  "way/36980159": {
+   "name": "Burgundy Corporate Tower",
+   "facade": "concrete",
+   "wall": "#bfc1bf",
+   "pattern": "punched"
+  },
+  "way/36992595": {
+   "name": "Makati Executive Tower III",
+   "facade": "concrete",
+   "wall": "#e8e8e4",
+   "pattern": "punched"
+  },
+  "way/35912247": {
+   "name": "The Peak",
+   "facade": "concrete",
+   "wall": "#6a6c6e",
+   "pattern": "punched"
+  },
+  "way/36992594": {
+   "name": "Makati Executive Tower II",
+   "facade": "concrete",
+   "wall": "#9a6a55",
+   "pattern": "balcony"
+  },
+  "way/36730842": {
+   "name": "Senta",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "ribbon"
+  },
+  "way/36980160": {
+   "name": "West of Ayala",
+   "facade": "concrete",
+   "wall": "#c9a99a",
+   "pattern": "punched",
+   "podium": "#b08f80"
+  },
+  "way/115951433": {
+   "name": "Antel Spa Suites",
+   "facade": "concrete",
+   "wall": "#d9d9d5",
+   "pattern": "punched",
+   "podium": "#3a3d42"
+  },
+  "way/154422832": {
+   "name": "Palm Towers",
+   "facade": "concrete",
+   "wall": "#c8b9a0",
+   "pattern": "balcony"
+  },
+  "way/35893546": {
+   "name": "BPI-Philam Life Makati",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#6f93ad"
+  },
+  "way/35394225": {
+   "name": "BDO Towers Valero",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7d95a3",
+   "podium": "#4a4d50"
+  },
+  "way/532013383": {
+   "name": "Centuria Medical Center",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7f9890"
+  },
+  "way/29005089": {
+   "name": "Forbes Tower",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "fins",
+   "glass": "#6e9a92"
+  },
+  "way/291739370": {
+   "name": "Tower 1",
+   "facade": "concrete",
+   "wall": "#e9e6dd",
+   "pattern": "punched"
+  },
+  "way/35912243": {
+   "name": "The Ellis",
+   "facade": "concrete",
+   "wall": "#e8e8e2",
+   "pattern": "balcony"
+  },
+  "way/27787306": {
+   "name": "PSBank Center",
+   "facade": "concrete",
+   "wall": "#d7d8d6",
+   "pattern": "ribbon",
+   "podium": "#b0444a"
+  },
+  "way/221690467": {
+   "name": "Citadel Inn",
+   "facade": "concrete",
+   "wall": "#e9e9e6",
+   "pattern": "fins",
+   "podium": "#2e3033"
+  },
+  "way/36993528": {
+   "name": "TechZone",
+   "facade": "concrete",
+   "wall": "#5c6064",
+   "pattern": "ribbon",
+   "glass": "#6f8fa3"
+  },
+  "way/29005188": {
+   "name": "Trafalgar Plaza",
+   "facade": "concrete",
+   "wall": "#8f8d8a",
+   "pattern": "punched"
+  },
+  "way/36705063": {
+   "name": "Greenbelt Radissons Condotel",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "ribbon",
+   "podium": "#3b3e44"
+  },
+  "way/98572693": {
+   "name": "Berjaya",
+   "facade": "concrete",
+   "wall": "#d9d4ca",
+   "pattern": "balcony"
+  },
+  "way/35344930": {
+   "name": "Grand Tower",
+   "facade": "concrete",
+   "wall": "#e7e2d8",
+   "pattern": "ribbon"
+  },
+  "way/35423083": {
+   "name": "Antel Platinum Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#6f9aa8"
+  },
+  "way/162249369": {
+   "name": "Ritz Tower 2",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "balcony"
+  },
+  "way/162249485": {
+   "name": "Ritz Tower 1",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "balcony"
+  },
+  "way/27663639": {
+   "name": "The Makati Tuscany",
+   "facade": "concrete",
+   "wall": "#c9c3b6",
+   "pattern": "balcony"
+  },
+  "way/36776835": {
+   "name": "Keyland Centre",
+   "facade": "concrete",
+   "wall": "#e6e4df",
+   "pattern": "ribbon"
+  },
+  "way/35396478": {
+   "name": "Citiland Herrera Tower",
+   "facade": "concrete",
+   "wall": "#e8e8e6",
+   "pattern": "fins",
+   "glass": "#5a6068"
+  },
+  "way/80482888": {
+   "name": "The Frabella I",
+   "facade": "concrete",
+   "wall": "#dfe0dd",
+   "pattern": "punched",
+   "podium": "#c27a4f"
+  },
+  "way/35982725": {
+   "name": "Prince Plaza II",
+   "facade": "concrete",
+   "wall": "#e9e9e6",
+   "pattern": "ribbon"
+  },
+  "way/36785527": {
+   "name": "Solaris One",
+   "facade": "concrete",
+   "wall": "#ecebe8",
+   "pattern": "ribbon"
+  },
+  "way/115878673": {
+   "name": "Sunette Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7a96a8",
+   "podium": "#b59877"
+  },
+  "way/213015946": {
+   "name": "Kingswood Tower B",
+   "facade": "concrete",
+   "wall": "#d8cfc0",
+   "pattern": "balcony"
+  },
+  "way/35396479": {
+   "name": "Antel Corporate Center",
+   "facade": "concrete",
+   "wall": "#4f5357",
+   "pattern": "ribbon"
+  },
+  "way/35894617": {
+   "name": "Nobel Plaza",
+   "facade": "concrete",
+   "wall": "#cfcbc2",
+   "pattern": "ribbon"
+  },
+  "way/925600227": {
+   "name": "Mandarin Oriental Hotel",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7f9eae"
+  },
+  "way/27880652": {
+   "name": "Multinational Bancorporation Centre",
+   "facade": "concrete",
+   "wall": "#75787b",
+   "pattern": "punched",
+   "glass": "#5fa0c0"
+  },
+  "way/35909195": {
+   "name": "Ponte Salcedo",
+   "facade": "concrete",
+   "wall": "#9c9d9b",
+   "pattern": "punched"
+  },
+  "way/35915676": {
+   "name": "LPL Manor",
+   "facade": "concrete",
+   "wall": "#b9ab95",
+   "pattern": "ribbon"
+  },
+  "way/29005223": {
+   "name": "BDO North Tower",
+   "facade": "concrete",
+   "wall": "#eeeeea",
+   "pattern": "ribbon"
+  },
+  "way/34236366": {
+   "name": "Splendido Gardens",
+   "facade": "concrete",
+   "wall": "#9e6b55",
+   "pattern": "balcony"
+  },
+  "way/35769190": {
+   "name": "The Asia Tower",
+   "facade": "concrete",
+   "wall": "#cfcac0",
+   "pattern": "punched",
+   "glass": "#4fa39a"
+  },
+  "way/844522094": {
+   "name": "Makati City Hall",
+   "facade": "concrete",
+   "wall": "#e6e0cf",
+   "pattern": "punched",
+   "glass": "#4a8f95"
+  },
+  "way/28955054": {
+   "name": "LPL Center",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "punched"
+  },
+  "way/36701386": {
+   "name": "BSA Mansion",
+   "facade": "concrete",
+   "wall": "#ecebe8",
+   "pattern": "ribbon"
+  },
+  "way/260727179": {
+   "name": "Eton Parkview Greenbelt",
+   "facade": "concrete",
+   "wall": "#e3e4e2",
+   "pattern": "balcony",
+   "podium": "#4b4f55"
+  },
+  "way/34236382": {
+   "name": "Citiland Condominium 10 Tower 2",
+   "facade": "concrete",
+   "wall": "#a9aaa7",
+   "pattern": "balcony"
+  },
+  "way/34236428": {
+   "name": "Citiland Condominium 10 Tower 1",
+   "facade": "concrete",
+   "wall": "#c9c4b8",
+   "pattern": "ribbon"
+  },
+  "way/35166203": {
+   "name": "BDO Plaza",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#4f6e6a",
+   "podium": "#6b6e70"
+  },
+  "way/35608151": {
+   "name": "B. A . Lepanto",
+   "facade": "concrete",
+   "wall": "#a7a39a",
+   "pattern": "ribbon"
+  },
+  "way/35117819": {
+   "name": "SEC Headquarters",
+   "facade": "concrete",
+   "wall": "#e9e9e5",
+   "pattern": "punched"
+  },
+  "way/36702554": {
+   "name": "KL Tower",
+   "facade": "concrete",
+   "wall": "#c9a98e",
+   "pattern": "punched"
+  },
+  "way/38795411": {
+   "name": "Calcan Building",
+   "facade": "concrete",
+   "wall": "#b6b6b2",
+   "pattern": "ribbon"
+  },
+  "way/32945966": {
+   "name": "Frabelle Corporate Plaza",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#6b5a4a"
+  },
+  "way/262819565": {
+   "name": "Victor Hotel Makati",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "punched"
+  },
+  "way/29086646": {
+   "name": "Parc Regent",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#a5c3c6"
+  },
+  "way/35915681": {
+   "name": "LPL Plaza",
+   "facade": "concrete",
+   "wall": "#b7a28c",
+   "pattern": "ribbon"
+  },
+  "way/35938025": {
+   "name": "M1 Tower",
+   "facade": "glass",
+   "pattern": "fins",
+   "glass": "#7f8f99"
+  },
+  "way/35938027": {
+   "name": "ACT Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#4f5a63"
+  },
+  "way/36784672": {
+   "name": "Centro Escolar University",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "punched"
+  },
+  "way/1068373262": {
+   "name": "The Flats at Amorsolo",
+   "facade": "concrete",
+   "wall": "#c9c7c1",
+   "pattern": "balcony"
+  },
+  "way/35893550": {
+   "name": "Robinsons Summit Center",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#5f8b97"
+  },
+  "way/29018300": {
+   "name": "Allied Bank Center",
+   "facade": "concrete",
+   "wall": "#e5e3dc",
+   "pattern": "ribbon"
+  },
+  "way/32947939": {
+   "name": "Cordova",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "punched"
+  },
+  "way/34128558": {
+   "name": "SGV I",
+   "facade": "concrete",
+   "wall": "#e8e8e4",
+   "pattern": "fins",
+   "glass": "#4a4e54",
+   "podium": "#8c3a30"
+  },
+  "way/34128573": {
+   "name": "Bankmer",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "fins",
+   "glass": "#45494f"
+  },
+  "way/35895371": {
+   "name": "SGV II",
+   "facade": "concrete",
+   "wall": "#e8e8e4",
+   "pattern": "fins",
+   "glass": "#4a4e54",
+   "podium": "#8c3a30"
+  },
+  "way/35909198": {
+   "name": "The Valero Tower",
+   "facade": "concrete",
+   "wall": "#dcdcd8",
+   "pattern": "ribbon",
+   "podium": "#8a8c8c"
+  },
+  "way/35938023": {
+   "name": "Telecom Plaza",
+   "facade": "concrete",
+   "wall": "#d9cdb5",
+   "pattern": "fins",
+   "glass": "#49a9c9"
+  },
+  "way/253869976": {
+   "name": "Frabelle Business Center",
+   "facade": "concrete",
+   "wall": "#dfeee2",
+   "pattern": "punched",
+   "glass": "#6aa38f"
+  },
+  "way/1061369055": {
+   "name": "Armstrong Corporate Center",
+   "facade": "concrete",
+   "wall": "#ece3cf",
+   "pattern": "punched",
+   "podium": "#a0473b"
+  },
+  "way/233816951": {
+   "name": "Tiara Oriental",
+   "facade": "concrete",
+   "wall": "#d98a96",
+   "pattern": "punched",
+   "podium": "#c2434f"
+  },
+  "way/22788814": {
+   "name": "Insular Life Building",
+   "facade": "concrete",
+   "wall": "#a9a7a3",
+   "pattern": "punched",
+   "glass": "#5d8fa0"
+  },
+  "way/27787196": {
+   "name": "STI Holdings Center",
+   "facade": "concrete",
+   "wall": "#b8a58d",
+   "pattern": "punched"
+  },
+  "way/34128569": {
+   "name": "Noble Square",
+   "facade": "concrete",
+   "wall": "#ddd3c2",
+   "pattern": "punched"
+  },
+  "way/35344927": {
+   "name": "Liroville Apartments",
+   "facade": "concrete",
+   "wall": "#c8b8a3",
+   "pattern": "balcony"
+  },
+  "way/35938028": {
+   "name": "Country Space 1",
+   "facade": "concrete",
+   "wall": "#e5e2d9",
+   "pattern": "ribbon"
+  },
+  "way/35982721": {
+   "name": "Prince Plaza I",
+   "facade": "concrete",
+   "wall": "#e9e9e6",
+   "pattern": "ribbon"
+  },
+  "way/36782194": {
+   "name": "Legaspi Suites",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "punched",
+   "podium": "#b23a3a"
+  },
+  "way/115878676": {
+   "name": "Royal Bellagio Hotel",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#6f8fa4",
+   "podium": "#cbb79b"
+  },
+  "way/291200710": {
+   "name": "Makati City Building II",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "punched"
+  },
+  "way/22927862": {
+   "name": "The Atrium of Makati",
+   "facade": "glass",
+   "pattern": "ribbon",
+   "glass": "#a7b4bc"
+  },
+  "way/35769191": {
+   "name": "AIM Conference Center",
+   "facade": "concrete",
+   "wall": "#e4ddd2",
+   "pattern": "punched",
+   "glass": "#4e9a8f"
+  },
+  "way/35799058": {
+   "name": "The Parklane",
+   "facade": "concrete",
+   "wall": "#d8cbb3",
+   "pattern": "punched"
+  },
+  "way/22648530": {
+   "name": "The Peninsula Manila",
+   "facade": "concrete",
+   "wall": "#e8dcc4",
+   "pattern": "punched"
+  },
+  "way/35915682": {
+   "name": "Philam Life",
+   "facade": "concrete",
+   "wall": "#5d6063",
+   "pattern": "ribbon",
+   "podium": "#e5e5e2"
+  },
+  "way/35893547": {
+   "name": "Vicente Madrigal Building",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#5f84a3"
+  },
+  "way/35893549": {
+   "name": "The KPMG Center",
+   "facade": "concrete",
+   "wall": "#b9b5ac",
+   "pattern": "ribbon"
+  },
+  "way/32946219": {
+   "name": "Four Seasons",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "balcony",
+   "podium": "#4a4c50"
+  },
+  "way/35992843": {
+   "name": "Cattleya Gardens",
+   "facade": "concrete",
+   "wall": "#b4b0a8",
+   "pattern": "ribbon"
+  },
+  "way/35125809": {
+   "name": "L'Ermitage Apartments",
+   "facade": "concrete",
+   "wall": "#e6dfcf",
+   "pattern": "punched",
+   "glass": "#3d7a62"
+  },
+  "way/35677014": {
+   "name": "Salustiana D. Ty Tower",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "ribbon"
+  },
+  "way/35907738": {
+   "name": "Legaspi Towers 200",
+   "facade": "concrete",
+   "wall": "#8a5f50",
+   "pattern": "punched"
+  },
+  "way/35992833": {
+   "name": "The Colonnade Residences",
+   "facade": "concrete",
+   "wall": "#2f78c4",
+   "pattern": "balcony"
+  },
+  "way/35992848": {
+   "name": "Legaspi Parkview",
+   "facade": "concrete",
+   "wall": "#dfe4e8",
+   "pattern": "balcony",
+   "podium": "#2f6fae"
+  },
+  "way/36785753": {
+   "name": "Feliza Building",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7aa0ab"
+  },
+  "way/36993530": {
+   "name": "Grepalife",
+   "facade": "concrete",
+   "wall": "#e5e6e4",
+   "pattern": "ribbon",
+   "podium": "#5d6064"
+  },
+  "way/36993531": {
+   "name": "Grepalife Building",
+   "facade": "concrete",
+   "wall": "#e8e8e4",
+   "pattern": "ribbon"
+  },
+  "way/38317826": {
+   "name": "eWestPod",
+   "facade": "glass",
+   "pattern": "ribbon",
+   "glass": "#56636c"
+  },
+  "way/208167741": {
+   "name": "Hop Inn",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "punched",
+   "glass": "#2f7fc4"
+  },
+  "way/1063192663": {
+   "name": "T Tower Condominium",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#6f97b5",
+   "podium": "#c0283a"
+  },
+  "way/929035707": {
+   "name": "Maxx Hotel Makati",
+   "facade": "concrete",
+   "wall": "#e1e1dd",
+   "pattern": "punched",
+   "podium": "#2f6fae"
+  },
+  "way/1068373263": {
+   "name": "Paseo de Roces",
+   "facade": "concrete",
+   "wall": "#ecd9d3",
+   "pattern": "ribbon"
+  },
+  "way/36776827": {
+   "name": "Maxicare Tower",
+   "facade": "concrete",
+   "wall": "#b8403c",
+   "pattern": "ribbon"
+  },
+  "way/36776828": {
+   "name": "Fedman Suites",
+   "facade": "concrete",
+   "wall": "#b3b2ad",
+   "pattern": "ribbon"
+  },
+  "way/35064600": {
+   "name": "Adamson Centre",
+   "facade": "concrete",
+   "wall": "#e6dccb",
+   "pattern": "balcony"
+  },
+  "way/35912254": {
+   "name": "Y Tower II",
+   "facade": "concrete",
+   "wall": "#d6c5a8",
+   "pattern": "punched"
+  },
+  "way/32946216": {
+   "name": "Finman Centre",
+   "facade": "concrete",
+   "wall": "#7e4a42",
+   "pattern": "punched"
+  },
+  "way/35462243": {
+   "name": "NDC Building",
+   "facade": "concrete",
+   "wall": "#8f5a4a",
+   "pattern": "ribbon"
+  },
+  "way/35915677": {
+   "name": "PCCI Corporate Center",
+   "facade": "concrete",
+   "wall": "#6e3b36",
+   "pattern": "punched"
+  },
+  "way/36776829": {
+   "name": "Salamin",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#4a73a8"
+  },
+  "way/36776830": {
+   "name": "Casmer Building",
+   "facade": "concrete",
+   "wall": "#a7a49d",
+   "pattern": "punched"
+  },
+  "way/36782192": {
+   "name": "First Life Center",
+   "facade": "concrete",
+   "wall": "#a3a29d",
+   "pattern": "ribbon"
+  },
+  "way/144850882": {
+   "name": "Sagittarius Building",
+   "facade": "concrete",
+   "wall": "#9da0a3",
+   "pattern": "punched"
+  },
+  "way/36969700": {
+   "name": "Herald Suites",
+   "facade": "concrete",
+   "wall": "#e6e0d0",
+   "pattern": "punched"
+  },
+  "way/35992838": {
+   "name": "BSA Suites",
+   "facade": "concrete",
+   "wall": "#a9a8a3",
+   "pattern": "ribbon"
+  },
+  "way/301875276": {
+   "name": "Century City Mall",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "ribbon"
+  },
+  "way/28955225": {
+   "name": "Convergys One",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7e9fb4"
+  },
+  "way/34236578": {
+   "name": "Cocolife",
+   "facade": "concrete",
+   "wall": "#8b8178",
+   "pattern": "punched",
+   "glass": "#4f6f80"
+  },
+  "way/925196221": {
+   "name": "Serenity Suites",
+   "facade": "concrete",
+   "wall": "#d9d9d5",
+   "pattern": "punched",
+   "podium": "#3a3d42"
+  },
+  "way/32946212": {
+   "name": "Mareic Building",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "punched"
+  },
+  "way/35912242": {
+   "name": "Don Chua Lamko Building",
+   "facade": "concrete",
+   "wall": "#c9b89c",
+   "pattern": "punched"
+  },
+  "way/36776393": {
+   "name": "Queensway",
+   "facade": "concrete",
+   "wall": "#e9e3d4",
+   "pattern": "ribbon"
+  },
+  "way/35972602": {
+   "name": "Kalayaan Building",
+   "facade": "concrete",
+   "wall": "#5a5d60",
+   "pattern": "punched"
+  },
+  "way/36776825": {
+   "name": "Erechem",
+   "facade": "concrete",
+   "wall": "#e5e5e1",
+   "pattern": "fins"
+  },
+  "way/36782189": {
+   "name": "Golden Rock Building",
+   "facade": "concrete",
+   "wall": "#6d7073",
+   "pattern": "punched"
+  },
+  "way/36982143": {
+   "name": "Victoria de Makati",
+   "facade": "concrete",
+   "wall": "#e8e8e4",
+   "pattern": "punched"
+  },
+  "way/262829345": {
+   "name": "Avida Towers Asten",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "balcony",
+   "podium": "#e07b2c"
+  },
+  "way/36776399": {
+   "name": "Medical Plaza",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "punched",
+   "glass": "#b85a3a"
+  },
+  "way/28595003": {
+   "name": "Salcedo Park Twin Towers",
+   "facade": "concrete",
+   "wall": "#e6e0d2",
+   "pattern": "balcony"
+  },
+  "way/35569374": {
+   "name": "Pilar Building",
+   "facade": "concrete",
+   "wall": "#dcdcd8",
+   "pattern": "ribbon"
+  },
+  "way/35569375": {
+   "name": "MG",
+   "facade": "concrete",
+   "wall": "#d9a7a3",
+   "pattern": "punched"
+  },
+  "way/35569380": {
+   "name": "Gervacia Corporate Center",
+   "facade": "concrete",
+   "wall": "#e2e1dc",
+   "pattern": "ribbon"
+  },
+  "way/35582804": {
+   "name": "Office of the Solicitor General",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "ribbon",
+   "podium": "#b9825f"
+  },
+  "way/35583598": {
+   "name": "Optima",
+   "facade": "concrete",
+   "wall": "#ecebe6",
+   "pattern": "ribbon",
+   "glass": "#3a4a52"
+  },
+  "way/35677016": {
+   "name": "Pioneer House",
+   "facade": "concrete",
+   "wall": "#d9cbb0",
+   "pattern": "punched"
+  },
+  "way/35677018": {
+   "name": "Banco Filipino",
+   "facade": "glass",
+   "wall": "#cfc4b0",
+   "pattern": "curtain",
+   "glass": "#2a3236",
+   "podium": "#d6cbb4"
+  },
+  "way/35982659": {
+   "name": "L.T.A. Building",
+   "facade": "concrete",
+   "wall": "#e6dccb",
+   "pattern": "ribbon",
+   "glass": "#4f8fb5"
+  },
+  "way/35982692": {
+   "name": "The Charter House",
+   "facade": "concrete",
+   "wall": "#d9d0bf",
+   "pattern": "punched"
+  },
+  "way/36521634": {
+   "name": "RCI Building",
+   "facade": "concrete",
+   "wall": "#e0e0dc",
+   "pattern": "ribbon",
+   "glass": "#6d8a96",
+   "podium": "#c9824a"
+  },
+  "way/36521636": {
+   "name": "ACE",
+   "facade": "concrete",
+   "wall": "#e6e6e2",
+   "pattern": "ribbon",
+   "glass": "#6d8a96"
+  },
+  "way/36701391": {
+   "name": "Concorde",
+   "facade": "concrete",
+   "wall": "#e9e9e6",
+   "pattern": "punched"
+  },
+  "way/36776394": {
+   "name": "Don Pablo Building",
+   "facade": "concrete",
+   "wall": "#a9a59c",
+   "pattern": "ribbon",
+   "glass": "#3c4448",
+   "podium": "#9f9b93"
+  },
+  "way/36782818": {
+   "name": "Cristina Condominium",
+   "facade": "concrete",
+   "wall": "#cfc8bd",
+   "pattern": "ribbon"
+  },
+  "way/36785748": {
+   "name": "Coherco Corporate Center",
+   "facade": "concrete",
+   "wall": "#ecebe7",
+   "pattern": "ribbon",
+   "glass": "#5b7d8c"
+  },
+  "way/213015950": {
+   "name": "Mapua University Makati",
+   "facade": "concrete",
+   "wall": "#f0efeb",
+   "pattern": "punched"
+  },
+  "way/704565017": {
+   "name": "Amorsolo Mansion",
+   "facade": "concrete",
+   "wall": "#e3d9c4",
+   "pattern": "balcony"
+  },
+  "way/36782811": {
+   "name": "Windsor Tower",
+   "facade": "concrete",
+   "wall": "#c9c4ba",
+   "pattern": "ribbon"
+  },
+  "way/36782813": {
+   "name": "GSIS",
+   "facade": "concrete",
+   "wall": "#e9e3d3",
+   "pattern": "punched"
+  },
+  "way/36969706": {
+   "name": "Soliman Corporate Center",
+   "facade": "concrete",
+   "wall": "#dcdcd8",
+   "pattern": "ribbon",
+   "glass": "#6f93a8"
+  },
+  "way/35569649": {
+   "name": "CAP Building",
+   "facade": "concrete",
+   "wall": "#e3c3bc",
+   "pattern": "balcony"
+  }
+ }
+}

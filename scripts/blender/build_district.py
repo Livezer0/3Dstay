@@ -67,6 +67,8 @@ ROAD_WIDTH = {
     "unclassified": 7, "residential": 6, "service": 4, "living_street": 5,
 }
 LINED_ROADS = {"motorway", "trunk", "primary", "secondary", "tertiary"}
+# Bigger roads sit a little higher, so at a junction the main road's surface and markings show on top.
+ROAD_Z = {"motorway": 0.12, "trunk": 0.12, "primary": 0.11, "secondary": 0.10, "tertiary": 0.09}
 
 
 def log(*a):
@@ -75,11 +77,11 @@ def log(*a):
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opts = {"district": "makati", "bbox": None, "name": None, "input": None, "out": "public/models", "draco": True}
+    opts = {"district": "makati", "bbox": None, "name": None, "input": None, "out": "public/models", "draco": True, "styles": None}
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--district", "--bbox", "--name", "--input", "--out"):
+        if a in ("--district", "--bbox", "--name", "--input", "--out", "--styles"):
             opts[a[2:]] = argv[i + 1]
             i += 2
         elif a == "--overpass":
@@ -461,6 +463,121 @@ def tex_house(wall, seed):
     return a[::-1], lit[::-1]
 
 
+def tex_styled(wall, glass, pattern, seed):
+    """2 floors x 8 m, drawn from a street-photo style: wall/frame colour, glass tint, window pattern."""
+    H = W = 256
+    wall_c, glass_c = srgb(wall), srgb(glass)
+    frame = wall_c
+    a = np.ones((H, W, 3), np.float32) * wall_c + noise(H, W, 0.025, seed)
+    lit = np.zeros((H, W, 3), np.float32)
+    rng = random.Random(seed)
+    glass_px = glass_c * np.linspace(0.8, 1.15, 128, dtype=np.float32).reshape(128, 1, 1)
+
+    def pane(y0, y1, x0, x1):
+        a[y0:y1, x0:x1] = glass_px[: y1 - y0] + noise(y1 - y0, x1 - x0, 0.02, rng.randrange(1 << 30))
+        if rng.random() < 0.45:
+            lit[y0:y1, x0:x1] = srgb("#ffe2b0") * rng.uniform(0.5, 0.95)
+
+    for fl in range(2):
+        y0 = fl * 128
+        if pattern == "curtain":
+            pane(y0 + 4, y0 + 128, 0, W)
+            a[y0:y0 + 14] = glass_c * 0.6  # spandrel
+            for x in range(0, W, 32):
+                a[y0:y0 + 128, x:x + 3] = frame
+            a[y0:y0 + 3] = frame
+        elif pattern == "ribbon":
+            pane(y0 + 50, y0 + 118, 0, W)
+            for x in range(0, W, 42):
+                a[y0 + 50:y0 + 118, x:x + 3] = frame * 0.9
+        elif pattern == "punched":
+            for bay in range(4):
+                x0 = bay * 64
+                pane(y0 + 34, y0 + 108, x0 + 14, x0 + 50)
+                a[y0 + 108:y0 + 113, x0 + 10:x0 + 54] = frame * 0.82  # sill shadow
+        elif pattern == "balcony":
+            for bay in range(2):
+                x0 = bay * 128
+                pane(y0 + 24, y0 + 112, x0 + 14, x0 + 114)
+                a[y0 + 24:y0 + 112, x0 + 62:x0 + 66] = frame
+            a[y0:y0 + 12] = frame * 0.88  # slab edge
+            a[y0 + 12:y0 + 16] = srgb("#5a6066")  # balcony rail
+        else:  # fins: glass behind vertical fins in the wall colour
+            pane(y0, y0 + 128, 0, W)
+            a[y0:y0 + 10] = frame * 0.9
+            for x in range(0, W, 32):
+                a[y0:y0 + 128, x:x + 9] = frame
+                a[y0:y0 + 128, x + 9:x + 12] = frame * 0.7  # fin shadow
+                lit[y0:y0 + 128, x:x + 12] = 0
+    return a[::-1], lit[::-1]
+
+
+def tex_shopfront(band, seed):
+    """Ground-floor shophouse front, 6 m x 3.5 m: painted sign fascia over a glass front or roll-up shutters."""
+    H, W = 128, 192
+    a = np.ones((H, W, 3), np.float32) * srgb("#d9d5cc") + noise(H, W, 0.04, seed)
+    lit = np.zeros((H, W, 3), np.float32)
+    rng = random.Random(seed)
+    a[100:128] = srgb(band) + noise(28, W, 0.03, seed + 1)  # fascia / sign board
+    a[96:100] = srgb(band) * 0.6
+    for bay in range(2):
+        x0 = bay * 96
+        if rng.random() < 0.5:  # roll-up shutter
+            a[6:94, x0 + 6:x0 + 90] = srgb("#9c9d9b")
+            for y in range(6, 94, 4):
+                a[y:y + 1, x0 + 6:x0 + 90] = srgb("#6f706f")
+        else:  # shop window
+            a[6:94, x0 + 6:x0 + 90] = srgb("#2f3a40")
+            a[6:94, x0 + 46:x0 + 50] = srgb("#8a8d8f")
+            lit[10:90, x0 + 8:x0 + 88] = srgb("#ffe6b8") * rng.uniform(0.6, 1.0)
+    return a[::-1], lit[::-1]
+
+
+def tex_sidewalk(seed):
+    """Grey concrete pavers, 0.4 m grid, 4 m tile (u across, v along)."""
+    H = W = 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#b4b2ac") + noise(H, W, 0.05, seed)
+    rng = np.random.default_rng(seed)
+    for i in range(10):  # per-paver tone
+        for j in range(10):
+            a[i * 13:(i + 1) * 13, j * 13:(j + 1) * 13] *= 1 + (rng.random() - 0.5) * 0.08
+    for k in range(0, H, 13):
+        a[k:k + 1, :] = srgb("#8d8b86")
+        a[:, k:k + 1] = srgb("#8d8b86")
+    return a[::-1]
+
+
+def tex_kerb(top, seed, stripes=False):
+    H, W = 64, 16
+    a = np.ones((H, W, 3), np.float32) * srgb(top) + noise(H, W, 0.04, seed)
+    if stripes:  # yellow-black bands, 1 m each
+        for k in range(0, H, 32):
+            a[k:k + 16] = srgb("#1d1d1d")
+    return a[::-1]
+
+
+def tex_avenue(seed):
+    """Wide avenue: solid yellow-orange centre pair, dashed white lane lines, white edges. u across, v along 12 m."""
+    H, W = 256, 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#3c3f44") + noise(H, W, 0.05, seed)
+    a[:, 60:62] = srgb("#e0a23a")
+    a[:, 66:68] = srgb("#e0a23a")
+    for x in (31, 95):
+        a[0:96, x:x + 2] = srgb("#e6e6e0")
+    a[:, 3:5] = srgb("#d8d8d0")
+    a[:, 123:125] = srgb("#d8d8d0")
+    return a[::-1]
+
+
+def tex_zebra(seed):
+    """Pedestrian crossing: white bars running along the road, u across."""
+    H, W = 16, 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#3c3f44") + noise(H, W, 0.04, seed)
+    for x in range(4, W - 4, 12):
+        a[:, x:x + 7] = srgb("#ecece6")
+    return a[::-1]
+
+
 def tex_road(lined, seed):
     """u across the road (0..1), v along it (12 m per tile)."""
     H, W = 256, 64
@@ -520,6 +637,25 @@ class Materials:
         for i, c in enumerate(["#9fd3a8", "#8fc1e3", "#f0b6c0", "#f3dc8a", "#7fd1c7"]):
             base, lit = tex_house(c, 400 + i)
             self.house_pastel.append(material(f"facade_house_p{i}", image=make_image(f"house_p{i}", base), emit=make_image(f"house_p{i}_lit", lit), rough=0.9))
+        # Shophouse fronts seen in the street photos: red, green, yellow, teal, blue and white fascias.
+        self.shop = []
+        for i, c in enumerate(["#b8312f", "#3f8f4a", "#e2b93b", "#2f8f8a", "#2f5f9f", "#e8e6e0", "#d0602c"]):
+            base, lit = tex_shopfront(c, 500 + i)
+            self.shop.append(material(f"facade_shop_{i}", image=make_image(f"shop_{i}", base), emit=make_image(f"shop_{i}_lit", lit), rough=0.8))
+        self.house_upper = []
+        for i, c in enumerate(["#e6dcc6", "#d3d0c9", "#e3c3bc", "#ece8dc", "#c9c4ba"]):
+            base, lit = tex_house(c, 600 + i)
+            self.house_upper.append(material(f"facade_house_u{i}", image=make_image(f"house_u{i}", base), emit=make_image(f"house_u{i}_lit", lit), rough=0.9))
+        self.sidewalk = material("sidewalk", image=make_image("sidewalk", tex_sidewalk(5)), rough=0.95)
+        self.kerb_red = material("kerb_red", image=make_image("kerb_red", tex_kerb("#b5332e", 6)), rough=0.7)
+        self.kerb_grey = material("kerb_grey", image=make_image("kerb_grey", tex_kerb("#c9c7c0", 7)), rough=0.85)
+        self.kerb_hazard = material("kerb_hazard", image=make_image("kerb_hazard", tex_kerb("#e6c22e", 8, stripes=True)), rough=0.7)
+        self.road_avenue = material("road_avenue", image=make_image("road_avenue", tex_avenue(9)), rough=0.9)
+        self.road_zebra = material("road_zebra", image=make_image("road_zebra", tex_zebra(10)), rough=0.85)
+        self.pole = material("pole_concrete", color="#a9a8a2", rough=0.9)
+        self.wire = material("wire", color="#202224", rough=0.6)
+        self.lamp = material("lamp_post", color="#3f6b55", rough=0.5, metal=0.4)
+        self.styled = {}
         self.crown_gold = material("crown_gold", color="#b8955a", rough=0.35, metal=0.8)
         self.crown_metal = material("crown_metal", color="#8d949a", rough=0.4, metal=0.6)
         self.roof_flat = material("roof_concrete", color="#b3b4b2", rough=0.95)
@@ -534,6 +670,24 @@ class Materials:
         self.water = material("water", color="#4a6a7c", rough=0.08, metal=0.2)
         self.trunk = material("tree_trunk", color="#6b5240", rough=0.9)
         self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.85) for i, c in enumerate(["#4a6b3e", "#557548", "#3f5e37"])]
+
+    def facade_for(self, style):
+        """Material for a photo-derived style; named facade_office_s*/facade_condo_s* so the Clean look still turns it to clay."""
+        glass = style.get("facade") == "glass"
+        pattern = style.get("pattern") or ("curtain" if glass else "punched")
+        glass_c = style.get("glass") or (style.get("wall") if glass else None) or "#3a4650"
+        wall = style.get("wall") or ("#b9c0c7" if glass else "#e6e4de")
+        key = (glass, wall, glass_c, pattern)
+        if key not in self.styled:
+            i = len(self.styled)
+            name = f"facade_office_s{i}" if glass else f"facade_condo_s{i}"
+            base, lit = tex_styled(wall, glass_c, pattern, 700 + i)
+            self.styled[key] = material(name, image=make_image(f"styled_{i}", base), emit=make_image(f"styled_{i}_lit", lit),
+                                        rough=0.25 if glass else 0.7, metal=0.12 if glass else 0.0)
+        return self.styled[key]
+
+    def podium_for(self, color):
+        return self.facade_for({"facade": "concrete", "wall": color, "glass": "#2f3a40", "pattern": "ribbon"})
 
 
 # ------------------------------------------------------------------------------------------------
@@ -621,22 +775,32 @@ def is_office(t, rng, h=0.0):
     return rng.random() < (0.55 if h >= 60 else 0.35)
 
 
-def add_building(mb, roofs, mats, ring, h, minh, t, oid):
+SHOP_KINDS = ("commercial", "retail", "mixed_use", "kiosk", "supermarket")
+
+
+def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
     rng = random.Random(oid)
     area = abs(ring_area(ring))
     kind = t.get("building", "yes")
-    if t.get("roof:shape") == "dome":
-        pass
     if h >= 24:  # high-rise
         office = is_office(t, rng, h)
         facade = rng.choice(mats.office) if office else rng.choice(mats.condo)
         tile = (6.0, 2 * FLOOR_M) if office else (8.0, 2 * FLOOR_M)
+        if style:  # colours and window pattern read from a street photo of this building
+            facade = mats.facade_for(style)
+            tile = (8.0, 2 * FLOOR_M)
         uoff = rng.random() * 20
         base = minh
+        podium_mat = mats.podium_for(style["podium"]) if style and style.get("podium") else None
         if area > 1500 and h > 60:
             podium = min(5, int(h / FLOOR_M / 4)) * FLOOR_M
-            mb.prism(ring, minh, podium, rng.choice(mats.condo), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
+            mb.prism(ring, minh, podium, podium_mat or rng.choice(mats.condo), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
             body = scale_ring(ring, 0.72)
+            base = podium
+        elif podium_mat is not None:  # a differently coloured base, flush with the tower
+            podium = max(minh + FLOOR_M, min(4, int(h / FLOOR_M / 5)) * FLOOR_M)
+            mb.prism(ring, minh, podium, podium_mat, None, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
+            body = ring
             base = podium
         else:
             body = ring
@@ -675,6 +839,9 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid):
                 mb.box(cx, cy, h + 4, 1.2, 1.2, 18, mats.concrete)  # antenna
         return None
     # low-rise
+    if style:
+        mb.prism(ring, minh, h, mats.facade_for(style), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=rng.random() * 8)
+        return None
     rect = min_rect(ring) if len(ring) >= 4 else None
     rectangular = rect is not None and rect[5] > 0 and area / rect[5] > 0.85
     house_like = kind in ("house", "residential", "detached", "terrace", "yes", "hut", "semidetached_house", "shed")
@@ -716,6 +883,15 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid):
             roofs.face([(*a2, z0), (*b1, z0), (*r2, z1)], [(0, 0), (1, 0), (0.5, 1)], roofm)
         return (cx, cy, hl, hs, ang)
     roofm = mats.roof_flat if (area > 300 or rng.random() < 0.5) else mats.roof_metal[rng.randrange(len(mats.roof_metal))]
+    # Shophouses (Poblacion, side streets): a painted shopfront at street level, muted plastered floors above.
+    shophouse = minh < 1 and h >= 5.5 and area < 900 and (
+        kind in SHOP_KINDS or "shop" in t or t.get("amenity") in ("restaurant", "cafe", "fast_food", "pharmacy", "bank", "bar")
+        or (kind in ("yes", "residential", "apartments", "house") and rng.random() < 0.45))
+    if shophouse:
+        uoff = rng.random() * 6
+        mb.prism(ring, 0.0, 3.5, rng.choice(mats.shop), None, tile=(6.0, 3.5), u_off=uoff)
+        mb.prism(ring, 3.5, h, rng.choice(mats.house_upper), roofm, tile=(5.0, 3.0), u_off=uoff)
+        return None
     mb.prism(ring, minh, h, facade, roofm, tile=(5.0, 3.0), u_off=rng.random() * 5)
     if area < 400 and h < 12:
         cx, cy = centroid(ring)
@@ -724,8 +900,9 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid):
     return None
 
 
-def ribbon(mb, pts, width, z, mat, v_len=12.0, sides=0.0):
-    """Road-like strip along a polyline with mitred joins; u across (0..1), v along (meters/v_len)."""
+def ribbon(mb, pts, width, z, mat, v_len=12.0, sides=0.0, offset=0.0):
+    """Road-like strip along a polyline with mitred joins; u across (0..1), v along (meters/v_len).
+    offset shifts the strip sideways (positive = left of the direction of travel)."""
     n = len(pts)
     if n < 2:
         return
@@ -754,8 +931,8 @@ def ribbon(mb, pts, width, z, mat, v_len=12.0, sides=0.0):
             else:
                 nx, ny = mx / M, my / M
                 k = min(2.5, 1.0 / max(0.4, nx * n2[0] + ny * n2[1]))
-        left.append((x + nx * half * k, y + ny * half * k))
-        right.append((x - nx * half * k, y - ny * half * k))
+        left.append((x + nx * (offset + half) * k, y + ny * (offset + half) * k))
+        right.append((x + nx * (offset - half) * k, y + ny * (offset - half) * k))
     run = 0.0
     for i in range(n - 1):
         seg = math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
@@ -779,6 +956,169 @@ def pillars(mb, pts, z_top, mat, every=30.0, size=1.6):
             mb.box(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 0, size, size, z_top - 1.0, mat)
             nxt += every
         run += seg
+
+
+SIDEWALK_KINDS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"}
+AVENUE_KINDS = {"trunk", "primary", "secondary", "tertiary"}
+POLE_KINDS = {"tertiary", "unclassified", "residential"}
+MAX_LAMPS, MAX_POLES = 3000, 3000
+
+
+def arc_lengths(pts):
+    cum = [0.0]
+    for i in range(len(pts) - 1):
+        cum.append(cum[-1] + math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]))
+    return cum
+
+
+def point_at(pts, cum, d):
+    """Point and unit direction at distance d along a polyline."""
+    d = max(0.0, min(cum[-1], d))
+    for i in range(len(pts) - 1):
+        if cum[i + 1] >= d and cum[i + 1] > cum[i]:
+            t = (d - cum[i]) / (cum[i + 1] - cum[i])
+            (ax, ay), (bx, by) = pts[i], pts[i + 1]
+            L = cum[i + 1] - cum[i]
+            return (ax + (bx - ax) * t, ay + (by - ay) * t), ((bx - ax) / L, (by - ay) / L)
+    (ax, ay), (bx, by) = pts[-2], pts[-1]
+    L = math.hypot(bx - ax, by - ay) or 1
+    return pts[-1], ((bx - ax) / L, (by - ay) / L)
+
+
+def sub_polyline(pts, cum, a, b):
+    out = [point_at(pts, cum, a)[0]]
+    out += [pts[i] for i in range(len(pts)) if a < cum[i] < b]
+    out.append(point_at(pts, cum, b)[0])
+    return out
+
+
+def beam(mb, p1, p2, size, mat):
+    """Square bar between two 3D points (wires, arms, cross-arms)."""
+    dx, dy, dz = p2[0] - p1[0], p2[1] - p1[1], p2[2] - p1[2]
+    L = math.sqrt(dx * dx + dy * dy + dz * dz)
+    if L < 1e-3:
+        return
+    d = (dx / L, dy / L, dz / L)
+    up = (0.0, 0.0, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.0, 0.0)
+    ax = (d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0])
+    n = math.sqrt(sum(c * c for c in ax))
+    ax = tuple(c / n * size / 2 for c in ax)
+    bx = (d[1] * ax[2] - d[2] * ax[1], d[2] * ax[0] - d[0] * ax[2], d[0] * ax[1] - d[1] * ax[0])
+    corners = [(ax[0] + bx[0], ax[1] + bx[1], ax[2] + bx[2]), (-ax[0] + bx[0], -ax[1] + bx[1], -ax[2] + bx[2]),
+               (-ax[0] - bx[0], -ax[1] - bx[1], -ax[2] - bx[2]), (ax[0] - bx[0], ax[1] - bx[1], ax[2] - bx[2])]
+    for i in range(4):
+        c1, c2 = corners[i], corners[(i + 1) % 4]
+        mb.quad(tuple(p1[k] + c1[k] for k in range(3)), tuple(p1[k] + c2[k] for k in range(3)),
+                tuple(p2[k] + c2[k] for k in range(3)), tuple(p2[k] + c1[k] for k in range(3)), mat)
+
+
+def node_key(p):
+    return (round(p[0], 2), round(p[1], 2))
+
+
+def road_junctions(ground_roads):
+    """Nodes where three or more road arms meet, with the half-width of the widest road there."""
+    degree, half_at = {}, {}
+    for pts, width, kind, t in ground_roads:
+        for i, p in enumerate(pts):
+            k = node_key(p)
+            degree[k] = degree.get(k, 0) + (1 if i in (0, len(pts) - 1) else 2)
+            half_at[k] = max(half_at.get(k, 0.0), width / 2)
+    return {k: h for k, h in half_at.items() if degree[k] >= 3}
+
+
+def junction_arcs(pts, cum, junctions):
+    """(distance along the road, half-width of the widest road) for each junction on this road."""
+    return [(cum[i], junctions[node_key(p)]) for i, p in enumerate(pts) if node_key(p) in junctions]
+
+
+def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
+    """Sidewalks with raised kerbs (red on avenues, as in the street photos), zebra crossings at junctions,
+    green lamp posts on avenues and concrete utility poles with wires on side streets."""
+    stats = {"sidewalk_km": 0.0, "crossings": 0, "lamps": 0, "poles": 0}
+    # Spread a fixed budget of lamps and poles evenly over the district (they are many small meshes).
+    lamp_len = sum(arc_lengths(p)[-1] * 2 for p, w, k, t in ground_roads if w >= 11 and k in SIDEWALK_KINDS)
+    pole_len = sum(arc_lengths(p)[-1] for p, w, k, t in ground_roads if k in POLE_KINDS)
+    lamp_every = max(32.0, lamp_len / MAX_LAMPS)
+    pole_every = max(36.0, pole_len / MAX_POLES)
+    for pts, width, kind, t in ground_roads:
+        if kind not in SIDEWALK_KINDS or t.get("sidewalk") in ("no", "none") or t.get("area") == "yes":
+            continue
+        cum = arc_lengths(pts)
+        L = cum[-1]
+        if L < 4:
+            continue
+        avenue = kind in AVENUE_KINDS
+        sw = 3.5 if width >= 11 else (2.6 if avenue else 2.0)
+        cuts = [(at - jh - sw - 0.5, at + jh + sw + 0.5, at, jh) for at, jh in junction_arcs(pts, cum, junctions)]
+        # zebra crossings where avenues meet other streets
+        if avenue:
+            for a, b, at, jh in cuts:
+                for lo, hi in ((at - jh - sw, at - jh - 0.5), (at + jh + 0.5, at + jh + sw)):
+                    if lo > 0 and hi < L:
+                        ribbon(street_mb, sub_polyline(pts, cum, lo, hi), width, ROAD_Z.get(kind, 0.08) + 0.02, mats.road_zebra, v_len=4)
+                        stats["crossings"] += 1
+        pieces, pos = [], 0.0
+        for a, b, _, _ in sorted(cuts):
+            if a > pos:
+                pieces.append((pos, a))
+            pos = max(pos, b)
+        if pos < L:
+            pieces.append((pos, L))
+        median_left = avenue and t.get("oneway") in ("yes", "true", "1") and kind in ("trunk", "primary", "secondary")
+        kerb = mats.kerb_red if avenue else mats.kerb_grey
+        for a, b in pieces:
+            if b - a < 3:
+                continue
+            sub = sub_polyline(pts, cum, a, b)
+            for side in (1, -1):
+                if not (side == 1 and median_left):
+                    ribbon(street_mb, sub, sw, 0.18, mats.sidewalk, v_len=4, offset=side * (width / 2 + sw / 2))
+                    stats["sidewalk_km"] += (b - a) / 1000
+                ribbon(street_mb, sub, 0.35, 0.2, kerb, v_len=2, sides=0.12, offset=side * (width / 2 + 0.17))
+                if avenue and b - a > 12:  # painted kerb noses at the corners
+                    for lo, hi in ((a, a + 2.5), (b - 2.5, b)):
+                        ribbon(street_mb, sub_polyline(pts, cum, lo, hi), 0.37, 0.205, mats.kerb_hazard, v_len=2,
+                               offset=side * (width / 2 + 0.17))
+            # green lamp posts on both sides of the wider avenues
+            if width >= 11 and stats["lamps"] < MAX_LAMPS * 1.1:
+                d = a + min(10.0, (b - a) / 2)
+                while d < b - 5:
+                    for side in (1, -1):
+                        if side == 1 and median_left:
+                            continue
+                        (x, y), (ux, uy) = point_at(pts, cum, d)
+                        nx, ny = -uy * side, ux * side
+                        off = width / 2 + 0.7
+                        px, py = x + nx * off, y + ny * off
+                        furn_mb.box(px, py, 0.18, 0.22, 0.22, 8.6, mats.lamp)
+                        hx, hy = px - nx * 1.9, py - ny * 1.9
+                        beam(furn_mb, (px, py, 8.6), (hx, hy, 8.9), 0.12, mats.lamp)
+                        furn_mb.box(hx, hy, 8.65, 0.7, 0.7, 0.25, mats.lamp)
+                        stats["lamps"] += 1
+                    d += lamp_every
+            # utility poles and overhead wires along one side of the side streets
+            if kind in POLE_KINDS and stats["poles"] < MAX_POLES * 1.1 and b - a > 20:
+                tops, d = [], a + 6
+                while d < b - 3:
+                    (x, y), (ux, uy) = point_at(pts, cum, d)
+                    nx, ny = -uy, ux
+                    off = width / 2 + (0.5 if sw < 2.5 else 1.0)
+                    px, py = x + nx * off, y + ny * off
+                    furn_mb.box(px, py, 0.18, 0.3, 0.3, 9.0, mats.pole)
+                    beam(furn_mb, (px - nx * 0.9, py - ny * 0.9, 8.6), (px + nx * 0.9, py + ny * 0.9, 8.6), 0.14, mats.pole)
+                    tops.append((px, py, nx, ny))
+                    stats["poles"] += 1
+                    d += pole_every
+                for (x1, y1, n1x, n1y), (x2, y2, n2x, n2y) in zip(tops, tops[1:]):
+                    for o, z in ((-0.75, 8.7), (0.75, 8.7)):
+                        p1 = (x1 + n1x * o, y1 + n1y * o, z)
+                        p2 = (x2 + n2x * o, y2 + n2y * o, z)
+                        mid = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, z - 0.55)  # sag
+                        beam(furn_mb, p1, mid, 0.07, mats.wire)
+                        beam(furn_mb, mid, p2, 0.07, mats.wire)
+    stats["sidewalk_km"] = round(stats["sidewalk_km"], 1)
+    return stats
 
 
 def point_in(pt, ring):
@@ -816,12 +1156,14 @@ def add_tree(mb, mats, x, y, rng, palm=False):
         mb.face([(*b, z), (*a, z), bot], [(0, 0), (1, 0), (0.5, 1)], leaves)
 
 
-def build(data, bounds, mats):
+def build(data, bounds, mats, styles=None):
+    styles = styles or {}
     coll = bpy.data.collections.new("Manila3D")
     bpy.context.scene.collection.children.link(coll)
     b_mb, r_mb = MeshBuilder("Buildings"), MeshBuilder("Roofs")
     road_mb, bridge_mb, rail_mb = MeshBuilder("Roads"), MeshBuilder("Bridges"), MeshBuilder("Rail")
     land_mb, water_mb, tree_mb = MeshBuilder("Land"), MeshBuilder("Water"), MeshBuilder("Trees")
+    street_mb, furn_mb = MeshBuilder("Streets"), MeshBuilder("StreetFurniture")
 
     s, w, n, e = bounds
     x0, y0 = local(s, w)
@@ -829,7 +1171,7 @@ def build(data, bounds, mats):
     land_mb.flat([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0, mats.ground, scale=8.0)
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
-    parks, street_roads, tree_nodes, house_spots = [], [], [], []
+    parks, street_roads, tree_nodes, house_spots, ground_roads = [], [], [], [], []
     records = []  # one per building, for the hover names and the building list
 
     def add_shape(t, pts, oid, otype="way"):
@@ -846,7 +1188,10 @@ def build(data, bounds, mats):
                         h = known - 6  # the crown and spire make up the rest
                         counts["landmarks"] = counts.get("landmarks", 0) + 1
                     minh = min(min_height(t), h - 1)
-                    spot = add_building(b_mb, r_mb, mats, ring, h, max(0.0, minh), t, oid)
+                    style = styles.get(f"{otype}/{oid}")
+                    if style:
+                        counts["styled"] = counts.get("styled", 0) + 1
+                    spot = add_building(b_mb, r_mb, mats, ring, h, max(0.0, minh), t, oid, style)
                     if spot:
                         house_spots.append(spot)
                     counts["buildings"] += 1
@@ -866,13 +1211,16 @@ def build(data, bounds, mats):
                     return
                 elevated = t.get("bridge") not in (None, "no") or layer >= 1
                 mat = mats.road_lined if kind in LINED_ROADS else mats.road_plain
+                if kind in ("trunk", "primary", "secondary", "motorway") and width >= 11:
+                    mat = mats.road_avenue
                 if elevated:
                     z = 6.5 * max(1, layer)
                     ribbon(bridge_mb, pts, width + 1.0, z, mats.concrete, sides=1.2)
                     ribbon(road_mb, pts, width, z + 0.05, mat)
                     pillars(bridge_mb, pts, z, mats.concrete)
                 else:
-                    ribbon(road_mb, pts, width, 0.08, mat)
+                    ribbon(road_mb, pts, width, ROAD_Z.get(kind, 0.08), mat)
+                    ground_roads.append((pts, width, kind, t))
                     if kind in ("primary", "secondary", "tertiary", "trunk", "residential"):
                         street_roads.append((pts, width, kind))
                 counts["roads"] += 1
@@ -945,10 +1293,12 @@ def build(data, bounds, mats):
                     trees += 1
                 gy += step
             gx += step
+    junctions = road_junctions(ground_roads)
     for pts, width, kind in street_roads:
         if trees >= cap:
             break
         palm = width >= 14
+        clear = [(at, jh + 6.0) for at, jh in junction_arcs(pts, arc_lengths(pts), junctions)]  # keep crossings open
         run, nxt = 0.0, 8.0
         for i in range(len(pts) - 1):
             (ax, ay), (bx, by) = pts[i], pts[i + 1]
@@ -957,6 +1307,9 @@ def build(data, bounds, mats):
                 continue
             nx, ny = -(by - ay) / seg, (bx - ax) / seg
             while nxt <= run + seg and trees < cap:
+                if any(abs(nxt - at) < r for at, r in clear):
+                    nxt += 16.0
+                    continue
                 tt = (nxt - run) / seg
                 side = 1 if int(nxt / 16) % 2 == 0 else -1
                 off = width / 2 + 2.0
@@ -976,8 +1329,9 @@ def build(data, bounds, mats):
         add_tree(tree_mb, mats, cx + u * c - v * s_, cy + u * s_ + v * c, rng, palm=rng.random() < 0.2)
         trees += 1
     counts["trees"] = trees
+    counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions))
 
-    objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, bridge_mb, rail_mb, b_mb, r_mb, tree_mb)]
+    objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, tree_mb, furn_mb)]
     return [o for o in objs if o], counts, records
 
 
@@ -1094,9 +1448,18 @@ def main():
         data = download(opts["bounds"], os.path.join(cache_dir, f"{opts['name']}.osm.json"))
     log("OpenStreetMap elements:", len(data.get("elements", [])))
 
+    styles_path = opts["styles"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles", f"{opts['name']}.json")
+    styles = {}
+    if os.path.exists(styles_path):
+        with open(styles_path) as f:
+            styles = json.load(f).get("buildings", {})
+        log(f"facade styles from street photos: {len(styles)} buildings ({styles_path})")
+    elif opts["styles"]:
+        raise SystemExit(f"Styles file not found: {styles_path}")
+
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = Materials()
-    objs, counts, records = build(data, opts["bounds"], mats)
+    objs, counts, records = build(data, opts["bounds"], mats, styles)
     log("built", counts, "objects:", [o.name for o in objs])
 
     glb = os.path.join(out_dir, f"{opts['name']}.glb")

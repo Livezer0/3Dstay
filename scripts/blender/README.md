@@ -6,7 +6,12 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
 - condos: painted concrete, balconies, podium and rooftop crown;
 - offices: glass curtain walls;
 - houses: colored walls with gabled or hipped tin roofs;
-- roads: lane markings, plus flyovers on pillars;
+- shophouses: a painted shopfront (red, green, yellow, teal or blue sign band, glass or roll-up shutters)
+  under plain cream, grey or pink upper floors;
+- roads: lane markings (yellow-orange centre lines and white lane dashes on avenues), zebra crossings at
+  junctions, plus flyovers on pillars;
+- streets: paver sidewalks with raised kerbs (painted red on avenues, yellow-black at corners),
+  green lamp posts on avenues, concrete utility poles with overhead wires on side streets;
 - rail: elevated guideways;
 - also water, parks and street trees;
 - windows light up at dusk and night.
@@ -20,7 +25,15 @@ outline: hovering a building in the studio shows its name) and `docs/buildings/<
 every named building in the district, tallest first, with the skyscrapers on top.
 
 The buildings follow their real footprints and heights from OpenStreetMap, styled by building type.
-They are not photo-exact copies; for that, use the **Realistic** (Google) view.
+
+**Photo styles.** `styles/<district>.json` gives some buildings their real look: wall colour, glass
+tint, window pattern (curtain wall, ribbon windows, punched windows, balconies or vertical fins) and
+podium colour. These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
+Commons) in the Livezer0/3dpic repository. `styles/makati.json` covers 161 Makati buildings,
+keyed by OpenStreetMap way id (`"way/123"`). To restyle a building, edit its entry; to add one, copy an
+entry and change the id. Buildings without an entry keep the generic style. Only colours and patterns
+are used: no photo goes into the model. The result still isn't a photo-exact copy; for that, use the
+**Realistic** (Google) view.
 
 ## Step 1: install Blender (once, about 3 minutes)
 
@@ -74,6 +87,7 @@ git add public/models docs/buildings && git commit -m "Add Makati 3D district" &
 | `--input file.json` | Use saved Overpass JSON instead of downloading. |
 | `--overpass URL` | Try this Overpass server first. |
 | `--no-draco` | Skip compression (bigger file). |
+| `--styles file.json` | Use this facade-style file instead of `styles/<district>.json`. |
 
 The download is cached in `.cache/blender/<district>.osm.json`. Delete that file to fetch fresh map data
 (needed after a script update that downloads more kinds of map data, e.g. big parks and cemeteries).
