@@ -18,14 +18,14 @@
     "water": 60,
     "parks": 62,
     "trees": 11237,
-    "styled": 166,
+    "styled": 176,
     "landmarks": 6,
     "sidewalk_km": 219.7,
     "crossings": 2054,
     "lamps": 785,
     "poles": 2549
   },
-  "sizeBytes": 20299704,
-  "generatedAt": "2026-12-20T09:19:55Z",
+  "sizeBytes": 8242660,
+  "generatedAt": "2026-12-20T09:59:45Z",
   "attribution": "Map data (c) OpenStreetMap contributors"
 }
