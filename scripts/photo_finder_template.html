@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ building photo finder</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #e6edf3; }
+  header { position: sticky; top: 0; z-index: 5; background: #161b22; border-bottom: 1px solid #30363d; padding: 14px 18px; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  .sub { color: #8b949e; font-size: 13px; margin: 0 0 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  select, input[type=search], button { background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 7px 10px; font: inherit; }
+  button { cursor: pointer; }
+  button.primary { background: #f97316; border-color: #f97316; color: #111; font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  .bar { height: 6px; background: #21262d; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: #f97316; transition: width .3s; }
+  #status { color: #8b949e; font-size: 13px; margin-top: 6px; }
+  .stats span { margin-right: 14px; color: #8b949e; } .stats b { color: #e6edf3; }
+  main { padding: 16px 18px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; overflow: hidden; }
+  .card.found { border-color: #2ea04366; } .card.missing { border-color: #f8514966; }
+  .head { padding: 10px 12px 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .code { background: #21262d; border-radius: 4px; padding: 1px 6px; margin-right: 6px; font-weight: 600; font-size: 12px; }
+  .meta { color: #8b949e; font-size: 12px; }
+  .tag { font-size: 11px; border-radius: 10px; padding: 2px 8px; white-space: nowrap; height: fit-content; }
+  .tag.done { background: #2ea04333; color: #3fb950; } .tag.need { background: #f9731633; color: #fb923c; }
+  .strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 8px; min-height: 120px; align-items: center; }
+  .ph { position: relative; flex: 0 0 auto; cursor: pointer; }
+  .ph img { height: 120px; border-radius: 6px; display: block; }
+  .ph.off img { opacity: .25; filter: grayscale(1); }
+  .ph .slot { position: absolute; left: 4px; top: 4px; background: #000a; font-size: 11px; padding: 0 5px; border-radius: 4px; }
+  .ph .how { position: absolute; left: 4px; bottom: 4px; right: 4px; background: #000a; font-size: 10px; padding: 0 4px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph .how.warn { color: #fbbf24; }
+  .ph a { position: absolute; right: 4px; top: 4px; background: #000a; border-radius: 4px; padding: 0 5px; font-size: 11px; color: #e6edf3; text-decoration: none; }
+  .empty { color: #8b949e; font-size: 12px; padding: 0 4px; }
+  .foot { padding: 0 12px 10px; font-size: 12px; color: #8b949e; display: flex; flex-wrap: wrap; gap: 10px; }
+  .foot a { color: #58a6ff; }
+  .foot label { color: #58a6ff; cursor: pointer; }
+  details { margin-top: 8px; color: #8b949e; font-size: 13px; } details p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__ building photo finder</h1>
+  <p class="sub">Finds free photos of each building on Wikimedia Commons, through Wikidata. A photo is used only when
+    the Wikidata item sits at the building's real map position, so people, logos and same-named places elsewhere are skipped.</p>
+  <div class="row">
+    <select id="scope">
+      <option value="need">Towers without a photo style</option>
+      <option value="towers">All towers (24 m and up)</option>
+      <option value="low">Smaller named buildings</option>
+      <option value="all">Every named building</option>
+    </select>
+    <select id="per">
+      <option value="2">2 photos each</option>
+      <option value="3" selected>3 photos each</option>
+      <option value="5">5 photos each</option>
+    </select>
+    <label class="meta"><input type="checkbox" id="near" checked> Also try photos taken near the building (check these)</label>
+    <input type="search" id="q" placeholder="Filter by code or name">
+    <button class="primary" id="go">1. Find photos</button>
+    <button id="zip" disabled>2. Download zip (<span id="nz">0</span> photos)</button>
+  </div>
+  <div class="bar"><div id="prog"></div></div>
+  <div id="status">Press "1. Find photos". It is slow on purpose (Wikimedia asks for gentle use); you can keep working meanwhile.</div>
+  <div class="stats" id="stats"></div>
+  <details><summary>How to use</summary>
+    <p>1. Press Find photos and wait. 2. Click any photo that does not show the building's outside to cross it out
+      (yellow labels are photos taken nearby: check them). 3. Press Download zip and upload the zip to Claude.</p>
+    <p>You can add your own photos with "+ Add your own" on a card. Please don't add Google Street View or Google Earth
+      screenshots, or photos copied from news or property sites: only free photos, or ones you took.</p>
+  </details>
+</header>
+<main id="grid"></main>
+<script>
+const BUILDINGS = /*BUILDINGS*/[];
+const DISTRICT = "__DISTRICT__";
+const UA = { "Api-User-Agent": "Manila3DStays-photo-finder/1.0" };
+const REJECT = /(logo|icon|\bmap\b|locator|flag|coat.of.arms|seal|diagram|chart|signature|floor.?plan|layout|bedroom|bathroom|toilet|kitchen|interior|lobby|marker|plaque|portrait|\.svg|\.pdf|\.tif|\.gif|\.webm|\.ogv)/i;
+const GENERIC = new Set(["the", "tower", "towers", "building", "bldg", "makati", "residences", "residence", "condominium", "condo", "center", "centre", "plaza", "city", "place", "corporate", "office", "hotel", "north", "south", "east", "west", "phase", "one", "two"]);
+const LETTERS = "abcdefghijklmnopqrstuvwxyz";
+const state = {};
+BUILDINGS.forEach(b => state[b.c] = { status: "idle", photos: [], note: "" });
+let running = false, stopFlag = false;
+
+const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function api(host, params) {
+  const u = `https://${host}/w/api.php?` + new URLSearchParams({ ...params, format: "json", origin: "*" });
+  for (let i = 0; i < 5; i++) {
+    try {
+      const r = await fetch(u, { headers: UA });
+      if (r.status === 429 || r.status >= 500) { await sleep(1000 * (+r.headers.get("retry-after") || 5 * (i + 1))); continue; }
+      if (!r.ok) return {};
+      await sleep(250);
+      return await r.json();
+    } catch (e) { await sleep(2000 * (i + 1)); }
+  }
+  return {};
+}
+function dist(a, b, c, d) { return Math.hypot((a - c) * 110540, (b - d) * 111320 * Math.cos(a * Math.PI / 180)); }
+function tokens(name) { return (name.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => w.length > 2 && !GENERIC.has(w)); }
+const claimVals = (cl, p) => (cl[p] || []).map(x => x.mainsnak && x.mainsnak.datavalue && x.mainsnak.datavalue.value).filter(Boolean);
+
+// 1. Wikidata item at this building's position (within 300 m), with its photo (P18) and Commons category (P373)
+async function wikidataFor(b) {
+  const ids = [];
+  for (const q of [b.n, b.n + " Makati"]) {
+    const j = await api("www.wikidata.org", { action: "wbsearchentities", search: q, language: "en", limit: 7 });
+    (j.search || []).forEach(s => { if (!ids.includes(s.id)) ids.push(s.id); });
+  }
+  if (!ids.length) return null;
+  const j = await api("www.wikidata.org", { action: "wbgetentities", ids: ids.slice(0, 12).join("|"), props: "claims|labels", languages: "en" });
+  let best = null;
+  for (const id of ids) {
+    const e = (j.entities || {})[id]; if (!e || !e.claims) continue;
+    const c = claimVals(e.claims, "P625")[0]; if (!c) continue;
+    const d = dist(b.lat, b.lon, c.latitude, c.longitude);
+    if (d <= 300 && (!best || d < best.d)) {
+      best = { id, d, label: ((e.labels || {}).en || {}).value || id, p18: claimVals(e.claims, "P18"), cat: claimVals(e.claims, "P373") };
+    }
+  }
+  return best;
+}
+async function categoryFiles(cat) {
+  const j = await api("commons.wikimedia.org", { action: "query", list: "categorymembers", cmtitle: "Category:" + cat, cmtype: "file", cmlimit: 40 });
+  return ((j.query || {}).categorymembers || []).map(m => m.title);
+}
+async function searchFiles(q, limit = 20) {
+  const j = await api("commons.wikimedia.org", { action: "query", list: "search", srsearch: q, srnamespace: 6, srlimit: limit });
+  return ((j.query || {}).search || []).map(s => s.title);
+}
+async function nearFiles(b) {
+  const j = await api("commons.wikimedia.org", { action: "query", list: "geosearch", gscoord: `${b.lat}|${b.lon}`, gsradius: 60, gsnamespace: 6, gslimit: 12 });
+  return ((j.query || {}).geosearch || []).map(g => g.title);
+}
+async function fileInfo(titles) {
+  const out = {};
+  for (let i = 0; i < titles.length; i += 20) {
+    const j = await api("commons.wikimedia.org", { action: "query", titles: titles.slice(i, i + 20).join("|"), prop: "imageinfo",
+      iiprop: "url|size|extmetadata", iiurlwidth: 1280, iiextmetadatafilter: "LicenseShortName|Artist" });
+    Object.values((j.query || {}).pages || {}).forEach(p => {
+      const ii = (p.imageinfo || [])[0]; if (!ii || !ii.thumburl) return;
+      const md = ii.extmetadata || {};
+      const tmp = document.createElement("div"); tmp.innerHTML = (md.Artist || {}).value || "";
+      out[p.title] = { url: ii.thumburl, page: ii.descriptionurl, w: ii.width, h: ii.height,
+        license: (md.LicenseShortName || {}).value || "", artist: tmp.textContent.trim().slice(0, 100) };
+    });
+  }
+  return out;
+}
+
+async function processBuilding(b, per, useNear) {
+  const s = state[b.c]; s.status = "loading"; render(b.c);
+  const cands = []; // [title, how, warn]
+  const add = (titles, how, warn = false) => titles.forEach(t => { if (!REJECT.test(t) && !cands.some(c => c[0] === t)) cands.push([t, how, warn]); });
+  const wd = await wikidataFor(b);
+  if (wd) {
+    s.note = `Wikidata ${wd.id} "${wd.label}", ${Math.round(wd.d)} m away`;
+    add(wd.p18.map(f => "File:" + f), "Wikidata photo");
+    add(await searchFiles(`haswbstatement:P180=${wd.id}`), "depicts " + wd.id);
+    for (const cat of wd.cat) add(await categoryFiles(cat), "Category " + cat);
+  }
+  if (cands.length < per) {
+    const tk = tokens(b.n);
+    if (tk.length) add((await searchFiles(`"${b.n}" Makati filetype:bitmap`)).filter(t => tk.some(k => t.toLowerCase().includes(k))), "name search");
+  }
+  if (cands.length < per && useNear) add(await nearFiles(b), "taken nearby, check", true);
+  const info = await fileInfo(cands.slice(0, per * 3).map(c => c[0]));
+  const seen = new Set();
+  for (const [title, how, warn] of cands) {
+    if (s.photos.length >= per || stopFlag) break;
+    const m = info[title]; if (!m || Math.max(m.w, m.h) < 700) continue;
+    try {
+      const r = await fetch(m.url); if (!r.ok) continue;
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      const sig = bytes.length + ":" + bytes[bytes.length >> 1] + bytes[bytes.length >> 2];
+      if (seen.has(sig)) continue; seen.add(sig);
+      s.photos.push({ bytes, blob: URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" })), title, how, warn, on: !warn, ...m });
+      render(b.c);
+    } catch (e) { /* skip */ }
+    await sleep(150);
+  }
+  s.status = s.photos.length ? "found" : "missing";
+  if (!s.photos.length && !s.note) s.note = "No free photo found. Your own photo is welcome.";
+}
+
+function targets() {
+  const sc = document.getElementById("scope").value, q = document.getElementById("q").value.trim().toLowerCase();
+  return BUILDINGS.filter(b => (sc === "all" || (sc === "need" && b.c[0] === "T" && !b.s) || (sc === "towers" && b.c[0] === "T") || (sc === "low" && b.c[0] === "L"))
+    && (!q || (b.c + " " + b.n).toLowerCase().includes(q)));
+}
+function fileName(b, i) { return `${b.c}${i ? LETTERS[i] : ""} ${b.n.replace(/[\\/:*?"<>|]/g, "").slice(0, 60)}.jpg`; }
+function cardHtml(b) {
+  const s = state[b.c];
+  let k = 0;
+  const ph = s.photos.map((p, i) => `<div class="ph ${p.on ? "" : "off"}" onclick="toggle('${b.c}',${i})" title="${esc(p.title)} (${esc(p.license)})">
+      <img src="${p.blob}" alt=""><span class="slot">${p.on ? b.c + (k++ ? LETTERS[k - 1] : "") : "off"}</span>
+      <a href="${esc(p.page)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Commons</a>
+      <span class="how ${p.warn ? "warn" : ""}">${esc(p.how)}</span></div>`).join("");
+  const empty = { idle: "Not searched yet", loading: "Searching…", missing: "No free photo found" }[s.status] || "";
+  return `<div class="head"><div><span class="code">${b.c}</span>${esc(b.n)}<div class="meta">${b.h} m · <a style="color:#58a6ff" href="https://www.openstreetmap.org/${b.id}" target="_blank" rel="noopener">map</a>${s.note ? " · " + esc(s.note) : ""}</div></div>
+    <span class="tag ${b.s ? "done" : "need"}">${b.s ? "has style" : "needs photo"}</span></div>
+    <div class="strip">${ph || `<span class="empty">${empty}</span>`}</div>
+    <div class="foot"><label>+ Add your own<input type="file" accept="image/*" multiple hidden onchange="addOwn('${b.c}',this.files)"></label>
+    <a href="https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(b.n + " Makati")}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Search Commons</a></div>`;
+}
+function render(code) {
+  if (code) { const el = document.getElementById("c_" + code); if (el) { el.className = "card " + (state[code].status === "found" ? "found" : state[code].status === "missing" ? "missing" : ""); el.innerHTML = cardHtml(BUILDINGS.find(b => b.c === code)); } stats(); return; }
+  const g = document.getElementById("grid"); g.innerHTML = "";
+  targets().forEach(b => { const d = document.createElement("div"); d.id = "c_" + b.c; d.className = "card"; d.innerHTML = cardHtml(b); g.appendChild(d); });
+  stats();
+}
+function stats() {
+  const all = Object.values(state);
+  const on = all.reduce((n, s) => n + s.photos.filter(p => p.on).length, 0);
+  document.getElementById("nz").textContent = on;
+  document.getElementById("zip").disabled = !on;
+  document.getElementById("stats").innerHTML = `<span>Searched <b>${all.filter(s => s.status === "found" || s.status === "missing").length}</b></span>
+    <span>With photos <b>${all.filter(s => s.photos.some(p => p.on)).length}</b></span><span>Photos <b>${on}</b></span>`;
+}
+function toggle(code, i) { const p = state[code].photos[i]; p.on = !p.on; render(code); }
+async function addOwn(code, files) {
+  for (const f of files) {
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    state[code].photos.push({ bytes, blob: URL.createObjectURL(f), title: "Own photo: " + f.name, how: "your photo", warn: false, on: true, page: "#", license: "own photo", artist: "" });
+  }
+  state[code].status = "found"; render(code);
+}
+
+document.getElementById("go").onclick = async () => {
+  const btn = document.getElementById("go");
+  if (running) { stopFlag = true; btn.textContent = "Stopping…"; return; }
+  running = true; stopFlag = false; btn.textContent = "Stop";
+  const per = +document.getElementById("per").value, near = document.getElementById("near").checked;
+  const list = targets().filter(b => state[b.c].status === "idle" || state[b.c].status === "missing");
+  let done = 0, idx = 0;
+  async function worker() {
+    while (idx < list.length && !stopFlag) {
+      const b = list[idx++];
+      document.getElementById("status").textContent = `Searching ${b.c} ${b.n} (${done + 1} of ${list.length})`;
+      try { await processBuilding(b, per, near); } catch (e) { state[b.c].status = "missing"; }
+      done++; render(b.c);
+      document.getElementById("prog").style.width = Math.round(100 * done / list.length) + "%";
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  running = false; btn.textContent = "1. Find photos (continue)";
+  document.getElementById("status").textContent = stopFlag ? "Stopped. Press again to continue." :
+    "Done. Cross out photos that don't show the building's outside, then press Download zip.";
+};
+["scope", "q"].forEach(id => document.getElementById(id).addEventListener("input", () => render()));
+
+// Zip (stored, no compression) with the photos and a report that keeps each photo's licence and author
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(files) {
+  const enc = new TextEncoder(), local = [], central = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.path), crc = crc32(f.bytes), n = f.bytes.length;
+    const lh = new Uint8Array(30 + name.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true); lv.setUint16(12, 0x5921, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, n, true); lv.setUint32(22, n, true); lv.setUint16(26, name.length, true); lh.set(name, 30);
+    const ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true); cv.setUint16(14, 0x5921, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, n, true); cv.setUint32(24, n, true); cv.setUint16(28, name.length, true); cv.setUint32(42, off, true); ch.set(name, 46);
+    local.push(lh, f.bytes); central.push(ch); off += lh.length + n;
+  }
+  const size = central.reduce((a, c) => a + c.length, 0), e = new Uint8Array(22), ev = new DataView(e.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true); ev.setUint32(12, size, true); ev.setUint32(16, off, true);
+  return new Blob([...local, ...central, e], { type: "application/zip" });
+}
+const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+document.getElementById("zip").onclick = () => {
+  const files = [], rep = [["Code", "Name", "OSM_id", "Slot", "Saved_File", "Commons_File", "Commons_Page", "License", "Author", "Found_by", "Note"].join(",")];
+  BUILDINGS.forEach(b => {
+    state[b.c].photos.filter(p => p.on).forEach((p, i) => {
+      const fn = fileName(b, i);
+      files.push({ path: "photos/" + fn, bytes: p.bytes });
+      rep.push([b.c, b.n, b.id, i + 1, "photos/" + fn, p.title, p.page, p.license, p.artist, p.how, state[b.c].note].map(csvCell).join(","));
+    });
+  });
+  files.push({ path: "photos/_photos_report.csv", bytes: new TextEncoder().encode("\ufeff" + rep.join("\r\n")) });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(zip(files));
+  a.download = `${DISTRICT}_photos_${new Date().toISOString().slice(0, 10)}.zip`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+render();
+</script>
+</body>
+</html>

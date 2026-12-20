@@ -1,10 +1,15 @@
 MAKATI BUILDINGS: PHOTO CHECKLIST
 =================================
-All 10307 buildings in the Makati model. 902 have a name (309 towers of 24 m and up,
+All 10308 buildings in the Makati model. 902 have a name (309 towers of 24 m and up,
 593 smaller ones) and are listed below, tallest first. 176 of them already have a photo style
 from the Livezer0/3dpic photos: they are ticked [x], and a better photo of them is still welcome.
-The 9382 buildings without a name are in makati-all-buildings.csv (same folder), with
+The 9383 buildings without a name are in makati-all-buildings.csv (same folder), with
 the same links, tallest first.
+
+EASIEST WAY: THE PHOTO FINDER
+- Open makati-photo-finder.html (same folder) in your browser and press "Find photos". It finds free
+  Wikimedia Commons photos of each building, checked against the building's map position, and
+  saves them as a zip with each photo's licence and author. Upload that zip to Claude.
 
 WHAT MAKES A GOOD PHOTO
 - The whole front of the building, in daylight, taken from across the street.
@@ -1874,7 +1879,7 @@ PART 2: SMALLER NAMED BUILDINGS (593; 593 still need a photo)
 [ ] L153  Rustan's
         12 m, 4 floors · retail   id: way/27661591
         Where: https://www.openstreetmap.org/way/27661591
-        Street photos: https://www.mapillary.com/app/?lat=14.552376&lng=121.026735&z=18
+        Street photos: https://www.mapillary.com/app/?lat=14.552353&lng=121.026737&z=18
 [ ] L154  Union Church of Manila
         11 m, 3 floors · church   id: way/36521607
         Where: https://www.openstreetmap.org/way/36521607

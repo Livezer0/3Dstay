@@ -3,7 +3,8 @@
     python3 scripts/photo_checklist.py makati
 
 Reads public/models/<district>.buildings.json and scripts/blender/styles/<district>.json and writes
-docs/buildings/<district>-photo-checklist.txt (named buildings) and <district>-all-buildings.csv (all).
+docs/buildings/<district>-photo-checklist.txt (named buildings), <district>-all-buildings.csv (all) and
+<district>-photo-finder.html (finds free Wikimedia Commons photos of each named building, in a browser).
 Codes (T001, L001, U00001) follow the current model, so they can change after a rebuild; the OSM id stays.
 """
 import csv
@@ -65,6 +66,11 @@ from the Livezer0/3dpic photos: they are ticked [x], and a better photo of them 
 The {len(unnamed)} buildings without a name are in {D}-all-buildings.csv (same folder), with
 the same links, tallest first.
 
+EASIEST WAY: THE PHOTO FINDER
+- Open {D}-photo-finder.html (same folder) in your browser and press "Find photos". It finds free
+  Wikimedia Commons photos of each building, checked against the building's map position, and
+  saves them as a zip with each photo's licence and author. Upload that zip to Claude.
+
 WHAT MAKES A GOOD PHOTO
 - The whole front of the building, in daylight, taken from across the street.
 - If you can, a second photo of the ground floor (shopfront, lobby, podium colour).
@@ -94,4 +100,11 @@ with open(f'docs/buildings/{D}-all-buildings.csv', 'w', newline='', encoding='ut
     w.writerow(['code', 'name', 'has_photo_style', 'height_m', 'floors', 'type', 'osm_id', 'lat', 'lon', 'openstreetmap', 'mapillary_street_photos'])
     for r in towers + low + unnamed:
         w.writerow([r['code'], r['n'], 'yes' if r['done'] else '', round(r['h']), r['f'], r['k'] if r['k'] != 'yes' else '', r['id'], f"{r['lat']:.6f}", f"{r['lon']:.6f}", osm(r), mly(r)])
+# Photo finder page: the template with every named building filled in (open it in a browser).
+finder = [dict(c=r['code'], n=r['n'], id=r['id'], h=round(r['h']), lat=round(r['lat'], 6), lon=round(r['lon'], 6), s=int(r['done']))
+          for r in towers + low]
+page = open('scripts/photo_finder_template.html', encoding='utf-8').read()
+page = page.replace('__TITLE__', TITLE.title() if D != 'bgc' else 'BGC').replace('__DISTRICT__', D)
+page = page.replace('/*BUILDINGS*/[]', json.dumps(finder, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+open(f'docs/buildings/{D}-photo-finder.html', 'w', encoding='utf-8').write(page)
 print(len(bs), 'buildings;', len(towers), 'towers,', len(low), 'low named,', len(unnamed), 'unnamed;', nd, 'styled')
