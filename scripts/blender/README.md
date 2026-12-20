@@ -100,6 +100,8 @@ The download is cached in `.cache/blender/<district>.osm.json`. Delete that file
 - **`No module named 'numpy'`**: this is the Ubuntu `apt` version of Blender. Use the installer in Step 1
   instead, or run `sudo apt install python3-numpy`.
 - **`Draco compression unavailable`**: that is fine; the file is just bigger.
+- **File size**: textures are saved as JPEG (quality 85). With PNG, the ~170 photo styles made the
+  Makati file about 20 MB; with JPEG it is roughly 7 MB.
 - **The site still shows the plain model**: check that `public/models/makati.json` exists, then hard-refresh
   the browser.
 

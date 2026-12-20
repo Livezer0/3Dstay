@@ -1465,6 +1465,12 @@ def main():
     glb = os.path.join(out_dir, f"{opts['name']}.glb")
     kwargs = dict(filepath=glb, export_format="GLB", export_yup=True, export_apply=True,
                   export_cameras=False, export_lights=False, export_extras=False)
+    # JPEG textures: the photo styles add two textures each, and as PNG they made up ~3/4 of the file.
+    gltf_props = bpy.ops.export_scene.gltf.get_rna_type().properties.keys()
+    if "export_image_format" in gltf_props:
+        kwargs["export_image_format"] = "JPEG"
+        if "export_image_quality" in gltf_props:
+            kwargs["export_image_quality"] = 85
     if opts["draco"]:
         kwargs.update(export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6)
     try:
