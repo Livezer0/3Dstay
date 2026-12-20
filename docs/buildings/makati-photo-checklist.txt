@@ -1,7 +1,7 @@
 MAKATI BUILDINGS: PHOTO CHECKLIST
 =================================
 All 10307 buildings in the Makati model. 902 have a name (309 towers of 24 m and up,
-593 smaller ones) and are listed below, tallest first. 166 of them already have a photo style
+593 smaller ones) and are listed below, tallest first. 176 of them already have a photo style
 from the Livezer0/3dpic photos: they are ticked [x], and a better photo of them is still welcome.
 The 9382 buildings without a name are in makati-all-buildings.csv (same folder), with
 the same links, tallest first.
@@ -22,7 +22,7 @@ LINKS ON EACH ENTRY
 - "Street photos" opens Mapillary at the building (free street-level photos).
 
 
-PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
+PART 1: TOWERS, 24 M AND TALLER (309; 133 still need a photo)
 ------------------------------------------------------------
 [ ] T001  The Stratford Residences
         312 m, 74 floors · construction   id: way/301875277
@@ -48,11 +48,11 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         245 m, 60 floors · residential   id: way/1331269502
         Where: https://www.openstreetmap.org/way/1331269502
         Street photos: https://www.mapillary.com/app/?lat=14.566373&lng=121.028156&z=18
-[ ] T007  The Gramercy Residences
+[x] T007  The Gramercy Residences   (has photo style)
         244 m, 73 floors · residential   id: way/119300655
         Where: https://www.openstreetmap.org/way/119300655
         Street photos: https://www.mapillary.com/app/?lat=14.565598&lng=121.028403&z=18
-[ ] T008  GT Tower International
+[x] T008  GT Tower International   (has photo style)
         217 m, ~68 floors · office   id: way/1061369099
         Where: https://www.openstreetmap.org/way/1061369099
         Street photos: https://www.mapillary.com/app/?lat=14.559987&lng=121.016931&z=18
@@ -64,7 +64,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         210 m, 60 floors · residential   id: way/253778125
         Where: https://www.openstreetmap.org/way/253778125
         Street photos: https://www.mapillary.com/app/?lat=14.567349&lng=121.027674&z=18
-[ ] T011  Philamlife Tower
+[x] T011  Philamlife Tower   (has photo style)
         200 m, 47 floors · commercial   id: way/22788808
         Where: https://www.openstreetmap.org/way/22788808
         Street photos: https://www.mapillary.com/app/?lat=14.557421&lng=121.021766&z=18
@@ -84,11 +84,11 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         180 m, 46 floors · residential   id: way/35982644
         Where: https://www.openstreetmap.org/way/35982644
         Street photos: https://www.mapillary.com/app/?lat=14.554747&lng=121.021431&z=18
-[ ] T016  One Roxas Triangle
+[x] T016  One Roxas Triangle   (has photo style)
         174 m, 51 floors · apartments   id: way/532115278
         Where: https://www.openstreetmap.org/way/532115278
         Street photos: https://www.mapillary.com/app/?lat=14.559478&lng=121.028890&z=18
-[ ] T017  Two Roxas Triangle
+[x] T017  Two Roxas Triangle   (has photo style)
         174 m, 51 floors · construction   id: way/538489721
         Where: https://www.openstreetmap.org/way/538489721
         Street photos: https://www.mapillary.com/app/?lat=14.559928&lng=121.028089&z=18
@@ -460,7 +460,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         75 m, 26 floors · residential   id: way/34236382
         Where: https://www.openstreetmap.org/way/34236382
         Street photos: https://www.mapillary.com/app/?lat=14.560607&lng=121.017472&z=18
-[ ] T110  L.V. Locsin Building
+[x] T110  L.V. Locsin Building   (has photo style)
         75 m, 20 floors · office   id: way/29103538
         Where: https://www.openstreetmap.org/way/29103538
         Street photos: https://www.mapillary.com/app/?lat=14.554514&lng=121.023873&z=18
@@ -544,7 +544,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         56 m, 15 floors · residential   id: way/29086646
         Where: https://www.openstreetmap.org/way/29086646
         Street photos: https://www.mapillary.com/app/?lat=14.561030&lng=121.025881&z=18
-[ ] T131  Ramon Cojuangco Building
+[x] T131  Ramon Cojuangco Building   (has photo style)
         56 m, 15 floors · office   id: way/27787251
         Where: https://www.openstreetmap.org/way/27787251
         Street photos: https://www.mapillary.com/app/?lat=14.554102&lng=121.023564&z=18
@@ -768,7 +768,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         44 m, 14 floors   id: way/22927862
         Where: https://www.openstreetmap.org/way/22927862
         Street photos: https://www.mapillary.com/app/?lat=14.557228&lng=121.026210&z=18
-[ ] T187  Alveo Financial Tower
+[x] T187  Alveo Financial Tower   (has photo style)
         43 m, 10 floors · office   id: way/1071895623
         Where: https://www.openstreetmap.org/way/1071895623
         Street photos: https://www.mapillary.com/app/?lat=14.559189&lng=121.016787&z=18
@@ -1016,7 +1016,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         30 m, ~9 floors · retail   id: way/301875276
         Where: https://www.openstreetmap.org/way/301875276
         Street photos: https://www.mapillary.com/app/?lat=14.565491&lng=121.027906&z=18
-[ ] T249  Rufino Pacific Tower
+[x] T249  Rufino Pacific Tower   (has photo style)
         30 m, ~9 floors · commercial   id: way/35776021
         Where: https://www.openstreetmap.org/way/35776021
         Street photos: https://www.mapillary.com/app/?lat=14.558078&lng=121.018276&z=18
@@ -1044,7 +1044,7 @@ PART 1: TOWERS, 24 M AND TALLER (309; 143 still need a photo)
         29 m, 9 floors   id: way/35912242
         Where: https://www.openstreetmap.org/way/35912242
         Street photos: https://www.mapillary.com/app/?lat=14.560807&lng=121.018724&z=18
-[ ] T256  Exportbank Plaza
+[x] T256  Exportbank Plaza   (has photo style)
         29 m, 9 floors · commercial   id: way/658568356
         Where: https://www.openstreetmap.org/way/658568356
         Street photos: https://www.mapillary.com/app/?lat=14.559369&lng=121.011568&z=18

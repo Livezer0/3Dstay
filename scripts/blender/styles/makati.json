@@ -1,6 +1,6 @@
 {
  "district": "makati",
- "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set.",
+ "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set. A further 10 buildings were added and 10 corrected from the Wikipedia/Commons photos in the makati_T001_T309_multi_building_photos set (photos showing the actual tower, not demolished or nearby buildings).",
  "keys": {
   "facade": "glass | concrete",
   "wall": "main wall or frame colour",
@@ -25,14 +25,15 @@
   "way/35893545": {
    "name": "LKG Tower",
    "facade": "concrete",
-   "wall": "#8c8f91",
-   "pattern": "ribbon",
-   "podium": "#7d8083"
+   "wall": "#c4c2bd",
+   "glass": "#5c6c76",
+   "pattern": "ribbon"
   },
   "way/35982644": {
    "name": "The Shang Grand Tower",
    "facade": "concrete",
-   "wall": "#b59a84",
+   "wall": "#d6cbb0",
+   "glass": "#4e6a64",
    "pattern": "punched"
   },
   "way/1061945408": {
@@ -45,13 +46,13 @@
    "name": "Tower 6789",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#5e7280"
+   "glass": "#7f8aa0"
   },
   "way/29018268": {
    "name": "Tower One & Exchange Plaza",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#55636e"
+   "glass": "#2c353d"
   },
   "way/115951431": {
    "name": "I’M Hotel",
@@ -232,7 +233,7 @@
   "way/27663639": {
    "name": "The Makati Tuscany",
    "facade": "concrete",
-   "wall": "#c9c3b6",
+   "wall": "#b3a9a1",
    "pattern": "balcony"
   },
   "way/36776835": {
@@ -338,10 +339,11 @@
   },
   "way/844522094": {
    "name": "Makati City Hall",
-   "facade": "concrete",
-   "wall": "#e6e0cf",
-   "pattern": "punched",
-   "glass": "#4a8f95"
+   "facade": "glass",
+   "wall": "#d9cdb3",
+   "glass": "#4f6e94",
+   "pattern": "fins",
+   "podium": "#b9b0a0"
   },
   "way/28955054": {
    "name": "LPL Center",
@@ -384,8 +386,9 @@
   "way/35608151": {
    "name": "B. A . Lepanto",
    "facade": "concrete",
-   "wall": "#a7a39a",
-   "pattern": "ribbon"
+   "wall": "#cdb391",
+   "glass": "#3e3428",
+   "pattern": "punched"
   },
   "way/35117819": {
    "name": "SEC Headquarters",
@@ -444,8 +447,9 @@
   "way/36784672": {
    "name": "Centro Escolar University",
    "facade": "concrete",
-   "wall": "#ecebe7",
-   "pattern": "punched"
+   "wall": "#a8716b",
+   "glass": "#2f3438",
+   "pattern": "ribbon"
   },
   "way/1068373262": {
    "name": "The Flats at Amorsolo",
@@ -457,7 +461,7 @@
    "name": "Robinsons Summit Center",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#5f8b97"
+   "glass": "#7ca4aa"
   },
   "way/29018300": {
    "name": "Allied Bank Center",
@@ -610,7 +614,8 @@
    "name": "The Peninsula Manila",
    "facade": "concrete",
    "wall": "#e8dcc4",
-   "pattern": "punched"
+   "glass": "#39424c",
+   "pattern": "ribbon"
   },
   "way/35915682": {
    "name": "Philam Life",
@@ -1066,6 +1071,79 @@
    "wall": "#d9d9d6",
    "pattern": "ribbon",
    "glass": "#3a4248"
+  },
+  "way/119300655": {
+   "name": "The Gramercy Residences",
+   "facade": "concrete",
+   "wall": "#9ea4ae",
+   "glass": "#3f4a5c",
+   "pattern": "fins"
+  },
+  "way/1061369099": {
+   "name": "GT Tower International",
+   "facade": "glass",
+   "wall": "#3a4a5c",
+   "glass": "#2f4a66",
+   "pattern": "curtain"
+  },
+  "way/22788808": {
+   "name": "Philamlife Tower",
+   "facade": "glass",
+   "wall": "#d8dcdc",
+   "glass": "#6f8f9c",
+   "pattern": "curtain"
+  },
+  "way/532115278": {
+   "name": "One Roxas Triangle",
+   "facade": "concrete",
+   "wall": "#e8ecee",
+   "glass": "#7d92a5",
+   "pattern": "balcony",
+   "podium": "#d9dcdb"
+  },
+  "way/538489721": {
+   "name": "Two Roxas Triangle",
+   "facade": "concrete",
+   "wall": "#e8ecee",
+   "glass": "#7d92a5",
+   "pattern": "balcony",
+   "podium": "#d9dcdb"
+  },
+  "way/35776021": {
+   "name": "Rufino Pacific Tower",
+   "facade": "glass",
+   "wall": "#9fb3c6",
+   "glass": "#5e7e9e",
+   "pattern": "curtain"
+  },
+  "way/29103538": {
+   "name": "L.V. Locsin Building",
+   "facade": "concrete",
+   "wall": "#a3a6a6",
+   "glass": "#24272b",
+   "pattern": "ribbon"
+  },
+  "way/27787251": {
+   "name": "Ramon Cojuangco Building",
+   "facade": "concrete",
+   "wall": "#8b8987",
+   "glass": "#2d2a2e",
+   "pattern": "ribbon"
+  },
+  "way/1071895623": {
+   "name": "Alveo Financial Tower",
+   "facade": "glass",
+   "wall": "#a8a7a6",
+   "glass": "#4a5f73",
+   "pattern": "curtain"
+  },
+  "way/658568356": {
+   "name": "Exportbank Plaza",
+   "facade": "concrete",
+   "wall": "#c9c4b0",
+   "glass": "#6f9a8c",
+   "pattern": "punched",
+   "podium": "#b9b2a0"
   }
  }
 }
