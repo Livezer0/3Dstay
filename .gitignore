@@ -43,3 +43,6 @@ next-env.d.ts
 
 # 3D Studio city cache (OpenStreetMap)
 /.cache
+
+# street photos downloaded by scripts/find_street_photos.py
+/street_photos/

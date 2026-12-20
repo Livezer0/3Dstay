@@ -10,6 +10,9 @@ EASIEST WAY: THE PHOTO FINDER
 - Open makati-photo-finder.html (same folder) in your browser and press "Find photos". It finds free
   Wikimedia Commons photos of each building, checked against the building's map position, and
   saves them as a zip with each photo's licence and author. Upload that zip to Claude.
+- For street photos, run  python3 scripts/find_street_photos.py makati  in the Codespace (needs a free
+  Mapillary token in MAPILLARY_TOKEN). It keeps only photos with a clear line of sight to the
+  building, checked against every building outline, and writes street_photos/makati_street_photos.zip.
 
 WHAT MAKES A GOOD PHOTO
 - The whole front of the building, in daylight, taken from across the street.
