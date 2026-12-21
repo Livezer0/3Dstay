@@ -54,9 +54,10 @@ def proj(g):
     return shapely.transform(g, lambda c: (c - np.array([LNG0, LAT0])) * np.array([MLNG, MLAT]))
 
 
-def overture(typ, bbox, columns, keep):
-    """Rows of one Overture type inside bbox, cached as a pickle of (fields..., shapely geometry)."""
-    path = os.path.join(CACHE, f"{typ.replace('/', '_')}.pkl")
+def overture(typ, bbox, columns, keep, version=""):
+    """Rows of one Overture type inside bbox, cached as a pickle of (fields..., shapely geometry).
+    version names the cache file, so a change of columns downloads afresh."""
+    path = os.path.join(CACHE, f"{typ.replace('/', '_')}{version}.pkl")
     if os.path.exists(path):
         return pickle.load(open(path, "rb"))
     w, s, e, n = bbox
@@ -75,6 +76,21 @@ def overture(typ, bbox, columns, keep):
     pickle.dump(out, open(path, "wb"))
     log(typ, len(out), "features")
     return out
+
+
+def line_width(sub, tags):
+    """Width of a river or canal centre line: Metro Manila's creeks and esteros are narrow, even when
+    OpenStreetMap calls them rivers (the big rivers are mapped as areas)."""
+    try:
+        return max(2.0, float(str(tags.get("width", "")).split()[0]))
+    except (ValueError, IndexError):
+        pass
+    name = str(tags.get("name", "")).lower()
+    if "creek" in name:
+        return 7.0
+    if "estero" in name:
+        return 12.0
+    return 14.0 if sub == "river" else 7.0
 
 
 def dem():
@@ -148,10 +164,13 @@ def main():
     log("sea", len(sea_polys), "polygons,", sum(len(p.exterior.coords) for p in sea_polys), "points")
 
     # ---- lakes, rivers, ponds ----
-    water = overture("theme=base/type=water", WATER_BOX, ["subtype", "class", "geometry"],
-                     lambda r: (r["subtype"], r["class"], wkb.loads(r["geometry"])))
+    water = overture("theme=base/type=water", WATER_BOX, ["subtype", "class", "source_tags", "geometry"],
+                     lambda r: (r["subtype"], r["class"], dict(r["source_tags"] or []), wkb.loads(r["geometry"])),
+                     version="-v2")
     lakes, rivers, lines = [], [], []
-    for sub, cls, g in water:
+    for sub, cls, tags, g in water:
+        if tags.get("tunnel") not in (None, "no") or tags.get("covered") == "yes" or tags.get("layer", "0").startswith("-"):
+            continue  # culverts and covered esteros run under the streets
         if sub == "lake" and g.area > 1e-5:
             lakes.append(proj(g.intersection(clip)).simplify(30))
         elif g.geom_type in ("Polygon", "MultiPolygon") and sub in ("river", "canal", "stream"):
@@ -161,7 +180,7 @@ def main():
             if gp.area > 15000:
                 lakes.append(gp.simplify(4))
         elif g.geom_type == "LineString" and (sub, cls) in (("river", "river"), ("canal", "canal")):
-            lines.append((12.0 if sub == "river" else 7.0, proj(g)))
+            lines.append((line_width(sub, tags), proj(g)))
     river_u = unary_union(rivers).buffer(3)
     line_out = []
     for w, ln in lines:

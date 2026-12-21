@@ -819,7 +819,10 @@ class Materials:
         self.rail = material("rail_guideway", color="#9c9a95", rough=0.8)
         self.ground = material("ground", image=make_image("ground", tex_ground("#8f918d", 3)), rough=1.0)
         self.park = material("park", image=make_image("park", tex_ground("#5f7d55", 4, 0.08)), rough=1.0)
-        self.water = material("water", color="#4a6a7c", rough=0.08, metal=0.2)
+        self.water = material("water", color="#5a7479", rough=0.08, metal=0.2)  # the Pasig: grey-green
+        self.water_estero = material("water_estero", color="#647b72", rough=0.12, metal=0.15)  # murky grey-green creeks
+        self.channel_wall = material("channel_wall", color="#8d8b82", rough=0.95)  # weathered concrete banks
+        self.parapet = material("bridge_parapet", color="#bdbcb6", rough=0.85)
         # Trees: muted, slightly grey greens as measured in the street photos (dark undersides to sunlit tops).
         self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.9)
                        for i, c in enumerate(["#3a5232", "#4b673c", "#5d7a45", "#6f8b4b", "#45603a"])]
@@ -1166,10 +1169,12 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
 
 def ribbon(mb, pts, width, z, mat, v_len=12.0, sides=0.0, offset=0.0):
     """Road-like strip along a polyline with mitred joins; u across (0..1), v along (meters/v_len).
-    offset shifts the strip sideways (positive = left of the direction of travel)."""
+    offset shifts the strip sideways (positive = left of the direction of travel).
+    z is one height, or a list with one height per point (ramps)."""
     n = len(pts)
     if n < 2:
         return
+    zs = list(z) if isinstance(z, (list, tuple)) else [z] * n
     half = width / 2
     left, right = [], []
     for i in range(n):
@@ -1203,23 +1208,262 @@ def ribbon(mb, pts, width, z, mat, v_len=12.0, sides=0.0, offset=0.0):
         v0, v1 = run / v_len, (run + seg) / v_len
         run += seg
         # counter-clockwise from above: right, right+1, left+1, left
-        mb.quad((*right[i], z), (*right[i + 1], z), (*left[i + 1], z), (*left[i], z), mat,
+        za, zb = zs[i], zs[i + 1]
+        mb.quad((*right[i], za), (*right[i + 1], zb), (*left[i + 1], zb), (*left[i], za), mat,
                 ((1, v0), (1, v1), (0, v1), (0, v0)))
         if sides > 0:
-            mb.quad((*left[i], z), (*left[i + 1], z), (*left[i + 1], z - sides), (*left[i], z - sides), mat)
-            mb.quad((*right[i + 1], z), (*right[i], z), (*right[i], z - sides), (*right[i + 1], z - sides), mat)
+            mb.quad((*left[i], za), (*left[i + 1], zb), (*left[i + 1], zb - sides), (*left[i], za - sides), mat)
+            mb.quad((*right[i + 1], zb), (*right[i], za), (*right[i], za - sides), (*right[i + 1], zb - sides), mat)
 
 
 def pillars(mb, pts, z_top, mat, every=30.0, size=1.6):
+    """Square piers under a deck; z_top is one height or one per point. No pier where the deck is low."""
+    zs = list(z_top) if isinstance(z_top, (list, tuple)) else [z_top] * len(pts)
     run, nxt = 0.0, every / 2
     for i in range(len(pts) - 1):
         (x1, y1), (x2, y2) = pts[i], pts[i + 1]
         seg = math.hypot(x2 - x1, y2 - y1)
         while nxt <= run + seg and seg > 0:
             t = (nxt - run) / seg
-            mb.box(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 0, size, size, z_top - 1.0, mat)
+            z = zs[i] + (zs[i + 1] - zs[i]) * t
+            if z > 4.0:
+                mb.box(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 0, size, size, z - 1.0, mat)
             nxt += every
         run += seg
+
+
+def resample(pts, step):
+    """The polyline with extra points so no segment is longer than step (for ramps)."""
+    out = [pts[0]]
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        k = max(1, int(math.ceil(math.hypot(bx - ax, by - ay) / step)))
+        out += [(ax + (bx - ax) * j / k, ay + (by - ay) * j / k) for j in range(1, k + 1)]
+    return out
+
+
+def seg_cross(p1, p2, q1, q2):
+    """Where segment p1-p2 properly crosses q1-q2, as the fraction along p (None if they don't)."""
+    rx, ry = p2[0] - p1[0], p2[1] - p1[1]
+    sx, sy = q2[0] - q1[0], q2[1] - q1[1]
+    d = rx * sy - ry * sx
+    if abs(d) < 1e-9:
+        return None
+    qx, qy = q1[0] - p1[0], q1[1] - p1[1]
+    t = (qx * sy - qy * sx) / d
+    u = (qx * ry - qy * rx) / d
+    return t if 0.0 <= t <= 1.0 and 0.0 <= u <= 1.0 else None
+
+
+def seg_dist(p, a, b):
+    ax, ay = a
+    dx, dy = b[0] - ax, b[1] - ay
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 < 1e-9 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / L2))
+    return math.hypot(p[0] - ax - dx * t, p[1] - ay - dy * t)
+
+
+class SegGrid:
+    """Line segments in a coarse grid, for "does this cross a road" and "is this point on a road" tests."""
+
+    def __init__(self, cell=40.0):
+        self.cell, self.cells = cell, {}
+
+    def _keys(self, a, b, pad=0.0):
+        c = self.cell
+        for gx in range(int(math.floor((min(a[0], b[0]) - pad) / c)), int(math.floor((max(a[0], b[0]) + pad) / c)) + 1):
+            for gy in range(int(math.floor((min(a[1], b[1]) - pad) / c)), int(math.floor((max(a[1], b[1]) + pad) / c)) + 1):
+                yield gx, gy
+
+    def add(self, pts, half=0.0, core=None):
+        """core: the narrower half-width a parallel channel may come up to (the carriageway alone)."""
+        for a, b in zip(pts, pts[1:]):
+            item = (a, b, half, half if core is None else core)
+            for k in self._keys(a, b, half):
+                self.cells.setdefault(k, []).append(item)
+
+    def near(self, a, b, pad=0.0):
+        seen = set()
+        for k in self._keys(a, b, pad):
+            for item in self.cells.get(k, ()):
+                if id(item) not in seen:
+                    seen.add(id(item))
+                    yield item
+
+    def crossings(self, pts, skip_ends=3.0):
+        """Distances along pts where it crosses a segment in the grid, away from its own ends."""
+        cum = arc_lengths(pts)
+        out = []
+        for i, (a, b) in enumerate(zip(pts, pts[1:])):
+            for qa, qb, _, _ in self.near(a, b):
+                t = seg_cross(a, b, qa, qb)
+                if t is not None:
+                    d = cum[i] + t * (cum[i + 1] - cum[i])
+                    if skip_ends < d < cum[-1] - skip_ends:
+                        out.append(d)
+        return out
+
+    def covers(self, p, extra=0.0, along=None):
+        """True if p is within a segment's half-width (+ extra) of it. Given the direction a channel runs
+        (along), a channel running beside the segment only counts as covered under its core width, so a
+        creek beside a street stays open while one crossing under it is hidden from kerb to kerb."""
+        for qa, qb, half, core in self.near(p, p, 0.0):
+            lim = half
+            if along is not None and core < half:
+                dx, dy = qb[0] - qa[0], qb[1] - qa[1]
+                L = math.hypot(dx, dy) or 1.0
+                if abs(dx / L * along[0] + dy / L * along[1]) > 0.8:  # within ~35 degrees: running beside
+                    lim = core
+            if seg_dist(p, qa, qb) <= lim + extra:
+                return True
+        return False
+
+
+def sidewalk_width(kind, width):
+    """The sidewalk add_streets lays beside a road (0 for roads without one)."""
+    if kind not in SIDEWALK_KINDS:
+        return 0.0
+    return 3.5 if width >= 11 else (2.6 if kind in AVENUE_KINDS else 2.0)
+
+
+def road_width(t):
+    kind = t["highway"]
+    try:
+        return max(float(t.get("lanes", "")) * 3.3, ROAD_WIDTH[kind] * 0.6)
+    except ValueError:
+        return ROAD_WIDTH[kind]
+
+
+def road_layer(t):
+    try:
+        return int(t.get("layer", "0"))
+    except ValueError:
+        return 0
+
+
+def is_bridge(t):
+    return t.get("bridge") not in (None, "no")
+
+
+def is_covered_water(t):
+    """Culverts and covered drains run under roads and lots: nothing to see from above."""
+    return (t.get("tunnel") not in (None, "no") or t.get("covered") in ("yes",) or t.get("culvert") == "yes"
+            or road_layer(t) < 0 or t.get("location") in ("underground", "underwater"))
+
+
+def channel_width(t):
+    """Open width of a waterway line. Metro Manila's creeks and esteros are narrow walled channels, even
+    when OpenStreetMap calls them rivers; wide rivers (the Pasig) are also mapped as water areas."""
+    try:
+        return max(1.0, float(str(t.get("width", "")).split()[0]))
+    except (ValueError, IndexError):
+        pass
+    name = str(t.get("name", "")).lower()
+    kind = t.get("waterway")
+    if kind == "river":
+        return 7.0 if "creek" in name else 14.0 if "estero" in name else 20.0
+    return {"canal": 8.0, "stream": 4.0, "drain": 2.5}.get(kind, 3.0)
+
+
+class Site:
+    """Prepass over the map data: which bridges are flyovers (raised, with ramps) and which are short
+    bridges over a creek that stay at street level, and where roads, channels, water and buildings are."""
+
+    def __init__(self, elements):
+        ways = []
+        for el in elements:
+            t = el.get("tags", {}) or {}
+            if el.get("type") == "node" or not (t.get("highway") in ROAD_WIDTH or t.get("waterway") or "building" in t
+                                                or t.get("natural") == "water" or t.get("landuse") == "reservoir"
+                                                or t.get("railway") == "rail"):
+                continue
+            for shape in element_shapes(el):
+                ways.append((t, [local(lat, lon) for lat, lon in shape]))
+        cross_grid, water_lines, water_edges = SegGrid(), SegGrid(), SegGrid()
+        self.water_rings, self.bldg_cells, raised = [], {}, []
+        for t, pts in ways:
+            if t.get("highway") in ROAD_WIDTH:
+                if t.get("tunnel") in ("yes", "building_passage") or road_layer(t) < 0:
+                    continue
+                if is_bridge(t) or road_layer(t) >= 1:
+                    raised.append((t, pts))
+                else:
+                    w = road_width(t)
+                    cross_grid.add(pts, w / 2 + sidewalk_width(t["highway"], w) + 0.3, w / 2 + 0.3)
+            elif t.get("railway") == "rail" and not is_bridge(t) and t.get("tunnel") != "yes":
+                cross_grid.add(pts, 2.5)
+            elif t.get("waterway") in ("river", "canal", "stream", "drain"):
+                water_lines.add(pts)
+            elif t.get("natural") == "water" or t.get("waterway") == "riverbank" or t.get("landuse") == "reservoir":
+                ring = clean_ring(pts)
+                if ring:
+                    water_edges.add(ring + ring[:1])
+                    self.water_rings.append(ring)
+            elif "building" in t and min_height(t) < 3:  # not raised parts, which a channel can pass under
+                ring = clean_ring(pts)
+                if ring:
+                    xs, ys = [q[0] for q in ring], [q[1] for q in ring]
+                    for gx in range(int(math.floor(min(xs) / 40)), int(math.floor(max(xs) / 40)) + 1):
+                        for gy in range(int(math.floor(min(ys) / 40)), int(math.floor(max(ys) / 40)) + 1):
+                            self.bldg_cells.setdefault((gx, gy), []).append(ring)
+        self.corridor = cross_grid  # ground roads, plus the street-level bridges added below
+        # A flyover is long, or crosses a street, or is part of the Skyway; a short bridge over a creek
+        # (the usual "bridge" in Makati) stays at street level.
+        plan = []
+        for t, pts in raised:
+            L = arc_lengths(pts)[-1]
+            over_area = bool(water_edges.crossings(pts, 0.5))
+            over_water = over_area or bool(water_lines.crossings(pts, 0.5))
+            crosses = bool(cross_grid.crossings(pts, 3.0))
+            fly = (t["highway"].startswith("motorway") or road_layer(t) >= 2 or (over_area and L > 60) or L > 150
+                   or (crosses and not (over_water and L < 80)))
+            plan.append([t, pts, L, fly])
+        # A raised piece joined to a flyover is part of it (ramps split into several ways).
+        changed = True
+        while changed:
+            ends = {}
+            for t, pts, L, fly in plan:
+                if fly:
+                    for k in (node_key(pts[0]), node_key(pts[-1])):
+                        ends[k] = ends.get(k, 0) + 1
+            changed = False
+            for row in plan:
+                if not row[3] and row[2] > 20 and (node_key(row[1][0]) in ends or node_key(row[1][-1]) in ends):
+                    row[3] = changed = True
+        self.bridge_plan, self.fly_ends = {}, ends
+        for t, pts, L, fly in plan:
+            self.bridge_plan[(node_key(pts[0]), node_key(pts[-1]), len(pts))] = fly
+            if not fly:
+                w = road_width(t)
+                self.corridor.add(pts, w / 2 + sidewalk_width(t["highway"], w) + 0.3, w / 2 + 0.3)
+
+    def in_building(self, p):
+        c = (int(math.floor(p[0] / 40)), int(math.floor(p[1] / 40)))
+        return any(point_in(p, ring) for ring in self.bldg_cells.get(c, ()))
+
+    def in_water_area(self, p):
+        return any(point_in(p, ring) for ring in self.water_rings)
+
+    def open_pieces(self, pts, half, beside_roads=True):
+        """The stretches of a channel that are open to the sky: not under a road, a bridge or a building,
+        each as (points, starts at a street, ends at a street).
+        beside_roads: the channel may run along a street (creeks); drains in the gutter may not."""
+        dense = resample(pts, 2.0)
+        pieces, cur, start_road = [], [], False
+        for i, p in enumerate(dense):
+            q0, q1 = dense[max(0, i - 1)], dense[min(len(dense) - 1, i + 1)]
+            L = math.hypot(q1[0] - q0[0], q1[1] - q0[1]) or 1.0
+            along = ((q1[0] - q0[0]) / L, (q1[1] - q0[1]) / L) if beside_roads else None
+            road = self.corridor.covers(p, half * 0.5, along)
+            if not road and not self.in_building(p):
+                cur.append(p)
+                continue
+            if len(cur) >= 3:
+                pieces.append((cur, start_road, road))
+            cur, start_road = [], road
+        if len(cur) >= 3:
+            pieces.append((cur, start_road, False))
+        return pieces
+
 
 
 SIDEWALK_KINDS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"}
@@ -1585,6 +1829,12 @@ def build(data, bounds, mats, styles=None):
     parks, street_roads, tree_nodes, house_spots, ground_roads = [], [], [], [], []
     records = []  # one per building, for the hover names and the building list
 
+    elements = data.get("elements", [])
+    site = Site(elements)
+    bridge_plan, fly_ends = site.bridge_plan, site.fly_ends
+    counts["flyovers"] = sum(1 for v in bridge_plan.values() if v)
+    counts["street_bridges"] = sum(1 for v in bridge_plan.values() if not v)
+
     def add_shape(t, pts, oid, otype="way"):
         """Build one way or multipolygon ring into the right layer."""
         try:
@@ -1613,28 +1863,50 @@ def build(data, bounds, mats, styles=None):
                     records.append(building_record(t, ring, total, oid, otype))
             elif t.get("highway") in ROAD_WIDTH:
                 kind = t["highway"]
-                try:
-                    lanes = float(t.get("lanes", ""))
-                    width = max(lanes * 3.3, ROAD_WIDTH[kind] * 0.6)
-                except ValueError:
-                    width = ROAD_WIDTH[kind]
-                try:
-                    layer = int(t.get("layer", "0"))
-                except ValueError:
-                    layer = 0
+                width = road_width(t)
+                layer = road_layer(t)
                 if t.get("tunnel") in ("yes", "building_passage") or layer < 0:
                     return
-                elevated = t.get("bridge") not in (None, "no") or layer >= 1
                 mat = mats.road_for(kind, width, t)
-                if elevated:
-                    z = 6.5 * max(1, layer)
-                    ribbon(bridge_mb, pts, width + 1.0, z, mats.concrete, sides=1.2)
-                    ribbon(road_mb, pts, width, z + 0.05, mat, v_len=24.0)
-                    pillars(bridge_mb, pts, z, mats.concrete)
+                z0 = ROAD_Z.get(kind, 0.08)
+                key = (node_key(pts[0]), node_key(pts[-1]), len(pts))
+                if bridge_plan.get(key):
+                    # A flyover: raised deck on piers, ramping down where it lands on a street.
+                    top = 6.5 * max(1, layer)
+                    dense = resample(pts, 6.0)
+                    cum = arc_lengths(dense)
+                    L = cum[-1]
+                    ramp = min(80.0, L * 0.45)
+                    lands = [fly_ends.get(node_key(pts[0]), 0) == 1, fly_ends.get(node_key(pts[-1]), 0) == 1]
+                    zs = []
+                    for d in cum:
+                        f = 1.0
+                        if lands[0]:
+                            f = min(f, d / ramp)
+                        if lands[1]:
+                            f = min(f, (L - d) / ramp)
+                        f = f * f * (3 - 2 * f)  # smoothstep: level at the top, gentle at the foot
+                        zs.append(z0 + (top - z0) * f)
+                    ribbon(bridge_mb, dense, width + 1.0, [z - 0.02 for z in zs], mats.concrete, sides=1.2)
+                    ribbon(road_mb, dense, width, zs, mat, v_len=24.0)
+                    for side in (1, -1):  # concrete crash barriers on both edges
+                        ribbon(bridge_mb, dense, 0.35, [z + 0.9 for z in zs], mats.concrete, sides=0.9,
+                               offset=side * (width / 2 + 0.3))
+                    pillars(bridge_mb, dense, zs, mats.concrete)
+                    counts["flyover_m"] = counts.get("flyover_m", 0) + round(L)
                 else:
-                    ribbon(road_mb, pts, width, ROAD_Z.get(kind, 0.08), mat, v_len=24.0)
+                    ribbon(road_mb, pts, width, z0, mat, v_len=24.0)
                     ground_roads.append((pts, width, kind, t))
-                    if kind in ("primary", "secondary", "tertiary", "trunk", "residential"):
+                    if key in bridge_plan:
+                        # A bridge over a creek: the street carries on at its own level. Longer ones get
+                        # concrete parapets along their edges (short ones get one across the channel).
+                        cum = arc_lengths(pts)
+                        if cum[-1] >= 15:
+                            sub = sub_polyline(pts, cum, 1.0, cum[-1] - 1.0)
+                            edge = width / 2 + sidewalk_width(kind, width) + 0.15
+                            for side in (1, -1):
+                                ribbon(bridge_mb, sub, 0.3, 1.1, mats.parapet, v_len=3, sides=1.1, offset=side * edge)
+                    elif kind in ("primary", "secondary", "tertiary", "trunk", "residential"):
                         street_roads.append((pts, width, kind, t))
                 counts["roads"] += 1
             elif t.get("railway") in ("rail", "light_rail", "subway", "monorail"):
@@ -1657,12 +1929,28 @@ def build(data, bounds, mats, styles=None):
                     water_mb.flat(ring, 0.05, mats.water, scale=20.0)
                     counts["water"] += 1
             elif t.get("waterway") in ("river", "canal", "stream", "drain"):
-                width = {"river": 35, "canal": 10, "stream": 5, "drain": 3}[t["waterway"]]
-                try:
-                    width = float(t.get("width", width))
-                except ValueError:
-                    pass
-                ribbon(water_mb, pts, width, 0.05, mats.water, v_len=40)
+                if is_covered_water(t):
+                    return  # culverts and covered drains are under the street
+                if len(pts) >= 2 and site.in_water_area(pts[len(pts) // 2]) and site.in_water_area(pts[0]):
+                    return  # the centre line of a river already drawn as a water area
+                width = channel_width(t)
+                wide = width >= 25
+                for piece, at_start, at_end in site.open_pieces(pts, width / 2, beside_roads=t["waterway"] != "drain"):
+                    # A walled channel (estero): murky water a little below its concrete banks.
+                    ribbon(water_mb, piece, width, 0.04, mats.water if wide else mats.water_estero, v_len=40)
+                    for side in (1, -1):
+                        ribbon(street_mb, piece, 0.4, 0.75, mats.channel_wall, v_len=3, sides=0.72,
+                               offset=side * (width / 2 + 0.2))
+                    # Where the channel goes under a street: a concrete parapet across it, as on Makati's
+                    # creek bridges, so the street reads as crossing on a bridge.
+                    for at, (p, q) in ((at_start, (piece[0], piece[1])), (at_end, (piece[-1], piece[-2]))):
+                        if at:
+                            ux, uy = p[0] - q[0], p[1] - q[1]
+                            L = math.hypot(ux, uy) or 1.0
+                            nx, ny = -uy / L * (width / 2 + 0.6), ux / L * (width / 2 + 0.6)
+                            ribbon(bridge_mb, [(p[0] - nx, p[1] - ny), (p[0] + nx, p[1] + ny)], 0.3, 1.1, mats.parapet,
+                                   v_len=3, sides=1.1)
+                    counts["channel_m"] = counts.get("channel_m", 0) + round(arc_lengths(piece)[-1])
                 counts["water"] += 1
             elif t.get("leisure") or t.get("landuse") or t.get("natural") or t.get("amenity") == "grave_yard":
                 ring = clean_ring(pts)
@@ -1673,7 +1961,6 @@ def build(data, bounds, mats, styles=None):
         except Exception as ex:  # noqa: BLE001 - one bad way must not stop the city
             log("skipped way", oid, ex)
 
-    elements = data.get("elements", [])
     for el in elements:
         t = el.get("tags", {}) or {}
         if el.get("type") == "node":

@@ -10,7 +10,9 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
   under plain cream, grey or pink upper floors;
 - roads: worn grey asphalt with patches and wheel tracks, white lane dashes, a double yellow centre line
   on big two-way roads, edge lines on avenues, zebra crossings at junctions, and concrete-slab side
-  streets; plus flyovers on pillars;
+  streets; plus flyovers (the Skyway, Kalayaan, the Pasig bridges) on pillars with crash barriers, ramping
+  down where they land on a street. Short bridges over a creek stay at street level (counted as
+  `street_bridges`);
 - streets: sidewalks (pavers on avenues, plain concrete elsewhere) with raised kerbs, painted red on
   avenues and red, yellow or grey on side streets, yellow-black at corners; planted medians with a trimmed
   hedge on divided roads; green lamp posts on avenues, concrete utility poles with overhead wires on side
@@ -21,7 +23,11 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
 - trees: slim sidewalk trees in soil pits, talisay (flat layered crown), narra (round dome), rain trees
   in parks (wide umbrella), and royal and coconut palms in parks and villages. Each crown is a cluster of
   leaf lumps, darker underneath and lighter on top;
-- also water and parks.
+- creeks and esteros (Calatagan Creek, Estero de Tripa de Gallina): narrow walled channels with murky
+  water and a concrete parapet where they pass under a street. Culverts and covered drains
+  (`tunnel=culvert`, `covered=yes`) are left out, and so is any stretch under a road or a building; the
+  Pasig is drawn from its water area;
+- also parks.
 
 The road, kerb and leaf colours were measured from 308 Mapillary street photos of Makati (CC BY-SA 4.0):
 only the colours were taken, no photo is stored in the model or the repo.
