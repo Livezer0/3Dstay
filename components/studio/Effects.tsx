@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { type BloomEffect, type HueSaturationEffect, ToneMappingMode } from "postprocessing";
 
 /**
@@ -16,7 +16,8 @@ function opaqueOnly(pass: unknown) {
 /**
  * Camera-like finish for the studio: ambient occlusion (contact shadows where walls meet the street and
  * between towers, which flat-lit models lack), a soft glow on lit windows, filmic tone mapping and a
- * light colour grade. The composer turns off the renderer's own tone mapping, so it is done here.
+ * light colour grade. The composer turns off the renderer's own tone mapping, so it is done here, and
+ * it anti-aliases with 4x MSAA, as crisp as the canvas's own anti-aliasing.
  *
  * Speed: @react-three/postprocessing builds a new effect (and recompiles its shaders) whenever an
  * effect's props change, so the values that follow the time slider are set on the live effects, and
@@ -37,14 +38,13 @@ export default function Effects({ windows, saturation, clean }: { windows: numbe
   }, [saturation, clean]);
 
   return (
-    <EffectComposer multisampling={0}>
+    <EffectComposer multisampling={4}>
       <N8AO ref={opaqueOnly} aoRadius={clean ? 18 : 24} distanceFalloff={0.6} intensity={clean ? 2.2 : 3} halfRes quality="performance" />
       {glow ? <Bloom ref={bloom} intensity={0.5} luminanceThreshold={0.55} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
       <HueSaturation ref={grade} saturation={0} />
       <BrightnessContrast contrast={clean ? 0.04 : 0.1} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <Vignette offset={0.32} darkness={clean ? 0.3 : 0.38} />
-      <SMAA />
     </EffectComposer>
   );
 }

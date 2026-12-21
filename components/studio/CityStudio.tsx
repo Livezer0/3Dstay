@@ -1,6 +1,6 @@
 "use client";
 
-import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, PerformanceMonitor, Sky, Stars } from "@react-three/drei";
+import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky, Stars } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
@@ -217,8 +217,6 @@ export default function CityStudio(props: CityStudioProps) {
 
   // Screen-space labels (projected from 3D each frame by <LabelProjector/>).
   const [hover, setHover] = useState<Hover | null>(null);
-  // Render resolution cap: sharp (1.5x) on fast GPUs, dropped to 1x when the frame rate struggles.
-  const [maxDpr, setMaxDpr] = useState(1.5);
   const labelEls = useRef(new Map<string, HTMLDivElement>());
   const labels: Label[] = [];
   for (const t of towers) {
@@ -276,12 +274,12 @@ export default function CityStudio(props: CityStudioProps) {
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
       <Canvas
         shadows
-        dpr={[1, maxDpr]}
-        // the effect composer anti-aliases (SMAA), so the canvas itself needs no MSAA or stencil buffer
+        // full screen resolution (up to 2x on high-density screens)
+        dpr={[1, 2]}
+        // the effect composer does the anti-aliasing (MSAA), so the canvas itself needs none
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <PerformanceMonitor onDecline={() => setMaxDpr(1)} onIncline={() => setMaxDpr(1.5)} flipflops={3} onFallback={() => setMaxDpr(1)} />
         <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
