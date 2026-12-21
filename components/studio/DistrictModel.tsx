@@ -171,7 +171,11 @@ const clayCache = new Map<string, THREE.MeshStandardMaterial>();
 function clayFor(name: string, p: CleanPalette): THREE.MeshStandardMaterial {
   const n = name.toLowerCase();
   const color =
-    n.startsWith("facade_condo") || n.startsWith("facade_office") || n.startsWith("crown") || n === "roof_concrete" || n === "concrete"
+    n.startsWith("facade_condo") || n.startsWith("facade_office") || n.startsWith("crown") ||
+    n === "roof_concrete" ||
+    n.startsWith("roof_coat") ||
+    n === "roof_parapet" ||
+    n === "concrete"
       ? p.clay
       : n.startsWith("road")
         ? p.road

@@ -16,6 +16,8 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
   hedge on divided roads; green lamp posts on avenues, concrete utility poles with overhead wires on side
   streets;
 - rail: elevated guideways;
+- flat roofs: stained concrete or worn red, green or blue waterproofing paint, a parapet rim, and stair
+  housings, blue plastic or steel water tanks and aircon units (counted as `roof_items`);
 - trees: slim sidewalk trees in soil pits, talisay (flat layered crown), narra (round dome), rain trees
   in parks (wide umbrella), and royal and coconut palms in parks and villages. Each crown is a cluster of
   leaf lumps, darker underneath and lighter on top;

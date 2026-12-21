@@ -697,6 +697,40 @@ def tex_sidewalk_concrete(seed):
     return a[::-1]
 
 
+def tile_noise(H, W, cell, seed):
+    """Soft blotches in 0..1 that tile both ways (roof textures repeat in u and v)."""
+    rng = np.random.default_rng(seed)
+    gh, gw = max(2, H // cell), max(2, W // cell)
+    g = rng.random((gh + 1, gw + 1)).astype(np.float32)
+    g[-1], g[:, -1] = g[0], g[:, 0]
+    ys, xs = np.linspace(0, gh, H, endpoint=False), np.linspace(0, gw, W, endpoint=False)
+    y0, x0 = ys.astype(int), xs.astype(int)
+    fy, fx = (ys - y0)[:, None], (xs - x0)[None, :]
+    fy, fx = fy * fy * (3 - 2 * fy), fx * fx * (3 - 2 * fx)
+    a, b, c, d = g[y0][:, x0], g[y0][:, x0 + 1], g[y0 + 1][:, x0], g[y0 + 1][:, x0 + 1]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def tex_roof(color, seed, coat=False):
+    """Flat roof, 10 m square: weathered concrete with rain stains and slab joints, or (coat=True) the
+    red, green or blue waterproofing paint common on Manila roofs, worn through to concrete in places."""
+    H = W = 256
+    a = np.ones((H, W, 3), np.float32) * srgb(color)
+    stain = tile_noise(H, W, 64, seed) * 0.6 + tile_noise(H, W, 16, seed + 1) * 0.4
+    a *= (0.78 + 0.32 * stain)[..., None]
+    a += noise(H, W, 0.035, seed + 2)
+    if coat:  # worn patches show the grey slab underneath
+        wear = np.clip((tile_noise(H, W, 32, seed + 3) - 0.72) * 5, 0, 1)[..., None]
+        a = a * (1 - wear) + srgb("#9d9c97") * wear
+    else:
+        for k in (0, 128):  # slab joints every 5 m
+            a[k:k + 2] *= 0.82
+            a[:, k:k + 2] *= 0.82
+        dark = np.clip((0.3 - tile_noise(H, W, 24, seed + 4)) * 4, 0, 1)[..., None]  # ponding marks
+        a *= 1 - 0.18 * dark
+    return a[::-1]
+
+
 def tex_ground(color, seed, amt=0.05):
     H = W = 128
     return np.ones((H, W, 3), np.float32) * srgb(color) + noise(H, W, amt, seed)
@@ -771,7 +805,13 @@ class Materials:
         self.styled = {}
         self.crown_gold = material("crown_gold", color="#b8955a", rough=0.35, metal=0.8)
         self.crown_metal = material("crown_metal", color="#8d949a", rough=0.4, metal=0.6)
-        self.roof_flat = material("roof_concrete", color="#b3b4b2", rough=0.95)
+        self.roof_flat = material("roof_concrete", image=make_image("roof_concrete", tex_roof("#a9a8a3", 31)), rough=0.95)
+        self.roof_coats = [material(f"roof_coat_{n}", image=make_image(f"roof_coat_{n}", tex_roof(c, 32 + i, coat=True)), rough=0.8)
+                           for i, (n, c) in enumerate((("red", "#93524a"), ("green", "#6a8a76"), ("blue", "#6f8796")))]
+        self.parapet = material("roof_parapet", color="#b9b8b3", rough=0.9)
+        self.tank_blue = material("roof_tank_blue", color="#3f6f9e", rough=0.5)
+        self.tank_steel = material("roof_tank_steel", color="#a3a8ab", rough=0.45, metal=0.5)
+        self.aircon = material("roof_aircon", color="#dcdcd6", rough=0.6)
         self.roof_metal = [material(f"roof_metal_{i}", color=c, rough=0.55, metal=0.3)
                            for i, c in enumerate(["#9b5a4c", "#8a4e3c", "#6f7f86", "#9fa4a6", "#c4c6c4", "#5f7a78"])]
         self.road_concrete = material("road_concrete", image=make_image("road_concrete", tex_concrete_road(2)), rough=0.9)
@@ -788,7 +828,7 @@ class Materials:
         self.palm_trunk = material("tree_palm_trunk", color="#9a958a", rough=0.85)
         self.palm_shaft = material("tree_palm_shaft", color="#6f8a4c", rough=0.7)
         self.fronds = [material(f"tree_frond_{i}", color=c, rough=0.8) for i, c in enumerate(["#5b7a3a", "#6c8a44"])]
-        self.hedge = material("tree_hedge", color="#46603a", rough=0.95)
+        self.hedge = material("tree_hedge", color="#587745", rough=0.95)
 
     def road_for(self, kind, width, t):
         """Asphalt with lane lines that follow the lane count; concrete slabs on residential side streets."""
@@ -952,6 +992,46 @@ def osm_tag_style(t, h):
 SHOP_KINDS = ("commercial", "retail", "mixed_use", "kiosk", "supermarket")
 
 
+MAX_ROOF_ITEMS = 40000
+ROOF_ITEMS = [0]
+
+
+def roof_details(roofs, mats, ring, h, rng, items=True, parapet=True):
+    """What an aerial photo shows on a flat roof: a parapet rim, a stair or lift housing, blue plastic or
+    steel water tanks and aircon units."""
+    area = abs(ring_area(ring))
+    if area < 40:
+        return
+    if parapet:
+        roofs.prism(scale_ring(ring, 1.0), h, h + 0.8, mats.parapet, None, tile=(10.0, 10.0))
+    if not items or area < 90 or ROOF_ITEMS[0] >= MAX_ROOF_ITEMS:
+        return
+    xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+    want = min(6, 1 + int(area / 180))
+    placed = []
+    for _ in range(want * 6):
+        if len(placed) >= want:
+            break
+        x, y = rng.uniform(min(xs), max(xs)), rng.uniform(min(ys), max(ys))
+        if not placed and area > 200:
+            sx, sy, sz, mat = 3.2, rng.uniform(3.5, 5.0), 2.7, mats.parapet  # stair / lift housing
+        else:
+            k = rng.random()
+            if k < 0.45:
+                d = rng.uniform(1.2, 2.0)
+                sx, sy, sz, mat = d, d, rng.uniform(1.3, 2.0), mats.tank_blue if rng.random() < 0.6 else mats.tank_steel
+            else:
+                sx, sy, sz, mat = rng.uniform(0.8, 1.3), rng.uniform(0.6, 0.9), 0.8, mats.aircon
+        m = max(sx, sy) / 2 + 0.6
+        if not all(point_in((x + dx * m, y + dy * m), ring) for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1))):
+            continue
+        if any(math.hypot(x - px, y - py) < m + pm for px, py, pm in placed):
+            continue
+        placed.append((x, y, m))
+        roofs.box(x, y, h, sx, sy, sz, mat)
+        ROOF_ITEMS[0] += 1
+
+
 def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
     rng = random.Random(oid)
     area = abs(ring_area(ring))
@@ -1009,12 +1089,14 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
             plant = scale_ring(top_ring, 0.45)
             if abs(ring_area(plant)) > 10:
                 mb.prism(plant, h, h + (6 if h > 100 else 4), mats.concrete, mats.roof_flat)
+            roof_details(roofs, mats, top_ring, h, rng, items=False, parapet=True)
             if h > 150 and crown_kind != "setback":
                 mb.box(cx, cy, h + 4, 1.2, 1.2, 18, mats.concrete)  # antenna
         return None
     # low-rise
     if style:
         mb.prism(ring, minh, h, mats.facade_for(style), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=rng.random() * 8)
+        roof_details(roofs, mats, ring, h, rng)
         return None
     rect = min_rect(ring) if len(ring) >= 4 else None
     rectangular = rect is not None and rect[5] > 0 and area / rect[5] > 0.85
@@ -1056,7 +1138,11 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
             roofs.face([(*b2, z0), (*a1, z0), (*r1, z1)], [(0, 0), (1, 0), (0.5, 1)], roofm)
             roofs.face([(*a2, z0), (*b1, z0), (*r2, z1)], [(0, 0), (1, 0), (0.5, 1)], roofm)
         return (cx, cy, hl, hs, ang)
-    roofm = mats.roof_flat if (area > 300 or rng.random() < 0.5) else mats.roof_metal[rng.randrange(len(mats.roof_metal))]
+    flat = area > 300 or rng.random() < 0.5
+    if flat:  # most flat roofs are bare concrete; about 1 in 4 is painted with waterproofing
+        roofm = rng.choice(mats.roof_coats) if rng.random() < 0.25 else mats.roof_flat
+    else:
+        roofm = mats.roof_metal[rng.randrange(len(mats.roof_metal))]
     # Shophouses (Poblacion, side streets): a painted shopfront at street level, muted plastered floors above.
     shophouse = minh < 1 and h >= 5.5 and area < 900 and (
         kind in SHOP_KINDS or "shop" in t or t.get("amenity") in ("restaurant", "cafe", "fast_food", "pharmacy", "bank", "bar")
@@ -1065,8 +1151,12 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
         uoff = rng.random() * 6
         mb.prism(ring, 0.0, 3.5, rng.choice(mats.shop), None, tile=(6.0, 3.5), u_off=uoff)
         mb.prism(ring, 3.5, h, rng.choice(mats.house_upper), roofm, tile=(5.0, 3.0), u_off=uoff)
+        if flat:
+            roof_details(roofs, mats, ring, h, rng)
         return None
     mb.prism(ring, minh, h, facade, roofm, tile=(5.0, 3.0), u_off=rng.random() * 5)
+    if flat and h >= 5:
+        roof_details(roofs, mats, ring, h, rng)
     if area < 400 and h < 12:
         cx, cy = centroid(ring)
         r = math.sqrt(area) / 2
@@ -1255,7 +1345,7 @@ def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
                 else:  # planted median strip with a low hedge
                     ribbon(street_mb, sub, 2.2, 0.2, mats.grass_median, v_len=4, sides=0.2, offset=width / 2 + 1.45)
                     stats["median_km"] = stats.get("median_km", 0.0) + (b - a) / 1000
-                    ribbon(furn_mb, sub, 0.9, 0.85, mats.hedge, v_len=4, sides=0.65, offset=width / 2 + 1.45)
+                    ribbon(furn_mb, sub, 0.8, 0.65, mats.hedge, v_len=4, sides=0.45, offset=width / 2 + 1.45)
                     if stats.get("shrubs", 0) < MAX_SHRUBS:  # a few rounded shrubs break the trimmed line
                         sub_cum = arc_lengths(sub)
                         hr = random.Random(int(a * 10 + width))
@@ -1264,7 +1354,7 @@ def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
                             (hx, hy), (ux, uy) = point_at(sub, sub_cum, d)
                             o = width / 2 + 1.45 + hr.uniform(-0.15, 0.15)
                             r = hr.uniform(0.55, 0.75)
-                            blob(furn_mb, hx - uy * o, hy + ux * o, 0.95, r, r, r * 0.6,
+                            blob(furn_mb, hx - uy * o, hy + ux * o, 0.75, r, r, r * 0.6,
                                  mats.leaves[hr.choice((0, 1, 4))], hr, seg=5)
                             stats["shrubs"] = stats.get("shrubs", 0) + 1
                             d += hr.uniform(3.0, 6.0)
@@ -1667,6 +1757,7 @@ def build(data, bounds, mats, styles=None):
         add_tree(tree_mb, mats, cx + u * c - v * s_, cy + u * s_ + v * c, rng, pick_tree(rng, "village"))
         trees += 1
     counts["trees"] = trees
+    counts["roof_items"] = ROOF_ITEMS[0]
     counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions))
 
     objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, tree_mb, furn_mb)]
