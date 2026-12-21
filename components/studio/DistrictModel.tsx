@@ -81,7 +81,7 @@ export default function DistrictModel({
       o.castShadow = !name.startsWith("land") && !name.startsWith("water") && !name.startsWith("roads");
       o.receiveShadow = true;
       for (const m of materialsOf(o)) {
-        if (m.name === "road_lined" || m.name === "road_plain" || m.name === "water" || m.name === "park") {
+        if (m.name.startsWith("road_asphalt") || m.name === "road_concrete" || m.name === "water" || m.name === "park") {
           m.polygonOffset = true;
           m.polygonOffsetFactor = m.name === "park" ? -1 : -2;
           m.polygonOffsetUnits = m.polygonOffsetFactor;
@@ -177,7 +177,7 @@ function clayFor(name: string, p: CleanPalette): THREE.MeshStandardMaterial {
         ? p.road
         : n === "ground"
           ? p.ground
-          : n === "park" || n.startsWith("tree")
+          : n === "park" || n.startsWith("tree") || n.startsWith("grass")
             ? p.green
             : n === "water"
               ? p.water

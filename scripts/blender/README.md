@@ -8,12 +8,21 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
 - houses: colored walls with gabled or hipped tin roofs;
 - shophouses: a painted shopfront (red, green, yellow, teal or blue sign band, glass or roll-up shutters)
   under plain cream, grey or pink upper floors;
-- roads: lane markings (yellow-orange centre lines and white lane dashes on avenues), zebra crossings at
-  junctions, plus flyovers on pillars;
-- streets: paver sidewalks with raised kerbs (painted red on avenues, yellow-black at corners),
-  green lamp posts on avenues, concrete utility poles with overhead wires on side streets;
+- roads: worn grey asphalt with patches and wheel tracks, white lane dashes, a double yellow centre line
+  on big two-way roads, edge lines on avenues, zebra crossings at junctions, and concrete-slab side
+  streets; plus flyovers on pillars;
+- streets: sidewalks (pavers on avenues, plain concrete elsewhere) with raised kerbs, painted red on
+  avenues and red, yellow or grey on side streets, yellow-black at corners; planted medians with a trimmed
+  hedge on divided roads; green lamp posts on avenues, concrete utility poles with overhead wires on side
+  streets;
 - rail: elevated guideways;
-- also water, parks and street trees;
+- trees: slim sidewalk trees in soil pits, talisay (flat layered crown), narra (round dome), rain trees
+  in parks (wide umbrella), and royal and coconut palms in parks and villages. Each crown is a cluster of
+  leaf lumps, darker underneath and lighter on top;
+- also water and parks.
+
+The road, kerb and leaf colours were measured from 308 Mapillary street photos of Makati (CC BY-SA 4.0):
+only the colours were taken, no photo is stored in the model or the repo.
 - windows light up at dusk and night.
 
 The script saves `public/models/<district>.glb` plus a `.json` file. When those exist, the website's

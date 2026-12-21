@@ -315,6 +315,8 @@ class MeshBuilder:
         self.uv = self.bm.loops.layers.uv.new("UVMap")
         self.mats = []
         self.faces = 0
+        self.nv = 0
+        self.normals = {}  # vertex index -> custom normal (leaf clusters)
 
     def slot(self, mat):
         if mat not in self.mats:
@@ -322,6 +324,7 @@ class MeshBuilder:
         return self.mats.index(mat)
 
     def face(self, coords, uvs, mat):
+        self.nv += len(coords)
         try:
             verts = [self.bm.verts.new(c) for c in coords]
             f = self.bm.faces.new(verts)
@@ -360,6 +363,26 @@ class MeshBuilder:
         if bottom:
             self.face([(x, y, z0) for x, y in reversed(ring)], [(x / 10, y / 10) for x, y in reversed(ring)], roof_mat or wall_mat)
 
+    def mesh(self, verts, faces, mat, smooth=True, normals=None):
+        """Faces sharing vertices, smooth-shaded: leaf clusters and trunks look round with few triangles.
+        normals (one per vertex) bend the shading, e.g. so a whole tree crown is lit like one soft mass."""
+        if normals:
+            for k, n in enumerate(normals):
+                self.normals[self.nv + k] = n
+        self.nv += len(verts)
+        vs = [self.bm.verts.new(v) for v in verts]
+        idx = self.slot(mat)
+        for f in faces:
+            try:
+                face = self.bm.faces.new([vs[i] for i in f])
+            except ValueError:
+                continue
+            face.material_index = idx
+            face.smooth = smooth
+            for loop in face.loops:
+                loop[self.uv].uv = (0.5, 0.5)
+            self.faces += 1
+
     def flat(self, ring, z, mat, scale=10.0):
         self.face([(x, y, z) for x, y in ring], [(x / scale, y / scale) for x, y in ring], mat)
 
@@ -372,6 +395,12 @@ class MeshBuilder:
         self.bm.free()
         for m in self.mats:
             me.materials.append(m)
+        if self.normals and len(me.vertices) == self.nv:
+            if hasattr(me, "use_auto_smooth"):  # Blender < 4.1 uses custom normals only with auto smooth
+                me.use_auto_smooth = True
+                me.auto_smooth_angle = math.pi
+            me.normals_split_custom_set_from_vertices(
+                [self.normals.get(i, tuple(v.normal)) for i, v in enumerate(me.vertices)])
         obj = bpy.data.objects.new(self.name, me)
         collection.objects.link(obj)
         return obj
@@ -557,36 +586,114 @@ def tex_kerb(top, seed, stripes=False):
     return a[::-1]
 
 
-def tex_avenue(seed):
-    """Wide avenue: solid yellow-orange centre pair, dashed white lane lines, white edges. u across, v along 12 m."""
-    H, W = 256, 128
-    a = np.ones((H, W, 3), np.float32) * srgb("#3c3f44") + noise(H, W, 0.05, seed)
-    a[:, 60:62] = srgb("#e0a23a")
-    a[:, 66:68] = srgb("#e0a23a")
-    for x in (31, 95):
-        a[0:96, x:x + 2] = srgb("#e6e6e0")
-    a[:, 3:5] = srgb("#d8d8d0")
-    a[:, 123:125] = srgb("#d8d8d0")
-    return a[::-1]
-
-
 def tex_zebra(seed):
     """Pedestrian crossing: white bars running along the road, u across."""
     H, W = 16, 128
-    a = np.ones((H, W, 3), np.float32) * srgb("#3c3f44") + noise(H, W, 0.04, seed)
+    a = np.ones((H, W, 3), np.float32) * srgb(ASPHALT) + noise(H, W, 0.04, seed)
+    wear = np.clip(0.45 + 0.8 * smooth_noise(H, W, 3, seed + 1), 0, 1) ** 0.5
     for x in range(4, W - 4, 12):
-        a[:, x:x + 7] = srgb("#ecece6")
+        paint(a, slice(0, H), slice(x, x + 7), "#e4e4dc", wear)
     return a[::-1]
 
 
-def tex_road(lined, seed):
-    """u across the road (0..1), v along it (12 m per tile)."""
-    H, W = 256, 64
-    a = np.ones((H, W, 3), np.float32) * srgb("#3c3f44") + noise(H, W, 0.05, seed)
-    if lined:
-        a[0:128, 30:34] = srgb("#e6e6e0")  # dashed centre line
-        a[:, 2:4] = srgb("#d8d8d0")  # edge lines
-        a[:, 60:62] = srgb("#d8d8d0")
+# Measured across the 308 Mapillary street photos of Makati (median of each photo's road / kerb pixels).
+ASPHALT = "#5e5e5f"      # sunlit road reads #676666 in the photos
+ROAD_YELLOW = "#c4a03e"
+PAINT_WHITE = "#dcdcd4"
+
+
+def smooth_noise(H, W, cell, seed):
+    """Soft blotches in 0..1 that tile along v (rows); cell is the blotch size in pixels."""
+    rng = np.random.default_rng(seed)
+    gh, gw = max(2, H // cell), max(2, W // cell)
+    g = rng.random((gh + 1, gw + 1)).astype(np.float32)
+    g[-1] = g[0]
+    ys, xs = np.linspace(0, gh, H, endpoint=False), np.linspace(0, gw - 1e-3, W)
+    y0, x0 = ys.astype(int), xs.astype(int)
+    fy, fx = (ys - y0)[:, None], (xs - x0)[None, :]
+    a, b, c, d = g[y0][:, x0], g[y0][:, x0 + 1], g[y0 + 1][:, x0], g[y0 + 1][:, x0 + 1]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def paint(a, rows, cols, colour, wear):
+    """Road paint, mixed in where the worn-paint mask allows."""
+    m = wear[rows, cols][..., None]
+    a[rows, cols] = a[rows, cols] * (1 - m) + srgb(colour) * m
+
+
+def tex_asphalt(lanes, oneway, edge, marks, seed):
+    """Sun-bleached asphalt with tyre tracks, patch repairs and worn paint; u across (0..1), v along (24 m).
+    Lane lines follow the lane count: broken white between lanes, double yellow in the middle of
+    two-way roads of four lanes or more, white edge lines on the big avenues."""
+    H, W = 512, 256
+    a = np.ones((H, W, 3), np.float32) * srgb(ASPHALT)
+    a *= (0.86 + 0.26 * smooth_noise(H, W, 48, seed))[..., None]
+    a *= (0.95 + 0.10 * smooth_noise(H, W, 6, seed + 1))[..., None]
+    a += noise(H, W, 0.03, seed + 2)
+    rng = random.Random(seed)
+    lane = W / lanes
+    for k in range(lanes):  # darker, polished wheel tracks
+        for off in (-0.27, 0.27):
+            c, hw = int((k + 0.5 + off) * lane), max(2, int(lane * 0.09))
+            a[:, max(0, c - hw):c + hw] *= 0.9
+    for _ in range(rng.randint(1, 3)):  # patch repairs
+        x0, y0 = rng.randrange(0, W - 40), rng.randrange(0, H - 90)
+        a[y0:y0 + rng.randrange(30, 80), x0:x0 + rng.randrange(20, 60)] *= rng.choice((0.78, 0.84, 1.1))
+    if not marks:
+        return a[::-1]
+    wear = np.clip(0.35 + 0.9 * smooth_noise(H, W, 5, seed + 3), 0, 1) ** 0.6
+    total = lanes * 3.3 + 0.6
+    lw = max(2, int(round(0.15 / total * W)))
+    per_m = H / 24.0
+
+    def line(c, colour, dashed):
+        cols = slice(max(0, c - lw // 2), c - lw // 2 + lw)
+        if not dashed:
+            paint(a, slice(0, H), cols, colour, wear)
+            return
+        for y in range(0, H, int(8 * per_m)):  # 3 m dash, 5 m gap
+            paint(a, slice(y, y + int(3 * per_m)), cols, colour, wear)
+
+    if edge:
+        e = max(lw, int(round(0.3 / total * W)))
+        line(e, PAINT_WHITE, False)
+        line(W - e, PAINT_WHITE, False)
+    for k in range(1, lanes):
+        c = int(k * lane)
+        if not oneway and lanes % 2 == 0 and k == lanes // 2 and lanes >= 4:
+            line(c - lw, ROAD_YELLOW, False)
+            line(c + lw, ROAD_YELLOW, False)
+        else:
+            line(c, PAINT_WHITE, True)
+    return a[::-1]
+
+
+def tex_concrete_road(seed):
+    """Concrete slab side street, as in Poblacion and the villages: 4.8 m slabs, a centre joint, wheel tracks."""
+    H, W = 510, 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#858480")
+    a *= (0.88 + 0.22 * smooth_noise(H, W, 40, seed))[..., None]
+    a += noise(H, W, 0.03, seed + 1)
+    rng = np.random.default_rng(seed)
+    step = H // 5
+    for i in range(5):
+        for half in (0, 1):
+            a[i * step:(i + 1) * step, half * W // 2:(half + 1) * W // 2] *= 1 + (rng.random() - 0.5) * 0.09
+        a[i * step:i * step + 2] *= 0.62
+    a[:, W // 2 - 1:W // 2 + 1] *= 0.62
+    for f in (0.22, 0.32, 0.68, 0.78):
+        a[:, int(f * W) - 4:int(f * W) + 4] *= 0.93
+    return a[::-1]
+
+
+def tex_sidewalk_concrete(seed):
+    """Plain concrete sidewalk with saw-cut joints every 1.33 m (side streets)."""
+    H = W = 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#a9a7a0")
+    a *= (0.9 + 0.2 * smooth_noise(H, W, 24, seed))[..., None]
+    a += noise(H, W, 0.04, seed + 1)
+    for k in (0, 43, 86):
+        a[k:k + 1] *= 0.7
     return a[::-1]
 
 
@@ -648,10 +755,15 @@ class Materials:
             base, lit = tex_house(c, 600 + i)
             self.house_upper.append(material(f"facade_house_u{i}", image=make_image(f"house_u{i}", base), emit=make_image(f"house_u{i}_lit", lit), rough=0.9))
         self.sidewalk = material("sidewalk", image=make_image("sidewalk", tex_sidewalk(5)), rough=0.95)
-        self.kerb_red = material("kerb_red", image=make_image("kerb_red", tex_kerb("#b5332e", 6)), rough=0.7)
-        self.kerb_grey = material("kerb_grey", image=make_image("kerb_grey", tex_kerb("#c9c7c0", 7)), rough=0.85)
-        self.kerb_hazard = material("kerb_hazard", image=make_image("kerb_hazard", tex_kerb("#e6c22e", 8, stripes=True)), rough=0.7)
-        self.road_avenue = material("road_avenue", image=make_image("road_avenue", tex_avenue(9)), rough=0.9)
+        self.sidewalk_concrete = material("sidewalk_concrete", image=make_image("sidewalk_concrete", tex_sidewalk_concrete(11)), rough=0.95)
+        # Kerb paint as measured in the street photos: red (no parking), yellow, plain concrete.
+        self.kerb_red = material("kerb_red", image=make_image("kerb_red", tex_kerb("#b0414a", 6)), rough=0.7)
+        self.kerb_yellow = material("kerb_yellow", image=make_image("kerb_yellow", tex_kerb("#ba9039", 12)), rough=0.7)
+        self.kerb_grey = material("kerb_grey", image=make_image("kerb_grey", tex_kerb("#b7b5ae", 7)), rough=0.85)
+        self.kerb_hazard = material("kerb_hazard", image=make_image("kerb_hazard", tex_kerb("#c9a23e", 8, stripes=True)), rough=0.7)
+        self.soil = material("soil_pit", color="#4b4036", rough=1.0)
+        self.grass_median = material("grass_median", image=make_image("grass_median", tex_ground("#566f44", 13, 0.1)), rough=1.0)
+        self.roads = {}
         self.road_zebra = material("road_zebra", image=make_image("road_zebra", tex_zebra(10)), rough=0.85)
         self.pole = material("pole_concrete", color="#a9a8a2", rough=0.9)
         self.wire = material("wire", color="#202224", rough=0.6)
@@ -662,15 +774,40 @@ class Materials:
         self.roof_flat = material("roof_concrete", color="#b3b4b2", rough=0.95)
         self.roof_metal = [material(f"roof_metal_{i}", color=c, rough=0.55, metal=0.3)
                            for i, c in enumerate(["#9b5a4c", "#8a4e3c", "#6f7f86", "#9fa4a6", "#c4c6c4", "#5f7a78"])]
-        self.road_lined = material("road_lined", image=make_image("road_lined", tex_road(True, 1)), rough=0.9)
-        self.road_plain = material("road_plain", image=make_image("road_plain", tex_road(False, 2)), rough=0.9)
+        self.road_concrete = material("road_concrete", image=make_image("road_concrete", tex_concrete_road(2)), rough=0.9)
         self.concrete = material("concrete", color="#c2c3c1", rough=0.85)
         self.rail = material("rail_guideway", color="#9c9a95", rough=0.8)
         self.ground = material("ground", image=make_image("ground", tex_ground("#8f918d", 3)), rough=1.0)
         self.park = material("park", image=make_image("park", tex_ground("#5f7d55", 4, 0.08)), rough=1.0)
         self.water = material("water", color="#4a6a7c", rough=0.08, metal=0.2)
-        self.trunk = material("tree_trunk", color="#6b5240", rough=0.9)
-        self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.85) for i, c in enumerate(["#4a6b3e", "#557548", "#3f5e37"])]
+        # Trees: muted, slightly grey greens as measured in the street photos (dark undersides to sunlit tops).
+        self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.9)
+                       for i, c in enumerate(["#3a5232", "#4b673c", "#5d7a45", "#6f8b4b", "#45603a"])]
+        self.trunk = material("tree_trunk", color="#6d6357", rough=0.9)  # grey-brown bark
+        self.trunk_dark = material("tree_trunk_dark", color="#4f463d", rough=0.9)
+        self.palm_trunk = material("tree_palm_trunk", color="#9a958a", rough=0.85)
+        self.palm_shaft = material("tree_palm_shaft", color="#6f8a4c", rough=0.7)
+        self.fronds = [material(f"tree_frond_{i}", color=c, rough=0.8) for i, c in enumerate(["#5b7a3a", "#6c8a44"])]
+        self.hedge = material("tree_hedge", color="#46603a", rough=0.95)
+
+    def road_for(self, kind, width, t):
+        """Asphalt with lane lines that follow the lane count; concrete slabs on residential side streets."""
+        if kind in ("residential", "service", "living_street"):
+            return self.road_concrete
+        oneway = t.get("oneway") in ("yes", "true", "1", "-1")
+        try:
+            lanes = int(float(t.get("lanes", "")))
+        except ValueError:
+            lanes = int(round(width / 3.3))
+        lanes = max(1 if oneway else 2, min(8, lanes))
+        marks = kind in LINED_ROADS or kind.endswith("_link")
+        edge = kind in ("motorway", "trunk", "primary", "secondary") and width >= 11
+        key = (lanes, oneway, edge) if marks else "plain"
+        if key not in self.roads:
+            name = f"road_asphalt_{lanes}{'o' if oneway else 't'}{'e' if edge else ''}" if marks else "road_asphalt"
+            img = make_image(name, tex_asphalt(lanes if marks else 2, oneway, edge, marks, 20 + len(self.roads)))
+            self.roads[key] = material(name, image=img, rough=0.9)
+        return self.roads[key]
 
     def facade_for(self, style):
         """Material for a photo-derived style; named facade_office_s*/facade_condo_s* so the Clean look still turns it to clay."""
@@ -998,7 +1135,7 @@ def pillars(mb, pts, z_top, mat, every=30.0, size=1.6):
 SIDEWALK_KINDS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"}
 AVENUE_KINDS = {"trunk", "primary", "secondary", "tertiary"}
 POLE_KINDS = {"tertiary", "unclassified", "residential"}
-MAX_LAMPS, MAX_POLES = 3000, 3000
+MAX_LAMPS, MAX_POLES, MAX_SHRUBS = 3000, 3000, 6000
 
 
 def arc_lengths(pts):
@@ -1103,15 +1240,34 @@ def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
         if pos < L:
             pieces.append((pos, L))
         median_left = avenue and t.get("oneway") in ("yes", "true", "1") and kind in ("trunk", "primary", "secondary")
-        kerb = mats.kerb_red if avenue else mats.kerb_grey
+        # Kerb paint as in the street photos: red on the avenues; side streets red, yellow or bare concrete.
+        kr = random.Random(int(pts[0][0] * 7.3 + pts[0][1] * 13.1)).random()
+        kerb = mats.kerb_red if avenue or kr < 0.35 else (mats.kerb_yellow if kr < 0.5 else mats.kerb_grey)
+        walk = mats.sidewalk if avenue else mats.sidewalk_concrete
         for a, b in pieces:
             if b - a < 3:
                 continue
             sub = sub_polyline(pts, cum, a, b)
             for side in (1, -1):
                 if not (side == 1 and median_left):
-                    ribbon(street_mb, sub, sw, 0.18, mats.sidewalk, v_len=4, offset=side * (width / 2 + sw / 2))
+                    ribbon(street_mb, sub, sw, 0.18, walk, v_len=4, offset=side * (width / 2 + sw / 2))
                     stats["sidewalk_km"] += (b - a) / 1000
+                else:  # planted median strip with a low hedge
+                    ribbon(street_mb, sub, 2.2, 0.2, mats.grass_median, v_len=4, sides=0.2, offset=width / 2 + 1.45)
+                    stats["median_km"] = stats.get("median_km", 0.0) + (b - a) / 1000
+                    ribbon(furn_mb, sub, 0.9, 0.85, mats.hedge, v_len=4, sides=0.65, offset=width / 2 + 1.45)
+                    if stats.get("shrubs", 0) < MAX_SHRUBS:  # a few rounded shrubs break the trimmed line
+                        sub_cum = arc_lengths(sub)
+                        hr = random.Random(int(a * 10 + width))
+                        d = hr.uniform(1.5, 4.0)
+                        while d < sub_cum[-1] - 1.5:
+                            (hx, hy), (ux, uy) = point_at(sub, sub_cum, d)
+                            o = width / 2 + 1.45 + hr.uniform(-0.15, 0.15)
+                            r = hr.uniform(0.55, 0.75)
+                            blob(furn_mb, hx - uy * o, hy + ux * o, 0.95, r, r, r * 0.6,
+                                 mats.leaves[hr.choice((0, 1, 4))], hr, seg=5)
+                            stats["shrubs"] = stats.get("shrubs", 0) + 1
+                            d += hr.uniform(3.0, 6.0)
                 ribbon(street_mb, sub, 0.35, 0.2, kerb, v_len=2, sides=0.12, offset=side * (width / 2 + 0.17))
                 if avenue and b - a > 12:  # painted kerb noses at the corners
                     for lo, hi in ((a, a + 2.5), (b - 2.5, b)):
@@ -1155,6 +1311,8 @@ def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
                         beam(furn_mb, p1, mid, 0.07, mats.wire)
                         beam(furn_mb, mid, p2, 0.07, mats.wire)
     stats["sidewalk_km"] = round(stats["sidewalk_km"], 1)
+    if "median_km" in stats:
+        stats["median_km"] = round(stats["median_km"], 1)
     return stats
 
 
@@ -1171,26 +1329,152 @@ def point_in(pt, ring):
     return inside
 
 
-def add_tree(mb, mats, x, y, rng, palm=False):
-    leaves = mats.leaves[rng.randrange(len(mats.leaves))]
-    if palm:
-        th = rng.uniform(7, 11)
-        mb.box(x, y, 0, 0.45, 0.45, th, mats.trunk)
-        r = rng.uniform(2.2, 3.0)
-        crown = [(x + r * math.cos(a), y + r * math.sin(a)) for a in [k * math.pi / 3 for k in range(6)]]
-        mb.prism(crown, th - 0.6, th + 0.4, leaves, leaves)
+def blob(mb, cx, cy, cz, rx, ry, rz, mat, rng, seg=6, jitter=0.18, crown=None):
+    """One lumpy, smooth-shaded leaf cluster (4 * seg triangles); canopies are flatter underneath.
+    crown = (x, y, z, rx, ry, rz) of the whole tree crown: the cluster's normals then lean outwards
+    from the crown's centre, so the tree is shaded as one rounded mass instead of facet by facet."""
+    verts = [(cx, cy, cz + rz)]
+    for k, zf in enumerate((0.55, -0.3)):
+        r = math.sqrt(1 - zf * zf)
+        for i in range(seg):
+            a = (i + 0.5 * k) / seg * 2 * math.pi + rng.random() * 0.3
+            j = 1 + (rng.random() - 0.5) * 2 * jitter
+            verts.append((cx + rx * r * j * math.cos(a), cy + ry * r * j * math.sin(a),
+                          cz + rz * zf * (1 + (rng.random() - 0.5) * jitter)))
+    verts.append((cx, cy, cz - rz * 0.7))
+    top, bot = 0, len(verts) - 1
+    r1 = list(range(1, seg + 1))
+    r2 = list(range(seg + 1, 2 * seg + 1))
+    faces = []
+    for i in range(seg):
+        n = (i + 1) % seg
+        faces += [(top, r1[i], r1[n]), (r1[i], r2[i], r1[n]), (r1[n], r2[i], r2[n]), (bot, r2[n], r2[i])]
+    normals = None
+    if crown:
+        X, Y, Z, RX, RY, RZ = crown
+        normals = []
+        for vx, vy, vz in verts:
+            a = ((vx - cx) / rx, (vy - cy) / ry, (vz - cz) / rz)  # the cluster's own (ellipsoid) normal
+            b = ((vx - X) / RX, (vy - Y) / RY, (vz - Z) / RZ)  # the crown's
+            la, lb = math.sqrt(sum(c * c for c in a)) or 1, math.sqrt(sum(c * c for c in b)) or 1
+            n = [0.35 * a[i] / la + 0.65 * b[i] / lb for i in range(3)]
+            ln = math.sqrt(sum(c * c for c in n)) or 1
+            normals.append(tuple(c / ln for c in n))
+    mb.mesh(verts, faces, mat, normals=normals)
+
+
+def tube(mb, pts, radii, mat, sides=5):
+    """Smooth tapered trunk through 3D points (no caps: the ends are hidden in the ground and the leaves)."""
+    verts, faces = [], []
+    for (x, y, z), r in zip(pts, radii):
+        verts += [(x + r * math.cos(i / sides * 2 * math.pi), y + r * math.sin(i / sides * 2 * math.pi), z) for i in range(sides)]
+    for k in range(len(pts) - 1):
+        for i in range(sides):
+            n = (i + 1) % sides
+            faces.append((k * sides + i, k * sides + n, (k + 1) * sides + n, (k + 1) * sides + i))
+    mb.mesh(verts, faces, mat)
+
+
+def frond(mb, c, a, length, rise, droop, width, mat):
+    """One arching palm leaf, folded along its midrib (4 triangles)."""
+    ux, uy = math.cos(a), math.sin(a)
+    px, py = -uy, ux
+    x0, y0, z0 = c
+    mx, my, mz = x0 + ux * length * 0.5, y0 + uy * length * 0.5, z0 + rise
+    tip = (x0 + ux * length, y0 + uy * length, z0 + droop)
+    w = width / 2
+    verts = [(x0, y0, z0), (mx, my, mz + w * 0.25), (mx + px * w, my + py * w, mz - w * 0.3),
+             (mx - px * w, my - py * w, mz - w * 0.3), tip]
+    mb.mesh(verts, [(0, 2, 1), (0, 1, 3), (2, 4, 1), (1, 4, 3)], mat)
+
+
+TREE_MIX = {  # which trees grow where (from the street photos and Makati's common species)
+    "mapped": (("street", 45), ("narra", 25), ("talisay", 20), ("rain", 10)),
+    "park": (("rain", 40), ("narra", 25), ("talisay", 15), ("royal", 12), ("coconut", 8)),
+    "avenue": (("street", 45), ("talisay", 30), ("narra", 25)),
+    "side": (("street", 60), ("talisay", 25), ("narra", 15)),
+    "village": (("narra", 35), ("rain", 20), ("street", 20), ("coconut", 25)),
+}
+
+
+def pick_tree(rng, where):
+    mix = TREE_MIX[where]
+    r = rng.uniform(0, sum(w for _, w in mix))
+    for kind, w in mix:
+        r -= w
+        if r <= 0:
+            return kind
+    return mix[-1][0]
+
+
+def add_tree(mb, mats, x, y, rng, kind="street"):
+    """Low-poly trees after the kinds seen in Makati's streets and parks:
+    rain tree (wide umbrella), narra (round, yellow-green), talisay (flat tiers), slim sidewalk trees,
+    royal palm (straight grey trunk, green crownshaft) and coconut (leaning trunk, drooping fronds)."""
+    L = mats.leaves
+    s = rng.uniform(0.8, 1.2)
+    if kind in ("royal", "coconut"):
+        frond_mat = mats.fronds[rng.randrange(len(mats.fronds))]
+        if kind == "royal":
+            h = rng.uniform(9, 15) * s
+            tube(mb, [(x, y, 0), (x, y, h * 0.5), (x, y, h)], [0.32, 0.27, 0.22], mats.palm_trunk)
+            tube(mb, [(x, y, h), (x, y, h + 1.6)], [0.24, 0.2], mats.palm_shaft)
+            crown, n, droop = (x, y, h + 1.6), 9, -1.4
+        else:
+            h = rng.uniform(7, 11) * s
+            lean = rng.uniform(0, 2 * math.pi)
+            lx, ly = math.cos(lean) * rng.uniform(1.0, 2.4), math.sin(lean) * rng.uniform(1.0, 2.4)
+            pts = [(x + lx * f * f, y + ly * f * f, h * f) for f in (0, 0.35, 0.7, 1.0)]
+            tube(mb, pts, [0.26, 0.22, 0.19, 0.17], mats.palm_trunk)
+            crown, n, droop = pts[-1], 10, -2.2
+        a0 = rng.random() * 2 * math.pi
+        for k in range(n):
+            a = a0 + k / n * 2 * math.pi + rng.uniform(-0.15, 0.15)
+            frond(mb, crown, a, rng.uniform(3.4, 4.6) * s, rng.uniform(0.4, 0.9), droop * rng.uniform(0.8, 1.2), 1.1 * s, frond_mat)
         return
-    th = rng.uniform(2.2, 3.5)
-    mb.box(x, y, 0, 0.5, 0.5, th + 0.5, mats.trunk)
-    r = rng.uniform(2.2, 4.2)
-    z = th + r * 0.6
-    # low-poly canopy: octagonal bicone
-    ring = [(x + r * math.cos(a), y + r * math.sin(a)) for a in [k * math.pi / 4 + rng.random() * 0.3 for k in range(8)]]
-    top, bot = (x, y, z + r * 0.75), (x, y, z - r * 0.55)
-    for i in range(8):
-        a, b = ring[i], ring[(i + 1) % 8]
-        mb.face([(*a, z), (*b, z), top], [(0, 0), (1, 0), (0.5, 1)], leaves)
-        mb.face([(*b, z), (*a, z), bot], [(0, 0), (1, 0), (0.5, 1)], leaves)
+    if kind == "rain":  # rain tree / acacia: short heavy trunk, spreading limbs, a wide flat-topped umbrella
+        R, th = rng.uniform(5.5, 8.5) * s, rng.uniform(2.6, 3.6)
+        tube(mb, [(x, y, 0), (x, y, th)], [0.55, 0.42], mats.trunk_dark)
+        z = th + R * 0.42
+        a0 = rng.random() * 2 * math.pi
+        for k in range(4):
+            a = a0 + k * math.pi / 2 + rng.uniform(-0.3, 0.3)
+            beam(mb, (x, y, th - 0.2), (x + math.cos(a) * R * 0.5, y + math.sin(a) * R * 0.5, z - 0.3), 0.28, mats.trunk_dark)
+        canopy(mb, L, x, y, z, R, R * 0.3, 8, rng, cr=0.48, flat=0.62)
+    elif kind == "narra":  # dense round dome, yellow-green, on a short dark trunk
+        R, th = rng.uniform(2.6, 3.8) * s, rng.uniform(2.2, 3.0)
+        tube(mb, [(x, y, 0), (x, y, th + 0.6)], [0.3, 0.2], mats.trunk_dark)
+        canopy(mb, L, x, y, th + R * 0.7, R, R * 0.5, 6, rng, cr=0.62, flat=0.85, light=(2, 3))
+    elif kind == "talisay":  # wide, flat-topped crown with branches in layers (Terminalia)
+        th = rng.uniform(2.4, 3.2) * s
+        R = rng.uniform(2.6, 3.4) * s
+        tube(mb, [(x, y, 0), (x, y, th + 2.2 * s)], [0.22, 0.13], mats.trunk)
+        canopy(mb, L, x, y, th + 0.9 * s, R, 0.4 * s, 5, rng, cr=0.52, flat=0.55)
+        canopy(mb, L, x + rng.uniform(-0.4, 0.4), y + rng.uniform(-0.4, 0.4), th + 2.1 * s, R * 0.62, 0.35 * s, 3, rng, cr=0.62, flat=0.6)
+    else:  # slim sidewalk tree: thin trunk, a loose, open crown
+        th = rng.uniform(2.6, 3.6)
+        R = rng.uniform(1.8, 2.6) * s
+        top = th + R * 0.9
+        tube(mb, [(x, y, 0), (x, y, top)], [0.17, 0.1], mats.trunk)
+        canopy(mb, L, x + rng.uniform(-0.4, 0.4), y + rng.uniform(-0.4, 0.4), th + R * 0.55, R, R * 0.45,
+               rng.choice((4, 5)), rng, cr=0.6, flat=0.85)
+
+
+def canopy(mb, L, x, y, z, R, Rz, n, rng, cr=0.6, flat=0.8, light=(2, 3, 1)):
+    """A crown made of n leaf clusters packed in an ellipsoid: one on top, the rest round the rim.
+    Clusters low in the crown get the dark leaf shades and high ones the light shades, so the crown
+    reads as lit from above like the trees in the street photos."""
+    a0 = rng.random() * 2 * math.pi
+    pts = [(0.0, 0.0, 0.6)]
+    for k in range(n - 1):
+        a = a0 + k / (n - 1) * 2 * math.pi + rng.uniform(-0.25, 0.25)
+        d = rng.uniform(0.32, 0.58)
+        pts.append((math.cos(a) * d, math.sin(a) * d, rng.uniform(-0.6, 0.45)))
+    for px, py, pz in pts:
+        r = R * cr * rng.uniform(0.85, 1.15)
+        mat = L[rng.choice(light)] if pz > 0.2 else L[rng.choice((1, 4))] if pz > -0.25 else L[rng.choice((0, 4))]
+        blob(mb, x + px * R, y + py * R, z + pz * Rz, r, r * rng.uniform(0.8, 1.0), r * flat, mat, rng, seg=5, jitter=0.22,
+             crown=(x, y, z, R, R, Rz + R * cr * flat))
 
 
 def build(data, bounds, mats, styles=None):
@@ -1251,19 +1535,17 @@ def build(data, bounds, mats, styles=None):
                 if t.get("tunnel") in ("yes", "building_passage") or layer < 0:
                     return
                 elevated = t.get("bridge") not in (None, "no") or layer >= 1
-                mat = mats.road_lined if kind in LINED_ROADS else mats.road_plain
-                if kind in ("trunk", "primary", "secondary", "motorway") and width >= 11:
-                    mat = mats.road_avenue
+                mat = mats.road_for(kind, width, t)
                 if elevated:
                     z = 6.5 * max(1, layer)
                     ribbon(bridge_mb, pts, width + 1.0, z, mats.concrete, sides=1.2)
-                    ribbon(road_mb, pts, width, z + 0.05, mat)
+                    ribbon(road_mb, pts, width, z + 0.05, mat, v_len=24.0)
                     pillars(bridge_mb, pts, z, mats.concrete)
                 else:
-                    ribbon(road_mb, pts, width, ROAD_Z.get(kind, 0.08), mat)
+                    ribbon(road_mb, pts, width, ROAD_Z.get(kind, 0.08), mat, v_len=24.0)
                     ground_roads.append((pts, width, kind, t))
                     if kind in ("primary", "secondary", "tertiary", "trunk", "residential"):
-                        street_roads.append((pts, width, kind))
+                        street_roads.append((pts, width, kind, t))
                 counts["roads"] += 1
             elif t.get("railway") in ("rail", "light_rail", "subway", "monorail"):
                 try:
@@ -1317,7 +1599,7 @@ def build(data, bounds, mats, styles=None):
     rng = random.Random(7)
     cap = 12000
     for x, y in tree_nodes[:cap]:
-        add_tree(tree_mb, mats, x, y, rng)
+        add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "mapped"))
     trees = min(len(tree_nodes), cap)
     for ring, kind in parks:
         if trees >= cap:
@@ -1330,15 +1612,18 @@ def build(data, bounds, mats, styles=None):
             while gy < max(ys) and trees < cap:
                 px, py = gx + rng.uniform(-step / 3, step / 3), gy + rng.uniform(-step / 3, step / 3)
                 if point_in((px, py), ring):
-                    add_tree(tree_mb, mats, px, py, rng)
+                    add_tree(tree_mb, mats, px, py, rng, pick_tree(rng, "park"))
                     trees += 1
                 gy += step
             gx += step
     junctions = road_junctions(ground_roads)
-    for pts, width, kind in street_roads:
+    for pts, width, kind, t in street_roads:
         if trees >= cap:
             break
         palm = width >= 14
+        avenue = kind in AVENUE_KINDS
+        sw = 3.5 if width >= 11 else (2.6 if avenue else 2.0)
+        median_left = avenue and t.get("oneway") in ("yes", "true", "1") and kind in ("trunk", "primary", "secondary")
         clear = [(at, jh + 6.0) for at, jh in junction_arcs(pts, arc_lengths(pts), junctions)]  # keep crossings open
         run, nxt = 0.0, 8.0
         for i in range(len(pts) - 1):
@@ -1353,8 +1638,20 @@ def build(data, bounds, mats, styles=None):
                     continue
                 tt = (nxt - run) / seg
                 side = 1 if int(nxt / 16) % 2 == 0 else -1
-                off = width / 2 + 2.0
-                add_tree(tree_mb, mats, ax + (bx - ax) * tt + nx * off * side, ay + (by - ay) * tt + ny * off * side, rng, palm=palm)
+                ux, uy = (bx - ax) / seg, (by - ay) / seg
+                if side == 1 and median_left:  # planted median of a divided avenue
+                    off = width / 2 + 1.45
+                    kind_t = "royal" if palm else pick_tree(rng, "avenue")
+                else:  # in the sidewalk, in a square soil pit
+                    off = width / 2 + sw * 0.55
+                    kind_t = "royal" if palm and rng.random() < 0.5 else pick_tree(rng, "avenue" if avenue else "side")
+                px, py = ax + (bx - ax) * tt + nx * off * side, ay + (by - ay) * tt + ny * off * side
+                if not (side == 1 and median_left):
+                    q = 0.6
+                    street_mb.flat([(px + (-ux - nx) * q, py + (-uy - ny) * q), (px + (ux - nx) * q, py + (uy - ny) * q),
+                                    (px + (ux + nx) * q, py + (uy + ny) * q), (px + (-ux + nx) * q, py + (-uy + ny) * q)],
+                                   0.19, mats.soil, scale=1.2)
+                add_tree(tree_mb, mats, px, py, rng, kind_t)
                 trees += 1
                 nxt += 16.0
             run += seg
@@ -1367,7 +1664,7 @@ def build(data, bounds, mats, styles=None):
         c, s_ = math.cos(ang), math.sin(ang)
         u = (hl + rng.uniform(1.8, 3.0)) * rng.choice([-1, 1])
         v = rng.uniform(-hs, hs)
-        add_tree(tree_mb, mats, cx + u * c - v * s_, cy + u * s_ + v * c, rng, palm=rng.random() < 0.2)
+        add_tree(tree_mb, mats, cx + u * c - v * s_, cy + u * s_ + v * c, rng, pick_tree(rng, "village"))
         trees += 1
     counts["trees"] = trees
     counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions))
