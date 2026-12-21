@@ -1,6 +1,6 @@
 "use client";
 
-import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky } from "@react-three/drei";
+import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky, Stars } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
@@ -13,6 +13,7 @@ import { describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildin
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import GoogleTiles from "./GoogleTiles";
+import Surroundings, { type SurroundingsHide } from "./Surroundings";
 
 /**
  * 3D Studio: a real 3D scene (not map imagery). Context buildings and roads come from
@@ -39,6 +40,9 @@ type Load = { status: "loading" } | { status: "ready"; city: CityData } | { stat
 const SLAB_M = 0.45;
 const GLASS_M = FLOOR_HEIGHT_M - SLAB_M;
 const LIFT_M = 9; // gap opened above the selected floor (cutaway)
+
+/** Exponential haze density per time of day (Detailed look, with the surroundings). */
+const HAZE: Record<LightPreset, number> = { day: 0.000042, dusk: 0.000055, night: 0.00006 };
 
 const LIGHT: Record<LightPreset, { sun: [number, number, number]; sunColor: string; sunI: number; hemi: number; fog: string; ground: string; windows: number; sky: boolean }> = {
   day: { sun: [900, 1400, 500], sunColor: "#ffffff", sunI: 3.2, hemi: 1.1, fog: "#b8cde4", ground: "#9aa093", windows: 0, sky: true },
@@ -271,7 +275,7 @@ export default function CityStudio(props: CityStudioProps) {
 
   return (
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
-      <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 30000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
+      <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 90000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
         <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -336,7 +340,7 @@ export default function CityStudio(props: CityStudioProps) {
         </div>
       )}
       <p className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">
-        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors"}
+        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Terrain: Terrain Tiles (SRTM)"}
       </p>
     </div>
   );
@@ -425,6 +429,14 @@ function defaultFootprint([x, z]: Pt): Pt[] {
 function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const light = LIGHT[lightPreset];
+  // Bay, rivers, hills and the far skyline around the district (not under Google's own 3D tiles).
+  const [surroundings, setSurroundings] = useState(false);
+  const showSurroundings = look !== "real";
+  const hasGround = showSurroundings && surroundings;
+  const hideZone = useMemo<SurroundingsHide>(
+    () => (district?.bounds ? { kind: "box", ...district.bounds } : { kind: "circle", lat: center.lat, lng: center.lng, radius: radius * 1.05 }),
+    [district, center.lat, center.lng, radius],
+  );
 
 
   const cityGeo = useMemo(() => (city ? withBoundsTree(buildCity(city.buildings.filter((b) => !skip.has(b.id)))) : null), [city, skip]);
@@ -519,7 +531,8 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
 
   const procedural = (
     <>
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+      {/* hidden, not unmounted, once the surroundings' terrain takes over (unmounting upsets textures) */}
+      <mesh rotation-x={-Math.PI / 2} receiveShadow visible={!hasGround}>
         <planeGeometry args={[radius * 6, radius * 6]} />
         <meshStandardMaterial color={light.ground} roughness={1} />
       </mesh>
@@ -554,11 +567,11 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
 
   const cleanCity = clean && (
     <>
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+      <mesh rotation-x={-Math.PI / 2} receiveShadow visible={!hasGround}>
         <planeGeometry args={[radius * 8, radius * 8]} />
         <meshStandardMaterial color={clean.ground} roughness={1} />
       </mesh>
-      <gridHelper args={[radius * 8, 160, clean.grid, clean.grid]} position={[0, 0.05, 0]} />
+      <gridHelper args={[radius * 8, 160, clean.grid, clean.grid]} position={[0, 0.05, 0]} visible={!hasGround} />
       {greenGeo && (
         <mesh geometry={greenGeo} receiveShadow>
           <meshStandardMaterial color={clean.green} roughness={1} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
@@ -599,17 +612,24 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
     <>
       {clean ? (
         <>
-          <fog attach="fog" args={[clean.bg, radius * 1.6, radius * 5]} />
+          {hasGround ? <fogExp2 attach="fog" args={[clean.bg, 0.00009]} /> : <fog attach="fog" args={[clean.bg, radius * 1.6, radius * 5]} />}
           <color attach="background" args={[clean.bg]} />
         </>
+      ) : hasGround ? (
+        // Manila haze: the city stays crisp, the bay and the mountains fade into the sky
+        <fogExp2 attach="fog" args={[light.fog, HAZE[lightPreset]]} />
       ) : (
         <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
       )}
       {clean ? null : light.sky ? (
         <Sky distance={20000} sunPosition={light.sun} turbidity={lightPreset === "dusk" ? 9 : 5} rayleigh={lightPreset === "dusk" ? 2.8 : 1.2} mieCoefficient={0.006} />
       ) : (
-        <color attach="background" args={[light.fog]} />
+        <>
+          <color attach="background" args={[light.fog]} />
+          <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />
+        </>
       )}
+      {showSurroundings && <Surroundings center={center} preset={lightPreset} clean={clean} hide={hideZone} windows={light.windows} onReady={setSurroundings} />}
       <hemisphereLight args={["#dfe8ff", "#4a4540", sun.hemi]} />
       <directionalLight
         position={sun.pos}

@@ -18,6 +18,8 @@ export interface DistrictMeta {
   name: string;
   origin: { lat: number; lng: number };
   attribution: string;
+  /** The area the model covers (degrees), when the build script wrote it. */
+  bounds?: { south: number; west: number; north: number; east: number };
 }
 
 export const DISTRICT_SLUG: Record<Area, string> = {
