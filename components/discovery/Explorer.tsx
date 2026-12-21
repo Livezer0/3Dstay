@@ -3,12 +3,13 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import type { LightPreset } from "@/components/map/camera";
+import { presetAt } from "@/components/studio/timeOfDay";
 import { ResponsiveSheet } from "@/components/ui/ResponsiveSheet";
 import { DEFAULT_FILTERS, filterTowers, type Filters } from "@/lib/filters";
 import type { DiscoveryData } from "@/lib/types";
 import { FallbackMap } from "./FallbackMap";
 import { FilterBar } from "./FilterBar";
+import { TimeBar } from "./TimeBar";
 import { TowerHero } from "./TowerHero";
 import { TowerDetails, TowerList } from "./TowerPanels";
 
@@ -35,13 +36,12 @@ const PILL = "rounded-full bg-neutral-900/80 shadow-lg ring-1 ring-white/10 back
 const ACTIVE = "bg-orange-500 text-white";
 const INACTIVE = "text-neutral-300 hover:bg-white/10";
 
-const PRESETS: LightPreset[] = ["day", "dusk", "night"];
-const PRESET_ICON: Record<LightPreset, string> = { day: "☀️", dusk: "🌇", night: "🌙" };
-
 export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data: DiscoveryData; googleMapsKey: string | null; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
-  const [lightPreset, setLightPreset] = useState<LightPreset>("day");
+  // Late afternoon by default: warm, low sun that shows the towers' shape best.
+  const [hour, setHour] = useState(16.4);
+  const [playing, setPlaying] = useState(false);
   const [homeSignal, setHomeSignal] = useState(0);
   const [selectedFloor, setSelectedFloor] = useState<number | null>(null);
   const [showLabels, setShowLabels] = useState(false);
@@ -74,7 +74,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           results={results}
           selectedTowerId={selected?.tower.id ?? null}
           selectedFloor={selectedFloor}
-          lightPreset={lightPreset}
+          hour={hour}
           homeSignal={homeSignal}
           onSelectTower={onSelectTower}
           onSelectFloor={onSelectFloor}
@@ -96,7 +96,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           accessToken={mapboxToken}
           results={results}
           selectedTowerId={selected?.tower.id ?? null}
-          lightPreset={lightPreset}
+          lightPreset={presetAt(hour)}
           homeSignal={homeSignal}
           selectedFloor={selectedFloor}
           onSelectTower={onSelectTower}
@@ -147,22 +147,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
         {hasControls && (
           <>
             {(view === "studio" || provider === "mapbox") && (
-            <div className={`flex overflow-hidden ${PILL}`} role="radiogroup" aria-label="Lighting">
-              {PRESETS.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  role="radio"
-                  aria-checked={lightPreset === p}
-                  onClick={() => setLightPreset(p)}
-                  className={`px-3 py-2 text-sm capitalize ${lightPreset === p ? ACTIVE : INACTIVE}`}
-                  title={p}
-                >
-                  <span aria-hidden>{PRESET_ICON[p]}</span>
-                  <span className="sr-only">{p}</span>
-                </button>
-              ))}
-            </div>
+            <TimeBar hour={hour} onHour={setHour} playing={playing} onPlaying={setPlaying} className="w-[min(23rem,calc(100vw-1.5rem))] self-end" />
             )}
             {view === "map" && provider === "google" && (
               <button

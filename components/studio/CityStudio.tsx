@@ -12,8 +12,10 @@ import type { Area, Tower } from "@/lib/types";
 import { describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
+import Effects from "./Effects";
 import GoogleTiles from "./GoogleTiles";
 import Surroundings, { type SurroundingsHide } from "./Surroundings";
+import { lightAt, presetAt } from "./timeOfDay";
 
 /**
  * 3D Studio: a real 3D scene (not map imagery). Context buildings and roads come from
@@ -29,7 +31,8 @@ export interface CityStudioProps {
   results: TowerResult[];
   selectedTowerId: string | null;
   selectedFloor: number | null;
-  lightPreset: LightPreset;
+  /** Local time of day, 0–24 h: drives the sun, sky, haze and lit windows. */
+  hour: number;
   homeSignal: number;
   onSelectTower: (towerId: string) => void;
   onSelectFloor: (floor: number) => void;
@@ -41,14 +44,8 @@ const SLAB_M = 0.45;
 const GLASS_M = FLOOR_HEIGHT_M - SLAB_M;
 const LIFT_M = 9; // gap opened above the selected floor (cutaway)
 
-/** Exponential haze density per time of day (Detailed look, with the surroundings). */
-const HAZE: Record<LightPreset, number> = { day: 0.000042, dusk: 0.000055, night: 0.00006 };
-
-const LIGHT: Record<LightPreset, { sun: [number, number, number]; sunColor: string; sunI: number; hemi: number; fog: string; ground: string; windows: number; sky: boolean }> = {
-  day: { sun: [900, 1400, 500], sunColor: "#ffffff", sunI: 3.2, hemi: 1.1, fog: "#b8cde4", ground: "#9aa093", windows: 0, sky: true },
-  dusk: { sun: [-1400, 260, -500], sunColor: "#ffb068", sunI: 2.6, hemi: 0.55, fog: "#d9a88a", ground: "#7d7a72", windows: 0.45, sky: true },
-  night: { sun: [500, 900, -700], sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.18, fog: "#0b1020", ground: "#1d2126", windows: 1.3, sky: false },
-};
+/** Bare ground of the procedural city per time of day. */
+const GROUND: Record<LightPreset, string> = { day: "#9aa093", dusk: "#7d7a72", night: "#1d2126" };
 
 /** "Clean" look: an architect's model. Cream clay towers on a dark ground, one orange accent. */
 export interface CleanPalette {
@@ -99,7 +96,7 @@ export default function CityStudio(props: CityStudioProps) {
   // The cutaway gap only works on our own tower models; scanned or Blender-built buildings cannot be split,
   // so there the listed floors are drawn as glowing bands around the real building.
   const lift = look === "model" && !district ? LIFT_M : 0;
-  const clean = look === "clean" ? CLEAN[props.lightPreset] : null;
+  const clean = look === "clean" ? CLEAN[presetAt(props.hour)] : null;
 
   useEffect(() => {
     let cancelled = false;
@@ -124,7 +121,7 @@ export default function CityStudio(props: CityStudioProps) {
   const city = load.status === "ready" ? load.city : null;
   const center = city?.center ?? fallbackCenter.center;
   const radius = city?.radius ?? fallbackCenter.radius;
-  const light = LIGHT[props.lightPreset];
+  const light = lightAt(props.hour);
   const { results, selectedTowerId, selectedFloor, onSelectTower } = props;
 
   // Building outlines of the Blender district (<slug>.buildings.json): hover names, clicks and tower placement.
@@ -426,9 +423,10 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, lightPreset, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
-  const light = LIGHT[lightPreset];
+  const lightPreset = presetAt(hour);
+  const light = lightAt(hour);
   // Bay, rivers, hills and the far skyline around the district (not under Google's own 3D tiles).
   const [surroundings, setSurroundings] = useState(false);
   const showSurroundings = look !== "real";
@@ -534,7 +532,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       {/* hidden, not unmounted, once the surroundings' terrain takes over (unmounting upsets textures) */}
       <mesh rotation-x={-Math.PI / 2} receiveShadow visible={!hasGround}>
         <planeGeometry args={[radius * 6, radius * 6]} />
-        <meshStandardMaterial color={light.ground} roughness={1} />
+        <meshStandardMaterial color={GROUND[lightPreset]} roughness={1} />
       </mesh>
       {greenGeo && (
         <mesh geometry={greenGeo} receiveShadow>
@@ -617,12 +615,12 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </>
       ) : hasGround ? (
         // Manila haze: the city stays crisp, the bay and the mountains fade into the sky
-        <fogExp2 attach="fog" args={[light.fog, HAZE[lightPreset]]} />
+        <fogExp2 attach="fog" args={[light.fog, light.haze]} />
       ) : (
         <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
       )}
       {clean ? null : light.sky ? (
-        <Sky distance={20000} sunPosition={light.sun} turbidity={lightPreset === "dusk" ? 9 : 5} rayleigh={lightPreset === "dusk" ? 2.8 : 1.2} mieCoefficient={0.006} />
+        <Sky distance={20000} sunPosition={light.sun} turbidity={light.turbidity} rayleigh={light.rayleigh} mieCoefficient={0.006} />
       ) : (
         <>
           <color attach="background" args={[light.fog]} />
@@ -630,7 +628,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </>
       )}
       {showSurroundings && <Surroundings center={center} preset={lightPreset} clean={clean} hide={hideZone} windows={light.windows} onReady={setSurroundings} />}
-      <hemisphereLight args={["#dfe8ff", "#4a4540", sun.hemi]} />
+      <hemisphereLight args={[clean ? "#dfe8ff" : "#c4d6ff", "#4a4540", sun.hemi]} />
       <directionalLight
         position={sun.pos}
         color={sun.color}
@@ -644,15 +642,16 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         shadow-camera-bottom={-radius * 1.2}
         shadow-camera-far={6000}
       />
-      {/* Reflections for the glass towers, generated locally (no downloads). */}
-      <Environment resolution={256}>
-        <Lightformer intensity={2} position={[0, 30, -60]} scale={[200, 40, 1]} color="#ffffff" />
-        <Lightformer intensity={1} position={[-80, 10, 40]} scale={[60, 60, 1]} color={light.sunColor} />
-        <Lightformer intensity={0.6} rotation-x={Math.PI / 2} position={[0, 80, 0]} scale={[300, 300, 1]} color="#9fb7d6" />
+      {/* Reflections for the glass towers: the same sky (and a soft city glow), rendered locally, no downloads.
+          Re-rendered each quarter hour as the time changes. */}
+      <Environment key={Math.round(hour * 4)} resolution={128} frames={1} environmentIntensity={light.sky ? 0.13 : 0.16}>
+        {light.sky && <Sky distance={450} sunPosition={light.sun} turbidity={light.turbidity} rayleigh={light.rayleigh} mieCoefficient={0.006} />}
+        <Lightformer intensity={light.sky ? 0.6 : 0.25} position={[0, -20, -60]} scale={[300, 30, 1]} color={light.fog} />
+        <Lightformer intensity={light.sky ? 0.5 : 0.15} rotation-x={Math.PI / 2} position={[0, 80, 0]} scale={[300, 300, 1]} color={light.sky ? "#9fb7d6" : "#2a3350"} />
       </Environment>
 
       {look === "real" && googleMapsKey ? (
-        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} onError={onTilesError} onAttribution={onGoogleAttribution} />
+        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : district ? (
         <Suspense fallback={cleanCity ?? procedural}>
           <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
@@ -684,6 +683,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </lineSegments>
       )}
 
+      <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} />
       <LabelProjector labels={labels} labelEls={labelEls} />
       <CameraControls ref={controls} makeDefault minDistance={40} maxDistance={radius * 4} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
       <GizmoHelper alignment="top-left" margin={[80, 330]}>

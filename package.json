@@ -11,11 +11,13 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "3d-tiles-renderer": "^0.5.5",
     "mapbox-gl": "^3.37.0",
     "next": "16.5.1",
+    "postprocessing": "^6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",

@@ -9,7 +9,7 @@ import {
   TilesFadePlugin,
 } from "3d-tiles-renderer/plugins";
 import type { TilesRenderer as TilesRendererImpl } from "3d-tiles-renderer/three";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
@@ -68,6 +68,7 @@ export default function GoogleTiles({
   onError,
   onGround,
   onAttribution,
+  tint = "#ffffff",
 }: {
   apiKey: string;
   center: { lat: number; lng: number };
@@ -75,6 +76,8 @@ export default function GoogleTiles({
   onGround?: () => void;
   /** Data providers to credit (Google's per-tile copyright line). */
   onAttribution?: (text: string) => void;
+  /** Time-of-day colour for the photo textures (their daylight is baked in): warm at golden hour, dark blue at night. */
+  tint?: string;
 }) {
   const draco = useMemo(() => new DRACOLoader().setDecoderPath("/draco/"), []);
   // TilesPlugin re-creates a plugin whenever an `args` entry changes identity, and a fresh auth
@@ -93,6 +96,26 @@ export default function GoogleTiles({
     }
   };
   const tilesRef = useRef<TilesRendererImpl>(null);
+  // Tile materials seen so far, so a new time of day can recolour them all.
+  const tileMaterials = useRef(new Set<THREE.MeshBasicMaterial | THREE.MeshStandardMaterial>());
+  const tintColor = useMemo(() => new THREE.Color(tint), [tint]);
+  const tintRef = useRef(tintColor);
+  useEffect(() => {
+    tintRef.current = tintColor;
+    for (const m of tileMaterials.current) m.color.copy(tintColor);
+  }, [tintColor]);
+  const onLoadModel = (e: { scene: THREE.Object3D }) => {
+    e.scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (m instanceof THREE.MeshBasicMaterial || m instanceof THREE.MeshStandardMaterial) {
+          m.color.copy(tintRef.current);
+          tileMaterials.current.add(m);
+          m.addEventListener("dispose", () => tileMaterials.current.delete(m));
+        }
+      }
+    });
+  };
   const shiftRef = useRef<THREE.Group>(null);
   const settled = useRef(false);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
@@ -132,6 +155,7 @@ export default function GoogleTiles({
             // A failing root tileset means the key/billing/referrer is not accepted.
             if (!e.tile || String(e.url).includes("root.json")) onError(e.error?.message ?? "Google 3D tiles failed to load");
           }}
+          onLoadModel={onLoadModel}
           onTilesLoadEnd={() => {
             measureGround();
             reportAttribution();

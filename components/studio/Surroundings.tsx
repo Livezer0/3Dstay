@@ -153,16 +153,19 @@ export default function Surroundings({ center, preset, clean, hide, windows, onR
   }, [clean, preset, tex.carpet, zone]);
   useEffect(() => () => terrainMat.dispose(), [terrainMat]);
 
-  // far towers: windowed walls (lit at dusk and night) and flat roofs, or clay in the Clean look
+  // far towers: windowed walls (lit at dusk and night) and flat roofs, or clay in the Clean look.
+  // Their windows glow a little less than the district's own, in steps, so playing the time slider
+  // rebuilds these materials only a few times.
+  const farWindows = Math.round(windows * 4) / 10;
   const towerMats = useMemo(
     () =>
       clean
         ? [new THREE.MeshStandardMaterial({ color: clean.clay, roughness: 0.85 }), new THREE.MeshStandardMaterial({ color: clean.clay, roughness: 0.85 })]
         : [
-            new THREE.MeshStandardMaterial({ map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: windows, roughness: 0.55, metalness: 0.15 }),
+            new THREE.MeshStandardMaterial({ map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: farWindows, roughness: 0.55, metalness: 0.15 }),
             new THREE.MeshStandardMaterial({ color: preset === "night" ? "#3b3f46" : "#a9a8a3", roughness: 0.9 }),
           ],
-    [clean, preset, windows, tex.wall, tex.lit],
+    [clean, preset, farWindows, tex.wall, tex.lit],
   );
   useEffect(() => () => towerMats.forEach((m) => m.dispose()), [towerMats]);
 
