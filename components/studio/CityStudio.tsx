@@ -1,6 +1,6 @@
 "use client";
 
-import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky, Stars } from "@react-three/drei";
+import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, PerformanceMonitor, Sky, Stars } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
@@ -217,6 +217,8 @@ export default function CityStudio(props: CityStudioProps) {
 
   // Screen-space labels (projected from 3D each frame by <LabelProjector/>).
   const [hover, setHover] = useState<Hover | null>(null);
+  // Render resolution cap: sharp (1.5x) on fast GPUs, dropped to 1x when the frame rate struggles.
+  const [maxDpr, setMaxDpr] = useState(1.5);
   const labelEls = useRef(new Map<string, HTMLDivElement>());
   const labels: Label[] = [];
   for (const t of towers) {
@@ -272,7 +274,14 @@ export default function CityStudio(props: CityStudioProps) {
 
   return (
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
-      <Canvas shadows dpr={[1, 2]} camera={{ fov: 45, near: 5, far: 90000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}>
+      <Canvas
+        shadows
+        dpr={[1, maxDpr]}
+        // the effect composer anti-aliases (SMAA), so the canvas itself needs no MSAA or stencil buffer
+        gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
+        camera={{ fov: 45, near: 5, far: 90000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}
+      >
+        <PerformanceMonitor onDecline={() => setMaxDpr(1)} onIncline={() => setMaxDpr(1.5)} flipflops={3} onFallback={() => setMaxDpr(1)} />
         <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -384,6 +393,39 @@ interface SceneProps extends CityStudioProps {
   onGoogleAttribution: (text: string) => void;
 }
 
+/**
+ * The city does not move, so its shadow map (a 4096² render of every building) is redrawn only when
+ * something changes: the sun, the look, a selection (for a second, while the cutaway animates), or
+ * the scene's content (a model or tile set finishing loading), instead of on every frame.
+ */
+function StaticShadows({ version }: { version: string }) {
+  const pending = useRef(0);
+  const meshes = useRef(-1);
+  const tick = useRef(0);
+  useEffect(() => {
+    pending.current = 75;
+  }, [version]);
+  useFrame(({ gl, scene }) => {
+    gl.shadowMap.autoUpdate = false;
+    // twice a second, a cheap check for meshes added or removed
+    if (tick.current++ % 30 === 0) {
+      let n = 0;
+      scene.traverseVisible((o) => {
+        if ((o as THREE.Mesh).isMesh) n++;
+      });
+      if (n !== meshes.current) {
+        meshes.current = n;
+        pending.current = Math.max(pending.current, 2);
+      }
+    }
+    if (pending.current > 0) {
+      pending.current--;
+      gl.shadowMap.needsUpdate = true;
+    }
+  });
+  return null;
+}
+
 /** Moves the HTML labels to where their 3D anchor points are on screen. */
 function LabelProjector({ labels, labelEls }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>> }) {
   const camera = useThree((st) => st.camera);
@@ -394,13 +436,15 @@ function LabelProjector({ labels, labelEls }: { labels: Label[]; labelEls: RefOb
       const el = labelEls.current.get(l.key);
       if (!el) continue;
       v.set(l.at[0], l.at[1], l.at[2]).project(camera);
-      if (v.z > 1 || v.z < -1) {
+      // write to the DOM only when a label moves, so a still camera costs no style recalculation
+      const next = v.z > 1 || v.z < -1 ? "hidden" : `translate3d(${(((v.x + 1) / 2) * size.width).toFixed(1)}px, ${(((1 - v.y) / 2) * size.height).toFixed(1)}px, 0)`;
+      if (el.dataset.at === next) continue;
+      el.dataset.at = next;
+      if (next === "hidden") {
         el.style.visibility = "hidden";
         continue;
       }
-      const x = ((v.x + 1) / 2) * size.width;
-      const y = ((1 - v.y) / 2) * size.height;
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      el.style.transform = next;
       el.style.visibility = "visible";
     }
   });
@@ -644,7 +688,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       />
       {/* Reflections for the glass towers: the same sky (and a soft city glow), rendered locally, no downloads.
           Re-rendered each quarter hour as the time changes. */}
-      <Environment key={Math.round(hour * 4)} resolution={128} frames={1} environmentIntensity={light.sky ? 0.13 : 0.16}>
+      <Environment key={Math.round(hour * 2)} resolution={128} frames={1} environmentIntensity={light.sky ? 0.13 : 0.16}>
         {light.sky && <Sky distance={450} sunPosition={light.sun} turbidity={light.turbidity} rayleigh={light.rayleigh} mieCoefficient={0.006} />}
         <Lightformer intensity={light.sky ? 0.6 : 0.25} position={[0, -20, -60]} scale={[300, 30, 1]} color={light.fog} />
         <Lightformer intensity={light.sky ? 0.5 : 0.15} rotation-x={Math.PI / 2} position={[0, 80, 0]} scale={[300, 300, 1]} color={light.sky ? "#9fb7d6" : "#2a3350"} />
@@ -683,10 +727,13 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
         </lineSegments>
       )}
 
+      <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${clean ? "c" : "d"}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
       <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} />
       <LabelProjector labels={labels} labelEls={labelEls} />
       <CameraControls ref={controls} makeDefault minDistance={40} maxDistance={radius * 4} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
-      <GizmoHelper alignment="top-left" margin={[80, 330]}>
+      {/* priority 2: draw the gizmo over the effect composer's frame. At the default (1) the gizmo's HUD
+          renders the whole city a second time, without the effects, on top of the composed frame. */}
+      <GizmoHelper alignment="top-left" margin={[80, 330]} renderPriority={2}>
         <GizmoViewport axisColors={["#ef4444", "#22c55e", "#3b82f6"]} labelColor="#ffffff" />
       </GizmoHelper>
     </>

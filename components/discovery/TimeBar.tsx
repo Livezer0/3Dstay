@@ -16,20 +16,27 @@ const PLAY_H_PER_S = 0.35;
 export function TimeBar({ hour, onHour, playing, onPlaying, className = "" }: { hour: number; onHour: (h: number) => void; playing: boolean; onPlaying: (p: boolean) => void; className?: string }) {
   const hourRef = useRef(hour);
   useEffect(() => {
-    hourRef.current = hour;
+    // follow the slider when it is dragged; during playback the ref runs ahead of the minute shown
+    if (Math.abs(hourRef.current - hour) > 1 / 60) hourRef.current = hour;
   }, [hour]);
 
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
     let last = performance.now();
+    let sent = Math.floor(hourRef.current * 60);
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       let h = hourRef.current + dt * PLAY_H_PER_S;
       if (h > MAX_H) h = MIN_H;
       hourRef.current = h;
-      onHour(h);
+      // re-render the studio once per clock minute (about 20 times a second), not on every frame
+      const minute = Math.floor(h * 60);
+      if (minute !== sent) {
+        sent = minute;
+        onHour(minute / 60);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
