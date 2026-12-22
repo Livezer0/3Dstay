@@ -61,7 +61,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   };
   const onSelectFloor = useCallback((floor: number) => setSelectedFloor((f) => (f === floor ? null : floor)), []);
 
-  const studioArea = selected?.tower.area ?? (filters.area !== "All" ? filters.area : "Makati");
+  const studioArea = selected?.tower.area ?? filters.area;
   const hasControls = view === "studio" || provider !== "fallback";
 
   return (
@@ -79,6 +79,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           homeSignal={homeSignal}
           onSelectTower={onSelectTower}
           onSelectFloor={onSelectFloor}
+          onSelectArea={(area) => setFilters((f) => ({ ...f, area }))}
         />
       ) : provider === "google" && googleMapsKey ? (
         <GoogleStayMap

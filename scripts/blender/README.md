@@ -39,8 +39,8 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
 - flat roofs: stained concrete or worn red, green or blue waterproofing paint, a parapet rim, and stair
   housings, blue plastic or steel water tanks and aircon units (counted as `roof_items`);
 - trees: slim sidewalk trees in soil pits, talisay (flat layered crown), narra (round dome), rain trees
-  in parks (wide umbrella), and royal and coconut palms in parks and villages. Each crown is a cluster of
-  leaf lumps, darker underneath and lighter on top;
+  in parks (wide umbrella), and royal and coconut palms in parks and villages. The builder only picks
+  their places, kinds and sizes; the website draws them (`components/studio/treeGeometry.ts`);
 - creeks and esteros (Calatagan Creek, Estero de Tripa de Gallina): narrow walled channels with murky
   water and a concrete parapet where they pass under a street. Culverts and covered drains
   (`tunnel=culvert`, `covered=yes`) are left out, and so is any stretch under a road or a building; the
@@ -54,6 +54,11 @@ only the colours were taken, no photo is stored in the model or the repo.
 The script saves `public/models/<district>.glb` plus a `.json` file. When those exist, the website's
 3D Studio shows them automatically (the **Clean** and **Detailed** looks), and each listed tower's
 vacant floors glow on top of the building.
+
+Two more files go with it. `<district>.scene.json` lists the trees and the road lanes: the website draws the
+trees (leafy ones near the camera) and the moving traffic itself, so they are not in the `.glb`.
+`<district>.lite.json` is a light version shown when another district, or **All**, is open
+(`python3 scripts/blender/lite.py` writes it again without Blender, e.g. after a change to `styles/`).
 
 It also saves `public/models/<district>.buildings.json` (every building's name, type, height and
 outline: hovering a building in the studio shows its name) and `docs/buildings/<district>.md`, a list of

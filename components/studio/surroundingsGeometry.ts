@@ -102,9 +102,10 @@ export function ribbonGeometry(lines: { w: number; p: number[] }[], y: number): 
 /**
  * Terrain grid: real heights on the horizon, coloured by land cover. `rise` (0..1) scales the height at a
  * point: 0 under the district being shown, whose own ground is flat, so hills never poke through its streets.
+ * `sink` (metres) lowers it out of the way of a light district's own ground.
  * `urban` (0..1) tells the shader where to lay the city-roofs texture.
  */
-export function terrainGeometry(t: SurroundingsData["terrain"], y: number, rise: (x: number, north: number) => number): THREE.BufferGeometry {
+export function terrainGeometry(t: SurroundingsData["terrain"], y: number, rise: (x: number, north: number) => number, sink: (x: number, north: number) => number): THREE.BufferGeometry {
   const { n, half, h, c } = t;
   const step = (2 * half) / (n - 1);
   const pos = new Float32Array(n * n * 3);
@@ -119,7 +120,7 @@ export function terrainGeometry(t: SurroundingsData["terrain"], y: number, rise:
       const north = half - j * step;
       const water = c[k] === 6;
       pos[k * 3] = x;
-      pos[k * 3 + 1] = y + (water ? -0.4 : Math.max(0, h[k]) * rise(x, north));
+      pos[k * 3 + 1] = y - sink(x, north) + (water ? -0.4 : Math.max(0, h[k]) * rise(x, north));
       pos[k * 3 + 2] = -north;
       const cc = colors[c[k]] ?? colors[1];
       // hills get greener and darker with height
@@ -263,77 +264,5 @@ export function cityCarpetTexture(): THREE.CanvasTexture {
   t.repeat.set(1 / 400, 1 / 400);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
-  return t;
-}
-
-/** Tileable small-wave normal map for water (sum of sine waves with whole wavenumbers). */
-export function waterNormalTexture(): THREE.DataTexture {
-  const S = 128;
-  const data = new Uint8Array(S * S * 4);
-  const r = rand(11);
-  const waves = Array.from({ length: 10 }, () => ({
-    kx: Math.round((r() - 0.5) * 16) || 1,
-    ky: Math.round((r() - 0.5) * 16),
-    a: 0.4 + r(),
-    ph: r() * Math.PI * 2,
-  }));
-  for (let y = 0; y < S; y++) {
-    for (let x = 0; x < S; x++) {
-      let dx = 0, dy = 0;
-      for (const w of waves) {
-        const k = ((w.kx * x + w.ky * y) / S) * Math.PI * 2 + w.ph;
-        const c = Math.cos(k) * w.a;
-        dx += c * w.kx;
-        dy += c * w.ky;
-      }
-      const n = new THREE.Vector3(-dx * 0.02, -dy * 0.02, 1).normalize();
-      const i = (y * S + x) * 4;
-      data[i] = (n.x * 0.5 + 0.5) * 255;
-      data[i + 1] = (n.y * 0.5 + 0.5) * 255;
-      data[i + 2] = (n.z * 0.5 + 0.5) * 255;
-      data[i + 3] = 255;
-    }
-  }
-  const t = new THREE.DataTexture(data, S, S, THREE.RGBAFormat);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(1 / 45, 1 / 45);
-  t.generateMipmaps = true;
-  t.minFilter = THREE.LinearMipmapLinearFilter;
-  t.magFilter = THREE.LinearFilter;
-  t.needsUpdate = true;
-  return t;
-}
-
-/** Soft cumulus clouds over a 90 km disc, fading out towards its edge. */
-export function cloudTexture(): THREE.CanvasTexture {
-  const S = 1024;
-  const c = document.createElement("canvas");
-  c.width = c.height = S;
-  const ctx = c.getContext("2d");
-  const r = rand(3);
-  if (ctx) {
-    ctx.clearRect(0, 0, S, S);
-    for (let k = 0; k < 420; k++) {
-      const x = r() * S, y = r() * S;
-      const d = Math.hypot(x - S / 2, y - S / 2) / (S / 2);
-      if (d > 0.95 || d < 0.04) continue;
-      const puffs = 4 + Math.floor(r() * 8);
-      const size = 4 + r() * 12;
-      for (let p = 0; p < puffs; p++) {
-        const px = x + (r() - 0.5) * size * 3, py = y + (r() - 0.5) * size * 1.6;
-        const rad = size * (0.6 + r() * 0.8);
-        const g = ctx.createRadialGradient(px, py, 0, px, py, rad);
-        const a = 0.5 * (1 - d * d);
-        g.addColorStop(0, `rgba(255,255,255,${a})`);
-        g.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(px, py, rad, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }

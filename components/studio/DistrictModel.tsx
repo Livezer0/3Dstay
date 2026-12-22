@@ -8,6 +8,7 @@ import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
 import { describeBuilding, focusFor, type BuildingPick, type FootprintIndex } from "./buildingIndex";
 import type { BuildingHover, CleanPalette } from "./CityStudio";
+import { lanesOf, makeWater, wear } from "./surfaces";
 
 /**
  * A district built offline in Blender (scripts/blender/build_district.py) and saved as
@@ -90,8 +91,11 @@ export default function DistrictModel({
       o.receiveShadow = true;
       for (const m of materialsOf(o)) {
         if (m.name.startsWith("facade") && m.map) glassFacade(m);
+        if (m.name.startsWith("water")) makeWater(m, "river");
+        else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt") });
+        else if (WORN.test(m.name)) wear(m, {});
         if (m.name.startsWith("tree_leaves") || m.name.startsWith("tree_frond") || m.name === "tree_hedge") foliage(m);
-        if (m.name.startsWith("road_asphalt") || m.name === "road_concrete" || m.name.startsWith("water") || m.name === "park" || m.name.startsWith("ground_")) {
+        if (/^(road_asphalt|road_concrete|water)/.test(m.name) || m.name === "park" || m.name.startsWith("ground_")) {
           m.polygonOffset = true;
           m.polygonOffsetFactor = m.name === "park" || m.name.startsWith("ground_") ? -1 : -2;
           m.polygonOffsetUnits = m.polygonOffsetFactor;
@@ -215,7 +219,7 @@ function glassFacade(m: THREE.MeshStandardMaterial) {
         "#include <lights_fragment_maps>",
         `#include <lights_fragment_maps>
         #if defined( RE_IndirectSpecular )
-          radiance *= mix(1.0, 2.6, glassMask);
+          radiance *= mix(1.0, 1.7, glassMask);
         #endif`,
       );
   };
@@ -267,6 +271,9 @@ function foliage(m: THREE.MeshStandardMaterial) {
   m.customProgramCacheKey = () => "foliage";
   m.needsUpdate = true;
 }
+
+/** Paving, concrete, soil and grass: they get stains and grain too (roads and water have their own). */
+const WORN = /^(ground|park|sidewalk|concrete|rail_guideway|kerb_grey|channel_wall|grass_|bridge_parapet|roof_concrete)/;
 
 /** The Blender script's "Buildings" and "Roofs" objects (a multi-material mesh is split into child meshes). */
 function isBuildingMesh(o: THREE.Object3D): boolean {

@@ -39,6 +39,7 @@ import numpy as np
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ground_cover  # noqa: E402 - sits next to this script
+import lite  # noqa: E402
 
 # ------------------------------------------------------------------------------------------------
 # Settings
@@ -1056,11 +1057,6 @@ class Materials:
         # Trees: muted, slightly grey greens as measured in the street photos (dark undersides to sunlit tops).
         self.leaves = [material(f"tree_leaves_{i}", color=c, rough=0.9)
                        for i, c in enumerate(["#3a5232", "#4b673c", "#5d7a45", "#6f8b4b", "#45603a"])]
-        self.trunk = material("tree_trunk", color="#6d6357", rough=0.9)  # grey-brown bark
-        self.trunk_dark = material("tree_trunk_dark", color="#4f463d", rough=0.9)
-        self.palm_trunk = material("tree_palm_trunk", color="#9a958a", rough=0.85)
-        self.palm_shaft = material("tree_palm_shaft", color="#6f8a4c", rough=0.7)
-        self.fronds = [material(f"tree_frond_{i}", color=c, rough=0.8) for i, c in enumerate(["#5b7a3a", "#6c8a44"])]
         self.hedge = material("tree_hedge", color="#587745", rough=0.95)
 
     def road_for(self, kind, width, t):
@@ -2191,7 +2187,7 @@ def add_aisle_stalls(land_mb, furn_mb, mats, aisles, drives, rows, grid, rng, bu
     return len(parked)
 
 
-def add_open_lots(land_mb, tree_mb, mats, grid, cover, aisles, drives, rng, budget):
+def add_open_lots(land_mb, tree_list, mats, grid, cover, aisles, drives, rng, budget):
     """Surface every open lot the map leaves blank, and plant it to match. Returns counts and a mask of
     the lots that are car parks."""
     n = {"open_lots": 0, "open_lots_m2": 0, "lot_trees": 0}
@@ -2225,7 +2221,7 @@ def add_open_lots(land_mb, tree_mb, mats, grid, cover, aisles, drives, rng, budg
                 break
             x, y = spots[k].tolist()
             if all((x - a) ** 2 + (y - b) ** 2 > 36 for a, b in placed[-60:]) and not aisle_lanes.is_used(x, y):
-                add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "park" if lot["kind"] != ground_cover.PAVED else "village"))
+                add_tree(tree_list, x, y, rng, pick_tree(rng, "park" if lot["kind"] != ground_cover.PAVED else "village"))
                 placed.append((x, y))
         n["lot_trees"] += len(placed)
     return n, rows
@@ -2388,31 +2384,6 @@ def blob(mb, cx, cy, cz, rx, ry, rz, mat, rng, seg=6, jitter=0.18, crown=None):
     mb.mesh(verts, faces, mat, normals=normals)
 
 
-def tube(mb, pts, radii, mat, sides=5):
-    """Smooth tapered trunk through 3D points (no caps: the ends are hidden in the ground and the leaves)."""
-    verts, faces = [], []
-    for (x, y, z), r in zip(pts, radii):
-        verts += [(x + r * math.cos(i / sides * 2 * math.pi), y + r * math.sin(i / sides * 2 * math.pi), z) for i in range(sides)]
-    for k in range(len(pts) - 1):
-        for i in range(sides):
-            n = (i + 1) % sides
-            faces.append((k * sides + i, k * sides + n, (k + 1) * sides + n, (k + 1) * sides + i))
-    mb.mesh(verts, faces, mat)
-
-
-def frond(mb, c, a, length, rise, droop, width, mat):
-    """One arching palm leaf, folded along its midrib (4 triangles)."""
-    ux, uy = math.cos(a), math.sin(a)
-    px, py = -uy, ux
-    x0, y0, z0 = c
-    mx, my, mz = x0 + ux * length * 0.5, y0 + uy * length * 0.5, z0 + rise
-    tip = (x0 + ux * length, y0 + uy * length, z0 + droop)
-    w = width / 2
-    verts = [(x0, y0, z0), (mx, my, mz + w * 0.25), (mx + px * w, my + py * w, mz - w * 0.3),
-             (mx - px * w, my - py * w, mz - w * 0.3), tip]
-    mb.mesh(verts, [(0, 2, 1), (0, 1, 3), (2, 4, 1), (1, 4, 3)], mat)
-
-
 TREE_MIX = {  # which trees grow where (from the street photos and Makati's common species)
     "mapped": (("street", 45), ("narra", 25), ("talisay", 20), ("rain", 10)),
     "park": (("rain", 40), ("narra", 25), ("talisay", 15), ("royal", 12), ("coconut", 8)),
@@ -2441,74 +2412,31 @@ def pick_tree(rng, where):
     return mix[-1][0]
 
 
-def add_tree(mb, mats, x, y, rng, kind="street"):
-    """Low-poly trees after the kinds seen in Makati's streets and parks:
-    rain tree (wide umbrella), narra (round, yellow-green), talisay (flat tiers), slim sidewalk trees,
-    royal palm (straight grey trunk, green crownshaft) and coconut (leaning trunk, drooping fronds)."""
-    L = mats.leaves
+TREE_KINDS = ("rain", "narra", "talisay", "street", "royal", "coconut")
+
+
+def add_tree(trees, x, y, rng, kind="street"):
+    """Lists one tree: (x, y, kind, crown radius, height). The site draws the trees itself (it repeats a
+    few leafy models), after the kinds seen in Makati's streets and parks: rain tree (wide umbrella),
+    narra (round), talisay (flat tiers), slim sidewalk trees, royal palm and coconut."""
     s = rng.uniform(0.8, 1.2)
-    if kind in ("royal", "coconut"):
-        frond_mat = mats.fronds[rng.randrange(len(mats.fronds))]
-        if kind == "royal":
-            h = rng.uniform(9, 15) * s
-            tube(mb, [(x, y, 0), (x, y, h * 0.5), (x, y, h)], [0.32, 0.27, 0.22], mats.palm_trunk)
-            tube(mb, [(x, y, h), (x, y, h + 1.6)], [0.24, 0.2], mats.palm_shaft)
-            crown, n, droop = (x, y, h + 1.6), 9, -1.4
-        else:
-            h = rng.uniform(7, 11) * s
-            lean = rng.uniform(0, 2 * math.pi)
-            lx, ly = math.cos(lean) * rng.uniform(1.0, 2.4), math.sin(lean) * rng.uniform(1.0, 2.4)
-            pts = [(x + lx * f * f, y + ly * f * f, h * f) for f in (0, 0.35, 0.7, 1.0)]
-            tube(mb, pts, [0.26, 0.22, 0.19, 0.17], mats.palm_trunk)
-            crown, n, droop = pts[-1], 10, -2.2
-        a0 = rng.random() * 2 * math.pi
-        for k in range(n):
-            a = a0 + k / n * 2 * math.pi + rng.uniform(-0.15, 0.15)
-            frond(mb, crown, a, rng.uniform(3.4, 4.6) * s, rng.uniform(0.4, 0.9), droop * rng.uniform(0.8, 1.2), 1.1 * s, frond_mat)
-        return
-    if kind == "rain":  # rain tree / acacia: short heavy trunk, spreading limbs, a wide flat-topped umbrella
-        R, th = rng.uniform(5.5, 8.5) * s, rng.uniform(2.6, 3.6)
-        tube(mb, [(x, y, 0), (x, y, th)], [0.55, 0.42], mats.trunk_dark)
-        z = th + R * 0.42
-        a0 = rng.random() * 2 * math.pi
-        for k in range(4):
-            a = a0 + k * math.pi / 2 + rng.uniform(-0.3, 0.3)
-            beam(mb, (x, y, th - 0.2), (x + math.cos(a) * R * 0.5, y + math.sin(a) * R * 0.5, z - 0.3), 0.28, mats.trunk_dark)
-        canopy(mb, L, x, y, z, R, R * 0.3, 8, rng, cr=0.48, flat=0.62)
-    elif kind == "narra":  # dense round dome, yellow-green, on a short dark trunk
-        R, th = rng.uniform(2.6, 3.8) * s, rng.uniform(2.2, 3.0)
-        tube(mb, [(x, y, 0), (x, y, th + 0.6)], [0.3, 0.2], mats.trunk_dark)
-        canopy(mb, L, x, y, th + R * 0.7, R, R * 0.5, 6, rng, cr=0.62, flat=0.85, light=(2, 3))
-    elif kind == "talisay":  # wide, flat-topped crown with branches in layers (Terminalia)
-        th = rng.uniform(2.4, 3.2) * s
-        R = rng.uniform(2.6, 3.4) * s
-        tube(mb, [(x, y, 0), (x, y, th + 2.2 * s)], [0.22, 0.13], mats.trunk)
-        canopy(mb, L, x, y, th + 0.9 * s, R, 0.4 * s, 5, rng, cr=0.52, flat=0.55)
-        canopy(mb, L, x + rng.uniform(-0.4, 0.4), y + rng.uniform(-0.4, 0.4), th + 2.1 * s, R * 0.62, 0.35 * s, 3, rng, cr=0.62, flat=0.6)
-    else:  # slim sidewalk tree: thin trunk, a loose, open crown
-        th = rng.uniform(2.6, 3.6)
-        R = rng.uniform(1.8, 2.6) * s
-        top = th + R * 0.9
-        tube(mb, [(x, y, 0), (x, y, top)], [0.17, 0.1], mats.trunk)
-        canopy(mb, L, x + rng.uniform(-0.4, 0.4), y + rng.uniform(-0.4, 0.4), th + R * 0.55, R, R * 0.45,
-               rng.choice((4, 5)), rng, cr=0.6, flat=0.85)
-
-
-def canopy(mb, L, x, y, z, R, Rz, n, rng, cr=0.6, flat=0.8, light=(2, 3, 1)):
-    """A crown made of n leaf clusters packed in an ellipsoid: one on top, the rest round the rim.
-    Clusters low in the crown get the dark leaf shades and high ones the light shades, so the crown
-    reads as lit from above like the trees in the street photos."""
-    a0 = rng.random() * 2 * math.pi
-    pts = [(0.0, 0.0, 0.6)]
-    for k in range(n - 1):
-        a = a0 + k / (n - 1) * 2 * math.pi + rng.uniform(-0.25, 0.25)
-        d = rng.uniform(0.32, 0.58)
-        pts.append((math.cos(a) * d, math.sin(a) * d, rng.uniform(-0.6, 0.45)))
-    for px, py, pz in pts:
-        r = R * cr * rng.uniform(0.85, 1.15)
-        mat = L[rng.choice(light)] if pz > 0.2 else L[rng.choice((1, 4))] if pz > -0.25 else L[rng.choice((0, 4))]
-        blob(mb, x + px * R, y + py * R, z + pz * Rz, r, r * rng.uniform(0.8, 1.0), r * flat, mat, rng, seg=5, jitter=0.22,
-             crown=(x, y, z, R, R, Rz + R * cr * flat))
+    if kind == "royal":
+        radius, height = 4.0 * s, rng.uniform(9, 15) * s + 1.6
+    elif kind == "coconut":
+        radius, height = 4.0 * s, rng.uniform(7, 11) * s
+    elif kind == "rain":
+        r = rng.uniform(5.5, 8.5) * s
+        radius, height = r * 1.1, rng.uniform(2.6, 3.6) + r * 0.9
+    elif kind == "narra":
+        r = rng.uniform(2.6, 3.8) * s
+        radius, height = r * 1.15, rng.uniform(2.2, 3.0) + r * 1.5
+    elif kind == "talisay":
+        r = rng.uniform(2.6, 3.4) * s
+        radius, height = r * 1.05, rng.uniform(2.4, 3.2) * s + 2.3 * s + r * 0.3
+    else:
+        r = rng.uniform(1.8, 2.6) * s
+        radius, height = r * 1.1, rng.uniform(2.6, 3.6) + r * 1.3
+    trees.append((x, y, TREE_KINDS.index(kind), radius, height))
 
 
 EDGE_M = 120.0  # streets, rails and creeks run on this far past the district's edge
@@ -2633,7 +2561,8 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     bpy.context.scene.collection.children.link(coll)
     b_mb, r_mb = MeshBuilder("Buildings"), MeshBuilder("Roofs")
     road_mb, bridge_mb, rail_mb = MeshBuilder("Roads"), MeshBuilder("Bridges"), MeshBuilder("Rail")
-    land_mb, water_mb, tree_mb = MeshBuilder("Land"), MeshBuilder("Water"), MeshBuilder("Trees")
+    land_mb, water_mb = MeshBuilder("Land"), MeshBuilder("Water")
+    tree_list, lanes = [], []  # drawn by the site: every tree, and the roads its traffic drives on
     street_mb, furn_mb = MeshBuilder("Streets"), MeshBuilder("StreetFurniture")
 
     s, w, n, e = bounds
@@ -2832,10 +2761,12 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                         ribbon(bridge_mb, dense, 0.35, [z + 0.9 for z in zs], mats.concrete, sides=0.9,
                                offset=side * (width / 2 + 0.3))
                     pillars(bridge_mb, dense, zs, mats.concrete)
+                    lanes.append((dense, width, kind, t, zs))
                     counts["flyover_m"] = counts.get("flyover_m", 0) + round(L)
                 else:
                     ribbon(road_mb, pts, width, z0, mat, v_len=24.0)
                     ground_roads.append((pts, width, kind, t))
+                    lanes.append((pts, width, kind, t, None))
                     if t.get("service") == "parking_aisle":
                         aisles.append((pts, width))
                     elif kind == "service":
@@ -2978,7 +2909,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
         cars += add_parking(land_mb, furn_mb, mats, ring, car_rng, min(MAX_PARKED - cars, 400))
     if cover_path:
         cover = ground_cover.load_cover(cover_path, grid, local)
-        found, rows = add_open_lots(land_mb, tree_mb, mats, grid, cover, aisles, drives, random.Random(17), MAX_LOT_TREES)
+        found, rows = add_open_lots(land_mb, tree_list, mats, grid, cover, aisles, drives, random.Random(17), MAX_LOT_TREES)
         counts.update(found)
         cars += add_aisle_stalls(land_mb, furn_mb, mats, aisles, drives, rows, grid, car_rng, max(0, min(MAX_PARKED - cars, 900)))
     counts["car_parks"], counts["parked_cars"] = len(lots), cars
@@ -2988,7 +2919,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     cap = 12000
     tree_nodes = [p for p in tree_nodes if not in_building(*p)]
     for x, y in tree_nodes[:cap]:
-        add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "mapped"))
+        add_tree(tree_list, x, y, rng, pick_tree(rng, "mapped"))
     trees = min(len(tree_nodes), cap)
     for ring, kind in parks:
         if trees >= cap:
@@ -3001,7 +2932,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
             while gy < max(ys) and trees < cap:
                 px, py = gx + rng.uniform(-step / 3, step / 3), gy + rng.uniform(-step / 3, step / 3)
                 if point_in((px, py), ring) and not in_building(px, py):
-                    add_tree(tree_mb, mats, px, py, rng, pick_tree(rng, "park"))
+                    add_tree(tree_list, px, py, rng, pick_tree(rng, "park"))
                     trees += 1
                 gy += step
             gx += step
@@ -3055,7 +2986,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     street_mb.flat([(px + (-ux - nx) * q, py + (-uy - ny) * q), (px + (ux - nx) * q, py + (uy - ny) * q),
                                     (px + (ux + nx) * q, py + (uy + ny) * q), (px + (-ux + nx) * q, py + (-uy + ny) * q)],
                                    0.19, mats.soil, scale=1.2)
-                add_tree(tree_mb, mats, px, py, rng, kind_t)
+                add_tree(tree_list, px, py, rng, kind_t)
                 trees += 1
                 nxt += 16.0
             run += seg
@@ -3076,7 +3007,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     continue
                 street_mb.box(x, y, 0.16, 1.6, 1.6, 0.45, mats.planter)
                 street_mb.flat([(x - 0.7, y - 0.7), (x + 0.7, y - 0.7), (x + 0.7, y + 0.7), (x - 0.7, y + 0.7)], 0.6, mats.soil, scale=1.4)
-                add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "park" if STREETS.get("trees") == "coast" else "avenue"))
+                add_tree(tree_list, x, y, rng, pick_tree(rng, "park" if STREETS.get("trees") == "coast" else "avenue"))
                 trees += 1
             d += 12.0
     # Village trees: beside about a third of the houses (rich villages sit under a tree canopy).
@@ -3091,14 +3022,14 @@ def build(data, bounds, mats, styles=None, cover_path=None):
         tx, ty = cx + u * c - v * s_, cy + u * s_ + v * c
         if in_building(tx, ty):
             continue
-        add_tree(tree_mb, mats, tx, ty, rng, pick_tree(rng, "village"))
+        add_tree(tree_list, tx, ty, rng, pick_tree(rng, "village"))
         trees += 1
     counts["trees"] = trees
     counts["roof_items"] = ROOF_ITEMS[0]
     counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions))
 
-    objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, tree_mb, furn_mb)]
-    return [o for o in objs if o], counts, records
+    objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, furn_mb)]
+    return [o for o in objs if o], counts, records, {"trees": tree_list, "roads": lanes}
 
 
 def building_name(t):
@@ -3132,6 +3063,27 @@ def building_record(t, ring, h, oid, otype):
     elif "l" in rec:
         rec["src"] = "osm-levels"
     return rec
+
+
+def write_scene(scene, path, attribution):
+    """What the site draws and moves itself: trees and the lanes for its traffic (decimetres, [x, z], z = -north).
+    trees: flat list of (x, z, kind, crown radius, height); roads: w width, o one-way, p points in the
+    direction of travel, y deck height at each point (flyovers only)."""
+    dm = lambda v: int(round(v * 10))  # noqa: E731
+    roads = []
+    for pts, width, kind, t, zs in scene["roads"]:
+        if kind in ("service", "living_street") or arc_lengths(pts)[-1] < 12:
+            continue
+        if str(t.get("oneway", "")) == "-1":  # one-way against the direction it was drawn in
+            pts, zs = pts[::-1], zs and zs[::-1]
+        one = str(t.get("oneway", "")) in ("-1", "yes", "true", "1") or kind == "motorway" or t.get("junction") == "roundabout"
+        road = {"w": dm(width), "o": int(one), "p": [v for x, y in pts for v in (dm(x), dm(-y))]}
+        if zs:
+            road["y"] = [dm(z) for z in zs]
+        roads.append(road)
+    trees = [v for x, y, kind, r, h in scene["trees"] for v in (dm(x), dm(-y), kind, dm(r), dm(h))]
+    with open(path, "w") as f:
+        json.dump({"attribution": attribution, "kinds": TREE_KINDS, "trees": trees, "roads": roads}, f, separators=(",", ":"))
 
 
 def write_building_list(records, path, title, attribution):
@@ -3234,7 +3186,7 @@ def main():
     if not os.path.exists(cover_path):
         log("no landcover file for this district: open lots keep the plain ground")
         cover_path = None
-    objs, counts, records = build(data, opts["bounds"], mats, styles, cover_path)
+    objs, counts, records, scene = build(data, opts["bounds"], mats, styles, cover_path)
     log("built", counts, "objects:", [o.name for o in objs])
 
     glb = os.path.join(out_dir, f"{opts['name']}.glb")
@@ -3275,6 +3227,8 @@ def main():
     with open(os.path.join(out_dir, f"{opts['name']}.buildings.json"), "w") as f:
         json.dump({"frame": "glb local meters, [x, z] pairs, z = -north", "attribution": meta["attribution"],
                    "buildings": records}, f, separators=(",", ":"))
+    write_scene(scene, os.path.join(out_dir, f"{opts['name']}.scene.json"), meta["attribution"])
+    lite.write_lite(opts["name"], out_dir)
     md = os.path.join(root, "docs", "buildings", f"{opts['name']}.md")
     title = {"bgc": "BGC", "pasay-moa": "Pasay MOA"}.get(opts["name"], opts["name"].replace("-", " ").title())
     write_building_list(records, md, title, meta["attribution"])

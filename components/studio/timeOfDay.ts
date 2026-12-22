@@ -17,10 +17,16 @@ export interface DayLight {
   haze: number;
   /** Lit-window strength (0 in daylight). */
   windows: number;
-  /** Draw the physical sky (sun above about -4°); otherwise a night sky with stars. */
+  /** Daylight (sun above about -4°). */
   sky: boolean;
-  turbidity: number;
-  rayleigh: number;
+  /** Sky overhead and its brightness, the glow round the sun, and the clouds. */
+  zenith: string;
+  skyI: number;
+  glow: string;
+  cloudLit: string;
+  cloudShade: string;
+  /** How much of the sky the clouds cover, 0–1. */
+  cloudCover: number;
   /** Stars' opacity, 0–1. */
   stars: number;
   /** Colour grade: a little more saturation in warm light. */
@@ -37,25 +43,27 @@ interface Key {
   fog: string;
   haze: number;
   windows: number;
-  turbidity: number;
-  rayleigh: number;
+  zenith: string;
+  glow: string;
+  cloudLit: string;
+  cloudShade: string;
   saturation: number;
   tint: string;
 }
 
 // Keyframes, looped over 24 h. Colours and strengths read from day, golden-hour and night photos of the CBD.
 const KEYS: Key[] = [
-  { h: 0, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.18, fog: "#0b1020", haze: 0.00006, windows: 0.8, turbidity: 2, rayleigh: 0.5, saturation: 0.05, tint: "#283150" },
-  { h: 5.2, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.2, fog: "#141a2c", haze: 0.00006, windows: 0.7, turbidity: 2, rayleigh: 0.5, saturation: 0.05, tint: "#2e3858" },
-  { h: 6.0, sunColor: "#ffb27a", sunI: 1.8, hemi: 0.32, fog: "#dcb8a2", haze: 0.00006, windows: 0.35, turbidity: 8, rayleigh: 2.6, saturation: 0.1, tint: "#e9bfa6" },
-  { h: 7.5, sunColor: "#ffe3c4", sunI: 3.6, hemi: 0.36, fog: "#c5d3e2", haze: 0.000048, windows: 0, turbidity: 4, rayleigh: 2, saturation: 0.06, tint: "#fff3e4" },
-  { h: 12, sunColor: "#fffaf0", sunI: 3.8, hemi: 0.4, fog: "#b8cde4", haze: 0.000042, windows: 0, turbidity: 3, rayleigh: 1.8, saturation: 0.08, tint: "#ffffff" },
-  { h: 15.8, sunColor: "#fff0dc", sunI: 3.9, hemi: 0.36, fog: "#c3d1e0", haze: 0.000045, windows: 0, turbidity: 4, rayleigh: 2, saturation: 0.08, tint: "#fff6ea" },
-  { h: 17.0, sunColor: "#ffc684", sunI: 4.0, hemi: 0.3, fog: "#e4c6a6", haze: 0.00005, windows: 0.1, turbidity: 8, rayleigh: 2.4, saturation: 0.12, tint: "#ffd8ad" },
-  { h: 17.8, sunColor: "#ff9a55", sunI: 2.6, hemi: 0.32, fog: "#dba78a", haze: 0.000055, windows: 0.35, turbidity: 10, rayleigh: 3, saturation: 0.12, tint: "#e7a483" },
-  { h: 18.5, sunColor: "#8fa7ff", sunI: 0.55, hemi: 0.32, fog: "#46557a", haze: 0.000058, windows: 0.65, turbidity: 4, rayleigh: 1.2, saturation: 0.08, tint: "#5d6b94" },
-  { h: 19.4, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.18, fog: "#0b1020", haze: 0.00006, windows: 0.8, turbidity: 2, rayleigh: 0.5, saturation: 0.05, tint: "#283150" },
-  { h: 24, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.18, fog: "#0b1020", haze: 0.00006, windows: 0.8, turbidity: 2, rayleigh: 0.5, saturation: 0.05, tint: "#283150" },
+  { h: 0, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.42, fog: "#1c2742", haze: 0.00006, windows: 0.8, zenith: "#0a1430", glow: "#1a2340", cloudLit: "#2c3650", cloudShade: "#141c30", saturation: 0.05, tint: "#283150" },
+  { h: 5.2, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.42, fog: "#232d4a", haze: 0.00006, windows: 0.7, zenith: "#0a1230", glow: "#2a3050", cloudLit: "#2a3148", cloudShade: "#10172a", saturation: 0.05, tint: "#2e3858" },
+  { h: 6.0, sunColor: "#ffb27a", sunI: 1.66, hemi: 0.74, fog: "#dcb8a2", haze: 0.00006, windows: 0.35, zenith: "#4a6394", glow: "#ff9a58", cloudLit: "#ffc9a4", cloudShade: "#8d7f8d", saturation: 0.1, tint: "#e9bfa6" },
+  { h: 7.5, sunColor: "#ffe3c4", sunI: 3.31, hemi: 0.61, fog: "#c5d3e2", haze: 0.000048, windows: 0, zenith: "#3f7cc0", glow: "#ffe2b8", cloudLit: "#fff4e6", cloudShade: "#9fabbc", saturation: 0.06, tint: "#fff3e4" },
+  { h: 12, sunColor: "#fffaf0", sunI: 3.50, hemi: 0.68, fog: "#b8cde4", haze: 0.000042, windows: 0, zenith: "#2f6fbd", glow: "#fff6e4", cloudLit: "#ffffff", cloudShade: "#a9b6c6", saturation: 0.08, tint: "#ffffff" },
+  { h: 15.8, sunColor: "#fff0dc", sunI: 3.59, hemi: 0.61, fog: "#c3d1e0", haze: 0.000045, windows: 0, zenith: "#3672b8", glow: "#ffedcf", cloudLit: "#fffaf0", cloudShade: "#a6b0be", saturation: 0.08, tint: "#fff6ea" },
+  { h: 17.0, sunColor: "#ffc684", sunI: 3.68, hemi: 0.66, fog: "#e4c6a6", haze: 0.00005, windows: 0.1, zenith: "#4470a8", glow: "#ffc27a", cloudLit: "#ffe6c4", cloudShade: "#a89c9c", saturation: 0.12, tint: "#ffd8ad" },
+  { h: 17.8, sunColor: "#ff9a55", sunI: 2.39, hemi: 0.78, fog: "#dba78a", haze: 0.000055, windows: 0.35, zenith: "#46598c", glow: "#ff8240", cloudLit: "#ffb488", cloudShade: "#7d6c7c", saturation: 0.12, tint: "#e7a483" },
+  { h: 18.5, sunColor: "#8fa7ff", sunI: 0.55, hemi: 0.6, fog: "#46557a", haze: 0.000058, windows: 0.65, zenith: "#1c2a58", glow: "#6a5a80", cloudLit: "#5d6488", cloudShade: "#2c3452", saturation: 0.08, tint: "#5d6b94" },
+  { h: 19.4, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.42, fog: "#1c2742", haze: 0.00006, windows: 0.8, zenith: "#0a1430", glow: "#1a2340", cloudLit: "#2c3650", cloudShade: "#141c30", saturation: 0.05, tint: "#283150" },
+  { h: 24, sunColor: "#9fb4ff", sunI: 0.35, hemi: 0.42, fog: "#1c2742", haze: 0.00006, windows: 0.8, zenith: "#0a1430", glow: "#1a2340", cloudLit: "#2c3650", cloudShade: "#141c30", saturation: 0.05, tint: "#283150" },
 ];
 
 const SUNRISE = 6;
@@ -108,8 +116,12 @@ export function lightAt(hour: number): DayLight {
     haze: lerp(a.haze, b.haze, t),
     windows: lerp(a.windows, b.windows, t),
     sky: elev > -4,
-    turbidity: lerp(a.turbidity, b.turbidity, t),
-    rayleigh: lerp(a.rayleigh, b.rayleigh, t),
+    zenith: mixHex(a.zenith, b.zenith, t),
+    skyI: 1,
+    glow: mixHex(a.glow, b.glow, t),
+    cloudLit: mixHex(a.cloudLit, b.cloudLit, t),
+    cloudShade: mixHex(a.cloudShade, b.cloudShade, t),
+    cloudCover: 0.5,
     stars: Math.min(1, Math.max(0, (-elev - 2) / 8)),
     saturation: lerp(a.saturation, b.saturation, t),
     tint: mixHex(a.tint, b.tint, t),
