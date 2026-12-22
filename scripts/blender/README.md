@@ -3,8 +3,9 @@
 Blender runs without a screen in your Codespace. `build_district.py` downloads one district from
 OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and styles it:
 
-- condos: painted concrete, balconies, podium and rooftop crown;
-- offices: glass curtain walls;
+- towers: their real mapped shapes (podium, tower, crown) where OpenStreetMap has them;
+- condos: painted concrete with slab edges or balconies at every floor, podium and rooftop crown;
+- offices: glass curtain walls with mullions or fins, or ribbon windows between spandrel bands;
 - houses: colored walls with gabled or hipped tin roofs;
 - shophouses: a painted shopfront (red, green, yellow, teal or blue sign band, glass or roll-up shutters)
   under plain cream, grey or pink upper floors;
@@ -42,6 +43,18 @@ outline: hovering a building in the studio shows its name) and `docs/buildings/<
 every named building in the district, tallest first, with the skyscrapers on top.
 
 The buildings follow their real footprints and heights from OpenStreetMap, styled by building type.
+
+**Real tower shapes.** Many Makati towers are mapped as an outline (the podium) plus 3D *building parts*
+(`building:part`): the tower itself, setbacks and crowns, each with its own height. The builder uses
+them: PBCom Tower is its 241 m tower plus the 258 m crown, Discovery Primea its podium, tower and crown
+pieces, BSA Tower's pyramid top and GT Tower's sloped crown come from the mapped `roof:shape`. The outline
+stays as the podium where the parts leave it uncovered (counted as `buildings_with_parts` and
+`parts_built` in the log). Mapped roof shapes (`skillion`, `pyramidal`, `dome`, `onion`) are also used on
+plain outlines; towers without mapped shapes get a typical top (plant room, crown frame, setbacks).
+
+**Facade relief.** Towers get real 3D detail that catches light and shadow: slab edges at every floor on
+condos (deeper with balconies), spandrel bands on ribbon-window offices, and aluminium mullions or deep
+fins on glass curtain walls.
 
 **Photo styles.** `styles/<district>.json` gives some buildings their real look: wall colour, glass
 tint, window pattern (curtain wall, ribbon windows, punched windows, balconies or vertical fins) and
@@ -108,8 +121,9 @@ git add public/models docs/buildings && git commit -m "Add Makati 3D district" &
 | `--no-draco` | Skip compression (bigger file). |
 | `--styles file.json` | Use this facade-style file instead of `styles/<district>.json`. |
 
-The download is cached in `.cache/blender/<district>.osm.json`. Delete that file to fetch fresh map data
-(needed after a script update that downloads more kinds of map data, e.g. big parks and cemeteries).
+The download is cached in `.cache/blender/<district>.v2.osm.json` (the number goes up when the script
+starts downloading more kinds of map data, so the next build fetches fresh data by itself; if the
+download fails it falls back to the older cache). Delete the file to fetch fresh map data.
 
 ## If something goes wrong
 
