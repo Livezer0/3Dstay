@@ -16,7 +16,7 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 /**
  * Google Photorealistic 3D Tiles inside the three.js scene: the real, textured buildings,
  * roads and terrain. Local frame matches the rest of the studio: origin at `center`,
- * +Y up, +X east, -Z north, ground at y = 0 (measured by raycasting once tiles load).
+ * +Y up, +X east, -Z north, on the studio's own ground (measured by raycasting once tiles load).
  */
 const DEG = Math.PI / 180;
 
@@ -65,6 +65,7 @@ function attributionText(tiles: TilesRendererImpl): string {
 export default function GoogleTiles({
   apiKey,
   center,
+  groundAt,
   onError,
   onGround,
   onAttribution,
@@ -72,6 +73,8 @@ export default function GoogleTiles({
 }: {
   apiKey: string;
   center: { lat: number; lng: number };
+  /** The ground's height in the studio. */
+  groundAt: (x: number, z: number) => number;
   onError: (message: string) => void;
   onGround?: () => void;
   /** Data providers to credit (Google's per-tile copyright line). */
@@ -121,7 +124,7 @@ export default function GoogleTiles({
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
 
   // The ellipsoid surface is not the ground (geoid + terrain): find the ground under a few
-  // sample points and shift the tiles so it sits at y = 0. The lowest hit is the street.
+  // sample points and shift the tiles so it meets the studio's. The lowest hit over that is a street.
   const measureGround = () => {
     const tiles = tilesRef.current;
     const shift = shiftRef.current;
@@ -132,7 +135,7 @@ export default function GoogleTiles({
       for (let z = -240; z <= 240; z += 120) {
         raycaster.set(new THREE.Vector3(x, 5000 + shift.position.y, z), new THREE.Vector3(0, -1, 0));
         const hit = raycaster.intersectObject(tiles.group, true)[0];
-        if (hit) lowest = Math.min(lowest, hit.point.y - shift.position.y);
+        if (hit) lowest = Math.min(lowest, hit.point.y - shift.position.y - groundAt(x, z));
       }
     }
     if (Number.isFinite(lowest)) {

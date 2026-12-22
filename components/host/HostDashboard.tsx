@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { BuildingSearch, loadBuildings, type BuildingChoice } from "@/components/ui/BuildingSearch";
+import { useGroundHeight } from "@/components/ui/useGroundHeight";
+import { floorsOf, towerIdFor } from "@/lib/buildings";
 import { addDays, formatDate, manilaToday } from "@/lib/dates";
 import { formatPhp } from "@/lib/pricing";
-import { LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, unitPriceLabel } from "@/lib/listing";
+import { AMENITIES, LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, MAX_PHOTOS, unitPriceLabel } from "@/lib/listing";
+import { UnitPhotos, uploadPhotos } from "./UnitPhotos";
 import { LISTING_TYPES, type BlockedDate, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
 
 interface HostData {
@@ -119,11 +124,11 @@ const SOURCE_STYLE: Record<BlockedDate["source"], { label: string; cls: string }
 };
 
 function UnitRow({ unit, tower, blocks, inquiries, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; now: number; onChanged: () => Promise<void> }) {
-  if (unit.listing_type !== "stay") return <InquiryUnitRow unit={unit} tower={tower} inquiries={inquiries} />;
+  if (unit.listing_type !== "stay") return <InquiryUnitRow unit={unit} tower={tower} inquiries={inquiries} onChanged={onChanged} />;
   return <StayUnitRow unit={unit} tower={tower} blocks={blocks} now={now} onChanged={onChanged} />;
 }
 
-function InquiryUnitRow({ unit, tower, inquiries }: { unit: Unit; tower?: Tower; inquiries: Inquiry[] }) {
+function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tower?: Tower; inquiries: Inquiry[]; onChanged: () => Promise<void> }) {
   return (
     <li className="rounded-3xl border border-neutral-200 bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -148,6 +153,7 @@ function InquiryUnitRow({ unit, tower, inquiries }: { unit: Unit; tower?: Tower;
       ) : (
         <p className="mt-3 text-sm text-neutral-500">No inquiries yet.</p>
       )}
+      <UnitPhotos unit={unit} onChanged={onChanged} />
     </li>
   );
 }
@@ -270,16 +276,47 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
         </form>
       </div>
       {message && <p className="mt-3 text-sm text-neutral-700" role="status">{message}</p>}
+      <UnitPhotos unit={unit} onChanged={onChanged} />
     </li>
   );
 }
 
 function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => Promise<void> }) {
-  const [towerId, setTowerId] = useState<string | null>(null);
+  const [choice, setChoice] = useState<BuildingChoice | null>(null);
   const [listingType, setListingType] = useState<ListingType>("stay");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const tower = towers.find((t) => t.id === towerId);
+  const tower = choice?.kind === "tower" ? choice.tower : null;
+  const building = choice?.kind === "building" ? choice.building : null;
+  const place = tower ?? building;
+  const ground = useGroundHeight(place);
+  const [floors, setFloors] = useState(""); // of a building without listings yet; the host knows better than the map
+  const total = tower ? tower.total_floors : Math.max(1, Math.min(120, Number(floors) || 1));
+  const pick = (c: BuildingChoice) => {
+    setChoice(c);
+    setError(null);
+    if (c.kind === "building") setFloors(String(Math.min(120, floorsOf(c.building).floors)));
+  };
+
+  // "List a unit in this building" on the map leads here with the building's id
+  const wanted = useSearchParams().get("building");
+  useEffect(() => {
+    if (!wanted) return;
+    let cancelled = false;
+    void loadBuildings().then((list) => {
+      const b = list.find((x) => x.id === wanted);
+      if (cancelled || !b) return;
+      const listed = towers.find((t) => t.id === towerIdFor(b));
+      setChoice(listed ? { kind: "tower", tower: listed } : { kind: "building", building: b });
+      setFloors(String(Math.min(120, floorsOf(b).floors)));
+      document.getElementById("add-unit")?.scrollIntoView();
+    });
+    return () => {
+      cancelled = true;
+    };
+    // only when the page opens: later reloads of the towers must not undo another choice
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wanted]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -292,7 +329,7 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        towerId,
+        ...(tower ? { towerId: tower.id } : { buildingId: building?.id, totalFloors: floors }),
         listingType,
         title: get("title"),
         floorAreaSqm: get("floorAreaSqm"),
@@ -305,40 +342,44 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
         bedrooms: get("bedrooms"),
         viewOrientation: get("viewOrientation"),
         airbnbIcalUrl: get("airbnbIcalUrl"),
-        amenities: ["Fast Wi-Fi", "Air conditioning", "Smart TV", "Hot shower", "Pool access"],
+        amenities: fd.getAll("amenities").map(String),
       }),
     });
+    if (!res.ok) {
+      setSaving(false);
+      return setError(await errorMessage(res));
+    }
+    const { unit } = (await res.json()) as { unit: Unit };
+    const problem = await uploadPhotos(unit.id, fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0));
     setSaving(false);
-    if (!res.ok) return setError(await errorMessage(res));
     form.reset();
-    setTowerId(null);
+    setChoice(null);
+    // the unit is saved either way; photos can be added again from its card
+    setError(problem ? `The unit is listed, but a photo was not added: ${problem}` : null);
     await onCreated();
   }
 
   const input = "mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 text-sm";
   return (
-    <section className="rounded-3xl border border-neutral-200 bg-white p-5">
+    <section id="add-unit" className="scroll-mt-4 rounded-3xl border border-neutral-200 bg-white p-5">
       <h2 className="mb-1 text-xl font-semibold">Add a unit</h2>
-      <p className="mb-4 text-sm text-neutral-600">Pick your tower. Its exact map coordinates are filled in for you.</p>
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {towers.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTowerId(t.id)}
-            aria-pressed={t.id === towerId}
-            className={`rounded-2xl border p-3 text-left text-sm transition ${t.id === towerId ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 hover:border-neutral-400"}`}
-          >
-            <p className="font-medium">{t.name}</p>
-            <p className={`text-xs ${t.id === towerId ? "text-white/70" : "text-neutral-500"}`}>{t.area} · {t.total_floors}F</p>
-          </button>
-        ))}
-      </div>
-      {tower && (
-        <form onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
-          <p className="rounded-xl bg-sky-50 px-3 py-2 font-mono text-xs text-sky-900 sm:col-span-2">
-            📍 {tower.name}: lat {tower.lat.toFixed(4)}, lng {tower.lng.toFixed(4)} (auto-filled)
+      <p className="mb-4 text-sm text-neutral-600">Search for your building. Its exact place on the map is filled in for you.</p>
+      <BuildingSearch towers={towers} onPick={pick} placeholder="Search your building" className="mb-4" />
+      {!place && error && <p role="alert" className="mb-4 text-sm text-rose-600">{error}</p>}
+      {place && (
+        <form key={tower?.id ?? building?.id} onSubmit={onSubmit} className="grid gap-3 sm:grid-cols-2">
+          <p className="rounded-xl bg-sky-50 px-3 py-2 text-sm text-sky-900 sm:col-span-2">
+            📍 <strong>{place.name}</strong>, {place.city}
+            <span className="block text-xs">
+              {place.lat.toFixed(4)}, {place.lng.toFixed(4)}{ground !== null ? ` · street level about ${Math.round(ground)} m above sea level` : ""}
+            </span>
           </p>
+          {building && (
+            <label className="text-sm sm:col-span-2">How many floors does the building have?
+              <input type="number" required min={1} max={120} value={floors} onChange={(e) => setFloors(e.target.value)} className={input} />
+              <span className="mt-1 block text-xs text-neutral-500">Yours is the first listing here. The number is filled in from the map: correct it if it is wrong.</span>
+            </label>
+          )}
           <fieldset className="sm:col-span-2">
             <legend className="mb-1 text-sm">Listing type</legend>
             <div className="flex flex-wrap gap-2">
@@ -357,7 +398,7 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
             </div>
           </fieldset>
           <label className="text-sm sm:col-span-2">Listing title<input name="title" required maxLength={120} placeholder="1BR with sunset balcony" className={input} /></label>
-          <label className="text-sm">Floor number (1–{tower.total_floors})<input name="floorNumber" type="number" required min={1} max={tower.total_floors} className={input} /></label>
+          <label className="text-sm">Floor number (1–{total})<input name="floorNumber" type="number" required min={1} max={total} className={input} /></label>
           <label className="text-sm">View orientation
             <select name="viewOrientation" className={input} defaultValue={VIEW_OPTIONS[0]}>
               {VIEW_OPTIONS.map((v) => <option key={v}>{v}</option>)}
@@ -383,6 +424,19 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
               <input name="airbnbIcalUrl" type="url" placeholder="https://www.airbnb.com/calendar/ical/12345.ics?s=…" className={input} />
             </label>
           )}
+          <fieldset className="sm:col-span-2">
+            <legend className="mb-1 text-sm">What does it have?</legend>
+            <div className="flex flex-wrap gap-2">
+              {AMENITIES.map((a) => (
+                <label key={a} className="flex cursor-pointer items-center gap-2 rounded-full border border-neutral-300 px-3 py-1 text-sm has-checked:border-neutral-900 has-checked:bg-neutral-900 has-checked:text-white">
+                  <input type="checkbox" name="amenities" value={a} className="sr-only" />{a}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label className="text-sm sm:col-span-2">Photos (up to {MAX_PHOTOS})
+            <input name="photos" type="file" multiple accept="image/*" className={input} />
+          </label>
           {error && <p role="alert" className="text-sm text-rose-600 sm:col-span-2">{error}</p>}
           <button type="submit" disabled={saving} className="rounded-xl bg-rose-500 py-2.5 font-semibold text-white disabled:opacity-50 sm:col-span-2">{saving ? "Saving…" : "Add unit"}</button>
         </form>

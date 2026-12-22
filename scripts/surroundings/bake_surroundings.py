@@ -1,13 +1,12 @@
 """Bake Metro Manila's surroundings for the 3D Studio: Manila Bay, Laguna de Bay, the Pasig and other
 rivers, the hills and mountains on the horizon, and the skyline of the towers around the districts.
 
-    pip install shapely pyarrow requests numpy pillow
+    pip install shapely pyarrow numpy
     python3 scripts/surroundings/bake_surroundings.py            # writes public/geo/metro-manila.json
 
 Sources (downloaded once into .cache/surroundings/, delete that folder to refresh):
   - Overture Maps base theme (land, water, land cover) and buildings theme: OpenStreetMap and other open
     data, ODbL / CDLA. Only the row groups that overlap Metro Manila are read, over HTTP range requests.
-  - Terrain Tiles on AWS (terrarium, zoom 10): SRTM and other public-domain elevation data.
 
 Frame: metres from METRO_ORIGIN (14.5547, 121.0244), x east and y north (the app turns y into -z).
 """
@@ -20,8 +19,6 @@ import sys
 
 import numpy as np
 import pyarrow.compute as pc
-import requests
-from PIL import Image
 import shapely
 from shapely import wkb
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
@@ -93,43 +90,6 @@ def line_width(sub, tags):
     return 14.0 if sub == "river" else 7.0
 
 
-def dem():
-    """Terrarium elevation mosaic (zoom 10) covering SEA_BOX, as a function lng, lat -> metres."""
-    z = 10
-    w, s, e, n = SEA_BOX
-
-    def tx(lon):
-        return (lon + 180) / 360 * 2 ** z
-
-    def ty(lat):
-        r = math.radians(lat)
-        return (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * 2 ** z
-
-    x0, x1, y0, y1 = int(tx(w)), int(tx(e)), int(ty(n)), int(ty(s))
-    mos = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
-    sess = requests.Session()
-    sess.headers["User-Agent"] = "manila3d-builder/1.0"
-    os.makedirs(os.path.join(CACHE, "tiles"), exist_ok=True)
-    for x in range(x0, x1 + 1):
-        for y in range(y0, y1 + 1):
-            p = os.path.join(CACHE, "tiles", f"{z}_{x}_{y}.png")
-            if not os.path.exists(p):
-                r = sess.get(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png", timeout=60)
-                r.raise_for_status()
-                open(p, "wb").write(r.content)
-            a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)
-            mos[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
-
-    def height(lng, lat):
-        px, py = (tx(lng) - x0) * 256 - 0.5, (ty(lat) - y0) * 256 - 0.5
-        i, j = int(px), int(py)
-        fx, fy = px - i, py - j
-        a = mos[j:j + 2, i:i + 2]
-        return float((a[0, 0] * (1 - fx) + a[0, 1] * fx) * (1 - fy) + (a[1, 0] * (1 - fx) + a[1, 1] * fx) * fy)
-
-    return height
-
-
 def polys(g):
     if g.is_empty:
         return []
@@ -192,8 +152,7 @@ def main():
     river_polys = [p for g in rivers for p in polys(g) if p.area > 300]
     log("lakes/ponds", len(lake_polys), "rivers", len(river_polys), "river lines", len(line_out))
 
-    # ---- terrain: real heights on the horizon, flat (0) under Metro Manila's districts ----
-    height = dem()
+    # ---- terrain: land cover here; bake_elevation.py puts the heights in afterwards ----
     cover = overture("theme=base/type=land_cover", SEA_BOX, ["subtype", "cartography", "geometry"],
                      lambda r: (r["subtype"], wkb.loads(r["geometry"])) if (r["cartography"] or {}).get("min_zoom", 0) >= 8 else None)
     cov_geoms = [proj(g) for _, g in cover]
@@ -201,24 +160,19 @@ def main():
     sea_tree = STRtree(sea_polys + lake_polys)
     n, half = TERRAIN_N, TERRAIN_HALF
     step = 2 * half / (n - 1)
-    hs, cs = [], []
+    cs = []
     for j in range(n):
         y = half - j * step  # north, row 0 at the top
         for i in range(n):
             x = -half + i * step
-            lat, lng = LAT0 + y / MLAT, LNG0 + x / MLNG
             pt = Point(x, y)
             if len(sea_tree.query(pt, predicate="intersects")):
-                hs.append(-6)
                 cs.append(6)
                 continue
             d = math.hypot(x, y)
-            ramp = min(1.0, max(0.0, (d - 7000) / 7000))
-            ramp = ramp * ramp * (3 - 2 * ramp)
-            hs.append(int(round(max(0.0, height(lng, lat) - 8) * ramp)))
             hit = cov_tree.query(pt, predicate="intersects")
             cs.append(COVER.get(cover[hit[0]][0], 1) if len(hit) else (0 if d < 25000 else 1))
-    log("terrain", n, "x", n, "max", max(hs), "m")
+    log("terrain", n, "x", n)
 
     # ---- skyline: towers 28 m and up around the districts ----
     def keep_tower(r):
@@ -243,8 +197,8 @@ def main():
     out = {
         "frame": "metres from origin; x east, y north (the app maps y to -z)",
         "origin": {"lat": LAT0, "lng": LNG0},
-        "attribution": "Overture Maps Foundation, OpenStreetMap contributors (ODbL), ESA WorldCover (CC BY 4.0); terrain: Terrain Tiles (SRTM)",
-        "terrain": {"n": n, "half": half, "h": hs, "c": cs},
+        "attribution": "Overture Maps Foundation, OpenStreetMap contributors (ODbL), ESA WorldCover (CC BY 4.0)",
+        "terrain": {"n": n, "half": half, "h": [0] * len(cs), "c": cs},
         "sea": [enc_poly(p) for p in sea_polys],
         "lakes": [enc_poly(p) for p in lake_polys],
         "rivers": [enc_poly(p) for p in river_polys],

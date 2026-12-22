@@ -1,11 +1,21 @@
 import { formatPhp } from "./pricing";
-import type { ListingType, Unit } from "./types";
+import type { ListingType, Tower, Unit } from "./types";
 
 export const LISTING_LABEL: Record<ListingType, string> = {
   stay: "Staycation",
   rent: "For rent",
   sale: "For sale",
 };
+
+/** Where a tower is: "Century City, Makati", or just "Makati" when no closer name is known. */
+export function placeOf(t: Pick<Tower, "district" | "city" | "area">, between = ", "): string {
+  return t.district === t.area || t.district === t.city ? t.city : `${t.district}${between}${t.city}`;
+}
+
+export const MAX_PHOTOS = 12;
+
+/** What a host can tick for a unit. */
+export const AMENITIES = ["Fast Wi-Fi", "Air conditioning", "Smart TV", "Hot shower", "Kitchen", "Washing machine", "Balcony", "Pool access", "Gym access", "Parking", "Self check-in", "Pets allowed"];
 
 /** Colors used everywhere a listing type is shown (map floors, badges, legend). */
 export const LISTING_COLOR: Record<ListingType, string> = {

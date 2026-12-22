@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
+import { floorsOf, kindLabel } from "@/lib/buildings";
 import { centroid, pointInPolygon, polygonArea, type Pt } from "@/lib/city";
 
 // Fast raycasts (hover) against the merged city meshes: a mesh with a bounds tree is
@@ -10,6 +11,8 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 /** A building footprint that the hover tooltip can name. Points are [x, z] meters. */
 export interface NamedFootprint {
+  /** OpenStreetMap id, e.g. "way/123" (buildings of a Blender district). */
+  osm?: string;
   name?: string;
   /** OSM building=* value, e.g. "apartments", "office", "house". */
   kind?: string;
@@ -96,38 +99,64 @@ function distanceToRing(x: number, z: number, pts: Pt[]): number {
   return min;
 }
 
-const KIND_LABEL: Record<string, string> = {
-  apartments: "Condominium",
-  residential: "Residential building",
-  house: "House",
-  detached: "House",
-  semidetached_house: "House",
-  terrace: "Townhouse",
-  office: "Office building",
-  commercial: "Commercial building",
-  retail: "Retail building",
-  hotel: "Hotel",
-  hospital: "Hospital",
-  school: "School",
-  university: "University building",
-  college: "College building",
-  church: "Church",
-  chapel: "Chapel",
-  mosque: "Mosque",
-  government: "Government building",
-  public: "Public building",
-  civic: "Civic building",
-  parking: "Parking building",
-  industrial: "Industrial building",
-  warehouse: "Warehouse",
-  garage: "Garage",
-  service: "Service building",
-  construction: "Under construction",
-  mall: "Mall",
-  supermarket: "Supermarket",
-  train_station: "Station",
-  transportation: "Transport building",
-};
+/** Which building stands at a point, looked up in a 1 m picture of the footprints: for millions of points at once. */
+export class FootprintRaster {
+  private readonly cells: Uint16Array;
+  private readonly w: number;
+  private readonly h: number;
+  private readonly x0: number;
+  private readonly z0: number;
+
+  constructor(items: readonly NamedFootprint[]) {
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (const b of items) {
+      for (const [x, z] of b.pts) {
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+        z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+      }
+    }
+    this.x0 = items.length ? Math.floor(x0) : 0;
+    this.z0 = items.length ? Math.floor(z0) : 0;
+    this.w = items.length ? Math.ceil(x1) - this.x0 + 1 : 0;
+    this.h = items.length ? Math.ceil(z1) - this.z0 + 1 : 0;
+    this.cells = new Uint16Array(this.w * this.h);
+    // the biggest first: a tower on its podium is the more specific one
+    const order = items.map((b, i) => [polygonArea(b.pts), i] as const).sort((a, b) => b[0] - a[0]);
+    for (const [, i] of order) this.fill(items[i].pts, i + 1);
+  }
+
+  private fill(pts: Pt[], id: number) {
+    const z0 = Math.min(...pts.map((p) => p[1])), z1 = Math.max(...pts.map((p) => p[1]));
+    for (let j = Math.floor(z0) - this.z0; j <= Math.floor(z1) - this.z0; j++) {
+      const z = this.z0 + j + 0.5;
+      const hits: number[] = [];
+      for (let i = 0, k = pts.length - 1; i < pts.length; k = i++) {
+        const [ax, az] = pts[k], [bx, bz] = pts[i];
+        if (az > z !== bz > z) hits.push(ax + ((z - az) / (bz - az)) * (bx - ax));
+      }
+      hits.sort((a, b) => a - b);
+      for (let q = 0; q + 1 < hits.length; q += 2) {
+        for (let i = Math.max(0, Math.ceil(hits[q] - this.x0 - 0.5)); i <= hits[q + 1] - this.x0 - 0.5 && i < this.w; i++) this.cells[j * this.w + i] = id;
+      }
+    }
+  }
+
+  /** Index of the building at the point, or the nearest one within 4 m (canopies, signs); -1 for none. */
+  find(x: number, z: number): number {
+    const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;
+    for (let r = 0; r <= 4; r++) {
+      for (let dj = -r; dj <= r; dj++) {
+        for (let di = -r; di <= r; di += Math.abs(dj) === r ? 1 : 2 * r) {
+          const a = i + di, b = j + dj;
+          if (a < 0 || b < 0 || a >= this.w || b >= this.h) continue;
+          const id = this.cells[b * this.w + a];
+          if (id) return id - 1;
+        }
+      }
+    }
+    return -1;
+  }
+}
 
 /** A building the camera orbits around: name, footprint ([x, z] world meters), centre and height. */
 export interface Focus {
@@ -136,32 +165,26 @@ export interface Focus {
   x: number;
   z: number;
   h: number;
+  osm?: string;
 }
 
 /** Turns a clicked building (footprint already in world meters) into an orbit focus. */
 export function focusFor(b: NamedFootprint, pts: Pt[]): Focus {
   const [x, z] = centroid(pts);
-  return { name: describeBuilding(b).title, pts, x, z, h: b.h };
+  return { name: describeBuilding(b).title, pts, x, z, h: b.h, osm: b.osm };
 }
 
 /** Called when a building is clicked (not dragged) in the studio. */
 export type BuildingPick = (f: Focus) => void;
 
 export function describeBuilding(b: NamedFootprint): HoverInfo {
-  const kind = b.kind && b.kind !== "yes" ? (KIND_LABEL[b.kind] ?? capitalize(b.kind.replace(/_/g, " "))) : "Building";
-  // OpenStreetMap's floor count is sometimes only the podium's (PBCom Tower: 7); ignore one far below the height.
-  const estimate = Math.max(1, Math.round(b.h / 3.2));
-  const levels = b.levels && b.levels >= estimate * 0.6 ? b.levels : undefined;
-  const floors = levels ?? estimate;
+  const kind = kindLabel(b.kind);
+  const { floors, known } = floorsOf(b);
   const tag = b.h >= 150 ? "Skyscraper · " : b.h >= 60 ? "High-rise · " : "";
   return {
     title: b.name ?? kind,
-    detail: `${tag}${b.name ? `${kind} · ` : ""}${levels ? "" : "~"}${floors} floor${floors === 1 ? "" : "s"} · ${Math.round(b.h)} m`,
+    detail: `${tag}${b.name ? `${kind} · ` : ""}${known ? "" : "~"}${floors} floor${floors === 1 ? "" : "s"} · ${Math.round(b.h)} m`,
   };
-}
-
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** Parses public/models/<slug>.buildings.json (written by the Blender script). */
@@ -171,7 +194,7 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
   const out: NamedFootprint[] = [];
   for (const raw of list) {
     if (typeof raw !== "object" || raw === null) continue;
-    const r = raw as { n?: unknown; k?: unknown; h?: unknown; l?: unknown; p?: unknown };
+    const r = raw as { id?: unknown; n?: unknown; k?: unknown; h?: unknown; l?: unknown; p?: unknown };
     if (typeof r.h !== "number" || !Array.isArray(r.p) || r.p.length < 6) continue;
     const pts: Pt[] = [];
     for (let i = 0; i + 1 < r.p.length; i += 2) {
@@ -180,6 +203,7 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
       if (typeof x === "number" && typeof z === "number") pts.push([x, z]);
     }
     out.push({
+      osm: typeof r.id === "string" ? r.id : undefined,
       name: typeof r.n === "string" ? r.n : undefined,
       kind: typeof r.k === "string" ? r.k : undefined,
       h: r.h,
@@ -218,7 +242,7 @@ export function matchBuilding<T extends NamedFootprint>(items: readonly T[], pos
     const short = Math.min(have.length, want.length);
     const named = short >= 3 && (have === want || (short >= 5 && (have.includes(want) || want.includes(have))));
     let score: number;
-    if (named) score = -b.h; // the named tower, tallest part first
+    if (named) score = (have === want ? -2000 : 0) - b.h + d / 1000; // the named tower: its very name first, then the tallest part, then the nearest
     else if (d < 45 && b.h >= 24) score = 1000 + d; // a high-rise under the pin
     else continue;
     if (score < bestScore) {
@@ -231,10 +255,9 @@ export function matchBuilding<T extends NamedFootprint>(items: readonly T[], pos
 
 /**
  * From which side (radians, in the ground plane) a camera at this distance and height sees the point best:
- * the usual three-quarter view if nothing stands in the way, else the nearest side with a clear line.
+ * `base` (the usual three-quarter view) if nothing stands in the way, else the nearest side with a clear line.
  */
-export function clearSide(items: readonly NamedFootprint[], own: Pt[], at: Pt, targetY: number, distance: number, cameraY: number): number {
-  const base = Math.PI / 4;
+export function clearSide(items: readonly NamedFootprint[], own: Pt[], at: Pt, targetY: number, distance: number, cameraY: number, base = Math.PI / 4): number {
   const near = items.filter((b) => {
     const [x, z] = b.pts[0];
     return b.h > targetY * 0.6 && b.pts !== own && Math.hypot(x - at[0], z - at[1]) < distance + 150;

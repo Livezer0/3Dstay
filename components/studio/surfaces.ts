@@ -95,6 +95,10 @@ export function makeWater(m: THREE.MeshStandardMaterial, kind: WaterKind) {
         "#include <color_fragment>",
         `#include <color_fragment>
         float murk = texture2D( uNoise, vWPos.xz / 1100.0 ).r * 0.6 + texture2D( uNoise, vWPos.xz / 190.0 + uTime * 0.0006 ).r * 0.4;
+        // from high up those tiles would repeat across the bay: broad, crossed currents take their place
+        float wide = texture2D( uNoise, mat2( 0.83, 0.56, - 0.56, 0.83 ) * vWPos.xz / 31000.0 ).r * 0.6 + texture2D( uNoise, mat2( 0.42, - 0.91, 0.91, 0.42 ) * vWPos.xz / 13000.0 ).r * 0.4;
+        float high = smoothstep( 2500.0, 9000.0, length( vViewPosition ) );
+        murk = mix( murk, wide, high );
         diffuseColor.rgb = mix( uDeep, uMurk, smoothstep( 0.25, 0.8, murk ) );`,
       )
       .replace(
@@ -108,7 +112,7 @@ export function makeWater(m: THREE.MeshStandardMaterial, kind: WaterKind) {
                 + ( texture2D( uWaves, w1 / 13.0 + uTime * vec2( -0.03, 0.022 ) ).xy - 0.5 ) * 0.6 * ripple
                 + ( texture2D( uWaves, w2 / 290.0 + uTime * vec2( 0.003, 0.002 ) ).xy - 0.5 ) * 0.6;
         // patches of ruffled and calm water
-        wv *= uChop * mix( 0.45, 1.25, texture2D( uNoise, vWPos.xz / 640.0 - uTime * 0.0012 ).r );
+        wv *= uChop * mix( mix( 0.45, 1.25, texture2D( uNoise, vWPos.xz / 640.0 - uTime * 0.0012 ).r ), 0.5, high );
         vec3 waterN = normalize( vec3( wv.x * 0.24, 1.0, wv.y * 0.24 ) );
         normal = normalize( ( viewMatrix * vec4( waterN, 0.0 ) ).xyz );`,
       )
@@ -145,8 +149,10 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
     shader.uniforms.uNight = atmosphere.uNight;
     Object.assign(shader.uniforms, own);
     WORLD_VERT(shader);
+    // height over the street, kept from before the model was laid on the hills (ground.ts)
+    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nattribute float above;\nvarying float vAbove;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAbove = above;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uNight;")
+      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uNight;")
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
@@ -184,7 +190,7 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
           lamps = 0.2 + 0.75 * exp( - m * m / 60.0 );
         }
         #endif
-        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.74, 0.46 ) * lamps * uNight * step( 0.0, vWPos.y ) * ( 1.0 - smoothstep( 14.0, 22.0, vWPos.y ) );`,
+        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.74, 0.46 ) * lamps * uNight * step( -0.001, vAbove ) * ( 1.0 - smoothstep( 14.0, 22.0, vAbove ) );`,
       )
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp( roughnessFactor + wearRough - stains * 0.08, 0.3, 1.0 );");
   };

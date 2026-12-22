@@ -1,9 +1,10 @@
 import * as THREE from "three";
+import type { Ground } from "./ground";
 
 /**
  * Geometry for Metro Manila's surroundings (public/geo/metro-manila.json, written by
  * scripts/surroundings/bake_surroundings.py). Coordinates are metres from the metro origin,
- * x east and y north; the scene's axes are x east, -z north, y up.
+ * x east and y north; the scene's axes are x east, -z north, y up. Heights are metres above the sea.
  */
 export type Ring = number[];
 export type Poly = Ring[];
@@ -99,59 +100,134 @@ export function ribbonGeometry(lines: { w: number; p: number[] }[], y: number): 
   return g;
 }
 
+/** How far the land drops under open water: seen from high up, bed and surface would flicker otherwise. */
+export const BED = 60;
+
 /**
- * Terrain grid: real heights on the horizon, coloured by land cover. `rise` (0..1) scales the height at a
- * point: 0 under the district being shown, whose own ground is flat, so hills never poke through its streets.
- * `sink` (metres) lowers it out of the way of a light district's own ground.
+ * The land: Metro Manila's own fine grid in tiles (so those behind the camera are not drawn), and the 500 m
+ * grid out to 50 km round it, coloured by land cover. Real heights above the sea, lowered by `under`: just
+ * below the open district's own streets, further below a light district's picture and open water.
  * `urban` (0..1) tells the shader where to lay the city-roofs texture.
  */
-export function terrainGeometry(t: SurroundingsData["terrain"], y: number, rise: (x: number, north: number) => number, sink: (x: number, north: number) => number): THREE.BufferGeometry {
+export function terrainGeometries(t: SurroundingsData["terrain"], ground: Ground, height: (x: number, north: number) => number, under: (x: number, north: number, level: number) => number): THREE.BufferGeometry[] {
   const { n, half, h, c } = t;
   const step = (2 * half) / (n - 1);
-  const pos = new Float32Array(n * n * 3);
-  const col = new Float32Array(n * n * 3);
-  const uv = new Float32Array(n * n * 2);
-  const urban = new Float32Array(n * n);
   const colors = COVER_COLORS.map((s) => new THREE.Color(s));
-  for (let j = 0; j < n; j++) {
-    for (let i = 0; i < n; i++) {
-      const k = j * n + i;
-      const x = -half + i * step;
-      const north = half - j * step;
-      const water = c[k] === 6;
-      pos[k * 3] = x;
-      pos[k * 3 + 1] = y - sink(x, north) + (water ? -0.4 : Math.max(0, h[k]) * rise(x, north));
-      pos[k * 3 + 2] = -north;
-      const cc = colors[c[k]] ?? colors[1];
-      // hills get greener and darker with height
-      const hill = Math.min(1, Math.max(0, h[k] / 400));
-      col[k * 3] = cc.r * (1 - 0.25 * hill);
-      col[k * 3 + 1] = cc.g * (1 - 0.1 * hill);
-      col[k * 3 + 2] = cc.b * (1 - 0.25 * hill);
-      uv[k * 2] = x;
-      uv[k * 2 + 1] = north;
-      urban[k] = c[k] === 0 ? 1 : 0;
+  const B = 4; // the bed of the sea and the lakes is level and out of sight: one square for each 4 x 4 cells
+  const patch = (x0: number, z0: number, nx: number, nz: number, size: number, hole: ((i: number, j: number) => boolean) | null) => {
+    const count = nx * nz;
+    const pos = new Float32Array(count * 3), col = new Float32Array(count * 3), uv = new Float32Array(count * 2), urban = new Float32Array(count);
+    const bed = new Uint8Array(count);
+    for (let j = 0; j < nz; j++) {
+      for (let i = 0; i < nx; i++) {
+        const k = j * nx + i;
+        const x = x0 + i * size, z = z0 + j * size;
+        const y = height(x, -z);
+        const down = under(x, -z, y);
+        if (down >= BED) bed[k] = 1;
+        pos.set([x, y - down, z], k * 3);
+        uv.set([x, -z], k * 2);
+        // land cover comes every 500 m: blend the four values round the point
+        const u = Math.max(0, Math.min(n - 1.001, (x + half) / step)), v = Math.max(0, Math.min(n - 1.001, (z + half) / step));
+        const ui = Math.floor(u), vi = Math.floor(v), fu = u - ui, fv = v - vi, q = vi * n + ui;
+        const hill = Math.min(1, Math.max(0, y / 400)); // hills get greener and darker with height
+        for (const [at, w] of [[q, (1 - fu) * (1 - fv)], [q + 1, fu * (1 - fv)], [q + n, (1 - fu) * fv], [q + n + 1, fu * fv]] as const) {
+          if (w === 0) continue;
+          const cc = colors[c[at]] ?? colors[1];
+          col[k * 3] += cc.r * (1 - 0.25 * hill) * w;
+          col[k * 3 + 1] += cc.g * (1 - 0.1 * hill) * w;
+          col[k * 3 + 2] += cc.b * (1 - 0.25 * hill) * w;
+          if (c[at] === 0) urban[k] += w;
+        }
+      }
+    }
+    const idx: number[] = [];
+    const wide = new Uint8Array(count);
+    for (let j = 0; j + B < nz; j += B) {
+      for (let i = 0; i + B < nx; i += B) {
+        const a = j * nx + i, b = a + B, d = a + B * nx, e = d + B, y = pos[a * 3 + 1];
+        let all = !hole;
+        for (let q = 0; all && q < (B + 1) ** 2; q++) {
+          const k = a + (q % (B + 1)) + Math.floor(q / (B + 1)) * nx;
+          all = bed[k] === 1 && pos[k * 3 + 1] === y;
+        }
+        if (!all) continue;
+        idx.push(a, d, b, b, d, e);
+        for (let q = 0; q < B * B; q++) wide[a + (q % B) + Math.floor(q / B) * nx] = 1;
+      }
+    }
+    for (let j = 0; j < nz - 1; j++) {
+      for (let i = 0; i < nx - 1; i++) {
+        if (wide[j * nx + i] || hole?.(i, j)) continue;
+        const a = j * nx + i, b = a + 1, d = a + nx, e = d + 1;
+        idx.push(a, d, b, b, d, e);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    g.setAttribute("urban", new THREE.BufferAttribute(urban, 1));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  };
+  const f = ground.fine;
+  const x1 = f.x0 + (f.nx - 1) * f.step, z1 = f.z0 + (f.ny - 1) * f.step;
+  const out: THREE.BufferGeometry[] = [];
+  if (f.nx > 2) {
+    const T = 56; // cells: tiles of 3.5 km
+    for (let j = 0; j < f.ny - 1; j += T) {
+      for (let i = 0; i < f.nx - 1; i += T) out.push(patch(f.x0 + i * f.step, f.z0 + j * f.step, Math.min(T, f.nx - 1 - i) + 1, Math.min(T, f.ny - 1 - j) + 1, f.step, null));
     }
   }
-  const idx: number[] = [];
-  for (let j = 0; j < n - 1; j++) {
-    for (let i = 0; i < n - 1; i++) {
-      const a = j * n + i, b = a + 1, d = a + n, e = d + 1;
-      idx.push(a, d, b, b, d, e);
-    }
+  if (h.length) {
+    out.push(
+      patch(-half, -half, n, n, step, f.nx > 2 ? (i, j) => {
+        const x = -half + (i + 0.5) * step, z = -half + (j + 0.5) * step;
+        return x > f.x0 && x < x1 && z > f.z0 && z < z1;
+      } : null),
+    );
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-  g.setAttribute("urban", new THREE.BufferAttribute(urban, 1));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
+  return out;
+}
+
+/** Splits an indexed geometry into square tiles, so that the parts behind the camera are not drawn. */
+export function tiles(g: THREE.BufferGeometry | null, size: number): THREE.BufferGeometry[] {
+  const index = g?.index;
+  if (!g || !index) return g ? [g] : [];
+  const pos = g.getAttribute("position");
+  const by = new Map<string, number[]>();
+  for (let i = 0; i + 2 < index.count; i += 3) {
+    const [a, b, c] = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
+    const key = `${Math.floor((pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3 / size)},${Math.floor((pos.getZ(a) + pos.getZ(b) + pos.getZ(c)) / 3 / size)}`;
+    const list = by.get(key);
+    if (list) list.push(a, b, c);
+    else by.set(key, [a, b, c]);
+  }
+  const out = [...by.values()].map((list) => {
+    const at = new Map<number, number>();
+    const idx = list.map((v) => {
+      const k = at.get(v) ?? at.size;
+      at.set(v, k);
+      return k;
+    });
+    const t = new THREE.BufferGeometry();
+    for (const name of Object.keys(g.attributes)) {
+      const src = g.getAttribute(name), n = src.itemSize;
+      const data = new Float32Array(at.size * n);
+      for (const [v, k] of at) for (let c = 0; c < n; c++) data[k * n + c] = src.getComponent(v, c);
+      t.setAttribute(name, new THREE.BufferAttribute(data, n));
+    }
+    t.setIndex(idx);
+    return t;
+  });
+  g.dispose();
+  return out;
 }
 
 /** The towers around the district (walls with metre UVs for the window texture, flat roofs). */
-export function towersGeometry(towers: SurroundingsData["towers"], hide: (x: number, north: number) => boolean): THREE.BufferGeometry | null {
+export function towersGeometry(towers: SurroundingsData["towers"], ground: Ground, hide: (x: number, north: number) => boolean): THREE.BufferGeometry | null {
   const pos: number[] = [];
   const uv: number[] = [];
   const roofPos: number[] = [];
@@ -165,6 +241,7 @@ export function towersGeometry(towers: SurroundingsData["towers"], hide: (x: num
     }
     if (hide(cx / m, cy / m)) continue;
     let run = 0;
+    const foot = ground.height(cx / m, -cy / m), low = foot - 4, top = foot + h; // walls go into the slope
     for (let i = 0; i < m; i++) {
       const x0 = p[i * 2], y0 = p[i * 2 + 1];
       const x1 = p[((i + 1) % m) * 2], y1 = p[((i + 1) % m) * 2 + 1];
@@ -172,13 +249,13 @@ export function towersGeometry(towers: SurroundingsData["towers"], hide: (x: num
       const u0 = run, u1 = run + len;
       run = u1;
       // counter-clockwise ring seen from above: the wall faces outward
-      pos.push(x0, 0, -y0, x1, 0, -y1, x1, h, -y1, x0, 0, -y0, x1, h, -y1, x0, h, -y0);
-      uv.push(u0, 0, u1, 0, u1, h, u0, 0, u1, h, u0, h);
+      pos.push(x0, low, -y0, x1, low, -y1, x1, top, -y1, x0, low, -y0, x1, top, -y1, x0, top, -y0);
+      uv.push(u0, -4, u1, -4, u1, h, u0, -4, u1, h, u0, h);
     }
     const contour: THREE.Vector2[] = [];
     for (let i = 0; i < m; i++) contour.push(new THREE.Vector2(p[i * 2], p[i * 2 + 1]));
     for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contour, [])) {
-      for (const k of [a, b, c]) roofPos.push(contour[k].x, h, -contour[k].y);
+      for (const k of [a, b, c]) roofPos.push(contour[k].x, top, -contour[k].y);
     }
   }
   if (!pos.length) return null;

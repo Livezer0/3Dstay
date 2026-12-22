@@ -9,6 +9,7 @@ import type { Area } from "@/lib/types";
 import { atmosphere } from "./atmosphere";
 import { windowTexture } from "./cityGeometry";
 import type { CleanPalette } from "./CityStudio";
+import type { Ground } from "./ground";
 import { METRO_ORIGIN } from "./metro";
 import { CITY_LIGHTS_GLSL } from "./Surroundings";
 
@@ -48,8 +49,9 @@ export function parseLite(v: unknown, area: Area, slug: string): LiteDistrict | 
 
 const HOUSES_M = 4200; // low houses are only drawn when the camera is this near to the district
 
-export default function LiteDistricts({ districts, center, preset, clean, windows, hidden }: {
+export default function LiteDistricts({ districts, ground, center, preset, clean, windows, hidden }: {
   districts: LiteDistrict[];
+  ground: Ground;
   center: { lat: number; lng: number };
   preset: LightPreset;
   clean: CleanPalette | null;
@@ -96,7 +98,7 @@ export default function LiteDistricts({ districts, center, preset, clean, window
   return (
     <group position={[offset[0], 0, offset[1]]}>
       {districts.map((d, i) => (
-        <One key={d.slug} d={d} order={i} mats={mats} preset={preset} clean={clean} hidden={taken[i]} />
+        <One key={d.slug} d={d} land={ground} order={i} mats={mats} preset={preset} clean={clean} hidden={taken[i]} />
       ))}
     </group>
   );
@@ -118,7 +120,7 @@ function boxOf(b: LiteDistrict["bounds"]): Box {
 
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
 
-function One({ d, order, mats, preset, clean, hidden }: { d: LiteDistrict; order: number; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; clean: CleanPalette | null; hidden: ((x: number, z: number) => boolean) | null }) {
+function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict; land: Ground; order: number; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; clean: CleanPalette | null; hidden: ((x: number, z: number) => boolean) | null }) {
   const box = useMemo(() => boxOf(d.bounds), [d.bounds]);
 
   const [plan, setPlan] = useState<THREE.Texture | null>(null);
@@ -141,7 +143,7 @@ function One({ d, order, mats, preset, clean, hidden }: { d: LiteDistrict; order
     };
   }, [d.slug]);
 
-  const towers = useMemo(() => towerGeometry(d, hidden), [d, hidden]);
+  const towers = useMemo(() => towerGeometry(d, land, hidden), [d, land, hidden]);
   useEffect(
     () => () => {
       towers.wall?.dispose();
@@ -162,15 +164,16 @@ function One({ d, order, mats, preset, clean, hidden }: { d: LiteDistrict; order
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, { uPlan: { value: plan }, uBox: { value: new THREE.Vector4(box.x0, box.x1, box.z0, box.z1) }, uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
         sh.vertexShader = sh.vertexShader
-          .replace("#include <common>", "#include <common>\nvarying vec3 vAt;\nvarying vec3 vSeed;")
+          .replace("#include <common>", "#include <common>\nattribute float roof;\nvarying vec3 vAt;\nvarying vec3 vSeed;")
           .replace(
             "#include <begin_vertex>",
             `#include <begin_vertex>
             #ifdef USE_INSTANCING
               vAt = ( instanceMatrix * vec4( transformed, 1.0 ) ).xyz;
+              vAt.y = transformed.y * length( instanceMatrix[ 1 ].xyz ) - 1.0; // over the street
               vSeed = vec3( instanceMatrix[ 3 ].xz, step( 0.5, normal.y ) );
             #else
-              vAt = transformed;
+              vAt = vec3( transformed.x, roof, transformed.z );
               vSeed = vec3( 0.0, 0.0, 1.0 );
             #endif`,
           );
@@ -205,8 +208,10 @@ function One({ d, order, mats, preset, clean, hidden }: { d: LiteDistrict; order
     const g = new THREE.PlaneGeometry(box.x1 - box.x0, box.z1 - box.z0);
     g.rotateX(-Math.PI / 2);
     g.translate((box.x0 + box.x1) / 2, -0.5, (box.z0 + box.z1) / 2);
-    return g;
-  }, [box]);
+    const laid = land.drape(g);
+    g.dispose();
+    return laid;
+  }, [box, land]);
   useEffect(() => () => ground.dispose(), [ground]);
 
   const houses = useRef<THREE.InstancedMesh>(null);
@@ -231,12 +236,12 @@ function One({ d, order, mats, preset, clean, hidden }: { d: LiteDistrict; order
       const x = d.houses[i] / 10, z = d.houses[i + 1] / 10;
       if (hidden?.(x, z)) continue;
       q.setFromAxisAngle(up, -d.houses[i + 4] / 100);
-      mesh.setMatrixAt(n++, m.compose(p.set(x, -0.5, z), q, s.set(d.houses[i + 2] / 10, d.houses[i + 5] / 10 + 0.5, d.houses[i + 3] / 10)));
+      mesh.setMatrixAt(n++, m.compose(p.set(x, land.height(x, z) - 1, z), q, s.set(d.houses[i + 2] / 10, d.houses[i + 5] / 10 + 1, d.houses[i + 3] / 10)));
     }
     mesh.count = n;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [d.houses, hidden]);
+  }, [d.houses, hidden, land]);
 
   const root = useRef<THREE.Group>(null);
   const at = useMemo(() => new THREE.Vector3(), []);
@@ -276,7 +281,7 @@ function litUnevenly(m: THREE.MeshStandardMaterial) {
   return m;
 }
 
-function towerGeometry(d: LiteDistrict, hidden: ((x: number, z: number) => boolean) | null) {
+function towerGeometry(d: LiteDistrict, land: Ground, hidden: ((x: number, z: number) => boolean) | null) {
   const parts = { wall: { pos: [] as number[], uv: [] as number[], col: [] as number[] }, glass: { pos: [] as number[], uv: [] as number[], col: [] as number[] } };
   const roof: number[] = [];
   // the window texture is a light wall with grey-blue panes: scale so that the wall gets the listed colour
@@ -294,17 +299,19 @@ function towerGeometry(d: LiteDistrict, hidden: ((x: number, z: number) => boole
     if (THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
     const p = t[2] ? parts.glass : parts.wall;
     const c = colors[t[1]] ?? colors[0];
+    const [cx, cz] = pts.reduce(([a, b], q) => [a + q.x / pts.length, b + q.y / pts.length], [0, 0]);
+    const foot = land.height(cx, cz), low = foot - 3, top = foot + h; // walls go into the slope
     let run = 0;
     for (let i = 0; i < pts.length; i++) {
       const a = pts[(i + 1) % pts.length], b = pts[i]; // (x, z) counter-clockwise is clockwise from above
       const len = a.distanceTo(b);
-      p.pos.push(a.x, -0.5, a.y, b.x, -0.5, b.y, b.x, h, b.y, a.x, -0.5, a.y, b.x, h, b.y, a.x, h, a.y);
-      p.uv.push(run, 0, run + len, 0, run + len, h, run, 0, run + len, h, run, h);
+      p.pos.push(a.x, low, a.y, b.x, low, b.y, b.x, top, b.y, a.x, low, a.y, b.x, top, b.y, a.x, top, a.y);
+      p.uv.push(run, -3, run + len, -3, run + len, h, run, -3, run + len, h, run, h);
       for (let k = 0; k < 6; k++) p.col.push(c.r, c.g, c.b);
       run += len;
     }
     try {
-      for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) for (const q of [i, k, j]) roof.push(pts[q].x, h, pts[q].y);
+      for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) for (const q of [i, k, j]) roof.push(pts[q].x, top, pts[q].y);
     } catch {
       continue; // a footprint that crosses itself: walls only
     }
@@ -318,5 +325,7 @@ function towerGeometry(d: LiteDistrict, hidden: ((x: number, z: number) => boole
     g.computeVertexNormals();
     return g;
   };
-  return { wall: build(parts.wall.pos, parts.wall.uv, parts.wall.col), glass: build(parts.glass.pos, parts.glass.uv, parts.glass.col), roof: build(roof) };
+  const tops = build(roof);
+  tops?.setAttribute("roof", new THREE.Float32BufferAttribute(new Array<number>(roof.length / 3).fill(10), 1)); // tells roofs from the ground, which has the same picture
+  return { wall: build(parts.wall.pos, parts.wall.uv, parts.wall.col), glass: build(parts.glass.pos, parts.glass.uv, parts.glass.col), roof: tops };
 }

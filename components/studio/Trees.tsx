@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { atmosphere } from "./atmosphere";
+import type { Ground } from "./ground";
 import { leafAtlas, TREE_KINDS, treeGeometry } from "./treeGeometry";
 
 /** Leafy models are drawn within this distance of the camera, and for at most this many trees of a kind. */
@@ -18,7 +19,7 @@ const TILE_M = 900;
  * moves), and the shader leaves those out of the far mesh.
  * `trees` is the flat list from <slug>.scene.json: x, z, kind, crown radius, height, in decimetres.
  */
-export default function Trees({ trees, clean, detailed = true }: { trees: number[]; clean: string | null; detailed?: boolean }) {
+export default function Trees({ trees, ground, clean, detailed = true }: { trees: number[]; ground: Ground; clean: string | null; detailed?: boolean }) {
   const own = useMemo(
     () => ({ uNearAt: { value: new THREE.Vector4(0, 0, 0, -1) }, uClean: { value: new THREE.Vector4(1, 1, 1, 0) } }),
     [],
@@ -45,7 +46,7 @@ export default function Trees({ trees, clean, detailed = true }: { trees: number
         const x = trees[i] / 10, z = trees[i + 1] / 10, r = trees[i + 3] / 10, h = trees[i + 4] / 10;
         const seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
         const other = (seed * 97.31) % 1;
-        p.set(x, 0.05, z);
+        p.set(x, ground.height(x, z) + 0.05, z);
         q.setFromAxisAngle(up, seed * Math.PI * 2);
         s.set(other > 0.5 ? r : -r, h, r); // half of them mirrored, for variety
         m.compose(p, q, s).toArray(matrices, k * 16);
@@ -93,11 +94,12 @@ export default function Trees({ trees, clean, detailed = true }: { trees: number
       camera.getWorldDirection(look);
       const flat = Math.hypot(look.x, look.z) || 1;
       const eye = group.worldToLocal(camera.position.clone());
-      const ahead = Math.min(140, eye.y + 40);
+      const up = eye.y - ground.height(eye.x, eye.z);
+      const ahead = Math.min(140, up + 40);
       const x = eye.x + (look.x / flat) * ahead, z = eye.z + (look.z / flat) * ahead;
       if (Math.hypot(x - last.x, z - last.z) < 25 && Math.abs(eye.y - last.y) < 25) return;
       last.set(x, eye.y, z);
-      let r = eye.y > NEAR_M * 1.4 ? 0 : NEAR_M;
+      let r = up > NEAR_M * 1.4 ? 0 : NEAR_M;
       // so many trees near by that a kind would not fit: draw the leafy ones a little less far
       for (let tries = 0; tries < 6 && r > 0; tries++) {
         const over = kinds.some(({ at, near }) => {
@@ -126,7 +128,7 @@ export default function Trees({ trees, clean, detailed = true }: { trees: number
       own.uNearAt.value.set(x, 0, z, r);
     };
     return { group, meshes: [...farMeshes, ...kinds.flatMap((k) => k.near ?? [])], mats, depth, update };
-  }, [trees, own, detailed]);
+  }, [trees, ground, own, detailed]);
   useEffect(
     () => () => {
       for (const mesh of set.meshes) {

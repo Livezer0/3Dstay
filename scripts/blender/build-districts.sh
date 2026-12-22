@@ -18,6 +18,7 @@ for name in "$@"; do
   done
   failed+=("$name")
 done
+python3 scripts/blender/building_index.py  # names for the search box
 if [ ${#failed[@]} -eq 0 ]; then
   echo "ALL DONE: $*"
 else

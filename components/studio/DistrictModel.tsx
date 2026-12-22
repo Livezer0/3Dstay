@@ -2,18 +2,20 @@
 
 import { useGLTF } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { toLocal } from "@/lib/city";
+import { centroid, toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
-import { describeBuilding, focusFor, type BuildingPick, type FootprintIndex } from "./buildingIndex";
+import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover, CleanPalette } from "./CityStudio";
+import type { Ground } from "./ground";
 import { lanesOf, makeWater, wear } from "./surfaces";
 
 /**
  * A district built offline in Blender (scripts/blender/build_district.py) and saved as
  * public/models/<slug>.glb. Its origin is the metro origin in its .json, in meters,
- * +x east / -z north / +y up, the same axes as the studio.
+ * +x east / -z north / +y up, the same axes as the studio. It is built on flat ground (y = 0); the studio
+ * lays it on the real ground when it opens (layOnGround).
  */
 export interface DistrictMeta {
   name: string;
@@ -58,8 +60,116 @@ export function isDistrictMeta(v: unknown): v is DistrictMeta {
   );
 }
 
-export default function DistrictModel({
-  url,
+interface DistrictProps {
+  url: string;
+  meta: DistrictMeta;
+  ground: Ground;
+  center: { lat: number; lng: number };
+  windows: number;
+  /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
+  clean: CleanPalette | null;
+  /** Building outlines from <slug>.buildings.json, in the model's own coordinates (null while loading). */
+  buildings: NamedFootprint[] | null;
+  names: FootprintIndex | null;
+  onBuildingHover: BuildingHover;
+  onBuildingPick: BuildingPick;
+}
+
+/** Loads the model, lays it on the real ground once, and only then shows it. */
+export default function DistrictModel(props: DistrictProps) {
+  const { url, ground, buildings } = props;
+  const { scene } = useGLTF(url, "/draco/");
+  const [laid, setLaid] = useState<THREE.Object3D | null>(null);
+  useEffect(() => {
+    if (!buildings) return;
+    let cancelled = false;
+    void layOnGround(scene, ground, buildings).then(() => !cancelled && setLaid(scene));
+    return () => {
+      cancelled = true;
+    };
+  }, [scene, ground, buildings]);
+  return laid === scene ? <LaidModel {...props} scene={scene} /> : null;
+}
+
+const laying = new WeakMap<THREE.Object3D, Promise<void>>();
+
+/**
+ * Lifts a district model from flat ground to its real height above the sea. Streets, land and water follow
+ * the slope; every building stays upright and level on the ground at its own middle, with its walls carried
+ * down into the slope. Works in short turns, so the page stays responsive. Models are cached: once is enough.
+ */
+function layOnGround(scene: THREE.Object3D, ground: Ground, buildings: NamedFootprint[]): Promise<void> {
+  const before = laying.get(scene);
+  if (before) return before;
+  const work = (async () => {
+    const plots = new FootprintRaster(buildings);
+    const feet = buildings.map((b) => {
+      const [x, z] = centroid(b.pts);
+      return ground.height(x, z);
+    });
+    const meshes: THREE.Mesh[] = [];
+    scene.traverse((o) => {
+      if (o instanceof THREE.Mesh) meshes.push(o);
+    });
+    let turn = performance.now();
+    for (const mesh of meshes) {
+      const old = mesh.geometry;
+      const name = `${mesh.name} ${mesh.parent?.name ?? ""}`.toLowerCase();
+      if (materialsOf(mesh).some((m) => m.name.startsWith("road_") || WORN.test(m.name))) {
+        const p = old.getAttribute("position");
+        old.setAttribute("above", new THREE.BufferAttribute(Float32Array.from({ length: p.count }, (_, i) => p.getY(i)), 1));
+      }
+      if (isBuildingMesh(mesh)) raise(old, ground, plots, feet);
+      else {
+        // street furniture and trees are small: they only need moving, not cutting
+        const furniture = name.includes("furniture") || name.includes("tree");
+        mesh.geometry = ground.drape(old, { small: furniture ? 12 : undefined, decks: /road|bridge|rail/.test(name) });
+        old.dispose();
+      }
+      if (performance.now() - turn > 24) {
+        await new Promise((r) => setTimeout(r, 0));
+        turn = performance.now();
+      }
+    }
+  })();
+  laying.set(scene, work);
+  return work;
+}
+
+/** Moves each building of a merged mesh up in one piece. */
+function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, feet: number[]) {
+  const pos = g.getAttribute("position");
+  const index = g.index;
+  const count = index ? index.count : pos.count;
+  const done = new Uint8Array(pos.count);
+  const data = Float32Array.from({ length: pos.count }, (_, i) => pos.getY(i));
+  const at = [0, 0, 0];
+  for (let i = 0; i + 2 < count; i += 3) {
+    for (let k = 0; k < 3; k++) at[k] = index ? index.getX(i + k) : i + k;
+    if (done[at[0]] && done[at[1]] && done[at[2]]) continue;
+    const [a, b, c] = at;
+    const x = (pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3, z = (pos.getZ(a) + pos.getZ(b) + pos.getZ(c)) / 3;
+    // a point just inside the wall, so that it falls in its own building and not the neighbour's
+    const ux = pos.getX(b) - pos.getX(a), uy = data[b] - data[a], uz = pos.getZ(b) - pos.getZ(a);
+    const vx = pos.getX(c) - pos.getX(a), vy = data[c] - data[a], vz = pos.getZ(c) - pos.getZ(a);
+    const nx = uy * vz - uz * vy, nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, uz * vx - ux * vz, nz) || 1;
+    const which = plots.find(x - (nx / len) * 0.6, z - (nz / len) * 0.6);
+    const foot = which < 0 ? ground.height(x, z) : feet[which];
+    for (const k of at) {
+      if (done[k]) continue;
+      done[k] = 1;
+      const y = pos.getY(k);
+      data[k] = y > 0.05 ? foot + y : Math.min(foot, ground.height(pos.getX(k), pos.getZ(k))) - 0.3 + y;
+    }
+  }
+  for (let i = 0; i < pos.count; i++) pos.setY(i, data[i]);
+  pos.needsUpdate = true;
+  g.boundingBox = g.boundingSphere = null;
+}
+
+function LaidModel({
+  scene,
   meta,
   center,
   windows,
@@ -67,20 +177,7 @@ export default function DistrictModel({
   names,
   onBuildingHover,
   onBuildingPick,
-}: {
-  url: string;
-  meta: DistrictMeta;
-  center: { lat: number; lng: number };
-  windows: number;
-  /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
-  clean: CleanPalette | null;
-  /** Building outlines from <slug>.buildings.json, in the model's own coordinates (loaded by the studio). */
-  names: FootprintIndex | null;
-  onBuildingHover: BuildingHover;
-  onBuildingPick: BuildingPick;
-}) {
-  const gltf = useGLTF(url, "/draco/");
-  const scene = gltf.scene;
+}: DistrictProps & { scene: THREE.Object3D }) {
   const offset = useMemo(
     () => toLocal(center, meta.origin.lat, meta.origin.lng),
     [center, meta.origin.lat, meta.origin.lng],

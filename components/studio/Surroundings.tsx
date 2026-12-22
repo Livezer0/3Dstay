@@ -7,11 +7,14 @@ import { toLocal } from "@/lib/city";
 import { atmosphere } from "./atmosphere";
 import { windowTexture } from "./cityGeometry";
 import type { CleanPalette } from "./CityStudio";
+import type { Ground } from "./ground";
 import {
+  BED,
   cityCarpetTexture,
   isSurroundingsData,
   ribbonGeometry,
-  terrainGeometry,
+  terrainGeometries,
+  tiles,
   towersGeometry,
   waterGeometry,
   type SurroundingsData,
@@ -24,6 +27,7 @@ export type Zone =
   | { kind: "circle"; lat: number; lng: number; radius: number };
 
 interface Props {
+  ground: Ground;
   center: { lat: number; lng: number };
   preset: LightPreset;
   clean: CleanPalette | null;
@@ -36,7 +40,8 @@ interface Props {
 }
 
 const URL = "/geo/metro-manila.json";
-const GROUND_Y = -0.8; // just under the district models' own ground (y = 0)
+const UNDER = 0.8; // how far the land lies under the district models' own ground
+const WATER_M = 25; // smaller pieces of a river's surface follow the ground at their corners only
 const PICTURE = "/geo/metro-manila.webp"; // satellite view, 36 x 36 km round the origin
 const PICTURE_HALF = 18000;
 
@@ -57,7 +62,7 @@ const insideOnly = (shader: string) =>
  * mountains on the horizon, the skyline between the districts, and the land itself in a satellite picture. Data:
  * public/geo/metro-manila.json and .webp, baked by the scripts in scripts/surroundings.
  */
-export default function Surroundings({ center, preset, clean, main, others, windows, onReady }: Props) {
+export default function Surroundings({ ground, center, preset, clean, main, others, windows, onReady }: Props) {
   const [data, setData] = useState<SurroundingsData | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -75,15 +80,23 @@ export default function Surroundings({ center, preset, clean, main, others, wind
 
   const offset = useMemo(() => (data ? toLocal(center, data.origin.lat, data.origin.lng) : ([0, 0] as const)), [center, data]);
 
+  // Metro Manila's ground and the land round it; the bay at 0 m, rivers and lakes at their own level.
+  const land = useMemo(() => (data ? ground.withLand(data.terrain) : null), [data, ground]);
   const geo = useMemo(() => {
-    if (!data) return null;
-    return {
-      sea: waterGeometry(data.sea, -0.3),
-      lakes: waterGeometry(data.lakes, -0.25),
-      rivers: waterGeometry(data.rivers, -0.2),
-      ribbons: ribbonGeometry(data.riverLines, -0.2),
+    if (!data || !land) return null;
+    const lay = (g: THREE.BufferGeometry | null) => {
+      if (!g) return [];
+      const laid = land.drape(g, { small: WATER_M });
+      g.dispose();
+      return tiles(laid, 14000);
     };
-  }, [data]);
+    return {
+      sea: lay(waterGeometry(data.sea, -0.3)),
+      lakes: lay(waterGeometry(data.lakes, -0.25)),
+      rivers: lay(waterGeometry(data.rivers, -0.2)),
+      ribbons: lay(ribbonGeometry(data.riverLines, -0.2)),
+    };
+  }, [data, land]);
 
   // The zones, in metres from the data origin (x, north).
   const zones = useMemo(() => {
@@ -92,25 +105,32 @@ export default function Surroundings({ center, preset, clean, main, others, wind
     return { main: mainShape, others: others.map((o) => zoneShape(o, data.origin)) };
   }, [data, main, others]);
 
-  // The districts' own ground is flat: hills start a grid cell (500 m) outside them and reach their full
-  // height 4 km out. Under a light district the terrain drops away, well below its picture.
+  // The land lies just under the open district's own streets (which follow the same ground), and well below
+  // a light district's picture and the open sea. A plain OpenStreetMap city (a circle) is flat: so is the
+  // land under it.
   const terrain = useMemo(() => {
-    if (!data || !zones) return null;
-    const all = zones.main ? [zones.main, ...zones.others] : zones.others;
-    return terrainGeometry(
-      data.terrain,
-      GROUND_Y,
-      (x, n) => THREE.MathUtils.smoothstep(Math.min(Infinity, ...all.map((z) => z.dist(x, n))), 700, 4000),
-      (x, n) => (zones.others.some((z) => z.test(x, n)) && !zones.main?.test(x, n) ? 12 : 0),
-    );
-  }, [data, zones]);
-  useEffect(() => () => terrain?.dispose(), [terrain]);
+    if (!data || !zones || !land) return null;
+    const flat = zones.main?.kind === 1 ? zones.main : null;
+    const base = flat ? land.height(flat.v[0], -flat.v[1]) : 0;
+    const height = (x: number, n: number) => {
+      const h = land.height(x, -n);
+      return flat ? THREE.MathUtils.lerp(base, h, THREE.MathUtils.smoothstep(flat.dist(x, n), 60, 1500)) : h;
+    };
+    return terrainGeometries(data.terrain, land, height, (x, n, level) => {
+      if (zones.main?.test(x, n)) return UNDER;
+      if (zones.others.some((z) => z.test(x, n))) return 12;
+      // Only open water is exactly level this far to all sides.
+      const R = 160;
+      return height(x - R, n) === level && height(x + R, n) === level && height(x, n - R) === level && height(x, n + R) === level ? BED : UNDER;
+    });
+  }, [data, zones, land]);
+  useEffect(() => () => terrain?.forEach((g) => g.dispose()), [terrain]);
 
-  const towers = useMemo(() => (data && zones ? towersGeometry(data.towers, (x, n) => Boolean(zones.main?.test(x, n)) || zones.others.some((z) => z.test(x, n))) : null), [data, zones]);
+  const towers = useMemo(() => (data && zones ? towersGeometry(data.towers, ground, (x, n) => Boolean(zones.main?.test(x, n)) || zones.others.some((z) => z.test(x, n))) : null), [data, zones, ground]);
 
   useEffect(
     () => () => {
-      if (geo) for (const g of Object.values(geo)) g?.dispose();
+      if (geo) for (const g of Object.values(geo).flat()) g.dispose();
     },
     [geo],
   );
@@ -244,11 +264,12 @@ export default function Surroundings({ center, preset, clean, main, others, wind
   if (!data || !geo || !terrain) return null;
   return (
     <group position={[offset[0], 0, offset[1]]}>
-      <mesh geometry={terrain} material={terrainMat} receiveShadow />
-      {geo.sea && <mesh geometry={geo.sea} material={waterMats.sea} receiveShadow />}
-      {geo.lakes && <mesh geometry={geo.lakes} material={waterMats.lake} receiveShadow />}
-      {geo.rivers && <mesh geometry={geo.rivers} material={waterMats.river} receiveShadow />}
-      {geo.ribbons && <mesh geometry={geo.ribbons} material={waterMats.river} receiveShadow />}
+      {terrain.map((g, i) => (
+        <mesh key={i} geometry={g} material={terrainMat} receiveShadow />
+      ))}
+      {([["sea", waterMats.sea], ["lakes", waterMats.lake], ["rivers", waterMats.river], ["ribbons", waterMats.river]] as const).map(([kind, material]) =>
+        geo[kind].map((g, i) => <mesh key={`${kind}${i}`} geometry={g} material={material} receiveShadow />),
+      )}
       {towers && <mesh geometry={towers} material={towerMats} castShadow receiveShadow />}
     </group>
   );

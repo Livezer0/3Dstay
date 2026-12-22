@@ -80,6 +80,8 @@ alter table public.towers drop constraint if exists towers_area_check;
 alter table public.towers add constraint towers_area_check
   check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang',
     'Mandaluyong', 'San Juan', 'Pasig', 'Marikina', 'Caloocan', 'Malabon', 'Navotas', 'Valenzuela', 'Parañaque', 'Las Piñas', 'Pateros'));
+-- Who added a building that was not in the list yet (see add_tower below); null for the ones listed here.
+alter table public.towers add column if not exists added_by uuid references public.profiles (id) on delete set null;
 create index if not exists towers_location_gix on public.towers using gist (location);
 
 -- ---------------------------------------------------------------------------
@@ -292,6 +294,40 @@ create table if not exists public.inquiries (
 create index if not exists inquiries_unit_idx on public.inquiries (unit_id, created_at desc);
 
 -- ---------------------------------------------------------------------------
+-- add_tower: a signed-in host lists a unit in a building that has no row yet. The site takes the building's
+-- name and place from the map (public/geo/buildings.json), never from the host. Hosts cannot write to
+-- towers in any other way, and a building that is already there is left as it is.
+-- ---------------------------------------------------------------------------
+create or replace function public.add_tower(
+  p_id text, p_name text, p_area text, p_city text, p_lat double precision, p_lng double precision, p_total_floors integer
+) returns text language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Sign in to add a building' using errcode = '42501';
+  end if;
+  if p_id is null or p_id !~ '^osm-(way|relation)-[0-9]{1,15}$'
+     or p_name is null or length(btrim(p_name)) not between 1 and 200
+     or p_city is null or length(p_city) not between 1 and 60
+     or p_lat is null or p_lat not between 14.30 and 14.85
+     or p_lng is null or p_lng not between 120.85 and 121.20
+     or p_total_floors is null or p_total_floors not between 1 and 120 then
+    raise exception 'invalid_building';
+  end if;
+  if exists (select 1 from towers where id = p_id) then
+    return p_id;
+  end if;
+  if (select count(*) from towers where added_by = auth.uid()) >= 50 then
+    raise exception 'too_many_buildings';
+  end if;
+  insert into profiles (id) values (auth.uid()) on conflict (id) do nothing;
+  insert into towers (id, name, area, district, city, lat, lng, total_floors, added_by)
+  values (p_id, btrim(p_name), p_area, p_area, p_city, p_lat, p_lng, p_total_floors, auth.uid())
+  on conflict (id) do nothing;
+  return p_id;
+end $$;
+revoke all on function public.add_tower(text, text, text, text, double precision, double precision, integer) from public, anon;
+
+-- ---------------------------------------------------------------------------
 -- Table privileges
 -- Newer Supabase projects no longer grant table access to the API roles automatically,
 -- which shows up as "permission denied" (42501). Grant explicitly; RLS below still
@@ -306,6 +342,7 @@ grant insert on public.inquiries to anon, authenticated;
 grant select on public.inquiries to authenticated;
 grant all on all tables in schema public to service_role;
 grant execute on function public.create_booking(uuid, text, text, text, integer, date, date, text) to anon, authenticated, service_role;
+grant execute on function public.add_tower(text, text, text, text, double precision, double precision, integer) to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Row Level Security
@@ -390,6 +427,21 @@ create policy blocked_host_write on public.blocked_dates
 insert into storage.buckets (id, name, public)
 values ('guest-ids', 'guest-ids', false)
 on conflict (id) do nothing;
+
+-- Photos of the listings: anyone can see them; a host adds and removes only files in the folder named
+-- after their own account.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('unit-photos', 'unit-photos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+drop policy if exists unit_photos_insert on storage.objects;
+create policy unit_photos_insert on storage.objects
+  for insert to authenticated with check (bucket_id = 'unit-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists unit_photos_select_own on storage.objects;
+create policy unit_photos_select_own on storage.objects
+  for select to authenticated using (bucket_id = 'unit-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists unit_photos_delete on storage.objects;
+create policy unit_photos_delete on storage.objects
+  for delete to authenticated using (bucket_id = 'unit-photos' and (storage.foldername(name))[1] = auth.uid()::text);
 
 -- ---------------------------------------------------------------------------
 -- Seed towers (coordinates are approximate building locations; verify before launch)

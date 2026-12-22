@@ -16,22 +16,34 @@
 - in the app: a sky with drifting clouds (`SkyDome.tsx`), haze that fades the distance into it, and stars.
 
 The district models and the OSM city still draw everything close by; the surroundings leave that zone out.
-Hills are flattened under the district being shown and rise to full height 4 km away (`Surroundings.tsx`),
-because the district models stand on flat ground.
+Everything stands on the real ground (`public/geo/elevation.bin`, metres above mean sea level). The district
+models are built on flat ground; the site lays them over the hills when it loads them
+(`components/studio/ground.ts`): streets and lots follow the slope, buildings stay upright, bridges stay level.
 
 ## Rebuild the data (only needed to refresh it)
 
 ```bash
-pip install shapely pyarrow requests numpy pillow
+pip install shapely pyarrow numpy
 ```
 
 ```bash
 python3 scripts/surroundings/bake_surroundings.py
 ```
 
-The first run downloads about 20 small elevation tiles and reads only the parts of the Overture Maps
+The first run reads only the parts of the Overture Maps
 files that cover Metro Manila (several minutes for the buildings). Everything is cached in
 `.cache/surroundings/`; delete that folder to download fresh data.
+
+Then the ground, which also puts the heights of the hills back into `metro-manila.json` (about half a
+minute; `scripts/osm/README.md` says where to get the `.osm.pbf`):
+
+```bash
+pip install numpy scipy rasterio shapely osmium requests
+```
+
+```bash
+python3 scripts/surroundings/bake_elevation.py --osm metro-manila.osm.pbf
+```
 
 The satellite picture (about half a minute, no key needed; change `SCENES` to use newer passes):
 
@@ -59,6 +71,6 @@ node scripts/surroundings/plan_pictures.mjs
 - Overture Maps Foundation (release 2026-12-16): land, water and buildings from OpenStreetMap
   contributors (ODbL) and other open data; land cover from ESA WorldCover (CC BY 4.0).
 - Satellite picture: contains modified Copernicus Sentinel data 2026.
-- Terrain Tiles on AWS (terrarium): SRTM and other public elevation data.
+- Copernicus DEM GLO-30 (© DLR e.V. and © Airbus Defence and Space GmbH, provided under COPERNICUS by the European Union and ESA): ground heights.
 
 The studio shows these credits in its corner.

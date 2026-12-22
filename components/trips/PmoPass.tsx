@@ -1,5 +1,6 @@
 "use client";
 
+import { placeOf } from "@/lib/listing";
 import Link from "next/link";
 import { formatDate } from "@/lib/dates";
 import { floorHeightMeters } from "@/lib/filters";
@@ -36,7 +37,7 @@ export function PmoPass({ bookingId }: { bookingId: string }) {
           <div>
             <p className="text-xs font-semibold tracking-widest text-neutral-500 uppercase">Condo PMO · Guest Authorization Pass</p>
             <h1 className="mt-1 text-2xl font-bold">{tower.name}</h1>
-            <p className="text-sm text-neutral-600">{tower.district}, {tower.city}</p>
+            <p className="text-sm text-neutral-600">{placeOf(tower)}</p>
           </div>
           <div className="text-right">
             <p className="text-xs text-neutral-500">Booking ref</p>

@@ -4,7 +4,7 @@ import { isRangeFree, nightsBetween, rangesOverlap } from "@/lib/dates";
 import { PAYOUT_HOLD_MS, transition } from "@/lib/payout";
 import { quote } from "@/lib/pricing";
 import type { BlockedDate, Booking, Inquiry, Tower, Unit } from "@/lib/types";
-import { RepoError, type IcalSyncSummary, type NewBookingInput, type NewInquiryInput, type NewUnitInput, type Repo } from "./types";
+import { RepoError, type IcalSyncSummary, type NewBookingInput, type NewInquiryInput, type NewTowerInput, type NewUnitInput, type Repo } from "./types";
 
 interface MockState {
   towers: Tower[];
@@ -170,6 +170,14 @@ export const mockRepo: Repo = {
   async listUnitsByHost(hostId) {
     return clone(state().units.filter((u) => u.host_id === hostId));
   },
+  async addTower(input: NewTowerInput) {
+    const s = state();
+    const known = s.towers.find((t) => t.id === input.id);
+    if (known) return clone(known);
+    const tower: Tower = { id: input.id, name: input.name, area: input.area, district: input.area, city: input.city, lat: input.lat, lng: input.lng, total_floors: input.totalFloors, nearby_pois: [] };
+    s.towers.push(tower);
+    return clone(tower);
+  },
   async createUnit(input: NewUnitInput) {
     const s = state();
     const tower = s.towers.find((t) => t.id === input.towerId);
@@ -190,7 +198,7 @@ export const mockRepo: Repo = {
       sale_price_php: input.salePricePhp,
       max_guests: input.maxGuests,
       amenities: input.amenities,
-      photos: ["/stays/living.svg", "/stays/bedroom.svg", "/stays/view-city.svg"],
+      photos: [],
       airbnb_ical_url: input.airbnbIcalUrl,
       last_synced_at: null,
       sync_status: "never",
@@ -198,6 +206,25 @@ export const mockRepo: Repo = {
     };
     s.units.push(unit);
     return clone(unit);
+  },
+
+  async deleteUnit(unit) {
+    const s = state();
+    if (s.bookings.some((b) => b.unit_id === unit.id)) throw new RepoError("forbidden", "This unit has bookings, so it can't be removed");
+    s.units = s.units.filter((u) => u.id !== unit.id);
+    s.blocks = s.blocks.filter((b) => b.unit_id !== unit.id);
+    s.inquiries = s.inquiries.filter((q) => q.unit_id !== unit.id);
+  },
+  async addUnitPhoto(unit, file) {
+    const own = mustUnit(unit.id);
+    own.photos.push(`data:${file.type};base64,${Buffer.from(await file.arrayBuffer()).toString("base64")}`);
+    return clone(own);
+  },
+  async removeUnitPhoto(unit, url) {
+    const own = mustUnit(unit.id);
+    const at = own.photos.indexOf(url);
+    if (at >= 0) own.photos.splice(at, 1);
+    return clone(own);
   },
 
   async addManualBlock(unitId, start, end, note) {

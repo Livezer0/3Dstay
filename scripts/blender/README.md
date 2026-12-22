@@ -60,6 +60,10 @@ trees (leafy ones near the camera) and the moving traffic itself, so they are no
 `<district>.lite.json` is a light version shown when another district, or **All**, is open
 (`python3 scripts/blender/lite.py` writes it again without Blender, e.g. after a change to `styles/`).
 
+`building_index.py` collects the names of all districts into `public/geo/buildings.json` for the site's search
+box (`build-districts.sh` runs it at the end); `building_names.py` finds names that OpenStreetMap does not
+have on the building itself.
+
 It also saves `public/models/<district>.buildings.json` (every building's name, type, height and
 outline: hovering a building in the studio shows its name) and `docs/buildings/<district>.md`, a list of
 every named building in the district, tallest first, with the skyscrapers on top.

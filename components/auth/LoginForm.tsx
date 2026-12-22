@@ -6,10 +6,11 @@ import { useState, type FormEvent } from "react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
 export function LoginForm() {
-  const next = useSearchParams().get("next") ?? "/host";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/host";
+  const params = useSearchParams();
+  const next = params.get("next") ?? "/host";
+  const safeNext = /^\/(?![/\\])/.test(next) ? next : "/host";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(params.get("error"));
   const supabase = getBrowserSupabase();
 
   if (!supabase) {
@@ -25,6 +26,7 @@ export function LoginForm() {
     if (!supabase) return;
     const email = String(new FormData(e.currentTarget).get("email") ?? "");
     setStatus("sending");
+    setError(null);
     const { error: err } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}` },
@@ -37,7 +39,7 @@ export function LoginForm() {
     }
   }
 
-  if (status === "sent") return <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">Check your email for a sign-in link.</p>;
+  if (status === "sent") return <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">Check your email for a sign-in link, and open it in this same browser.</p>;
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <label className="block text-sm font-medium">

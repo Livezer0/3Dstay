@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
 import type { CleanPalette } from "./CityStudio";
+import type { Ground } from "./ground";
 import { zoneShape, type Zone } from "./Surroundings";
 import type { Poly, SurroundingsData } from "./surroundingsGeometry";
 import Trees from "./Trees";
@@ -18,7 +19,7 @@ const PICTURE_HALF = 18000;
  * the satellite picture and kept off water, open ground and the other districts, so the detailed model
  * does not end in a bare edge. They stand in for the real houses there and carry no names.
  */
-export default function Outskirts({ data, center, main, others, clean }: { data: SurroundingsData; center: { lat: number; lng: number }; main: Zone; others: Zone[]; clean: CleanPalette | null }) {
+export default function Outskirts({ data, ground, center, main, others, clean }: { data: SurroundingsData; ground: Ground; center: { lat: number; lng: number }; main: Zone; others: Zone[]; clean: CleanPalette | null }) {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -45,7 +46,7 @@ export default function Outskirts({ data, center, main, others, clean }: { data:
     const mat = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
     for (let i = 0; i < n; i++) {
       const [x, z, l, w, a, h] = filler.houses.slice(i * 6, i * 6 + 6);
-      m.setMatrixAt(i, mat.compose(p.set(x, -0.9, z), q.setFromAxisAngle(up, a), s.set(l, h + 0.9, w)));
+      m.setMatrixAt(i, mat.compose(p.set(x, ground.height(x, z) - 1.6, z), q.setFromAxisAngle(up, a), s.set(l, h + 1.6, w)));
       m.setColorAt(i, c.fromArray(filler.colors, i * 3));
     }
     m.count = n;
@@ -53,7 +54,7 @@ export default function Outskirts({ data, center, main, others, clean }: { data:
     m.raycast = () => {};
     m.computeBoundingSphere();
     return m;
-  }, [filler]);
+  }, [filler, ground]);
   useEffect(
     () => () => {
       if (!mesh) return;
@@ -71,7 +72,7 @@ export default function Outskirts({ data, center, main, others, clean }: { data:
   return (
     <group position={[offset[0], 0, offset[1]]}>
       <primitive object={mesh} material={clay ?? plainMat} />
-      <Trees trees={filler.trees} clean={clean?.green ?? null} detailed={false} />
+      <Trees trees={filler.trees} ground={ground} clean={clean?.green ?? null} detailed={false} />
     </group>
   );
 }

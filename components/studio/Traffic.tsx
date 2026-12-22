@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { atmosphere } from "./atmosphere";
+import type { Ground } from "./ground";
 
 /** A carriageway from <slug>.scene.json, in decimetres: w width, o one-way, p x/z points, y deck heights. */
 export interface SceneRoad {
@@ -31,10 +32,11 @@ const PAINT = ["#e9e9e6", "#d8d9d8", "#c9ccd0", "#8d9196", "#3c3f44", "#1f2124",
  * the pace of Manila traffic, with their lights on after dark. The road shader never changes; only the
  * vehicles' instance matrices are written each frame (a few hundred).
  */
-export default function Traffic({ roads }: { roads: SceneRoad[] }) {
+export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground: Ground }) {
   const set = useMemo(() => {
     const lanes: Lane[] = [];
-    for (const r of roads) {
+    for (const plain of roads) {
+      const r = closer(plain);
       const w = r.w / 10;
       const n = r.p.length / 2;
       if (n < 2) continue;
@@ -45,7 +47,7 @@ export default function Traffic({ roads }: { roads: SceneRoad[] }) {
         for (let k = 0; k < per; k++) {
           // to the right of the direction of travel
           const off = r.o ? -w / 2 + step * (k + 0.5) : dir * step * (k + 0.5);
-          lanes.push(laneAt(r, n, off, dir, speed * (0.85 + ((k * 37) % 10) / 33)));
+          lanes.push(laneAt(r, ground, n, off, dir, speed * (0.85 + ((k * 37) % 10) / 33)));
         }
       }
     }
@@ -133,7 +135,7 @@ export default function Traffic({ roads }: { roads: SceneRoad[] }) {
       shadows.instanceMatrix.needsUpdate = true;
     };
     return { group, meshes, shadows, material, shadowMat, update };
-  }, [roads]);
+  }, [roads, ground]);
   useEffect(
     () => () => {
       for (const m of [...set.meshes, set.shadows]) {
@@ -152,7 +154,26 @@ export default function Traffic({ roads }: { roads: SceneRoad[] }) {
 
 const SIZE = [[1.8, 4.4], [2.1, 6.6], [2.5, 11.5]] as const;
 
-function laneAt(r: SceneRoad, n: number, off: number, dir: 1 | -1, speed: number): Lane {
+/** Extra points on long stretches, so that a lane bends with the ground. */
+function closer(r: SceneRoad): SceneRoad {
+  const p: number[] = [], y: number[] = [];
+  for (let i = 0; i + 1 < r.p.length; i += 2) {
+    const k = i / 2;
+    if (i > 0) {
+      const [x0, z0, x1, z1] = r.p.slice(i - 2, i + 2);
+      const parts = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 120);
+      for (let q = 1; q < parts; q++) {
+        p.push(x0 + ((x1 - x0) * q) / parts, z0 + ((z1 - z0) * q) / parts);
+        if (r.y) y.push(r.y[k - 1] + ((r.y[k] - r.y[k - 1]) * q) / parts);
+      }
+    }
+    p.push(r.p[i], r.p[i + 1]);
+    if (r.y) y.push(r.y[k]);
+  }
+  return { w: r.w, o: r.o, p, ...(r.y ? { y } : {}) };
+}
+
+function laneAt(r: SceneRoad, ground: Ground, n: number, off: number, dir: 1 | -1, speed: number): Lane {
   const pts = new Float32Array(n * 3), cum = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
@@ -160,8 +181,8 @@ function laneAt(r: SceneRoad, n: number, off: number, dir: 1 | -1, speed: number
     const l = Math.hypot(dx, dz) || 1;
     // x east, z south: the right-hand side of (dx, dz) is (-dz, dx)
     pts[i * 3] = r.p[i * 2] / 10 + (-dz / l) * off;
-    pts[i * 3 + 1] = (r.y ? r.y[i] / 10 : 0) + (r.y ? 0.02 : ROAD_Y);
     pts[i * 3 + 2] = r.p[i * 2 + 1] / 10 + (dx / l) * off;
+    pts[i * 3 + 1] = ground.deck(pts[i * 3], pts[i * 3 + 2], r.y ? r.y[i] / 10 : 0) + (r.y ? 0.02 : ROAD_Y);
     if (i > 0) cum[i] = cum[i - 1] + Math.hypot(pts[i * 3] - pts[i * 3 - 3], pts[i * 3 + 2] - pts[i * 3 - 1]);
   }
   return { pts, cum, len: cum[n - 1], dir, speed };

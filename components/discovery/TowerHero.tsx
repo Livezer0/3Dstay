@@ -1,7 +1,7 @@
 "use client";
 
 import type { TowerResult } from "@/lib/filters";
-import { headlinePrice, LISTING_COLOR, LISTING_LABEL, priceLabel } from "@/lib/listing";
+import { headlinePrice, LISTING_COLOR, LISTING_LABEL, priceLabel, placeOf } from "@/lib/listing";
 import { LISTING_TYPES } from "@/lib/types";
 
 /**
@@ -18,7 +18,7 @@ export function TowerHero({ result, selectedFloor }: { result: TowerResult; sele
   return (
     <div className="pointer-events-none absolute bottom-10 left-16 z-10 hidden max-w-md md:block">
       <p className="text-xs font-semibold tracking-[0.3em] text-orange-400 uppercase drop-shadow">
-        {tower.district} · {tower.city}
+        {placeOf(tower, " · ")}
       </p>
       <h2 className="mt-1 text-5xl leading-none font-extrabold tracking-tight text-white uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
         {tower.name}

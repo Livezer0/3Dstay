@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useGroundHeight } from "@/components/ui/useGroundHeight";
 import { floorHeightMeters, type Filters, type TowerResult } from "@/lib/filters";
 import { vacantFloors } from "@/lib/floors";
 import { LISTING_BADGE_DARK, LISTING_COLOR, LISTING_LABEL, unitPriceLabel } from "@/lib/listing";
@@ -130,6 +131,7 @@ export function TowerDetails({
   onSelectFloor: (floor: number) => void;
 }) {
   const { tower } = result;
+  const ground = useGroundHeight(tower);
   // Units on the chosen floor first, then the rest by price.
   const listings = selectedFloor === null
     ? result.listings
@@ -138,6 +140,12 @@ export function TowerDetails({
   return (
     <div className="space-y-4">
       <FloorChart totalFloors={tower.total_floors} listings={result.listings} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} />
+      {ground !== null && (
+        <p className="text-sm text-neutral-300">
+          ⛰️ Street level is <span className="font-semibold text-white">{Math.round(ground)} m above sea level</span>
+          <span className="text-neutral-500"> (within about 3 m)</span>
+        </p>
+      )}
       <PoiTags pois={tower.nearby_pois} dark />
       <p className="text-sm text-neutral-400">
         {result.listings.length} listing{result.listings.length === 1 ? "" : "s"}
@@ -165,7 +173,7 @@ export function TowerDetails({
                   <div className="mt-1 flex flex-wrap gap-1">
                     <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${LISTING_BADGE_DARK[unit.listing_type]}`}>{LISTING_LABEL[unit.listing_type]}</span>
                     <span className="rounded-md bg-white/5 px-1.5 py-0.5 text-[11px] font-medium text-neutral-300">
-                      {unit.floor_number}F · ~{floorHeightMeters(unit.floor_number)} m up
+                      {unit.floor_number}F · ~{floorHeightMeters(unit.floor_number)} m up{ground !== null ? ` · ${Math.round(ground + floorHeightMeters(unit.floor_number))} m above sea level` : ""}
                     </span>
                     <span className="rounded-md bg-white/5 px-1.5 py-0.5 text-[11px] font-medium text-neutral-300">🧭 {unit.view_orientation}</span>
                   </div>

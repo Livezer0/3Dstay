@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import { PoiTags } from "@/components/discovery/TowerPanels";
+import { useGroundHeight } from "@/components/ui/useGroundHeight";
 import { floorHeightMeters } from "@/lib/filters";
-import { LISTING_BADGE, LISTING_LABEL } from "@/lib/listing";
+import { LISTING_BADGE, LISTING_LABEL, placeOf } from "@/lib/listing";
 import type { Tower, Unit } from "@/lib/types";
 
 /** Title + photo gallery shared by every listing type. */
@@ -17,7 +18,7 @@ export function UnitGallery({ unit, tower }: { unit: Unit; tower: Tower }) {
       </div>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{unit.title}</h1>
       <p className="mt-1 text-neutral-600">
-        {tower.name} · {tower.district}, {tower.city}
+        {tower.name} · {placeOf(tower)}
       </p>
       <div className="mt-5 grid gap-2 md:grid-cols-[2fr_1fr]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-neutral-200">
@@ -43,11 +44,12 @@ export function UnitGallery({ unit, tower }: { unit: Unit; tower: Tower }) {
 
 /** Floor/view badges, nearby places and amenities. */
 export function UnitFacts({ unit, tower }: { unit: Unit; tower: Tower }) {
+  const ground = useGroundHeight(tower);
   return (
     <>
       <div className="flex flex-wrap gap-2">
         <span className="rounded-full bg-sky-100 px-3 py-1 text-sm font-medium text-sky-900">
-          🏙️ Floor {unit.floor_number} of {tower.total_floors} · ~{floorHeightMeters(unit.floor_number)} m up
+          🏙️ Floor {unit.floor_number} of {tower.total_floors} · ~{floorHeightMeters(unit.floor_number)} m up{ground !== null ? ` · ~${Math.round(ground + floorHeightMeters(unit.floor_number))} m above sea level` : ""}
         </span>
         <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900">🧭 {unit.view_orientation}</span>
         <span className="rounded-full bg-neutral-100 px-3 py-1 text-sm font-medium text-neutral-800">
@@ -56,10 +58,12 @@ export function UnitFacts({ unit, tower }: { unit: Unit; tower: Tower }) {
           {unit.listing_type === "stay" ? ` · up to ${unit.max_guests} guests` : ""}
         </span>
       </div>
-      <section>
-        <h2 className="mb-3 text-lg font-semibold">Nearby</h2>
-        <PoiTags pois={tower.nearby_pois} />
-      </section>
+      {tower.nearby_pois.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-lg font-semibold">Nearby</h2>
+          <PoiTags pois={tower.nearby_pois} />
+        </section>
+      )}
       <section>
         <h2 className="mb-3 text-lg font-semibold">Amenities</h2>
         <ul className="grid grid-cols-2 gap-2 text-sm text-neutral-700 sm:grid-cols-3">

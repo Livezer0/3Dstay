@@ -35,6 +35,20 @@ function fail(error: PostgrestError | null, fallback = "Database error"): never 
   throw new RepoError("db_error", error?.message ?? fallback);
 }
 
+const PHOTOS = "unit-photos";
+
+/** Path in the photo bucket of one of its public addresses. */
+function photoPath(url: string): string | null {
+  const at = url.indexOf(`/${PHOTOS}/`);
+  return at < 0 ? null : decodeURIComponent(url.slice(at + PHOTOS.length + 2));
+}
+
+async function setPhotos(client: SupabaseClient, unitId: string, photos: string[]): Promise<Unit> {
+  const { data, error } = await client.from("units").update({ photos }).eq("id", unitId).select("*").single();
+  if (error) fail(error);
+  return row<Unit>(data);
+}
+
 /** Rows come back untyped (no generated Database types); narrow to our domain types here only. */
 function rows<T>(data: unknown): T[] {
   return Array.isArray(data) ? (data as T[]) : [];
@@ -163,6 +177,24 @@ export const supabaseRepo: Repo = {
     if (error) fail(error);
     return rows<Unit>(data);
   },
+  async addTower(input) {
+    const client = await db();
+    const { error } = await client.rpc("add_tower", {
+      p_id: input.id,
+      p_name: input.name,
+      p_area: input.area,
+      p_city: input.city,
+      p_lat: input.lat,
+      p_lng: input.lng,
+      p_total_floors: input.totalFloors,
+    });
+    if (error?.code === "PGRST202") throw new RepoError("db_error", "The database is out of date. Run supabase/schema.sql again in the Supabase SQL Editor.");
+    if (error?.message.includes("too_many_buildings")) throw new RepoError("forbidden", "You have added the most buildings one account can add");
+    if (error) fail(error);
+    const { data, error: readErr } = await client.from("towers").select("*").eq("id", input.id).single();
+    if (readErr) fail(readErr);
+    return row<Tower>(data);
+  },
   async createUnit(input) {
     const { data, error } = await (await db())
       .from("units")
@@ -181,13 +213,40 @@ export const supabaseRepo: Repo = {
         sale_price_php: input.salePricePhp,
         max_guests: input.maxGuests,
         amenities: input.amenities,
-        photos: ["/stays/living.svg", "/stays/bedroom.svg", "/stays/view-city.svg"],
+        photos: [],
         airbnb_ical_url: input.airbnbIcalUrl,
       })
       .select("*")
       .single();
     if (error) fail(error);
     return row<Unit>(data);
+  },
+
+  async deleteUnit(unit) {
+    const client = await db();
+    const { error } = await client.from("units").delete().eq("id", unit.id);
+    if (error?.code === "23503") throw new RepoError("forbidden", "This unit has bookings, so it can't be removed");
+    if (error) fail(error);
+    const files = unit.photos.map(photoPath).filter((p): p is string => p !== null);
+    if (files.length > 0) await client.storage.from(PHOTOS).remove(files); // a file left behind does no harm
+  },
+
+  async addUnitPhoto(unit, file) {
+    const client = await db();
+    const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const path = `${unit.host_id}/${unit.id}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await client.storage.from(PHOTOS).upload(path, file, { contentType: file.type, upsert: false });
+    if (error) throw new RepoError("storage_failed", `Photo upload failed: ${error.message}`);
+    const url = client.storage.from(PHOTOS).getPublicUrl(path).data.publicUrl;
+    return setPhotos(client, unit.id, [...unit.photos, url]);
+  },
+
+  async removeUnitPhoto(unit, url) {
+    const client = await db();
+    const updated = await setPhotos(client, unit.id, unit.photos.filter((p) => p !== url));
+    const path = photoPath(url);
+    if (path) await client.storage.from(PHOTOS).remove([path]);
+    return updated;
   },
 
   async addManualBlock(unitId, start, end, note) {

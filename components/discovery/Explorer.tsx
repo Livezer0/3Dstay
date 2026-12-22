@@ -1,12 +1,16 @@
 "use client";
 
+import { placeOf } from "@/lib/listing";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { presetAt } from "@/components/studio/timeOfDay";
+import { BuildingSearch, type BuildingChoice } from "@/components/ui/BuildingSearch";
 import { ResponsiveSheet } from "@/components/ui/ResponsiveSheet";
+import { kindLabel, type Building } from "@/lib/buildings";
 import { DEFAULT_FILTERS, filterTowers, type Filters } from "@/lib/filters";
 import type { DiscoveryData } from "@/lib/types";
+import { BuildingPanel } from "./BuildingPanel";
 import { FallbackMap } from "./FallbackMap";
 import { FilterBar } from "./FilterBar";
 import { TimeBar } from "./TimeBar";
@@ -39,6 +43,8 @@ const INACTIVE = "text-neutral-300 hover:bg-white/10";
 export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data: DiscoveryData; googleMapsKey: string | null; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
+  /** A building of the 3D city without listings, clicked or searched for. Never together with a tower. */
+  const [building, setBuilding] = useState<Building | null>(null);
   // Late afternoon by default: warm, low sun that shows the towers' shape best.
   const [hour, setHour] = useState(16.4);
   const [playing, setPlaying] = useState(false);
@@ -56,13 +62,49 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
     return filters.area !== "All" && !data.towers.some((t) => t.area === filters.area && listed.has(t.id));
   }, [data, filters.area]);
   const selected = results.find((r) => r.tower.id === selectedTowerId) ?? null;
+  const counts = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const l of data.listings) n.set(l.unit.tower_id, (n.get(l.unit.tower_id) ?? 0) + 1);
+    return n;
+  }, [data]);
   const onSelectTower = useCallback((id: string) => {
     setSelectedTowerId(id);
     setSelectedFloor(null);
+    setBuilding(null);
   }, []);
   const onSelectTowerNone = () => {
     setSelectedTowerId(null);
     setSelectedFloor(null);
+    setBuilding(null);
+  };
+  const onBuilding = useCallback((b: Building | null) => {
+    setBuilding(b);
+    if (!b) return;
+    setSelectedTowerId(null);
+    setSelectedFloor(null);
+    // stay in the district it stands in when the panel is closed again
+    setFilters((f) => (f.area === b.area ? f : { ...f, area: b.area }));
+  }, []);
+  const onFound = (choice: BuildingChoice) => {
+    if (choice.kind === "building") {
+      setView("studio");
+      onBuilding(choice.building);
+      return;
+    }
+    // the tower may be hidden by the filters: what was asked for by name is always shown
+    const { id, area } = choice.tower;
+    if (counts.has(id)) {
+      if (!results.some((r) => r.tower.id === id)) setFilters({ ...DEFAULT_FILTERS, area });
+      onSelectTower(id);
+      return;
+    }
+    setView("studio");
+    onSelectTowerNone();
+    setFilters((f) => ({ ...f, area }));
+  };
+  const onFilters = (next: Filters) => {
+    if (next.area !== filters.area) setBuilding(null);
+    setFilters(next);
   };
   const onSelectFloor = useCallback((floor: number) => setSelectedFloor((f) => (f === floor ? null : floor)), []);
 
@@ -85,6 +127,8 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           onSelectTower={onSelectTower}
           onSelectFloor={onSelectFloor}
           onSelectArea={(area) => setFilters((f) => ({ ...f, area }))}
+          building={building}
+          onBuilding={onBuilding}
         />
       ) : provider === "google" && googleMapsKey ? (
         <GoogleStayMap
@@ -114,16 +158,18 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       )}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 transition-[right] duration-300 ease-out md:right-[var(--panel)] md:p-4">
-        <div className={`pointer-events-auto flex w-full max-w-4xl items-center justify-between px-4 py-2 ${GLASS}`}>
-          <Link href="/" className="font-semibold tracking-tight text-white">
+        <div className={`pointer-events-auto relative z-20 flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-2 ${GLASS}`}>
+          <Link href="/" className="shrink-0 font-semibold tracking-tight text-white">
             Manila<span className="text-orange-500">3D</span> Stays
           </Link>
-          <nav className="flex gap-4 text-sm font-medium text-neutral-400">
+          {/* on a phone the field takes the whole bar while typing */}
+          <BuildingSearch dark towers={data.towers} counts={counts} onPick={onFound} className="min-w-0 flex-1 max-md:focus-within:absolute max-md:focus-within:inset-x-2 md:max-w-md" />
+          <nav className="flex shrink-0 gap-4 text-sm font-medium text-neutral-400">
             <Link href="/trips" className="hover:text-white">Trips</Link>
             <Link href="/host" className="hover:text-white">Host</Link>
           </nav>
         </div>
-        <FilterBar filters={filters} onChange={setFilters} resultCount={results.length} />
+        <FilterBar filters={filters} onChange={onFilters} resultCount={results.length} />
         {dataMode === "mock" && (
           <span className="pointer-events-auto rounded-full bg-amber-400/15 px-3 py-1 text-xs font-medium text-amber-300 ring-1 ring-amber-300/20 backdrop-blur">
             Demo data · add Supabase keys to go live
@@ -183,18 +229,20 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       {selected && hasControls && <TowerHero result={selected} selectedFloor={selectedFloor} />}
 
       <ResponsiveSheet
-        focusKey={selected?.tower.id ?? null}
-        onBack={selected ? () => onSelectTowerNone() : undefined}
-        title={selected ? selected.tower.name : `${results.length} tower${results.length === 1 ? "" : "s"} in ${filters.area === "All" ? "Metro Manila" : filters.area}`}
+        focusKey={selected?.tower.id ?? building?.id ?? null}
+        onBack={selected || building ? () => onSelectTowerNone() : undefined}
+        title={selected ? selected.tower.name : building ? (building.name ?? kindLabel(building.kind)) : `${results.length} tower${results.length === 1 ? "" : "s"} in ${filters.area === "All" ? "Metro Manila" : filters.area}`}
         subtitle={
           selected
-            ? `${selected.tower.district}, ${selected.tower.city} · ${selected.tower.total_floors} floors`
-            : noListings
+            ? `${placeOf(selected.tower)} · ${selected.tower.total_floors} floors`
+            : building
+              ? `${building.city ?? building.area} · the camera circles this building`
+              : noListings
               ? "Free to explore in 3D"
               : "Tap a price pill to fly to the building"
         }
       >
-        {selected ? <TowerDetails result={selected} filters={filters} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} /> : <TowerList results={results} area={filters.area} empty={noListings} onSelect={onSelectTower} />}
+        {selected ? <TowerDetails result={selected} filters={filters} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} /> : building ? <BuildingPanel building={building} /> : <TowerList results={results} area={filters.area} empty={noListings} onSelect={onSelectTower} />}
       </ResponsiveSheet>
     </div>
   );

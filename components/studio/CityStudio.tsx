@@ -6,6 +6,8 @@ import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState,
 import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { AREA_CENTER, areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityData, type Pt } from "@/lib/city";
+import { loadBuildings } from "@/components/ui/BuildingSearch";
+import { towerIdFor, type Building } from "@/lib/buildings";
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import { AREAS, type Area, type Tower } from "@/lib/types";
@@ -15,6 +17,7 @@ import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } fr
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import Effects from "./Effects";
 import GoogleTiles from "./GoogleTiles";
+import { loadGround, type Ground } from "./ground";
 import { frameMetro } from "./metroView";
 import LiteDistricts, { parseLite, type LiteDistrict } from "./LiteDistricts";
 import { METRO_ORIGIN } from "./metro";
@@ -31,6 +34,9 @@ import Trees from "./Trees";
  * OpenStreetMap; listed towers are modelled floor by floor and are fully interactive.
  * Orbit with the mouse (left = rotate, right = pan, wheel = zoom), axis gizmo top-left.
  * Click any building to make it the centre the camera rotates around.
+ *
+ * The city stands on its real ground: a height of 0 in the scene is the ground at the middle of the open
+ * district (`datum`, metres above mean sea level), so the bay lies that much lower and hills rise from it.
  */
 export interface CityStudioProps {
   /** One district in full detail, or "All": every district at once, as light versions. */
@@ -48,6 +54,9 @@ export interface CityStudioProps {
   onSelectFloor: (floor: number) => void;
   /** All: a district's label was clicked. */
   onSelectArea: (area: Area) => void;
+  /** The building looked at (clicked, or found by the search): the camera circles it. */
+  building: Building | null;
+  onBuilding: (b: Building | null) => void;
 }
 
 /** All: what the camera circles, and the size of the view (metres). */
@@ -197,7 +206,22 @@ export default function CityStudio(props: CityStudioProps) {
   const center = city?.center ?? fallbackCenter.center;
   const radius = city?.radius ?? fallbackCenter.radius;
   const light = useMemo(() => lightAt(props.hour), [props.hour]);
-  const { results, selectedTowerId, selectedFloor, onSelectTower } = props;
+  const { results, selectedTowerId, selectedFloor, onSelectTower, building, onBuilding } = props;
+
+  const [ground, setGround] = useState<Ground | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    void loadGround().then((g) => !cancelled && setGround(g));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const terrain = useMemo<Terrain>(() => {
+    const [ox, oz] = toLocal(METRO_ORIGIN, center.lat, center.lng);
+    if (!ground) return { ground, datum: 0, at: () => 0 };
+    const datum = area === "All" ? 0 : ground.height(ox, oz);
+    return { ground, datum, at: (x, z) => ground.height(x + ox, z + oz) - datum };
+  }, [ground, center, area]);
 
   // Light versions of the built districts: all of them for All, the others around an open district. They
   // are small, and start loading once the open district's own files are on their way.
@@ -241,9 +265,13 @@ export default function CityStudio(props: CityStudioProps) {
   useEffect(() => {
     if (!namesUrl) return;
     let cancelled = false;
-    fetch(namesUrl)
-      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
-      .then((v) => !cancelled && setNamesState({ url: namesUrl, items: parseBuildingsFile(v) }))
+    // the search knows names that these files lack
+    Promise.all([fetch(namesUrl).then(async (res) => (res.ok ? ((await res.json()) as unknown) : null)), loadBuildings()])
+      .then(([v, known]) => {
+        if (cancelled) return;
+        const byId = new Map(known.map((b) => [b.id, b.name]));
+        setNamesState({ url: namesUrl, items: parseBuildingsFile(v).map((b) => (b.name || !b.osm || !byId.has(b.osm) ? b : { ...b, name: byId.get(b.osm) })) });
+      })
       .catch(() => !cancelled && setNamesState({ url: namesUrl, items: [] }));
     return () => {
       cancelled = true;
@@ -267,10 +295,11 @@ export default function CityStudio(props: CityStudioProps) {
       .map((r) => {
         const pin = toLocal(center, r.tower.lat, r.tower.lng);
         const floors = r.tower.total_floors;
-        const real = districtWorld ? matchBuilding(districtWorld, pin, r.tower.name, floors) : null;
+        const real = districtWorld ? (districtWorld.find((b) => b.osm && towerIdFor({ id: b.osm }) === r.tower.id) ?? matchBuilding(districtWorld, pin, r.tower.name, floors)) : null;
         if (real) {
           const fh = real.h / floors;
-          return { result: r, pos: centroid(real.pts), footprint: real.pts, fh, height: real.h, onReal: true };
+          const at = centroid(real.pts);
+          return { result: r, pos: at, base: terrain.at(...at), footprint: real.pts, fh, height: real.h, onReal: true, osm: real.osm };
         }
         const pos = pin;
         let footprint = defaultFootprint(pos);
@@ -295,17 +324,43 @@ export default function CityStudio(props: CityStudioProps) {
             skipIds.add(best.id);
           }
         }
-        return { result: r, pos: centroid(footprint), footprint, fh, height: floors * fh, onReal: false };
+        const at = centroid(footprint);
+        return { result: r, pos: at, base: city ? 0 : terrain.at(...at), footprint, fh, height: floors * fh, onReal: false };
       });
     return { towers: placed, skip: skipIds };
-  }, [results, area, center, city, districtWorld, look]);
+  }, [results, area, center, city, districtWorld, look, terrain]);
 
-  // Orbit focus: click any building and the camera rotates around it. A focus only holds while the
-  // view it was picked in lasts (same area, tower, floor and reset count), so those changes clear it.
+  // Orbit focus: click any building (or find it by name) and the camera rotates around it. In a built district
+  // the page holds the choice; in a plain OpenStreetMap city it is kept here, and holds while the view it was
+  // picked in lasts (same area, tower, floor and reset count).
   const [focusPick, setFocusPick] = useState<(Focus & { key: string }) | null>(null);
   const focusKey = `${area}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}|${props.homeSignal}`;
-  const focus = focusPick?.key === focusKey ? focusPick : null;
-  const onFocus = useCallback((f: Focus) => setFocusPick({ ...f, key: focusKey }), [focusKey]);
+  const chosen = useMemo(() => {
+    const b = building && building.area === area ? districtWorld?.find((x) => x.osm === building.id) : undefined;
+    return b ? focusFor(b, b.pts) : null;
+  }, [building, area, districtWorld]);
+  const focus = chosen ?? (focusPick?.key === focusKey ? focusPick : null);
+  const onFocus = useCallback(
+    (f: Focus) => {
+      const b = f.osm && area !== "All" ? districtWorld?.find((x) => x.osm === f.osm) : undefined;
+      if (!b?.osm || area === "All") {
+        setFocusPick({ ...f, key: focusKey });
+        return;
+      }
+      const listed = towers.find((t) => t.osm === b.osm);
+      if (listed) {
+        onSelectTower(listed.result.tower.id);
+        return;
+      }
+      const at = toPlace(center, f.x, f.z);
+      onBuilding({ id: b.osm, area, h: b.h, ...at, ...(b.name ? { name: b.name } : {}), ...(b.kind ? { kind: b.kind } : {}), ...(b.levels ? { levels: b.levels } : {}) });
+    },
+    [focusKey, area, districtWorld, towers, center, onSelectTower, onBuilding],
+  );
+  const clearFocus = () => {
+    setFocusPick(null);
+    onBuilding(null);
+  };
 
   // Building-name tooltip under the mouse. Written straight to the DOM so hovering never re-renders the scene.
   const tipRef = useRef<HTMLDivElement>(null);
@@ -336,7 +391,7 @@ export default function CityStudio(props: CityStudioProps) {
       const n = results.filter((r) => r.tower.area === d.area).length;
       labels.push({
         key: `area:${d.area}`,
-        at: [x, 420, z],
+        at: [x, terrain.at(x, z) + 420, z],
         interactive: true,
         node: (
           <button
@@ -356,7 +411,7 @@ export default function CityStudio(props: CityStudioProps) {
     const towerLift = isSel && selectedFloor !== null ? lift : 0;
     labels.push({
       key: `tower:${t.result.tower.id}`,
-      at: [t.pos[0], t.height + towerLift + 18, t.pos[1]],
+      at: [t.pos[0], t.base + t.height + towerLift + 18, t.pos[1]],
       interactive: true,
       node: (
         <button
@@ -373,7 +428,7 @@ export default function CityStudio(props: CityStudioProps) {
       if (v) {
         labels.push({
           key: `floor:${t.result.tower.id}`,
-          at: [t.pos[0], (selectedFloor - 1) * t.fh + lift / 2 + (lift ? 2 : 6), t.pos[1]],
+          at: [t.pos[0], t.base + (selectedFloor - 1) * t.fh + lift / 2 + (lift ? 2 : 6), t.pos[1]],
           interactive: false,
           node: (
             <div className="rounded-xl border border-amber-300/70 bg-black/75 px-3 py-2 text-center whitespace-nowrap text-white shadow-2xl backdrop-blur">
@@ -390,7 +445,7 @@ export default function CityStudio(props: CityStudioProps) {
       const v = vacantFloors(t.result.listings).find((x) => x.floor === hover.floor);
       labels.push({
         key: `hover:${t.result.tower.id}`,
-        at: [t.pos[0], (hover.floor - 1) * t.fh + 1.5, t.pos[1]],
+        at: [t.pos[0], t.base + (hover.floor - 1) * t.fh + 1.5, t.pos[1]],
         interactive: false,
         node: (
           <span className="rounded-md bg-black/75 px-2 py-0.5 text-xs whitespace-nowrap text-white">
@@ -419,7 +474,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} districtIndex={districtIndex} buildings={districtWorld} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -458,12 +513,12 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="text-xs text-neutral-300" />
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
-      {focus && (
+      {focus && !chosen && (
         <div className="pointer-events-none absolute inset-x-0 bottom-44 z-10 flex justify-center md:bottom-24">
           <span className="pointer-events-auto flex items-center gap-2 rounded-full bg-neutral-900/90 py-1.5 pr-1.5 pl-4 text-sm text-white shadow-xl ring-1 ring-orange-400/50 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-orange-500" />
             Rotating around <span className="max-w-[14rem] truncate font-semibold">{focus.name}</span>
-            <button type="button" onClick={() => setFocusPick(null)} className="rounded-full px-2 py-0.5 text-neutral-300 hover:bg-white/10 hover:text-white" aria-label="Stop rotating around this building">
+            <button type="button" onClick={clearFocus} className="rounded-full px-2 py-0.5 text-neutral-300 hover:bg-white/10 hover:text-white" aria-label="Stop rotating around this building">
               ✕
             </button>
           </span>
@@ -500,7 +555,7 @@ export default function CityStudio(props: CityStudioProps) {
         </div>
       )}
       <p className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">
-        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Land from above & open ground: modified Copernicus Sentinel data 2026 · Terrain: Terrain Tiles (SRTM)"}
+        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Land from above & open ground: modified Copernicus Sentinel data 2026 · Ground heights: Copernicus DEM © DLR/Airbus, provided by the EU and ESA"}
       </p>
     </div>
   );
@@ -539,7 +594,20 @@ function parseScene(v: unknown): SceneExtras | null {
   return { trees: trees as number[], roads: roads.filter(isRoad) };
 }
 
+/** The real ground in studio coordinates: height of the scene's own 0 above the sea, and the ground at a point. */
+interface Terrain {
+  ground: Ground | null;
+  datum: number;
+  at: (x: number, z: number) => number;
+}
+
+/** Latitude and longitude of a point in metres from the centre (the inverse of toLocal). */
+function toPlace(center: { lat: number; lng: number }, x: number, z: number): { lat: number; lng: number } {
+  return { lat: center.lat - z / 110_540, lng: center.lng + x / (111_320 * Math.cos((center.lat * Math.PI) / 180)) };
+}
+
 interface SceneProps extends CityStudioProps {
+  terrain: Terrain;
   /** Light versions of the districts that are not open. */
   lite: LiteDistrict[];
   extras: SceneExtras | null;
@@ -559,6 +627,7 @@ interface SceneProps extends CityStudioProps {
   onFocus: BuildingPick;
   /** Hover/click lookup for the Blender district's buildings (model coordinates). */
   districtIndex: FootprintIndex | null;
+  districtItems: NamedFootprint[] | null;
   /** Footprints of the open district in studio coordinates. */
   buildings: NamedFootprint[] | null;
   look: Look;
@@ -627,6 +696,15 @@ function HighHaze({ density }: { density: number }) {
   return null;
 }
 
+/** Keeps the camera out of the hills. */
+function OverGround({ at }: { at: Terrain["at"] }) {
+  useFrame(({ camera }) => {
+    const least = at(camera.position.x, camera.position.z) + 2;
+    if (camera.position.y < least) camera.position.y = least;
+  });
+  return null;
+}
+
 /** Space kept between area names, in pixels. */
 const LABEL_GAP = 4;
 
@@ -681,6 +759,10 @@ function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls
 interface PlacedTower {
   result: TowerResult;
   pos: Pt;
+  /** Height of its ground in the scene. */
+  base: number;
+  /** The building of the district it stands in. */
+  osm?: string;
   footprint: Pt[];
   /** Height of one floor in meters: the standard 3.1 m, or the real building's height / its floors. */
   fh: number;
@@ -694,7 +776,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, buildings, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -720,8 +802,9 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
   setAtmosphere(light);
   const districtAt = useMemo<[number, number, number]>(() => {
     const [x, z] = toLocal(center, METRO_ORIGIN.lat, METRO_ORIGIN.lng);
-    return [x, 0, z];
-  }, [center]);
+    return [x, -terrain.datum, z];
+  }, [center, terrain.datum]);
+  const { ground } = terrain;
 
   const cityGeo = useMemo(() => (city ? withBoundsTree(buildCity(city.buildings.filter((b) => !skip.has(b.id)))) : null), [city, skip]);
   const roadGeo = useMemo(() => (city ? buildRoads(city.roads, 0.8) : null), [city]);
@@ -776,7 +859,7 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
 
   // Camera: overview of the area, or a close orbit around the selected tower.
   const selected = towers.find((t) => t.result.tower.id === selectedTowerId) ?? null;
-  const selectedKey = selected ? `${selected.result.tower.id}:${selected.pos.join(",")}` : null;
+  const selectedKey = selected ? `${selected.result.tower.id}:${selected.pos.join(",")}:${selected.base.toFixed(1)}` : null;
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
@@ -789,7 +872,7 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       const reach = d * Math.SQRT2;
       const eye = fy + d * (selectedFloor !== null ? 0.35 : 0.22);
       const side = buildings ? clearSide(buildings, selected.footprint, [x, z], fy, reach, eye) : Math.PI / 4;
-      void c.setLookAt(x + Math.cos(side) * reach, eye, z + Math.sin(side) * reach, x, fy, z, true);
+      void c.setLookAt(x + Math.cos(side) * reach, selected.base + eye, z + Math.sin(side) * reach, x, selected.base + fy, z, true);
     } else if (isAll) {
       const { position, target } = frameMetro(AREAS.map((a) => toLocal(center, AREA_CENTER[a].lat, AREA_CENTER[a].lng)), size.width, size.height, 45);
       void c.setLookAt(...position, ...target, true);
@@ -800,9 +883,10 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedKey, selectedFloor, homeSignal, radius, area]);
 
-  // A clicked building becomes the orbit centre: keep the current viewing angle, fly the target to
-  // the middle of the building and pull the camera in or out to frame it.
-  const focusId = focus ? `${focus.x.toFixed(1)},${focus.z.toFixed(1)}` : null;
+  // The chosen building becomes the orbit centre: keep the current viewing angle (or the nearest one from
+  // which nothing hides it), fly the target to its middle and pull the camera in or out to frame it.
+  const focusBase = focus && !city ? terrain.at(focus.x, focus.z) : 0;
+  const focusId = focus ? `${focus.x.toFixed(1)},${focus.z.toFixed(1)},${focusBase.toFixed(1)}` : null;
   useEffect(() => {
     const c = controls.current;
     if (!c || !focus) return;
@@ -812,7 +896,12 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
     const d = Math.min(Math.max(len, focus.h + 70), focus.h * 1.6 + 320);
     off.multiplyScalar(d / len);
     const ty = focus.h * 0.5;
-    void c.setLookAt(focus.x + off.x, ty + off.y, focus.z + off.z, focus.x, ty, focus.z, true);
+    // high enough to look over the roofs beside a low building
+    const up = Math.max(off.y, focus.h < 40 ? d * 0.45 : 0);
+    const reach = Math.hypot(off.x, off.z) || 1;
+    const now = Math.atan2(off.z, off.x);
+    const side = buildings ? clearSide(buildings, focus.pts, [focus.x, focus.z], ty, reach, ty + up, now) : now;
+    void c.setLookAt(focus.x + Math.cos(side) * reach, focusBase + ty + up, focus.z + Math.sin(side) * reach, focus.x, focusBase + ty, focus.z, true);
     // focusId captures the building.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusId]);
@@ -914,9 +1003,12 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       {isAll && hasGround && <HighHaze density={clean ? 0.000022 : light.haze * 0.42} />}
       {!clean && <SkyDome radius={60000} />}
       {!clean && light.stars > 0.05 && <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />}
-      {showSurroundings && <Surroundings center={center} preset={lightPreset} clean={clean} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
-      {showSurroundings && lite.length > 0 && <LiteDistricts districts={lite} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={inMain} />}
-      {showSurroundings && surroundings && mainZone && <Outskirts data={surroundings} center={center} main={mainZone} others={liteZones} clean={clean} />}
+      {/* heights above the sea, lowered to the scene's own zero */}
+      <group position-y={-terrain.datum}>
+        {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} clean={clean} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
+        {showSurroundings && ground && lite.length > 0 && <LiteDistricts districts={lite} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={inMain} />}
+        {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} clean={clean} />}
+      </group>
       <hemisphereLight args={[clean ? "#dfe8ff" : "#c4d6ff", "#4a4540", sun.hemi]} />
       <directionalLight
         key={radius}
@@ -941,15 +1033,19 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       </Environment>
 
       {look === "real" && googleMapsKey ? (
-        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
+        <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} groundAt={terrain.at} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : isAll ? null : district ? (
         <ModelBoundary url={`/models/${DISTRICT_SLUG[area]}.glb`} fallback={cleanCity ?? procedural}>
           <Suspense fallback={cleanCity ?? procedural}>
-            <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
-            {extras && (
+            {ground && (
+              <group position-y={-terrain.datum}>
+                <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+              </group>
+            )}
+            {extras && ground && (
               <group position={districtAt}>
-                <Trees trees={extras.trees} clean={clean?.green ?? null} />
-                {!clean && <Traffic roads={extras.roads} />}
+                <Trees trees={extras.trees} ground={ground} clean={clean?.green ?? null} />
+                {!clean && <Traffic roads={extras.roads} ground={ground} />}
               </group>
             )}
           </Suspense>
@@ -976,7 +1072,7 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       ))}
 
       {focusGeo && (
-        <lineSegments geometry={focusGeo} renderOrder={2}>
+        <lineSegments geometry={focusGeo} position-y={focusBase} renderOrder={2}>
           <lineBasicMaterial color={ACCENT} transparent opacity={0.95} depthTest={false} />
         </lineSegments>
       )}
@@ -985,6 +1081,7 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} />
       <LabelProjector labels={labels} labelEls={labelEls} apart={isAll} />
       <Clock />
+      <OverGround at={terrain.at} />
       <CameraControls ref={controls} makeDefault minDistance={isAll ? 900 : 40} maxDistance={isAll ? 60000 : Math.max(radius * 4, 9000)} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
       {/* priority 2: draw the gizmo over the effect composer's frame. At the default (1) the gizmo's HUD
           renders the whole city a second time, without the effects, on top of the composed frame. */}
@@ -1090,7 +1187,7 @@ function TowerModel({
   onSelectTower: (id: string) => void;
   onSelectFloor: (floor: number) => void;
 }) {
-  const { result, footprint, pos, height, fh } = tower;
+  const { result, footprint, pos, base, height, fh } = tower;
   const floors = result.tower.total_floors;
   const geos = useMemo(
     () => ({
@@ -1127,7 +1224,7 @@ function TowerModel({
   };
 
   return (
-    <group>
+    <group position-y={base}>
       {clean?.body && (
         <mesh geometry={geos.body} castShadow={!selected} receiveShadow>
           <meshStandardMaterial color={clean.clay} roughness={0.85} transparent={selected} opacity={selected ? 0.16 : 1} depthWrite={!selected} />

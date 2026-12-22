@@ -1,7 +1,7 @@
 import type { Booking, BlockedDate } from "@/lib/types";
 import type { IcalEvent } from "@/lib/ical";
 import type { BookingAction } from "@/lib/payout";
-import type { Inquiry, ListingType, SyncStatus, Tower, Unit } from "@/lib/types";
+import type { Area, Inquiry, ListingType, SyncStatus, Tower, Unit } from "@/lib/types";
 
 
 
@@ -55,6 +55,17 @@ export interface NewUnitInput {
   airbnbIcalUrl: string | null;
 }
 
+/** A building of the map that gets its first listing. */
+export interface NewTowerInput {
+  id: string;
+  name: string;
+  area: Area;
+  city: string;
+  lat: number;
+  lng: number;
+  totalFloors: number;
+}
+
 export interface NewInquiryInput {
   unitId: string;
   name: string;
@@ -93,7 +104,13 @@ export interface Repo {
 
   currentHostId(): Promise<string | null>;
   listUnitsByHost(hostId: string): Promise<Unit[]>;
+  /** Adds a building when it is not there yet; returns the row either way. */
+  addTower(input: NewTowerInput): Promise<Tower>;
   createUnit(input: NewUnitInput): Promise<Unit>;
+  /** Not possible once a unit has bookings. */
+  deleteUnit(unit: Unit): Promise<void>;
+  addUnitPhoto(unit: Unit, file: File): Promise<Unit>;
+  removeUnitPhoto(unit: Unit, url: string): Promise<Unit>;
   addManualBlock(unitId: string, start: string, end: string, note: string | null): Promise<BlockedDate>;
   deleteManualBlock(unitId: string, blockId: string): Promise<void>;
   /** Upsert imported events strictly by UID and remove UIDs no longer in the feed. */
