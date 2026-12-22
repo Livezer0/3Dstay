@@ -17,7 +17,7 @@
     "rails": 4,
     "water": 28,
     "parks": 62,
-    "trees": 11252,
+    "trees": 9365,
     "flyovers": 24,
     "street_bridges": 12,
     "building_parts": 198,
@@ -25,10 +25,14 @@
     "parts_built": 183,
     "buildings_with_parts": 107,
     "styled": 178,
+    "sites": 54,
     "channel_m": 6676,
     "osm_coloured": 2,
     "landmarks": 4,
+    "promenade_m": 973,
     "loose_parts": 11,
+    "car_parks": 86,
+    "parked_cars": 2754,
     "roof_items": 4473,
     "sidewalk_km": 220.0,
     "crossings": 2054,
@@ -37,7 +41,7 @@
     "median_km": 25.9,
     "shrubs": 5550
   },
-  "sizeBytes": 13712752,
-  "generatedAt": "2026-12-22T04:07:23Z",
+  "sizeBytes": 13775808,
+  "generatedAt": "2026-12-22T05:44:42Z",
   "attribution": "Map data (c) OpenStreetMap contributors"
 }
