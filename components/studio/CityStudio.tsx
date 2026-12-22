@@ -423,7 +423,7 @@ export default function CityStudio(props: CityStudioProps) {
         </div>
       )}
       <p className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">
-        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Terrain: Terrain Tiles (SRTM)"}
+        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Open ground: modified Copernicus Sentinel data 2026 · Terrain: Terrain Tiles (SRTM)"}
       </p>
     </div>
   );

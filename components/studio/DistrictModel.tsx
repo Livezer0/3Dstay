@@ -85,9 +85,9 @@ export default function DistrictModel({
       for (const m of materialsOf(o)) {
         if (m.name.startsWith("facade") && m.map) glassFacade(m);
         if (m.name.startsWith("tree_leaves") || m.name.startsWith("tree_frond") || m.name === "tree_hedge") foliage(m);
-        if (m.name.startsWith("road_asphalt") || m.name === "road_concrete" || m.name.startsWith("water") || m.name === "park") {
+        if (m.name.startsWith("road_asphalt") || m.name === "road_concrete" || m.name.startsWith("water") || m.name === "park" || m.name.startsWith("ground_")) {
           m.polygonOffset = true;
-          m.polygonOffsetFactor = m.name === "park" ? -1 : -2;
+          m.polygonOffsetFactor = m.name === "park" || m.name.startsWith("ground_") ? -1 : -2;
           m.polygonOffsetUnits = m.polygonOffsetFactor;
         }
       }
@@ -285,16 +285,16 @@ function clayFor(name: string, p: CleanPalette): THREE.MeshStandardMaterial {
     n === "concrete" ||
     n === "bridge_parapet"
       ? p.clay
-      : n.startsWith("road")
+      : n.startsWith("road") || n === "ground_asphalt"
         ? p.road
         : n === "ground"
           ? p.ground
-          : n === "park" || n.startsWith("tree") || n.startsWith("grass")
+          : n === "park" || n === "ground_grass" || n.startsWith("tree") || n.startsWith("grass")
             ? p.green
             : n.startsWith("water")
               ? p.water
               : p.low;
-  const offset = n.startsWith("road") || n.startsWith("water") ? -2 : n === "park" ? -1 : 0;
+  const offset = n.startsWith("road") || n.startsWith("water") ? -2 : n === "park" || n.startsWith("ground_") ? -1 : 0;
   const key = `${color}:${offset}`;
   let m = clayCache.get(key);
   if (!m) {

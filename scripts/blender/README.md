@@ -29,6 +29,12 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
 - building sites (`landuse=construction`): bare earth behind a painted hoarding; vacant lots
   (`brownfield`, `greenfield`) are earth going to grass (counted as `sites`). No tree is planted inside
   a building;
+- open lots the map leaves blank (`ground_cover.py`): whatever is not a building, street, park or water
+  is found on a 2 m grid and surfaced as paving, grass or bare earth, by what satellite pictures show
+  there (`landcover/<district>.json`), with trees to match (counted as `open_lots`, `open_lots_m2` and
+  `lot_trees`). Lots between closely spaced driveways, or along mapped parking aisles, become car parks
+  with marked stalls;
+- cemeteries: grass, paths, trees, and rows of small tombs and mausoleums (counted as `tombs`);
 - rail: elevated guideways;
 - flat roofs: stained concrete or worn red, green or blue waterproofing paint, a parapet rim, and stair
   housings, blue plastic or steel water tanks and aircon units (counted as `roof_items`);
@@ -62,6 +68,18 @@ pieces, BSA Tower's pyramid top and GT Tower's sloped crown come from the mapped
 stays as the podium where the parts leave it uncovered (counted as `buildings_with_parts` and
 `parts_built` in the log). Mapped roof shapes (`skillion`, `pyramidal`, `dome`, `onion`) are also used on
 plain outlines; towers without mapped shapes get a typical top (plant room, crown frame, setbacks).
+
+Where only the upper floors are mapped as a part ("from level 8 up", as on Mall of Asia's South Wing), the
+outline is built underneath them (counted as `raised_parts`).
+
+**Map download.** Buildings, parks and cemeteries mapped as *multipolygons* (Shell Residences, One E-com
+Center, Manila South Cemetery) need the query to end in `out geom;`: `out tags geom;` silently drops
+their outlines.
+
+**Land cover.** `landcover/<district>.json` is a 10 m grid of paved / grass / trees / bare soil / water,
+made by `scripts/landcover/bake_landcover.py` from six clear Sentinel-2 passes of March and April 2026
+and ESA WorldCover 2021. The builder only reads the finished files. Contains modified Copernicus Sentinel
+data 2026; ESA WorldCover is CC BY 4.0.
 
 **Facade relief.** Towers get real 3D detail that catches light and shadow: slab edges at every floor on
 condos (deeper with balconies), spandrel bands on ribbon-window offices, and aluminium mullions or deep

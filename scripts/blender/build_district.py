@@ -35,6 +35,10 @@ import urllib.request
 
 import numpy as np
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ground_cover  # noqa: E402 - sits next to this script
+
 # ------------------------------------------------------------------------------------------------
 # Settings
 # ------------------------------------------------------------------------------------------------
@@ -140,6 +144,7 @@ def overpass_query(bounds):
         f'way["amenity"="parking"]({bb});'
         f'relation["type"="multipolygon"]["amenity"="parking"]({bb});'
         f'way["landuse"~"^(construction|brownfield|greenfield)$"]({bb});'
+        f'relation["type"="multipolygon"]["landuse"~"^(construction|brownfield|greenfield)$"]({bb});'
         f'way["railway"~"^(rail|light_rail|subway|monorail)$"]({bb});'
         f'way["natural"~"^(water|wood|scrub|grassland|beach|sand)$"]({bb});'
         f'way["waterway"~"^(riverbank|river|canal|stream|drain)$"]({bb});'
@@ -154,7 +159,8 @@ def overpass_query(bounds):
         f'relation["type"="multipolygon"]["landuse"~"^(grass|recreation_ground|village_green|forest|meadow|cemetery|reservoir)$"]({bb});'
         f'relation["type"="multipolygon"]["amenity"="grave_yard"]({bb});'
         f'node["natural"="tree"]({bb});'
-        f");out tags geom;"
+        # Not "out tags geom": that leaves out the members of relations, and with them every multipolygon.
+        f");out geom;"
     )
 
 
@@ -213,8 +219,8 @@ def check_overpass(data):
 
 
 # Bumped when the query asks for more (v2: building parts; v3: promenades, bike lanes, car parks and
-# building sites), so an older cached download is replaced.
-QUERY_VERSION = 3
+# building sites; v4: multipolygons with their outlines), so an older cached download is replaced.
+QUERY_VERSION = 4
 
 
 def download(bounds, cache_file, fallback_file=None):
@@ -246,7 +252,7 @@ def download(bounds, cache_file, fallback_file=None):
             return data
     if fallback_file and os.path.exists(fallback_file):
         log("could not download fresh data; using the older cache", fallback_file,
-            "(no building parts: towers mapped in parts stay at their outline height)")
+            "(it lacks buildings and parks mapped in several pieces, such as Sea Residences)")
         with open(fallback_file) as f:
             return json.load(f)
     raise SystemExit(
@@ -806,6 +812,33 @@ def tex_dirt(seed, grass=0.0):
     return a[::-1]
 
 
+def tex_yard(seed):
+    """A concrete yard: 4 m slabs with dark joints, each a slightly different tone, and old oil stains; 8 m tile."""
+    H = W = 160
+    a = np.ones((H, W, 3), np.float32) * srgb("#a19e96")
+    a *= (0.88 + 0.2 * tile_noise(H, W, 32, seed))[..., None]
+    rng = np.random.default_rng(seed)
+    for i in range(2):
+        for j in range(2):
+            a[i * 80:(i + 1) * 80, j * 80:(j + 1) * 80] *= 1 + (rng.random() - 0.5) * 0.1
+    a *= (1 - 0.22 * np.clip((tile_noise(H, W, 12, seed + 1) - 0.72) * 5, 0, 1))[..., None]
+    a += noise(H, W, 0.03, seed + 2)
+    for k in (0, 80):
+        a[k:k + 2] *= 0.72
+        a[:, k:k + 2] *= 0.72
+    return a[::-1]
+
+
+def tex_grass(seed):
+    """Unmown grass with dry patches and some bare earth showing, 8 m tile."""
+    H = W = 128
+    dry = np.clip((tile_noise(H, W, 18, seed) - 0.45) * 2.2, 0, 1)[..., None]
+    a = srgb("#5d7a4c") * (1 - dry) + srgb("#7f8a5c") * dry
+    bare = np.clip((tile_noise(H, W, 10, seed + 1) - 0.8) * 6, 0, 1)[..., None]
+    a = (a * (1 - bare) + srgb("#857b69") * bare).astype(np.float32)
+    return (a + noise(H, W, 0.08, seed + 2))[::-1]
+
+
 def tex_bike_lane(seed):
     """A bike lane: green-painted asphalt with white edge lines and a bicycle mark every 12 m (u across)."""
     H, W = 256, 32
@@ -967,6 +1000,12 @@ class Materials:
         self.bike_lane = material("road_bike_lane", image=make_image("road_bike_lane", tex_bike_lane(33)), rough=0.85)
         self.site_dirt = material("ground_site", image=make_image("ground_site", tex_dirt(34)), rough=1.0)
         self.vacant = material("ground_vacant", image=make_image("ground_vacant", tex_dirt(35, grass=0.55)), rough=1.0)
+        # Open lots that the map leaves blank, by what satellite data shows there.
+        self.lot_yard = material("ground_yard", image=make_image("ground_yard", tex_yard(37)), rough=0.95)
+        self.lot_grass = material("ground_grass", image=make_image("ground_grass", tex_grass(38)), rough=1.0)
+        self.lot_asphalt = material("ground_asphalt", image=make_image("ground_asphalt", tex_ground("#6a6a68", 39, 0.06)), rough=0.95)
+        self.stall_line = material("ground_stall_line", color="#cfcfc8", rough=0.8)
+        self.tomb = material("tomb_white", color="#cfcbc0", rough=0.85)
         self.hoarding = material("site_hoarding", image=make_image("site_hoarding", tex_hoarding(36)), rough=0.8)
         self.planter = material("planter_concrete", color="#a7a49c", rough=0.9)
         # Parked cars: the usual Manila mix, mostly white, silver, grey and black, some red and blue.
@@ -1924,6 +1963,8 @@ class Site:
 
 
 MAX_PARKED = 3500  # parked cars in the open-air car parks (about 15 triangles' worth of boxes each)
+MAX_LOT_TREES = 700  # trees on open lots
+MAX_TOMBS = 2200
 SIDEWALK_KINDS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"}
 AVENUE_KINDS = {"trunk", "primary", "secondary", "tertiary"}
 POLE_KINDS = {"tertiary", "unclassified", "residential"}
@@ -2069,6 +2110,111 @@ def add_site(land_mb, street_mb, mats, ring, kind):
         street_mb.quad((bx, by, 0.0), (ax, ay, 0.0), (ax, ay, 2.4), (bx, by, 2.4), mats.hoarding,
                        ((u1, 0), (u0, 0), (u0, 1), (u1, 1)))
         run += L
+
+
+def add_tombs(furn_mb, mats, ring, grid, rng, budget):
+    """A Manila public cemetery: packed rows of low whitewashed tombs with small mausoleums between them."""
+    ux, uy = long_axis(ring)
+    px, py = -uy, ux
+    us, vs = [x * ux + y * uy for x, y in ring], [x * px + y * py for x, y in ring]
+    spots = []
+    u = min(us) + 3
+    while u < max(us):
+        v = min(vs) + 3
+        while v < max(vs):
+            x, y = ux * u + px * v, uy * u + py * v
+            if point_in((x, y), ring) and not grid.is_used(x, y):
+                spots.append((x, y))
+            v += 4.0
+        u += 5.0
+    rng.shuffle(spots)
+    for x, y in spots[:budget]:
+        big = rng.random() < 0.16
+        L, W, H = (3.4, 2.8, rng.uniform(2.4, 3.2)) if big else (2.3, 1.2, rng.uniform(0.6, 1.3))
+        base = [(x + ux * a * L / 2 + px * b * W / 2, y + uy * a * L / 2 + py * b * W / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        furn_mb.prism(base, 0.0, H, mats.tomb if big or rng.random() < 0.7 else mats.planter, mats.planter if big else mats.tomb)
+    return min(len(spots), budget)
+
+
+def lane_grid(grid, *groups):
+    """The driveways on a lot grid of their own."""
+    out = grid.blank()
+    for lanes in groups:
+        for pts, width in lanes:
+            out.line(pts, width)
+    return out
+
+
+def add_aisle_stalls(land_mb, furn_mb, mats, aisles, drives, rows, grid, rng, budget):
+    """Marked stalls and parked cars down both sides of car-park aisles: those mapped as aisles, and
+    plain driveways where they run through a car park (rows: a boolean mask on the lot grid)."""
+    lanes = lane_grid(grid, aisles, drives)
+    taken, stalls = {}, []
+    for i, (pts, width) in enumerate(aisles + drives):
+        cum = arc_lengths(pts)
+        d = 2.5
+        while d < cum[-1] - 2.0:
+            (x, y), (ux, uy) = point_at(pts, cum, d)
+            d += 2.5
+            for side in (1, -1):
+                nx, ny = -uy * side, ux * side
+                cx, cy = x + nx * (width / 2 + 2.7), y + ny * (width / 2 + 2.7)
+                spots = [(cx + nx * k, cy + ny * k) for k in (-2.0, 0.0, 2.2)]
+                if any(grid.is_used(*q) for q in spots) or lanes.is_used(cx, cy) or (i >= len(aisles) and not rows[grid.cell(cx, cy)]):
+                    continue
+                gx, gy = int(cx // 5), int(cy // 5)
+                if any((cx - a) ** 2 + (cy - b) ** 2 < 5.5 for kx in (-1, 0, 1) for ky in (-1, 0, 1)
+                       for a, b in taken.get((gx + kx, gy + ky), ())):
+                    continue  # the row belongs to the aisle on its other side, or a bend
+                taken.setdefault((gx, gy), []).append((cx, cy))
+                ax, ay = x + nx * (width / 2 + 0.2) + ux * 1.25, y + ny * (width / 2 + 0.2) + uy * 1.25
+                ribbon(land_mb, [(ax, ay), (ax + nx * 4.9, ay + ny * 4.9)], 0.14, 0.06, mats.stall_line)
+                stalls.append((cx, cy, nx, ny))
+    # the same share of every car park is full, however many stalls there are
+    parked = rng.sample(stalls, min(budget, int(len(stalls) * 0.55)))
+    for cx, cy, nx, ny in parked:
+        add_car(furn_mb, mats, cx, cy, nx, ny, rng)
+    return len(parked)
+
+
+def add_open_lots(land_mb, tree_mb, mats, grid, cover, aisles, drives, rng, budget):
+    """Surface every open lot the map leaves blank, and plant it to match. Returns counts and a mask of
+    the lots that are car parks."""
+    n = {"open_lots": 0, "open_lots_m2": 0, "lot_trees": 0}
+    surface = {ground_cover.PAVED: mats.lot_yard, ground_cover.GRASS: mats.lot_grass,
+               ground_cover.TREES: mats.lot_grass, ground_cover.SOIL: mats.vacant,
+               ground_cover.PARKING: mats.lot_asphalt}
+    lanes, aisle_lanes = lane_grid(grid, drives), lane_grid(grid, aisles)
+    lots = ground_cover.lots(grid, cover, lanes)
+    rows = np.zeros_like(grid.used)
+    for i, lot in enumerate(lots):
+        mat = surface[lot["kind"]]
+        spots, area = lot["spots"], lot["area"]
+        at = grid.cells(spots)
+        # A car park: mapped aisles serving about 16 m across, or a strip between driveways, or packed driveways.
+        parking = lot["kind"] == ground_cover.PARKING or (
+            lot["kind"] in (ground_cover.PAVED, ground_cover.SOIL)
+            and (aisle_lanes.used[at].mean() > 0.1 or ground_cover.is_strip(lot, grid, lanes)))
+        if parking:
+            mat = mats.lot_asphalt
+            rows[at] = True
+        land_mb.flat(lot["ring"], 0.015 + 0.01 * min(1.0, i / 400), mat, scale=8.0)  # small lots over big ones
+        n["open_lots"] += 1
+        n["open_lots_m2"] += round(area)
+        if parking:
+            continue
+        per_tree = {ground_cover.TREES: 110, ground_cover.GRASS: 420, ground_cover.SOIL: 1500}.get(lot["kind"], 900)
+        want = min(int(area / per_tree + rng.random()), budget - n["lot_trees"])
+        placed = []
+        for k in rng.sample(range(len(spots)), min(len(spots), want * 4)):
+            if len(placed) >= want:
+                break
+            x, y = spots[k].tolist()
+            if all((x - a) ** 2 + (y - b) ** 2 > 36 for a, b in placed[-60:]) and not aisle_lanes.is_used(x, y):
+                add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "park" if lot["kind"] != ground_cover.PAVED else "village"))
+                placed.append((x, y))
+        n["lot_trees"] += len(placed)
+    return n, rows
 
 
 def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
@@ -2351,7 +2497,7 @@ def canopy(mb, L, x, y, z, R, Rz, n, rng, cr=0.6, flat=0.8, light=(2, 3, 1)):
              crown=(x, y, z, R, R, Rz + R * cr * flat))
 
 
-def build(data, bounds, mats, styles=None):
+def build(data, bounds, mats, styles=None, cover_path=None):
     styles = styles or {}
     coll = bpy.data.collections.new("Manila3D")
     bpy.context.scene.collection.children.link(coll)
@@ -2367,7 +2513,8 @@ def build(data, bounds, mats, styles=None):
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
     parks, street_roads, tree_nodes, house_spots, ground_roads = [], [], [], [], []
-    promenades, lots = [], []
+    promenades, lots, aisles, drives, cemeteries = [], [], [], [], []
+    grid = ground_cover.Grid(x0, y0, x1, y1)  # what covers the ground, to find the lots left blank
     records = []  # one per building, for the hover names and the building list
 
     elements = data.get("elements", [])
@@ -2387,6 +2534,7 @@ def build(data, bounds, mats, styles=None):
             ring = clean_ring([local(lat, lon) for lat, lon in shape])
             if not ring:
                 continue
+            grid.fill(ring)
             xs, ys = [p[0] for p in ring], [p[1] for p in ring]
             for gx in range(int(min(xs) // 100), int(max(xs) // 100) + 1):
                 for gy in range(int(min(ys) // 100), int(max(ys) // 100) + 1):
@@ -2429,7 +2577,11 @@ def build(data, bounds, mats, styles=None):
         """The building as its mapped parts (plus a podium where they leave the outline uncovered).
         Returns the height to list it at."""
         tallest = max((p["h"] or outline_h) for p in mine)
-        cover = min(1.0, sum(p["area"] for p in mine) / max(1.0, abs(ring_area(ring))))
+        # Only parts that reach the ground can replace the outline. Some malls map just their top floors as a
+        # part ("from level 8 up"); those need the building under them.
+        grounded = [p for p in mine if p["min"] < 4.0]
+        area = max(1.0, abs(ring_area(ring)))
+        cover = min(1.0, sum(p["area"] for p in grounded) / area)
         podium_h = 0.0
         if cover < 0.8:
             explicit = any(t.get(k) for k in ("height", "building:levels"))
@@ -2440,6 +2592,12 @@ def build(data, bounds, mats, styles=None):
                 podium_h = min(podium_h, max(10.0, 0.12 * tallest))
             if not explicit:
                 podium_h = min(30.0, max(podium_h, 0.1 * tallest))
+            raised = [p for p in mine if p["min"] >= 4.0 and p["area"] >= 0.5 * area
+                      and not any(point_in(p["c"], g["ring"]) for g in grounded)]
+            if raised:
+                podium_h = max(podium_h, min(p["min"] for p in raised))  # the body reaches up to the first raised part
+                counts["raised_parts"] = counts.get("raised_parts", 0) + 1
+                log("  body added under raised parts:", building_name(t) or f"{otype}/{oid}", f"{podium_h:.0f} m")
             podium_h = min(podium_h, tallest)
             add_building(b_mb, r_mb, mats, ring, podium_h, max(0.0, min_height(t)), t, oid, style,
                          podium="main" if podium_h >= 0.4 * tallest else True)
@@ -2543,6 +2701,12 @@ def build(data, bounds, mats, styles=None):
                 else:
                     ribbon(road_mb, pts, width, z0, mat, v_len=24.0)
                     ground_roads.append((pts, width, kind, t))
+                    if t.get("service") == "parking_aisle":
+                        aisles.append((pts, width))
+                    elif kind == "service":
+                        drives.append((pts, width))
+                    else:
+                        grid.line(pts, width + 2 * sidewalk_width(kind, width))
                     if key in bridge_plan:
                         # A bridge over a creek: the street carries on at its own level. Longer ones get
                         # concrete parapets along their edges (short ones get one across the channel).
@@ -2568,6 +2732,7 @@ def build(data, bounds, mats, styles=None):
                     pillars(rail_mb, pts, z, mats.concrete, every=32, size=2.2)
                 else:
                     ribbon(rail_mb, pts, 4.0, 0.1, mats.rail)
+                    grid.line(pts, 5.0)
                 counts["rails"] += 1
             elif t.get("highway") in ("pedestrian", "cycleway"):
                 if t.get("tunnel") not in (None, "no") or t.get("covered") == "yes" or t.get("indoor") == "yes":
@@ -2580,6 +2745,7 @@ def build(data, bounds, mats, styles=None):
                 ring = clean_ring(pts) if t.get("area") == "yes" else None
                 if ring:  # a plaza
                     land_mb.flat(ring, 0.15, mats.pavers, scale=6.0)
+                    grid.fill(ring)
                     counts["plazas"] = counts.get("plazas", 0) + 1
                 elif t["highway"] == "pedestrian":  # a promenade: paved from edge to edge, trees down both sides
                     try:
@@ -2588,6 +2754,7 @@ def build(data, bounds, mats, styles=None):
                         width = 8.0
                     width = max(4.0, min(20.0, width))
                     ribbon(street_mb, pts, width, 0.16, mats.pavers, v_len=6.0)
+                    grid.line(pts, width)
                     promenades.append((pts, width))
                     counts["promenade_m"] = counts.get("promenade_m", 0) + round(arc_lengths(pts)[-1])
                 else:  # a bike lane
@@ -2599,15 +2766,19 @@ def build(data, bounds, mats, styles=None):
                 ring = clean_ring(pts)
                 if ring:
                     lots.append(ring)
+                    grid.fill(ring)
             elif t.get("landuse") in ("construction", "brownfield", "greenfield"):
                 ring = clean_ring(pts)
-                if ring:
+                cx, cy = centroid(ring) if ring else (x0 - 1, y0 - 1)
+                if ring and x0 <= cx <= x1 and y0 <= cy <= y1:  # not the reclamation areas out in the bay
                     add_site(land_mb, street_mb, mats, ring, t["landuse"])
+                    grid.fill(ring)
                     counts["sites"] = counts.get("sites", 0) + 1
             elif t.get("natural") == "water" or t.get("waterway") == "riverbank" or t.get("landuse") == "reservoir":
                 ring = clean_ring(pts)
                 if ring:
                     water_mb.flat(ring, 0.05, mats.water, scale=20.0)
+                    grid.fill(ring)
                     counts["water"] += 1
             elif t.get("waterway") in ("river", "canal", "stream", "drain"):
                 if is_covered_water(t):
@@ -2619,6 +2790,7 @@ def build(data, bounds, mats, styles=None):
                 for piece, at_start, at_end in site.open_pieces(pts, width / 2, beside_roads=t["waterway"] != "drain"):
                     # A walled channel (estero): murky water a little below its concrete banks.
                     ribbon(water_mb, piece, width, 0.04, mats.water if wide else mats.water_estero, v_len=40)
+                    grid.line(piece, width + 1.0)
                     for side in (1, -1):
                         ribbon(street_mb, piece, 0.4, 0.75, mats.channel_wall, v_len=3, sides=0.72,
                                offset=side * (width / 2 + 0.2))
@@ -2637,6 +2809,9 @@ def build(data, bounds, mats, styles=None):
                 ring = clean_ring(pts)
                 if ring:
                     land_mb.flat(ring, 0.03, mats.park, scale=8.0)
+                    grid.fill(ring)
+                    if (t.get("landuse") == "cemetery" or t.get("amenity") == "grave_yard") and "American" not in str(t):
+                        cemeteries.append(ring)
                     parks.append((ring, t.get("leisure") or t.get("landuse") or t.get("natural") or "cemetery"))
                     counts["parks"] += 1
         except Exception as ex:  # noqa: BLE001 - one bad way must not stop the city
@@ -2666,6 +2841,11 @@ def build(data, bounds, mats, styles=None):
     cars = 0
     for ring in sorted(lots, key=lambda r: abs(ring_area(r))):
         cars += add_parking(land_mb, furn_mb, mats, ring, car_rng, min(MAX_PARKED - cars, 400))
+    if cover_path:
+        cover = ground_cover.load_cover(cover_path, grid, local)
+        found, rows = add_open_lots(land_mb, tree_mb, mats, grid, cover, aisles, drives, random.Random(17), MAX_LOT_TREES)
+        counts.update(found)
+        cars += add_aisle_stalls(land_mb, furn_mb, mats, aisles, drives, rows, grid, car_rng, max(0, min(MAX_PARKED - cars, 900)))
     counts["car_parks"], counts["parked_cars"] = len(lots), cars
 
     # Trees: mapped trees, then parks, then street trees (deterministic, capped).
@@ -2678,7 +2858,7 @@ def build(data, bounds, mats, styles=None):
     for ring, kind in parks:
         if trees >= cap:
             break
-        step = {"forest": 9, "wood": 9, "cemetery": 11, "golf_course": 28, "pitch": 999}.get(kind, 15)
+        step = {"forest": 9, "wood": 9, "cemetery": 14, "golf_course": 28, "pitch": 999}.get(kind, 15)
         xs, ys = [p[0] for p in ring], [p[1] for p in ring]
         gx = min(xs)
         while gx < max(xs) and trees < cap:
@@ -2690,6 +2870,18 @@ def build(data, bounds, mats, styles=None):
                     trees += 1
                 gy += step
             gx += step
+    # Tombs between the paths of cemeteries: a grid of their own, as the park itself fills the lot grid.
+    if cemeteries:
+        paths = ground_cover.Grid(x0, y0, x1, y1)
+        for pts, width, _, _ in ground_roads:
+            paths.line(pts, width + 1.0)
+        for rings in foot_grid.values():
+            for ring in rings:
+                paths.fill(ring)
+        total = sum(abs(ring_area(r)) for r in cemeteries)
+        for ring in cemeteries:
+            share = int(MAX_TOMBS * abs(ring_area(ring)) / total)
+            counts["tombs"] = counts.get("tombs", 0) + add_tombs(furn_mb, mats, ring, paths, random.Random(23), share)
     junctions = road_junctions(ground_roads)
     for pts, width, kind, t in street_roads:
         if trees >= cap:
@@ -2885,7 +3077,8 @@ def main():
             data = json.load(f)
     else:
         data = download(opts["bounds"], os.path.join(cache_dir, f"{opts['name']}.v{QUERY_VERSION}.osm.json"),
-                        os.path.join(cache_dir, f"{opts['name']}.osm.json"))
+                        next((c for c in (os.path.join(cache_dir, f"{opts['name']}{v}.osm.json") for v in (".v3", ".v2", ""))
+                              if os.path.exists(c)), None))
     log("OpenStreetMap elements:", len(data.get("elements", [])))
 
     styles_path = opts["styles"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles", f"{opts['name']}.json")
@@ -2902,7 +3095,11 @@ def main():
     log("street look:", STREETS)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = Materials()
-    objs, counts, records = build(data, opts["bounds"], mats, styles)
+    cover_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "landcover", f"{opts['name']}.json")
+    if not os.path.exists(cover_path):
+        log("no landcover file for this district: open lots keep the plain ground")
+        cover_path = None
+    objs, counts, records = build(data, opts["bounds"], mats, styles, cover_path)
     log("built", counts, "objects:", [o.name for o in objs])
 
     glb = os.path.join(out_dir, f"{opts['name']}.glb")
@@ -2934,7 +3131,8 @@ def main():
         "counts": counts,
         "sizeBytes": os.path.getsize(glb),
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "attribution": "Map data (c) OpenStreetMap contributors",
+        "attribution": "Map data (c) OpenStreetMap contributors"
+                       + ("; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)" if cover_path else ""),
     }
     with open(os.path.join(out_dir, f"{opts['name']}.json"), "w") as f:
         json.dump(meta, f, indent=2)
