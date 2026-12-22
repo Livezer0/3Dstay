@@ -1,0 +1,48 @@
+{
+  "name": "pasig",
+  "bounds": {
+    "south": 14.5765,
+    "west": 121.067,
+    "north": 14.5985,
+    "east": 121.089
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 8447,
+    "roads": 1650,
+    "rails": 0,
+    "water": 7,
+    "parks": 52,
+    "trees": 7400,
+    "flyovers": 10,
+    "street_bridges": 4,
+    "building_parts": 28,
+    "flyover_m": 3574,
+    "channel_m": 1061,
+    "sites": 28,
+    "promenade_m": 456,
+    "styled": 9,
+    "parts_built": 15,
+    "buildings_with_parts": 8,
+    "plazas": 1,
+    "open_lots": 1202,
+    "open_lots_m2": 1269840,
+    "lot_trees": 700,
+    "car_parks": 56,
+    "parked_cars": 2403,
+    "roof_items": 3493,
+    "sidewalk_km": 129.5,
+    "crossings": 739,
+    "lamps": 434,
+    "poles": 1612,
+    "median_km": 12.0,
+    "shrubs": 2600
+  },
+  "sizeBytes": 3183796,
+  "generatedAt": "2026-12-22T14:05:57Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

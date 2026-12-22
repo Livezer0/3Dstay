@@ -1,0 +1,83 @@
+{
+ "district": "las-pinas",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/153301774": {
+   "name": "One Townsquare Place",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe3e6",
+   "glass": "#6f9ab8",
+   "photo": "metro_manila/las-pinas/008_one-townsquare-place.jpg"
+  },
+  "way/620079147": {
+   "name": "Aria",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#a39590",
+   "glass": "#4d4a4b",
+   "accent": "#e3dedb",
+   "accent_as": "bands",
+   "photo": "metro_manila/las-pinas/013_aria.jpg"
+  },
+  "way/620079148": {
+   "name": "Blanca",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#a39590",
+   "glass": "#4d4a4b",
+   "accent": "#e3dedb",
+   "accent_as": "bands",
+   "photo": "metro_manila/las-pinas/014_blanca.jpg"
+  },
+  "way/691423367": {
+   "name": "Clara",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#a39590",
+   "glass": "#4d4a4b",
+   "accent": "#e3dedb",
+   "accent_as": "bands",
+   "photo": "metro_manila/las-pinas/015_clara.jpg"
+  },
+  "way/153302286": {
+   "name": "Eurotel",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e8e6e2",
+   "glass": "#5a5c60",
+   "accent": "#c7586a",
+   "accent_as": "bands",
+   "photo": "metro_manila/las-pinas/016_eurotel.jpg"
+  },
+  "way/24956046": {
+   "name": "SM Southmall Main Building",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#c9cfd4",
+   "glass": "#6f7f8a",
+   "photo": "metro_manila/las-pinas/017_sm-southmall-main-building.jpg"
+  },
+  "way/311492427": {
+   "name": "Village Square",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d9dad6",
+   "glass": "#5f6b70",
+   "accent": "#a99668",
+   "accent_as": "block",
+   "photo": "metro_manila/las-pinas/026_village-square.jpg"
+  }
+ }
+}

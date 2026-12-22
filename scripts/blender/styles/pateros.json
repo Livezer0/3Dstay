@@ -1,0 +1,45 @@
+{
+ "district": "pateros",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/343230402": {
+   "name": "San Joaquin Unisave",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#cdbb98",
+   "glass": "#3f4d50",
+   "accent": "#3fb59a",
+   "accent_as": "pier",
+   "photo": "metro_manila/pateros/006_san-joaquin-unisave.jpg"
+  },
+  "way/114506142": {
+   "name": "Lokal ng Pateros",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#dfe9ec",
+   "glass": "#7f98a0",
+   "photo": "metro_manila/pateros/009_lokal-ng-pateros.jpg"
+  },
+  "way/114532417": {
+   "name": "Pateros Municipal Hall",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#eef0ee",
+   "glass": "#4d5f5a",
+   "accent": "#2f7a5a",
+   "accent_as": "bands",
+   "photo": "metro_manila/pateros/011_pateros-municipal-hall.jpg"
+  }
+ }
+}

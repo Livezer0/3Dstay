@@ -1,0 +1,45 @@
+{
+  "name": "valenzuela",
+  "bounds": {
+    "south": 14.669,
+    "west": 120.97,
+    "north": 14.691,
+    "east": 120.992
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 14875,
+    "roads": 1490,
+    "rails": 1,
+    "water": 20,
+    "parks": 22,
+    "trees": 8227,
+    "flyovers": 14,
+    "street_bridges": 6,
+    "building_parts": 0,
+    "sites": 17,
+    "styled": 2,
+    "channel_m": 2875,
+    "promenade_m": 406,
+    "flyover_m": 6323,
+    "open_lots": 1307,
+    "open_lots_m2": 1613128,
+    "lot_trees": 700,
+    "car_parks": 27,
+    "parked_cars": 800,
+    "roof_items": 2651,
+    "sidewalk_km": 156.2,
+    "crossings": 674,
+    "lamps": 86,
+    "poles": 2227,
+    "median_km": 0.9,
+    "shrubs": 196
+  },
+  "sizeBytes": 3244640,
+  "generatedAt": "2026-12-22T14:05:47Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

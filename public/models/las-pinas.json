@@ -1,0 +1,48 @@
+{
+  "name": "las-pinas",
+  "bounds": {
+    "south": 14.424,
+    "west": 121.0,
+    "north": 14.4455,
+    "east": 121.0225
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 5978,
+    "roads": 1284,
+    "rails": 0,
+    "water": 32,
+    "parks": 39,
+    "trees": 10056,
+    "flyovers": 1,
+    "street_bridges": 12,
+    "building_parts": 15,
+    "channel_m": 8514,
+    "styled": 7,
+    "buildings_with_parts": 6,
+    "parts_built": 12,
+    "promenade_m": 582,
+    "sites": 6,
+    "osm_coloured": 7,
+    "flyover_m": 99,
+    "open_lots": 2172,
+    "open_lots_m2": 2211324,
+    "lot_trees": 700,
+    "car_parks": 27,
+    "parked_cars": 1466,
+    "roof_items": 1442,
+    "sidewalk_km": 203.4,
+    "crossings": 522,
+    "lamps": 197,
+    "poles": 2807,
+    "median_km": 0.9,
+    "shrubs": 191
+  },
+  "sizeBytes": 2884584,
+  "generatedAt": "2026-12-22T14:05:59Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

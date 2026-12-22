@@ -63,7 +63,8 @@ class Grid:
 
     def blank(self):
         """An empty grid of the same size and place."""
-        return Grid(self.x0, self.y0, self.x0 + self.w * STEP, self.y0 + self.h * STEP)
+        # half a cell more, so that rounding cannot lose the last row or column
+        return Grid(self.x0, self.y0, self.x0 + (self.w + 0.5) * STEP, self.y0 + (self.h + 0.5) * STEP)
 
     def is_used(self, x, y):
         at = self.cell(x, y)

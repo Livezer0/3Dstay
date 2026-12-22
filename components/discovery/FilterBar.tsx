@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addDays, manilaToday } from "@/lib/dates";
 import type { Filters } from "@/lib/filters";
 import { LISTING_COLOR, LISTING_LABEL, PRICE_RANGE, priceLabel } from "@/lib/listing";
@@ -24,22 +24,7 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
 
   return (
     <div className="pointer-events-auto w-full max-w-4xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
-      <div className="flex gap-1 overflow-x-auto md:flex-wrap" role="radiogroup" aria-label="Area">
-        {AREA_OPTIONS.map((area) => (
-          <button
-            key={area}
-            type="button"
-            role="radio"
-            aria-checked={filters.area === area}
-            onClick={() => set({ area })}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition ${
-              filters.area === area ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"
-            }`}
-          >
-            {area}
-          </button>
-        ))}
-      </div>
+      <AreaRow value={filters.area} onChange={(area) => set({ area })} />
 
       <div className="mt-1.5 flex items-center gap-2">
         <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="radiogroup" aria-label="Listing type">
@@ -133,6 +118,69 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
         )}
       </div>
       <p className="sr-only" aria-live="polite">{resultCount} towers match your filters</p>
+    </div>
+  );
+}
+
+/** The areas on one line: it scrolls sideways (arrows, wheel or finger) and keeps the chosen area in view. */
+function AreaRow({ value, onChange }: { value: Filters["area"]; onChange: (area: Filters["area"]) => void }) {
+  const row = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ left: false, right: false });
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const update = () => setMore({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    const size = new ResizeObserver(update);
+    size.observe(el);
+    el.addEventListener("scroll", update, { passive: true });
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      size.disconnect();
+      el.removeEventListener("scroll", update);
+      el.removeEventListener("wheel", wheel);
+    };
+  }, []);
+  useEffect(() => {
+    const el = row.current;
+    const chip = el?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (el && chip) el.scrollTo({ left: chip.offsetLeft - (el.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+  }, [value]);
+  const arrow = (dir: -1 | 1, shown: boolean) => (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden
+      onClick={() => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.7, behavior: "smooth" })}
+      className={`absolute inset-y-0 z-10 hidden w-10 items-center text-lg text-neutral-200 hover:text-white md:flex ${dir < 0 ? "left-0 justify-start rounded-l-xl bg-gradient-to-r" : "right-0 justify-end rounded-r-xl bg-gradient-to-l"} from-neutral-900 from-50% to-transparent px-1.5 transition-opacity ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}
+    >
+      {dir < 0 ? "‹" : "›"}
+    </button>
+  );
+  return (
+    <div className="relative">
+      {arrow(-1, more.left)}
+      <div ref={row} className="relative flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Area">
+        {AREA_OPTIONS.map((area) => (
+          <button
+            key={area}
+            type="button"
+            role="radio"
+            aria-checked={value === area}
+            onClick={() => onChange(area)}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition ${
+              value === area ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"
+            }`}
+          >
+            {area}
+          </button>
+        ))}
+      </div>
+      {arrow(1, more.right)}
     </div>
   );
 }

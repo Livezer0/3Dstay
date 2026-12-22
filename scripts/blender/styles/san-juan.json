@@ -1,0 +1,263 @@
+{
+ "district": "san-juan",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/1061038512": {
+   "name": "Tower B",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d8dfd8",
+   "glass": "#5f8a7a",
+   "podium": "#b8b6b0",
+   "photo": "metro_manila/quezon-city/021_tower-b.jpg"
+  },
+  "way/803104339": {
+   "name": "Tower C",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d8dfd8",
+   "glass": "#5f8a7a",
+   "podium": "#b8b6b0",
+   "photo": "metro_manila/quezon-city/022_tower-c.jpg"
+  },
+  "way/795248370": {
+   "name": "Tower D",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d8dfd8",
+   "glass": "#5f8a7a",
+   "podium": "#b8b6b0",
+   "photo": "metro_manila/quezon-city/028_tower-d.jpg"
+  },
+  "way/311074620": {
+   "name": "Winland Tower 5",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#eceae4",
+   "glass": "#4d5355",
+   "accent": "#b08a7c",
+   "accent_as": "pier",
+   "photo": "metro_manila/quezon-city/039_winland-tower-5.jpg"
+  },
+  "way/1551262785": {
+   "name": "West Residences",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e4e2dc",
+   "glass": "#6f8a92",
+   "photo": "metro_manila/san-juan/012_west-residences.jpg"
+  },
+  "way/1061038508": {
+   "name": "Valencia Hills Tower E",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#a5786c",
+   "glass": "#3c3f44",
+   "accent": "#7d4f48",
+   "accent_as": "pier",
+   "podium": "#d8cfbf",
+   "photo": "metro_manila/quezon-city/058_valencia-hills-tower-e.jpg"
+  },
+  "way/276909939": {
+   "name": "Valencia Hills Tower C",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#a5786c",
+   "glass": "#3c3f44",
+   "accent": "#7d4f48",
+   "accent_as": "pier",
+   "podium": "#d8cfbf",
+   "photo": "metro_manila/quezon-city/088_valencia-hills-tower-c.jpg"
+  },
+  "way/276909938": {
+   "name": "Valencia Hills Tower D",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#a5786c",
+   "glass": "#3c3f44",
+   "accent": "#7d4f48",
+   "accent_as": "pier",
+   "podium": "#d8cfbf",
+   "photo": "metro_manila/quezon-city/089_valencia-hills-tower-d.jpg"
+  },
+  "way/48958657": {
+   "name": "Gilmore Heights",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d9cdb4",
+   "glass": "#4b3b34",
+   "photo": "metro_manila/quezon-city/094_gilmore-heights.jpg"
+  },
+  "way/523401216": {
+   "name": "Garden Island Condoville 1",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe4e2",
+   "glass": "#6fa09c",
+   "photo": "metro_manila/quezon-city/102_garden-island-condoville-1.jpg"
+  },
+  "way/183176192": {
+   "name": "Little Baguio Terraces Tower 1",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#ddcabd",
+   "glass": "#5a5856",
+   "accent": "#d39a8c",
+   "accent_as": "pier",
+   "podium": "#dba79a",
+   "photo": "metro_manila/san-juan/022_little-baguio-terraces-tower-1.jpg"
+  },
+  "way/183176923": {
+   "name": "Little Baguio Terraces Tower 2",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#ddcabd",
+   "glass": "#5a5856",
+   "accent": "#d39a8c",
+   "accent_as": "pier",
+   "podium": "#dba79a",
+   "photo": "metro_manila/san-juan/023_little-baguio-terraces-tower-2.jpg"
+  },
+  "way/183176924": {
+   "name": "Little Baguio Terraces Tower 3",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#ddcabd",
+   "glass": "#5a5856",
+   "accent": "#d39a8c",
+   "accent_as": "pier",
+   "podium": "#dba79a",
+   "photo": "metro_manila/san-juan/024_little-baguio-terraces-tower-3.jpg"
+  },
+  "way/183176195": {
+   "name": "Little Baguio Terraces Tower 4",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#ddcabd",
+   "glass": "#5a5856",
+   "accent": "#d39a8c",
+   "accent_as": "pier",
+   "podium": "#dba79a",
+   "photo": "metro_manila/san-juan/025_little-baguio-terraces-tower-4.jpg"
+  },
+  "way/533526861": {
+   "name": "Xavier Hills Condominium Tower 3",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d2c7a9",
+   "glass": "#54524c",
+   "podium": "#a4604a",
+   "photo": "metro_manila/quezon-city/104_xavier-hills-condominium-tower-3.jpg"
+  },
+  "way/523401215": {
+   "name": "Garden Island Condoville 2",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe4e2",
+   "glass": "#6fa09c",
+   "photo": "metro_manila/quezon-city/116_garden-island-condoville-2.jpg"
+  },
+  "way/27441567": {
+   "name": "Valencia Hills Tower A",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#a5786c",
+   "glass": "#3c3f44",
+   "accent": "#7d4f48",
+   "accent_as": "pier",
+   "podium": "#d8cfbf",
+   "photo": "metro_manila/quezon-city/122_valencia-hills-tower-a.jpg"
+  },
+  "way/27441625": {
+   "name": "Valencia Hills Tower B",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#a5786c",
+   "glass": "#3c3f44",
+   "accent": "#7d4f48",
+   "accent_as": "pier",
+   "podium": "#d8cfbf",
+   "photo": "metro_manila/quezon-city/123_valencia-hills-tower-b.jpg"
+  },
+  "way/153733801": {
+   "name": "One Wilson Place",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#d3d5d2",
+   "glass": "#8a9aa0",
+   "photo": "metro_manila/san-juan/031_one-wilson-place.jpg"
+  },
+  "way/1061038510": {
+   "name": "Xavier Hills Condominium Tower 2",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d2c7a9",
+   "glass": "#54524c",
+   "podium": "#a4604a",
+   "photo": "metro_manila/quezon-city/137_xavier-hills-condominium-tower-2.jpg"
+  },
+  "way/533526862": {
+   "name": "Xavier Hills Condominium Tower 4",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d2c7a9",
+   "glass": "#54524c",
+   "podium": "#a4604a",
+   "photo": "metro_manila/quezon-city/164_xavier-hills-condominium-tower-4.jpg"
+  },
+  "way/35153349": {
+   "name": "Avalon Condominium",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d67f62",
+   "glass": "#4b4440",
+   "accent": "#e6ddd0",
+   "accent_as": "bands",
+   "photo": "metro_manila/san-juan/034_avalon-condominium.jpg"
+  },
+  "way/1061038511": {
+   "name": "Xavier Hills Condominium Tower 1",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d2c7a9",
+   "glass": "#54524c",
+   "podium": "#a4604a",
+   "photo": "metro_manila/quezon-city/185_xavier-hills-condominium-tower-1.jpg"
+  },
+  "way/131291377": {
+   "name": "Strata Views",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d8cdb4",
+   "glass": "#5d5a54",
+   "photo": "metro_manila/san-juan/039_strata-views.jpg"
+  },
+  "way/446748904": {
+   "name": "Greenhils Washington Residences",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#8f9093",
+   "glass": "#454a50",
+   "photo": "metro_manila/san-juan/043_greenhils-washington-residences.jpg"
+  },
+  "way/1061038504": {
+   "name": "Robinsons Cybergate Magnolia",
+   "facade": "glass",
+   "pattern": "ribbon",
+   "wall": "#c2beb4",
+   "glass": "#3f5a66",
+   "photo": "metro_manila/quezon-city/266_robinsons-cybergate-magnolia.jpg"
+  }
+ }
+}

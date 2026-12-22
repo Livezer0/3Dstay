@@ -1,0 +1,50 @@
+{
+  "name": "pateros",
+  "bounds": {
+    "south": 14.535,
+    "west": 121.061,
+    "north": 14.5565,
+    "east": 121.082
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 24903,
+    "roads": 1766,
+    "rails": 0,
+    "water": 44,
+    "parks": 40,
+    "trees": 9157,
+    "flyovers": 4,
+    "street_bridges": 25,
+    "building_parts": 6,
+    "channel_m": 11061,
+    "flyover_m": 812,
+    "promenade_m": 1302,
+    "styled": 3,
+    "sites": 8,
+    "parts_built": 2,
+    "buildings_with_parts": 2,
+    "raised_parts": 1,
+    "bike_lane_m": 347,
+    "open_lots": 1097,
+    "open_lots_m2": 953304,
+    "lot_trees": 700,
+    "car_parks": 28,
+    "parked_cars": 799,
+    "tombs": 2195,
+    "roof_items": 1202,
+    "sidewalk_km": 117.5,
+    "crossings": 944,
+    "lamps": 81,
+    "poles": 1472,
+    "median_km": 5.9,
+    "shrubs": 1240
+  },
+  "sizeBytes": 4093612,
+  "generatedAt": "2026-12-22T14:05:38Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

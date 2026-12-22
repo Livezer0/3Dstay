@@ -85,22 +85,41 @@ export default function LiteDistricts({ districts, center, preset, clean, window
     },
     [mats],
   );
+  // Where two districts overlap, the first in the list draws the buildings.
+  const taken = useMemo(() => {
+    const boxes = districts.map((d) => boxOf(d.bounds));
+    return boxes.map((_, i) => {
+      const before = boxes.slice(0, i).filter((b) => overlaps(b, boxes[i]));
+      return before.length ? (x: number, z: number) => Boolean(hidden?.(x, z)) || before.some((b) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1) : hidden;
+    });
+  }, [districts, hidden]);
   return (
     <group position={[offset[0], 0, offset[1]]}>
-      {districts.map((d) => (
-        <One key={d.slug} d={d} mats={mats} preset={preset} clean={clean} hidden={hidden} />
+      {districts.map((d, i) => (
+        <One key={d.slug} d={d} order={i} mats={mats} preset={preset} clean={clean} hidden={taken[i]} />
       ))}
     </group>
   );
 }
 
-function One({ d, mats, preset, clean, hidden }: { d: LiteDistrict; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; clean: CleanPalette | null; hidden: ((x: number, z: number) => boolean) | null }) {
-  // The district's rectangle in metres from the metro origin.
-  const box = useMemo(() => {
-    const [x0, z1] = toLocal(METRO_ORIGIN, d.bounds.south, d.bounds.west);
-    const [x1, z0] = toLocal(METRO_ORIGIN, d.bounds.north, d.bounds.east);
-    return { x0, x1, z0, z1 };
-  }, [d.bounds]);
+interface Box {
+  x0: number;
+  x1: number;
+  z0: number;
+  z1: number;
+}
+
+/** A district's rectangle in metres from the metro origin. */
+function boxOf(b: LiteDistrict["bounds"]): Box {
+  const [x0, z1] = toLocal(METRO_ORIGIN, b.south, b.west);
+  const [x1, z0] = toLocal(METRO_ORIGIN, b.north, b.east);
+  return { x0, x1, z0, z1 };
+}
+
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
+
+function One({ d, order, mats, preset, clean, hidden }: { d: LiteDistrict; order: number; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; clean: CleanPalette | null; hidden: ((x: number, z: number) => boolean) | null }) {
+  const box = useMemo(() => boxOf(d.bounds), [d.bounds]);
 
   const [plan, setPlan] = useState<THREE.Texture | null>(null);
   useEffect(() => {
@@ -137,6 +156,8 @@ function One({ d, mats, preset, clean, hidden }: { d: LiteDistrict; mats: { wall
     const make = (house: boolean) => {
       const tint = preset === "night" ? "#59616f" : preset === "dusk" ? "#f3dfd0" : "#ffffff";
       const m = new THREE.MeshStandardMaterial({ color: clean ? (house ? clean.low : clean.ground) : plan ? tint : "#8e8d86", roughness: 0.95 });
+      // grounds of overlapping districts lie on top of each other: the first one wins, without flicker
+      if (!house) Object.assign(m, { polygonOffset: true, polygonOffsetFactor: order, polygonOffsetUnits: order * 4 });
       if (clean || !plan) return m;
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, { uPlan: { value: plan }, uBox: { value: new THREE.Vector4(box.x0, box.x1, box.z0, box.z1) }, uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
@@ -171,7 +192,7 @@ function One({ d, mats, preset, clean, hidden }: { d: LiteDistrict; mats: { wall
       return m;
     };
     return { ground: make(false), house: make(true) };
-  }, [plan, box, clean, preset]);
+  }, [plan, box, clean, preset, order]);
   useEffect(
     () => () => {
       pic.ground.dispose();

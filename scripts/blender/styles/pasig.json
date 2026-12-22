@@ -1,0 +1,97 @@
+{
+ "district": "pasig",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/840455849": {
+   "name": "Christ Commision Fellowship",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d9dde0",
+   "glass": "#6f8fa0",
+   "photo": "metro_manila/pasig/071_christ-commision-fellowship.jpg"
+  },
+  "way/285472077": {
+   "name": "One Paseo",
+   "facade": "glass",
+   "pattern": "fins",
+   "wall": "#b8bcbc",
+   "glass": "#8fa3a8",
+   "photo": "metro_manila/pasig/079_one-paseo.jpg"
+  },
+  "way/156578258": {
+   "name": "Rockwell Tower 1",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e4e4e0",
+   "glass": "#4a93b8",
+   "accent": "#b5573a",
+   "accent_as": "pier",
+   "photo": "metro_manila/pasig/085_rockwell-tower-1.jpg"
+  },
+  "way/156578259": {
+   "name": "Rockwell Tower 2",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e4e4e0",
+   "glass": "#4a93b8",
+   "accent": "#b5573a",
+   "accent_as": "pier",
+   "photo": "metro_manila/pasig/086_rockwell-tower-2.jpg"
+  },
+  "way/130570075": {
+   "name": "Rockwell Tower 3",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e4e4e0",
+   "glass": "#4a93b8",
+   "accent": "#b5573a",
+   "accent_as": "pier",
+   "photo": "metro_manila/pasig/087_rockwell-tower-3.jpg"
+  },
+  "way/1110151516": {
+   "name": "Opus Mall",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#c5b36a",
+   "glass": "#7fa0ac",
+   "accent": "#a65a3a",
+   "accent_as": "block",
+   "photo": "metro_manila/quezon-city/226_opus-mall.jpg"
+  },
+  "way/929523581": {
+   "name": "Giga Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#39434e",
+   "glass": "#2c3e55",
+   "photo": "metro_manila/quezon-city/236_giga-tower.jpg"
+  },
+  "way/1162292395": {
+   "name": "Zeta Tower",
+   "facade": "glass",
+   "pattern": "ribbon",
+   "wall": "#c8cdd2",
+   "glass": "#3b4554",
+   "photo": "metro_manila/quezon-city/237_zeta-tower.jpg"
+  },
+  "way/840455847": {
+   "name": "Christ's Commision Fellowship",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e8ecec",
+   "glass": "#4f9a98",
+   "photo": "metro_manila/pasig/108_christ-s-commision-fellowship.jpg"
+  }
+ }
+}

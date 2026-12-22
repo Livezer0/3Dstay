@@ -1,0 +1,120 @@
+{
+ "district": "marikina",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/261332460": {
+   "name": "Valderama Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e0d2ae",
+   "glass": "#6d7a80",
+   "accent": "#f0eee6",
+   "accent_as": "pier",
+   "podium": "#e3d3b0",
+   "photo": "metro_manila/marikina/001_valderama-tower.jpg"
+  },
+  "way/261332449": {
+   "name": "Toledo Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e0d2ae",
+   "glass": "#6d7a80",
+   "accent": "#f0eee6",
+   "accent_as": "pier",
+   "podium": "#e3d3b0",
+   "photo": "metro_manila/marikina/002_toledo-tower.jpg"
+  },
+  "relation/3428163": {
+   "name": "Barcelona Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e0d2ae",
+   "glass": "#6d7a80",
+   "accent": "#f0eee6",
+   "accent_as": "pier",
+   "podium": "#e3d3b0",
+   "photo": "metro_manila/marikina/004_barcelona-tower.jpg"
+  },
+  "relation/3428162": {
+   "name": "Cordova Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e0d2ae",
+   "glass": "#6d7a80",
+   "accent": "#f0eee6",
+   "accent_as": "pier",
+   "podium": "#e3d3b0",
+   "photo": "metro_manila/marikina/005_cordova-tower.jpg"
+  },
+  "way/322079513": {
+   "name": "Pentecostal Missionary Church Of Christ (4th Watch) Global Headquarters",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d5dade",
+   "glass": "#5b646c",
+   "photo": "metro_manila/marikina/007_pentecostal-missionary-church-of-christ-4th-watch-global-hea.jpg"
+  },
+  "way/97546634": {
+   "name": "Blue Wave Mall",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d9cfc0",
+   "glass": "#6a757c",
+   "accent": "#a8323a",
+   "accent_as": "block",
+   "photo": "metro_manila/marikina/017_blue-wave-mall.jpg"
+  },
+  "way/1091221312": {
+   "name": "S&R Membership Shopping",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#b6b9c0",
+   "glass": "#6a7078",
+   "photo": "metro_manila/marikina/011_s-r-membership-shopping.jpg"
+  },
+  "way/7972240": {
+   "name": "Marikina City Hall",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#eceded",
+   "glass": "#5a6468",
+   "photo": "metro_manila/marikina/027_marikina-city-hall.jpg"
+  },
+  "way/16827525": {
+   "name": "Riverbanks Activity Area",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#d6cbb0",
+   "glass": "#6b6a62",
+   "photo": "metro_manila/marikina/014_riverbanks-activity-area.jpg"
+  },
+  "way/550899550": {
+   "name": "Toyota Marikina",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#e4e6e8",
+   "glass": "#9fb6c0",
+   "podium": "#c22a34",
+   "photo": "metro_manila/marikina/015_toyota-marikina.jpg"
+  },
+  "way/881199631": {
+   "name": "Xeland Marikina",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#a9573f",
+   "glass": "#4b5460",
+   "photo": "metro_manila/marikina/026_xeland-marikina.jpg"
+  }
+ }
+}

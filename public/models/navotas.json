@@ -1,0 +1,48 @@
+{
+  "name": "navotas",
+  "bounds": {
+    "south": 14.638,
+    "west": 120.943,
+    "north": 14.6555,
+    "east": 120.965
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 13799,
+    "roads": 1036,
+    "rails": 0,
+    "water": 19,
+    "parks": 11,
+    "trees": 4422,
+    "shore_m": 7079,
+    "flyovers": 17,
+    "street_bridges": 5,
+    "building_parts": 6,
+    "flyover_m": 3871,
+    "promenade_m": 1907,
+    "sites": 6,
+    "styled": 5,
+    "channel_m": 890,
+    "parts_built": 5,
+    "buildings_with_parts": 1,
+    "open_lots": 448,
+    "open_lots_m2": 632704,
+    "lot_trees": 700,
+    "car_parks": 6,
+    "parked_cars": 855,
+    "roof_items": 1528,
+    "sidewalk_km": 105.7,
+    "crossings": 600,
+    "lamps": 233,
+    "poles": 1350,
+    "median_km": 9.9,
+    "shrubs": 2115
+  },
+  "sizeBytes": 2796012,
+  "generatedAt": "2026-12-22T14:05:47Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

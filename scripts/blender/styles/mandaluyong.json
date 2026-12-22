@@ -1,0 +1,278 @@
+{
+ "district": "mandaluyong",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/1331269502": {
+   "name": "Century Spire Residence",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#c6cac8",
+   "glass": "#5c6a70",
+   "podium": "#b9bfbc",
+   "photo": "metro_manila/makati/005_century-spire-residence.jpg"
+  },
+  "way/119300655": {
+   "name": "The Gramercy Residences",
+   "facade": "concrete",
+   "wall": "#9ea4ae",
+   "glass": "#3f4a5c",
+   "pattern": "fins"
+  },
+  "way/253778125": {
+   "name": "Knightsbridge Residences",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#8d8f98",
+   "glass": "#4c4f5c",
+   "photo": "metro_manila/makati/009_knightsbridge-residences.jpg"
+  },
+  "way/485448923": {
+   "name": "Iguazu Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#e0dfdb",
+   "glass": "#5f6b73",
+   "podium": "#d4d2cc",
+   "photo": "metro_manila/mandaluyong/004_iguazu-tower.jpg"
+  },
+  "way/532115277": {
+   "name": "Edades Tower and Garden Villas",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#b9bdbb",
+   "glass": "#8fc0c0",
+   "photo": "metro_manila/makati/010_edades-tower-and-garden-villas.jpg"
+  },
+  "way/485448927": {
+   "name": "Livingstone Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#e0dfdb",
+   "glass": "#5f6b73",
+   "podium": "#d4d2cc",
+   "photo": "metro_manila/mandaluyong/005_livingstone-tower.jpg"
+  },
+  "way/448966905": {
+   "name": "Sakura Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#d8d6d2",
+   "glass": "#6a7a80",
+   "photo": "metro_manila/makati/016_sakura-tower.jpg"
+  },
+  "way/448966907": {
+   "name": "Lincoln Tower",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d4d6d6",
+   "glass": "#5d7078",
+   "photo": "metro_manila/makati/020_lincoln-tower.jpg"
+  },
+  "way/485448926": {
+   "name": "Dettifoss Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#e0dfdb",
+   "glass": "#5f6b73",
+   "podium": "#d4d2cc",
+   "photo": "metro_manila/mandaluyong/006_dettifoss-tower.jpg"
+  },
+  "way/448966906": {
+   "name": "Lorraine Tower",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d4d6d6",
+   "glass": "#5d7078",
+   "photo": "metro_manila/makati/025_lorraine-tower.jpg"
+  },
+  "way/485448925": {
+   "name": "Sutherland Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#e0dfdb",
+   "glass": "#5f6b73",
+   "podium": "#d4d2cc",
+   "photo": "metro_manila/mandaluyong/012_sutherland-tower.jpg"
+  },
+  "way/485448924": {
+   "name": "Niagara Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#e0dfdb",
+   "glass": "#5f6b73",
+   "podium": "#d4d2cc",
+   "photo": "metro_manila/mandaluyong/015_niagara-tower.jpg"
+  },
+  "way/1066848828": {
+   "name": "Icho Tower",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#cdc8bc",
+   "glass": "#565a5e",
+   "accent": "#8f8a80",
+   "accent_as": "pier",
+   "photo": "metro_manila/mandaluyong/019_icho-tower.jpg"
+  },
+  "way/1063203997": {
+   "name": "Novotel Suites Manila",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#dfe3e6",
+   "glass": "#7f9db5",
+   "accent": "#3f78c0",
+   "accent_as": "pier",
+   "photo": "metro_manila/mandaluyong/020_novotel-suites-manila.jpg"
+  },
+  "way/925194483": {
+   "name": "Century Diamond Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#8fa1aa"
+  },
+  "way/115951433": {
+   "name": "Antel Spa Suites",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d9d9d5",
+   "podium": "#3a3d42",
+   "photo": "metro_manila/makati/050_antel-spa-suites.jpg"
+  },
+  "way/532013383": {
+   "name": "Centuria Medical Center",
+   "facade": "glass",
+   "pattern": "curtain",
+   "glass": "#7f9890"
+  },
+  "way/24547950": {
+   "name": "Amorsolo East",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#6b7075",
+   "glass": "#9cc0c2",
+   "photo": "metro_manila/makati/070_amorsolo-east.jpg"
+  },
+  "way/291338344": {
+   "name": "Edades Suite",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e4e2da",
+   "glass": "#8fb6b4",
+   "podium": "#5a5e62",
+   "photo": "metro_manila/makati/141_edades-suite.jpg"
+  },
+  "way/102120793": {
+   "name": "Willow Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#cbb894",
+   "glass": "#5d5a52",
+   "photo": "metro_manila/mandaluyong/067_willow-tower.jpg"
+  },
+  "way/929035705": {
+   "name": "Marajo Group Building",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#c9c8c6",
+   "glass": "#3f78ad",
+   "photo": "metro_manila/makati/177_marajo-group-building.jpg"
+  },
+  "way/291339552": {
+   "name": "Isabelle Royale Hotel",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#b98f6a",
+   "glass": "#54483c",
+   "photo": "metro_manila/makati/191_isabelle-royale-hotel.jpg"
+  },
+  "way/291200710": {
+   "name": "Makati City Building II",
+   "facade": "concrete",
+   "pattern": "fins",
+   "wall": "#d9d3bf",
+   "glass": "#4e5553",
+   "podium": "#5f8f7c",
+   "photo": "metro_manila/makati/211_makati-city-building-ii.jpg"
+  },
+  "way/291339534": {
+   "name": "Leez Inn",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#c4bdb6",
+   "glass": "#2f3336",
+   "photo": "metro_manila/makati/236_leez-inn.jpg"
+  },
+  "way/208167741": {
+   "name": "Hop Inn",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#eef0f0",
+   "glass": "#4a5560",
+   "accent": "#1fa6d8",
+   "accent_as": "bands",
+   "photo": "metro_manila/makati/261_hop-inn.jpg"
+  },
+  "way/32775503": {
+   "name": "San Francisco Gardens",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#cfb395",
+   "glass": "#4d4843",
+   "accent": "#8f5f45",
+   "accent_as": "pier",
+   "photo": "metro_manila/mandaluyong/119_san-francisco-gardens.jpg"
+  },
+  "way/929366514": {
+   "name": "The Bonifacio Residences",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#8a8580",
+   "glass": "#9fb8bd",
+   "podium": "#9a5c45",
+   "photo": "metro_manila/mandaluyong/121_the-bonifacio-residences.jpg"
+  },
+  "way/929035707": {
+   "name": "Maxx Hotel Makati",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e1e1dd",
+   "glass": "#3f5f94",
+   "podium": "#2f6fae",
+   "photo": "metro_manila/makati/274_maxx-hotel-makati.jpg"
+  },
+  "way/1534969182": {
+   "name": "Sannovex Building",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#d0d4d8",
+   "glass": "#3f74b0",
+   "podium": "#c02838",
+   "photo": "metro_manila/mandaluyong/122_sannovex-building.jpg"
+  },
+  "way/301875276": {
+   "name": "Century City Mall",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e6e6e2",
+   "glass": "#5c6468",
+   "photo": "metro_manila/makati/304_century-city-mall.jpg"
+  },
+  "way/925196221": {
+   "name": "Serenity Suites",
+   "facade": "concrete",
+   "wall": "#d9d9d5",
+   "pattern": "punched",
+   "podium": "#3a3d42"
+  }
+ }
+}

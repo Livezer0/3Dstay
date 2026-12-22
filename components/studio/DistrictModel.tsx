@@ -33,6 +33,17 @@ export const DISTRICT_SLUG: Record<Area, string> = {
   Malate: "malate",
   Binondo: "binondo",
   Alabang: "alabang",
+  Mandaluyong: "mandaluyong",
+  "San Juan": "san-juan",
+  Pasig: "pasig",
+  Marikina: "marikina",
+  Caloocan: "caloocan",
+  Malabon: "malabon",
+  Navotas: "navotas",
+  Valenzuela: "valenzuela",
+  Parañaque: "paranaque",
+  "Las Piñas": "las-pinas",
+  Pateros: "pateros",
 };
 
 export function isDistrictMeta(v: unknown): v is DistrictMeta {

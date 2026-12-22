@@ -6,7 +6,9 @@ Run (from the repo root):
     blender -b -P scripts/blender/build_district.py -- --district makati
 Options:
     --district NAME                   preset area (same areas as the app): makati, bgc, pasay-moa,
-                                      ortigas, binondo, malate, quezon-city, cubao, alabang
+                                      ortigas, binondo, malate, quezon-city, cubao, alabang,
+                                      mandaluyong, san-juan, pasig, marikina, caloocan, malabon,
+                                      navotas, valenzuela, paranaque, las-pinas, pateros
     --bbox S,W,N,E                    custom area instead of a preset (degrees)
     --name NAME                       output name for a custom bbox
     --input FILE.json                 use a saved Overpass JSON instead of downloading
@@ -60,6 +62,17 @@ DISTRICTS = {
     "quezon-city": (14.632, 121.0265, 14.654, 121.051),
     "cubao": (14.6015, 121.035, 14.6235, 121.0588),
     "alabang": (14.413, 121.0225, 14.4315, 121.0435),
+    "mandaluyong": (14.5655, 121.0275, 14.5885, 121.0445),
+    "san-juan": (14.5935, 121.0215, 14.6145, 121.0425),
+    "pasig": (14.5765, 121.067, 14.5985, 121.089),
+    "marikina": (14.6235, 121.083, 14.6455, 121.106),
+    "caloocan": (14.6455, 120.9715, 14.6675, 120.9935),
+    "malabon": (14.6555, 120.949, 14.6755, 120.9715),
+    "navotas": (14.638, 120.943, 14.6555, 120.965),
+    "valenzuela": (14.669, 120.97, 14.691, 120.992),
+    "paranaque": (14.5065, 120.979, 14.528, 121.001),
+    "las-pinas": (14.424, 121.0, 14.4455, 121.0225),
+    "pateros": (14.535, 121.061, 14.5565, 121.082),
 }
 
 # Public Overpass servers, tried in order (each with retries). Add your own with --overpass URL.
@@ -99,6 +112,17 @@ DISTRICT_STREETS = {
     "quezon-city": {"roads": "concrete"},
     "cubao": {"roads": "asphalt"},
     "alabang": {"roads": "asphalt"},
+    "mandaluyong": {"roads": "asphalt"},
+    "san-juan": {"roads": "asphalt"},
+    "pasig": {"roads": "concrete"},
+    "marikina": {"roads": "asphalt"},
+    "caloocan": {"roads": "concrete"},
+    "malabon": {"roads": "concrete"},
+    "navotas": {"roads": "concrete"},
+    "valenzuela": {"roads": "concrete"},
+    "paranaque": {"roads": "concrete", "trees": "coast"},
+    "las-pinas": {"roads": "asphalt"},
+    "pateros": {"roads": "asphalt"},
 }
 STREETS = {"roads": "asphalt"}  # set from DISTRICT_STREETS in main()
 
@@ -3230,7 +3254,7 @@ def main():
     write_scene(scene, os.path.join(out_dir, f"{opts['name']}.scene.json"), meta["attribution"])
     lite.write_lite(opts["name"], out_dir)
     md = os.path.join(root, "docs", "buildings", f"{opts['name']}.md")
-    title = {"bgc": "BGC", "pasay-moa": "Pasay MOA"}.get(opts["name"], opts["name"].replace("-", " ").title())
+    title = {"bgc": "BGC", "pasay-moa": "Pasay MOA", "paranaque": "Parañaque", "las-pinas": "Las Piñas"}.get(opts["name"], opts["name"].replace("-", " ").title())
     write_building_list(records, md, title, meta["attribution"])
     log(f"named buildings: {sum(1 for r in records if r.get('n'))} of {len(records)}; list written to {md}")
     log(f"wrote {glb} ({meta['sizeBytes'] / 1e6:.1f} MB) in {time.time() - t0:.0f}s")

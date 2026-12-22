@@ -1,0 +1,49 @@
+{
+  "name": "marikina",
+  "bounds": {
+    "south": 14.6235,
+    "west": 121.083,
+    "north": 14.6455,
+    "east": 121.106
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 14270,
+    "roads": 1367,
+    "rails": 2,
+    "water": 14,
+    "parks": 50,
+    "trees": 11557,
+    "flyovers": 33,
+    "street_bridges": 10,
+    "building_parts": 6,
+    "flyover_m": 3220,
+    "promenade_m": 5953,
+    "bike_lane_m": 4062,
+    "styled": 11,
+    "buildings_with_parts": 3,
+    "channel_m": 2963,
+    "sites": 20,
+    "parts_built": 2,
+    "open_lots": 1373,
+    "open_lots_m2": 1109172,
+    "lot_trees": 700,
+    "car_parks": 50,
+    "parked_cars": 1392,
+    "tombs": 2199,
+    "roof_items": 2158,
+    "sidewalk_km": 173.0,
+    "crossings": 768,
+    "lamps": 307,
+    "poles": 2478,
+    "median_km": 0.6,
+    "shrubs": 132
+  },
+  "sizeBytes": 3651024,
+  "generatedAt": "2026-12-22T14:07:10Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

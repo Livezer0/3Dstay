@@ -1,0 +1,48 @@
+{
+  "name": "malabon",
+  "bounds": {
+    "south": 14.6555,
+    "west": 120.949,
+    "north": 14.6755,
+    "east": 120.9715
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 17625,
+    "roads": 1092,
+    "rails": 0,
+    "water": 39,
+    "parks": 33,
+    "trees": 6941,
+    "flyovers": 4,
+    "street_bridges": 14,
+    "building_parts": 6,
+    "styled": 4,
+    "channel_m": 2341,
+    "parts_built": 5,
+    "buildings_with_parts": 2,
+    "promenade_m": 1348,
+    "flyover_m": 414,
+    "sites": 1,
+    "open_lots": 1077,
+    "open_lots_m2": 1451128,
+    "lot_trees": 700,
+    "car_parks": 25,
+    "parked_cars": 860,
+    "tombs": 2198,
+    "roof_items": 2327,
+    "sidewalk_km": 115.0,
+    "crossings": 763,
+    "lamps": 38,
+    "poles": 1450,
+    "median_km": 5.1,
+    "shrubs": 1101
+  },
+  "sizeBytes": 3344848,
+  "generatedAt": "2026-12-22T14:05:35Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

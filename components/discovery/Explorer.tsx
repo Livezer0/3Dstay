@@ -50,6 +50,11 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   const provider: "google" | "mapbox" | "fallback" = googleMapsKey && !googleError ? "google" : mapboxToken ? "mapbox" : "fallback";
 
   const results = useMemo(() => filterTowers(data, filters), [data, filters]);
+  // An area nobody lists in yet, as opposed to filters that leave nothing.
+  const noListings = useMemo(() => {
+    const listed = new Set(data.listings.map((l) => l.unit.tower_id));
+    return filters.area !== "All" && !data.towers.some((t) => t.area === filters.area && listed.has(t.id));
+  }, [data, filters.area]);
   const selected = results.find((r) => r.tower.id === selectedTowerId) ?? null;
   const onSelectTower = useCallback((id: string) => {
     setSelectedTowerId(id);
@@ -180,14 +185,16 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       <ResponsiveSheet
         focusKey={selected?.tower.id ?? null}
         onBack={selected ? () => onSelectTowerNone() : undefined}
-        title={selected ? selected.tower.name : `${results.length} tower${results.length === 1 ? "" : "s"} in Metro Manila`}
+        title={selected ? selected.tower.name : `${results.length} tower${results.length === 1 ? "" : "s"} in ${filters.area === "All" ? "Metro Manila" : filters.area}`}
         subtitle={
           selected
             ? `${selected.tower.district}, ${selected.tower.city} · ${selected.tower.total_floors} floors`
-            : "Tap a price pill to fly to the building"
+            : noListings
+              ? "Free to explore in 3D"
+              : "Tap a price pill to fly to the building"
         }
       >
-        {selected ? <TowerDetails result={selected} filters={filters} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} /> : <TowerList results={results} onSelect={onSelectTower} />}
+        {selected ? <TowerDetails result={selected} filters={filters} selectedFloor={selectedFloor} onSelectFloor={onSelectFloor} /> : <TowerList results={results} area={filters.area} empty={noListings} onSelect={onSelectTower} />}
       </ResponsiveSheet>
     </div>
   );

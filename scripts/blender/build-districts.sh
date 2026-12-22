@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Builds several districts one after the other, trying each up to 3 times when the map servers are busy.
-#   bash scripts/blender/build-districts.sh                  the six districts added in December 2026
+#   bash scripts/blender/build-districts.sh                  every district but makati, bgc and pasay-moa
 #   bash scripts/blender/build-districts.sh malate binondo   only these
 cd "$(dirname "$0")/../.." || exit 1
 command -v blender >/dev/null || { echo "Blender is not installed here. Run: bash scripts/blender/install-blender.sh"; exit 1; }
-[ $# -gt 0 ] || set -- ortigas quezon-city cubao malate binondo alabang
+[ $# -gt 0 ] || set -- ortigas quezon-city cubao malate binondo alabang \
+  mandaluyong san-juan pasig marikina caloocan malabon navotas valenzuela paranaque las-pinas pateros
 failed=()
 for name in "$@"; do
   log=".cache/blender/$name.log"; mkdir -p .cache/blender

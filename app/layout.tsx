@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Manila3D Stays — 3D staycations in Metro Manila",
-  description: "Find and book condo staycations across Metro Manila (BGC, Makati, Pasay, Ortigas, Quezon City, Manila and Alabang) on a live 3D map.",
+  description: "Find and book condo staycations across Metro Manila (all 16 cities and Pateros, from BGC and Makati to Quezon City) on a live 3D map.",
 };
 
 export const viewport: Viewport = {

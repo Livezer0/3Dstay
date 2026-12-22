@@ -23,7 +23,10 @@ export function PoiTags({ pois, dark = false }: { pois: NearbyPoi[]; dark?: bool
   );
 }
 
-export function TowerList({ results, onSelect }: { results: TowerResult[]; onSelect: (id: string) => void }) {
+export function TowerList({ results, area, empty, onSelect }: { results: TowerResult[]; area: string; empty: boolean; onSelect: (id: string) => void }) {
+  if (empty) {
+    return <p className="py-8 text-center text-sm text-neutral-400">No listings in {area} yet. You can still explore the district in 3D.</p>;
+  }
   if (results.length === 0) {
     return <p className="py-8 text-center text-sm text-neutral-400">No towers match. Try other dates, fewer guests or a higher price.</p>;
   }

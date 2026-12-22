@@ -1,0 +1,59 @@
+{
+ "district": "navotas",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/159633360": {
+   "name": "Kapitbahayan Elementary School",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#cfc48f",
+   "glass": "#4f6a58",
+   "photo": "metro_manila/navotas/001_kapitbahayan-elementary-school.jpg"
+  },
+  "way/1445832450": {
+   "name": "Polaris Cold Chain Solutions",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#dfe3e8",
+   "glass": "#5f7080",
+   "accent": "#3a5fa8",
+   "accent_as": "bands",
+   "photo": "metro_manila/navotas/004_polaris-cold-chain-solutions.jpg"
+  },
+  "way/267374329": {
+   "name": "Pioneer Ice Storage",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#8fc0cf",
+   "glass": "#5a6a70",
+   "photo": "metro_manila/navotas/005_pioneer-ice-storage.jpg"
+  },
+  "way/313451535": {
+   "name": "Fil Anchor",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#e3cfa0",
+   "glass": "#5a6a60",
+   "photo": "metro_manila/navotas/009_fil-anchor.jpg"
+  },
+  "way/313800665": {
+   "name": "Staples Food Corporation - 1",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#dfe2e4",
+   "glass": "#6a7078",
+   "photo": "metro_manila/navotas/011_staples-food-corporation-1.jpg"
+  }
+ }
+}

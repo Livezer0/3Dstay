@@ -12,16 +12,16 @@ const OTHER_HOST_ID = "00000000-0000-4000-8000-000000000002";
 export const MOCK_TOWERS: Tower[] = [
   {
     id: "shore-residences", name: "Shore Residences", area: "Pasay MOA", district: "Mall of Asia Complex", city: "Pasay",
-    lat: 14.5372, lng: 120.9847, total_floors: 20,
+    lat: 14.5416, lng: 120.98498, total_floors: 20,
     nearby_pois: [
-      { name: "SM Mall of Asia", kind: "mall", minutes: 5, mode: "walk" },
-      { name: "SM by the Bay", kind: "landmark", minutes: 4, mode: "walk" },
+      { name: "SM Mall of Asia", kind: "mall", minutes: 11, mode: "walk" },
+      { name: "SM by the Bay", kind: "landmark", minutes: 13, mode: "walk" },
       { name: "MOA EDSA Carousel terminal", kind: "transit", minutes: 9, mode: "walk" },
     ],
   },
   {
     id: "sea-residences", name: "Sea Residences", area: "Pasay MOA", district: "Mall of Asia Complex", city: "Pasay",
-    lat: 14.5339, lng: 120.9849, total_floors: 15,
+    lat: 14.53394, lng: 120.98628, total_floors: 15,
     nearby_pois: [
       { name: "SM Mall of Asia", kind: "mall", minutes: 6, mode: "walk" },
       { name: "MOA Arena", kind: "landmark", minutes: 8, mode: "walk" },
@@ -30,7 +30,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "shell-residences", name: "Shell Residences", area: "Pasay MOA", district: "Mall of Asia Complex", city: "Pasay",
-    lat: 14.5384, lng: 120.9893, total_floors: 17,
+    lat: 14.53657, lng: 120.98642, total_floors: 17,
     nearby_pois: [
       { name: "SM Mall of Asia", kind: "mall", minutes: 8, mode: "walk" },
       { name: "MOA EDSA Carousel terminal", kind: "transit", minutes: 6, mode: "walk" },
@@ -39,9 +39,9 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "air-residences", name: "Air Residences", area: "Makati", district: "Ayala Ave Extension", city: "Makati",
-    lat: 14.5583, lng: 121.0122, total_floors: 52,
+    lat: 14.56244, lng: 121.01457, total_floors: 52,
     nearby_pois: [
-      { name: "Cash & Carry Mall", kind: "mall", minutes: 9, mode: "walk" },
+      { name: "Cash & Carry Mall", kind: "mall", minutes: 13, mode: "walk" },
       { name: "Ayala Triangle Gardens", kind: "park", minutes: 10, mode: "ride" },
       { name: "MRT-3 Ayala", kind: "transit", minutes: 12, mode: "ride" },
     ],
@@ -57,9 +57,9 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "jazz-residences", name: "Jazz Residences", area: "Makati", district: "Bel-Air", city: "Makati",
-    lat: 14.5624, lng: 121.0254, total_floors: 41,
+    lat: 14.56397, lng: 121.0218, total_floors: 41,
     nearby_pois: [
-      { name: "Century City Mall", kind: "mall", minutes: 6, mode: "walk" },
+      { name: "Century City Mall", kind: "mall", minutes: 11, mode: "walk" },
       { name: "Rockwell Power Plant Mall", kind: "mall", minutes: 12, mode: "ride" },
       { name: "MRT-3 Buendia", kind: "transit", minutes: 12, mode: "ride" },
     ],
@@ -84,7 +84,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "forbeswood-heights", name: "Forbeswood Heights", area: "BGC", district: "Forbes Town Center", city: "Taguig",
-    lat: 14.5531, lng: 121.0451, total_floors: 20,
+    lat: 14.55206, lng: 121.04443, total_floors: 18,
     nearby_pois: [
       { name: "Burgos Circle", kind: "park", minutes: 3, mode: "walk" },
       { name: "BGC High Street", kind: "mall", minutes: 12, mode: "walk" },
@@ -199,6 +199,132 @@ export const MOCK_TOWERS: Tower[] = [
       { name: "South Station bus terminal", kind: "transit", minutes: 8, mode: "ride" },
     ],
   },
+  {
+    id: "livingstone-tower", name: "Livingstone Tower", area: "Mandaluyong", district: "Hulo", city: "Mandaluyong",
+    lat: 14.56812, lng: 121.03661, total_floors: 53,
+    nearby_pois: [
+      { name: "Power Plant Mall", kind: "mall", minutes: 6, mode: "walk" },
+      { name: "Hulo Ferry Station", kind: "transit", minutes: 5, mode: "walk" },
+      { name: "Makati Poblacion Park", kind: "park", minutes: 5, mode: "walk" },
+    ],
+  },
+  {
+    id: "paloverde-tower", name: "Paloverde Tower", area: "Mandaluyong", district: "Malamig", city: "Mandaluyong",
+    lat: 14.57549, lng: 121.04335, total_floors: 31,
+    nearby_pois: [
+      { name: "San Roque Parish Church", kind: "landmark", minutes: 5, mode: "walk" },
+      { name: "Mandaluyong City Hall", kind: "landmark", minutes: 8, mode: "ride" },
+      { name: "MRT-3 Guadalupe", kind: "transit", minutes: 15, mode: "walk" },
+    ],
+  },
+  {
+    id: "little-baguio-terraces-1", name: "Little Baguio Terraces Tower 1", area: "San Juan", district: "N. Domingo Street", city: "San Juan",
+    lat: 14.61036, lng: 121.0302, total_floors: 24,
+    nearby_pois: [
+      { name: "Ermitaño Linear Park", kind: "park", minutes: 4, mode: "walk" },
+      { name: "Robinsons Magnolia", kind: "mall", minutes: 14, mode: "walk" },
+      { name: "Mount Carmel Shrine", kind: "landmark", minutes: 7, mode: "walk" },
+    ],
+  },
+  {
+    id: "west-residences", name: "West Residences", area: "San Juan", district: "Pasadena", city: "San Juan",
+    lat: 14.60706, lng: 121.03439, total_floors: 38,
+    nearby_pois: [
+      { name: "Mary the Queen Parish Church", kind: "landmark", minutes: 14, mode: "walk" },
+      { name: "Robinsons Magnolia", kind: "mall", minutes: 14, mode: "walk" },
+      { name: "Sunshine Plaza", kind: "mall", minutes: 13, mode: "walk" },
+    ],
+  },
+  {
+    id: "the-grove-tower-c", name: "The Grove Tower C", area: "Pasig", district: "Ugong", city: "Pasig",
+    lat: 14.58632, lng: 121.08153, total_floors: 36,
+    nearby_pois: [
+      { name: "The Marketplace", kind: "mall", minutes: 3, mode: "walk" },
+      { name: "SM Center Pasig", kind: "mall", minutes: 8, mode: "walk" },
+      { name: "Opus Mall", kind: "mall", minutes: 12, mode: "walk" },
+    ],
+  },
+  {
+    id: "the-grove-tower-a", name: "The Grove Tower A", area: "Pasig", district: "Ugong", city: "Pasig",
+    lat: 14.58609, lng: 121.08238, total_floors: 25,
+    nearby_pois: [
+      { name: "The Marketplace", kind: "mall", minutes: 4, mode: "walk" },
+      { name: "Bridgetowne Obstacle Park", kind: "park", minutes: 15, mode: "walk" },
+      { name: "Opus Mall", kind: "mall", minutes: 13, mode: "walk" },
+    ],
+  },
+  {
+    id: "valderama-tower", name: "Valderama Tower", area: "Marikina", district: "Santo Niño", city: "Marikina",
+    lat: 14.63515, lng: 121.10492, total_floors: 19,
+    nearby_pois: [
+      { name: "Blue Wave Mall", kind: "mall", minutes: 7, mode: "walk" },
+      { name: "Marikina Sports Complex", kind: "landmark", minutes: 10, mode: "walk" },
+      { name: "Marikina River Park", kind: "park", minutes: 13, mode: "ride" },
+    ],
+  },
+  {
+    id: "cordova-tower", name: "Cordova Tower", area: "Marikina", district: "Santo Niño", city: "Marikina",
+    lat: 14.6362, lng: 121.10117, total_floors: 12,
+    nearby_pois: [
+      { name: "Blue Wave Mall", kind: "mall", minutes: 2, mode: "walk" },
+      { name: "Marikina Sports Complex", kind: "landmark", minutes: 5, mode: "walk" },
+      { name: "Marikina City Hall", kind: "landmark", minutes: 7, mode: "walk" },
+    ],
+  },
+  {
+    id: "torre-de-florencia", name: "Torre de Florencia", area: "Caloocan", district: "Monumento", city: "Caloocan",
+    lat: 14.65403, lng: 120.98293, total_floors: 22,
+    nearby_pois: [
+      { name: "SM City Grand Central", kind: "mall", minutes: 3, mode: "walk" },
+      { name: "LRT-1 Monumento", kind: "transit", minutes: 2, mode: "walk" },
+      { name: "Araneta Square Mall", kind: "mall", minutes: 5, mode: "walk" },
+    ],
+  },
+  {
+    id: "sun-suites-residences", name: "Sun Suites Residences", area: "Valenzuela", district: "MacArthur Highway", city: "Valenzuela",
+    lat: 14.67551, lng: 120.9808, total_floors: 4,
+    nearby_pois: [
+      { name: "National Shrine of Our Lady of Fatima", kind: "landmark", minutes: 12, mode: "walk" },
+      { name: "Valenzuela Family Park", kind: "park", minutes: 10, mode: "ride" },
+      { name: "Ever Supermarket", kind: "mall", minutes: 5, mode: "walk" },
+    ],
+  },
+  {
+    id: "bayview-international-1", name: "Bayview International Tower 1", area: "Parañaque", district: "Roxas Boulevard, Tambo", city: "Parañaque",
+    lat: 14.51894, lng: 120.99406, total_floors: 20,
+    nearby_pois: [
+      { name: "Ayala Malls Manila Bay", kind: "mall", minutes: 14, mode: "walk" },
+      { name: "Solaire Resort", kind: "landmark", minutes: 9, mode: "ride" },
+      { name: "Palacio de Memoria", kind: "landmark", minutes: 2, mode: "walk" },
+    ],
+  },
+  {
+    id: "chateau-de-baie", name: "Chateau de Baie", area: "Parañaque", district: "Roxas Boulevard, Baclaran", city: "Parañaque",
+    lat: 14.52758, lng: 120.99404, total_floors: 21,
+    nearby_pois: [
+      { name: "Ayala Malls Manila Bay", kind: "mall", minutes: 11, mode: "walk" },
+      { name: "Solaire Resort", kind: "landmark", minutes: 9, mode: "ride" },
+      { name: "NAIA Terminal 4", kind: "transit", minutes: 12, mode: "walk" },
+    ],
+  },
+  {
+    id: "south-residences-1", name: "South Residences Tower 1", area: "Las Piñas", district: "Almanza Uno", city: "Las Piñas",
+    lat: 14.43065, lng: 121.0101, total_floors: 15,
+    nearby_pois: [
+      { name: "SM Southmall", kind: "mall", minutes: 7, mode: "walk" },
+      { name: "The Village Square", kind: "mall", minutes: 8, mode: "ride" },
+      { name: "Las Piñas Doctors Hospital", kind: "landmark", minutes: 13, mode: "walk" },
+    ],
+  },
+  {
+    id: "elizabeth-tower-2", name: "Elizabeth Tower 2", area: "Pateros", district: "Ususan", city: "Taguig",
+    lat: 14.5361, lng: 121.07196, total_floors: 6,
+    nearby_pois: [
+      { name: "Garden of Memories", kind: "park", minutes: 5, mode: "walk" },
+      { name: "Pateros Coliseum", kind: "landmark", minutes: 10, mode: "walk" },
+      { name: "Plaza de Borja, Pateros", kind: "landmark", minutes: 8, mode: "ride" },
+    ],
+  },
 ];
 
 const BASE_AMENITIES = ["Fast Wi-Fi", "Air conditioning", "Smart TV", "Hot shower", "Kitchenette"];
@@ -267,6 +393,34 @@ const SEEDS: Seed[] = [
   ["studio-city-tower-1", "South-side 1BR near the offices", 15, "S · Civic Drive gardens", 1, 2500, 500, 3, ["Pool access", "Balcony"], P("view-city", "living", "bedroom")],
   ["mondrian-residences", "Festival Mall 1BR", 14, "E · Laguna de Bay sunrise", 1, 2700, 500, 3, ["Pool access", "Gym"], P("pool", "living", "bedroom")],
   ["mondrian-residences", "Alabang family 2BR", 19, "W · Alabang village greens", 2, 4100, 750, 5, ["Pool access", "Washer", "Parking"], P("living", "bedroom", "kitchen")],
+  ["livingstone-tower", "Pasig River 1BR across from Rockwell", 34, "S · Rockwell & Pasig River", 1, 3600, 650, 3, ["Pool access", "Gym", "Balcony"], P("view-city", "living", "bedroom")],
+  ["livingstone-tower", "Sky-high studio over the river", 47, "W · Makati skyline sunset", 0, 2900, 550, 2, ["Pool access", "Gym", "Netflix"], P("view-city", "bedroom", "pool")],
+  ["paloverde-tower", "2BR family base in Malamig", 18, "E · EDSA & BGC skyline", 2, 3700, 750, 5, ["Pool access", "Washer", "Parking"], P("living", "bedroom", "kitchen")],
+  ["paloverde-tower", "Weekend studio near Boni", 25, "S · Makati & Rockwell skyline", 0, 1900, 400, 2, ["Pool access"], P("living", "view-city", "bedroom")],
+  ["little-baguio-terraces-1", "N. Domingo studio with city view", 16, "E · Greenhills & Ortigas", 0, 1800, 400, 2, ["Pool access", "Netflix"], P("view-city", "living", "bedroom")],
+  ["little-baguio-terraces-1", "Little Baguio 1BR for two", 21, "W · Santa Mesa & Manila sunset", 1, 2500, 500, 3, ["Pool access", "Washer"], P("living", "bedroom", "kitchen")],
+  ["west-residences", "High-floor 1BR in San Juan", 33, "E · Ortigas Center skyline", 1, 3400, 600, 3, ["Pool access", "Gym", "Balcony"], P("view-city", "living", "bedroom")],
+  ["west-residences", "Quiet studio near Greenhills", 14, "S · San Juan rooftops", 0, 2200, 450, 2, ["Pool access", "Work desk"], P("living", "bedroom", "kitchen")],
+  ["the-grove-tower-c", "1BR over the Marikina River", 29, "E · Marikina River & Sierra Madre", 1, 3300, 600, 3, ["Pool access", "Gym", "Balcony"], P("view-city", "living", "pool")],
+  ["the-grove-tower-c", "2BR garden home on C-5", 12, "W · Ortigas Center skyline", 2, 4900, 850, 5, ["Pool access", "Washer", "Parking", "Crib"], P("pool", "living", "bedroom")],
+  ["the-grove-tower-a", "Studio near Opus Mall", 19, "N · Bridgetowne & Eastwood", 0, 2100, 450, 2, ["Pool access", "Gym"], P("living", "pool", "bedroom")],
+  ["the-grove-tower-a", "Work-week 1BR by C-5", 23, "W · Ortigas Center skyline", 1, 2900, 550, 3, ["Pool access", "Work desk"], P("view-city", "bedroom", "kitchen")],
+  ["valderama-tower", "Marikina 1BR with mountain view", 16, "E · Sierra Madre sunrise", 1, 2200, 450, 3, ["Pool access", "Balcony"], P("view-city", "living", "bedroom")],
+  ["valderama-tower", "Family 2BR in Santo Niño", 9, "S · Marikina Valley", 2, 3100, 650, 5, ["Pool access", "Washer", "Parking"], P("living", "bedroom", "kitchen")],
+  ["cordova-tower", "Shoe Capital studio", 8, "W · Marikina River & Loyola", 0, 1500, 350, 2, ["Pool access"], P("living", "bedroom", "pool")],
+  ["cordova-tower", "1BR near Blue Wave", 11, "N · Marikina rooftops", 1, 1900, 400, 3, ["Pool access", "Netflix"], P("bedroom", "living", "kitchen")],
+  ["torre-de-florencia", "Monumento studio by the LRT", 18, "N · Bonifacio Monument & EDSA", 0, 1600, 350, 2, ["Netflix", "Work desk"], P("view-city", "living", "bedroom")],
+  ["torre-de-florencia", "High-floor 1BR in Grace Park", 21, "W · Manila Bay sunset", 1, 2100, 450, 3, ["Balcony", "Washer"], P("view-bay", "bedroom", "kitchen")],
+  ["sun-suites-residences", "MacArthur Highway studio", 3, "E · Marulas rooftops", 0, 1300, 300, 2, ["Netflix"], P("living", "bedroom", "kitchen")],
+  ["sun-suites-residences", "2BR for families near Fatima", 4, "N · Valenzuela rooftops", 2, 2300, 500, 5, ["Washer", "Parking"], P("living", "kitchen", "bedroom")],
+  ["bayview-international-1", "Layover studio near NAIA", 12, "W · Entertainment City & the bay", 0, 2100, 450, 2, ["Pool access", "Netflix"], P("view-bay", "living", "bedroom")],
+  ["bayview-international-1", "Bayside 1BR on Roxas Boulevard", 18, "W · Manila Bay sunset", 1, 2900, 550, 3, ["Pool access", "Balcony"], P("view-bay", "bedroom", "pool")],
+  ["chateau-de-baie", "Sunset 1BR by Ayala Malls", 17, "W · Manila Bay sunset", 1, 3000, 550, 3, ["Pool access", "Gym", "Balcony"], P("view-bay", "living", "bedroom")],
+  ["chateau-de-baie", "2BR near Baclaran and the airport", 10, "E · NAIA runway lights", 2, 3900, 750, 5, ["Pool access", "Washer", "Parking"], P("living", "bedroom", "kitchen")],
+  ["south-residences-1", "Studio beside SM Southmall", 9, "N · SM Southmall", 0, 1700, 400, 2, ["Pool access"], P("living", "pool", "bedroom")],
+  ["south-residences-1", "South-side 1BR with garden view", 13, "S · BF & Almanza greens", 1, 2300, 450, 3, ["Pool access", "Balcony", "Washer"], P("pool", "living", "bedroom")],
+  ["elizabeth-tower-2", "Quiet studio near Pateros", 4, "N · Pateros rooftops & BGC skyline", 0, 1500, 350, 2, ["Work desk"], P("view-city", "living", "bedroom")],
+  ["elizabeth-tower-2", "2BR ten minutes from BGC", 6, "W · BGC skyline", 2, 2900, 600, 5, ["Washer", "Parking"], P("living", "bedroom", "kitchen")],
 ];
 
 /** A few units are long-term rentals or for sale (index in SEEDS -> type + title). */
@@ -287,12 +441,22 @@ const NON_STAY: Record<number, { type: Exclude<ListingType, "stay">; title: stri
   39: { type: "sale", title: "Family 2BR by Ayala Malls · for sale" },
   43: { type: "rent", title: "2BR home in Greenhills · 1-year lease" },
   45: { type: "sale", title: "South-side 1BR near the offices · for sale" },
+  50: { type: "rent", title: "2BR family base in Malamig · 1-year lease" },
+  53: { type: "sale", title: "Little Baguio 1BR · for sale" },
+  57: { type: "sale", title: "2BR garden home on C-5 · for sale" },
+  59: { type: "rent", title: "Work-week 1BR by C-5 · monthly lease" },
+  63: { type: "rent", title: "1BR near Blue Wave · monthly lease" },
+  65: { type: "sale", title: "High-floor 1BR in Grace Park · for sale" },
+  67: { type: "rent", title: "2BR near Fatima · 1-year lease" },
+  71: { type: "sale", title: "2BR near the airport · for sale" },
 };
 
 const AREA_SQM = [26, 40, 68]; // studio, 1BR, 2BR
 const PRICE_PER_SQM: Record<Area, number> = {
   "Pasay MOA": 165_000, Makati: 215_000, BGC: 270_000, Ortigas: 190_000, Binondo: 170_000,
   Malate: 160_000, "Quezon City": 185_000, Cubao: 165_000, Alabang: 150_000,
+  Mandaluyong: 185_000, "San Juan": 190_000, Pasig: 175_000, Marikina: 120_000, Caloocan: 105_000, Malabon: 90_000,
+  Navotas: 85_000, Valenzuela: 90_000, Parañaque: 175_000, "Las Piñas": 120_000, Pateros: 115_000,
 };
 
 export const MOCK_UNITS: Unit[] = SEEDS.map(

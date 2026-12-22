@@ -63,7 +63,8 @@ create trigger on_auth_user_created
 create table if not exists public.towers (
   id            text primary key,                 -- slug, e.g. 'shore-residences'
   name          text not null,
-  area          text not null check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang')),
+  area          text not null check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang',
+    'Mandaluyong', 'San Juan', 'Pasig', 'Marikina', 'Caloocan', 'Malabon', 'Navotas', 'Valenzuela', 'Parañaque', 'Las Piñas', 'Pateros')),
   district      text not null,
   city          text not null,
   lat           double precision not null check (lat between -90 and 90),
@@ -77,7 +78,8 @@ create table if not exists public.towers (
 -- Databases created before the other districts were added: widen the area list.
 alter table public.towers drop constraint if exists towers_area_check;
 alter table public.towers add constraint towers_area_check
-  check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang'));
+  check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang',
+    'Mandaluyong', 'San Juan', 'Pasig', 'Marikina', 'Caloocan', 'Malabon', 'Navotas', 'Valenzuela', 'Parañaque', 'Las Piñas', 'Pateros'));
 create index if not exists towers_location_gix on public.towers using gist (location);
 
 -- ---------------------------------------------------------------------------
@@ -393,23 +395,23 @@ on conflict (id) do nothing;
 -- Seed towers (coordinates are approximate building locations; verify before launch)
 -- ---------------------------------------------------------------------------
 insert into public.towers (id, name, area, district, city, lat, lng, total_floors, nearby_pois) values
-  ('shore-residences', 'Shore Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5372, 120.9847, 20,
-   '[{"name":"SM Mall of Asia","kind":"mall","minutes":5,"mode":"walk"},{"name":"SM by the Bay","kind":"landmark","minutes":4,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":9,"mode":"walk"}]'),
-  ('sea-residences', 'Sea Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5339, 120.9849, 15,
+  ('shore-residences', 'Shore Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5416, 120.98498, 20,
+   '[{"name":"SM Mall of Asia","kind":"mall","minutes":11,"mode":"walk"},{"name":"SM by the Bay","kind":"landmark","minutes":13,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":9,"mode":"walk"}]'),
+  ('sea-residences', 'Sea Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.53394, 120.98628, 15,
    '[{"name":"SM Mall of Asia","kind":"mall","minutes":6,"mode":"walk"},{"name":"MOA Arena","kind":"landmark","minutes":8,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":10,"mode":"walk"}]'),
-  ('shell-residences', 'Shell Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.5384, 120.9893, 17,
+  ('shell-residences', 'Shell Residences', 'Pasay MOA', 'Mall of Asia Complex', 'Pasay', 14.53657, 120.98642, 17,
    '[{"name":"SM Mall of Asia","kind":"mall","minutes":8,"mode":"walk"},{"name":"MOA EDSA Carousel terminal","kind":"transit","minutes":6,"mode":"walk"},{"name":"MRT-3 Taft Ave","kind":"transit","minutes":12,"mode":"ride"}]'),
-  ('air-residences', 'Air Residences', 'Makati', 'Ayala Ave Extension', 'Makati', 14.5583, 121.0122, 52,
-   '[{"name":"Cash & Carry Mall","kind":"mall","minutes":9,"mode":"walk"},{"name":"Ayala Triangle Gardens","kind":"park","minutes":10,"mode":"ride"},{"name":"MRT-3 Ayala","kind":"transit","minutes":12,"mode":"ride"}]'),
+  ('air-residences', 'Air Residences', 'Makati', 'Ayala Ave Extension', 'Makati', 14.56244, 121.01457, 52,
+   '[{"name":"Cash & Carry Mall","kind":"mall","minutes":13,"mode":"walk"},{"name":"Ayala Triangle Gardens","kind":"park","minutes":10,"mode":"ride"},{"name":"MRT-3 Ayala","kind":"transit","minutes":12,"mode":"ride"}]'),
   ('gramercy-residences', 'The Gramercy Residences', 'Makati', 'Century City, Poblacion', 'Makati', 14.5655, 121.0279, 73,
    '[{"name":"Century City Mall","kind":"mall","minutes":2,"mode":"walk"},{"name":"Poblacion bars","kind":"landmark","minutes":8,"mode":"walk"},{"name":"MRT-3 Buendia","kind":"transit","minutes":10,"mode":"ride"}]'),
-  ('jazz-residences', 'Jazz Residences', 'Makati', 'Bel-Air', 'Makati', 14.5624, 121.0254, 41,
-   '[{"name":"Century City Mall","kind":"mall","minutes":6,"mode":"walk"},{"name":"Rockwell Power Plant Mall","kind":"mall","minutes":12,"mode":"ride"},{"name":"MRT-3 Buendia","kind":"transit","minutes":12,"mode":"ride"}]'),
+  ('jazz-residences', 'Jazz Residences', 'Makati', 'Bel-Air', 'Makati', 14.56397, 121.0218, 41,
+   '[{"name":"Century City Mall","kind":"mall","minutes":11,"mode":"walk"},{"name":"Rockwell Power Plant Mall","kind":"mall","minutes":12,"mode":"ride"},{"name":"MRT-3 Buendia","kind":"transit","minutes":12,"mode":"ride"}]'),
   ('one-uptown-residence', 'One Uptown Residence', 'BGC', 'Uptown Bonifacio', 'Taguig', 14.5569, 121.0539, 49,
    '[{"name":"Uptown Mall","kind":"mall","minutes":2,"mode":"walk"},{"name":"Mitsukoshi BGC","kind":"mall","minutes":7,"mode":"walk"},{"name":"BGC Bus Uptown stop","kind":"transit","minutes":4,"mode":"walk"}]'),
   ('uptown-parksuites', 'Uptown Parksuites', 'BGC', 'Uptown Bonifacio', 'Taguig', 14.5582, 121.0550, 47,
    '[{"name":"Uptown Mall","kind":"mall","minutes":3,"mode":"walk"},{"name":"Uptown Parade","kind":"landmark","minutes":3,"mode":"walk"},{"name":"BGC Bus Uptown stop","kind":"transit","minutes":5,"mode":"walk"}]'),
-  ('forbeswood-heights', 'Forbeswood Heights', 'BGC', 'Forbes Town Center', 'Taguig', 14.5531, 121.0451, 20,
+  ('forbeswood-heights', 'Forbeswood Heights', 'BGC', 'Forbes Town Center', 'Taguig', 14.55206, 121.04443, 18,
    '[{"name":"Burgos Circle","kind":"park","minutes":3,"mode":"walk"},{"name":"BGC High Street","kind":"mall","minutes":12,"mode":"walk"},{"name":"Market! Market!","kind":"mall","minutes":8,"mode":"ride"}]'),
   ('exchange-regency', 'The Exchange Regency', 'Ortigas', 'Ortigas Center', 'Pasig', 14.5832, 121.0634, 42,
    '[{"name":"SM Megamall","kind":"mall","minutes":11,"mode":"walk"},{"name":"Robinsons Galleria","kind":"mall","minutes":12,"mode":"walk"},{"name":"MRT-3 Ortigas","kind":"transit","minutes":13,"mode":"walk"}]'),
@@ -434,7 +436,35 @@ insert into public.towers (id, name, area, district, city, lat, lng, total_floor
   ('studio-city-tower-1', 'Studio City Tower 1', 'Alabang', 'Filinvest City', 'Muntinlupa', 14.4245, 121.0343, 18,
    '[{"name":"Festival Mall","kind":"mall","minutes":13,"mode":"walk"},{"name":"Alabang Town Center","kind":"mall","minutes":6,"mode":"ride"},{"name":"South Station bus terminal","kind":"transit","minutes":9,"mode":"ride"}]'),
   ('mondrian-residences', 'Mondrian Residences', 'Alabang', 'Filinvest City', 'Muntinlupa', 14.4191, 121.0353, 22,
-   '[{"name":"Festival Mall","kind":"mall","minutes":8,"mode":"walk"},{"name":"Alabang Town Center","kind":"mall","minutes":7,"mode":"ride"},{"name":"South Station bus terminal","kind":"transit","minutes":8,"mode":"ride"}]')
+   '[{"name":"Festival Mall","kind":"mall","minutes":8,"mode":"walk"},{"name":"Alabang Town Center","kind":"mall","minutes":7,"mode":"ride"},{"name":"South Station bus terminal","kind":"transit","minutes":8,"mode":"ride"}]'),
+  ('livingstone-tower', 'Livingstone Tower', 'Mandaluyong', 'Hulo', 'Mandaluyong', 14.56812, 121.03661, 53,
+   '[{"name":"Power Plant Mall","kind":"mall","minutes":6,"mode":"walk"},{"name":"Hulo Ferry Station","kind":"transit","minutes":5,"mode":"walk"},{"name":"Makati Poblacion Park","kind":"park","minutes":5,"mode":"walk"}]'),
+  ('paloverde-tower', 'Paloverde Tower', 'Mandaluyong', 'Malamig', 'Mandaluyong', 14.57549, 121.04335, 31,
+   '[{"name":"San Roque Parish Church","kind":"landmark","minutes":5,"mode":"walk"},{"name":"Mandaluyong City Hall","kind":"landmark","minutes":8,"mode":"ride"},{"name":"MRT-3 Guadalupe","kind":"transit","minutes":15,"mode":"walk"}]'),
+  ('little-baguio-terraces-1', 'Little Baguio Terraces Tower 1', 'San Juan', 'N. Domingo Street', 'San Juan', 14.61036, 121.0302, 24,
+   '[{"name":"Ermitaño Linear Park","kind":"park","minutes":4,"mode":"walk"},{"name":"Robinsons Magnolia","kind":"mall","minutes":14,"mode":"walk"},{"name":"Mount Carmel Shrine","kind":"landmark","minutes":7,"mode":"walk"}]'),
+  ('west-residences', 'West Residences', 'San Juan', 'Pasadena', 'San Juan', 14.60706, 121.03439, 38,
+   '[{"name":"Mary the Queen Parish Church","kind":"landmark","minutes":14,"mode":"walk"},{"name":"Robinsons Magnolia","kind":"mall","minutes":14,"mode":"walk"},{"name":"Sunshine Plaza","kind":"mall","minutes":13,"mode":"walk"}]'),
+  ('the-grove-tower-c', 'The Grove Tower C', 'Pasig', 'Ugong', 'Pasig', 14.58632, 121.08153, 36,
+   '[{"name":"The Marketplace","kind":"mall","minutes":3,"mode":"walk"},{"name":"SM Center Pasig","kind":"mall","minutes":8,"mode":"walk"},{"name":"Opus Mall","kind":"mall","minutes":12,"mode":"walk"}]'),
+  ('the-grove-tower-a', 'The Grove Tower A', 'Pasig', 'Ugong', 'Pasig', 14.58609, 121.08238, 25,
+   '[{"name":"The Marketplace","kind":"mall","minutes":4,"mode":"walk"},{"name":"Bridgetowne Obstacle Park","kind":"park","minutes":15,"mode":"walk"},{"name":"Opus Mall","kind":"mall","minutes":13,"mode":"walk"}]'),
+  ('valderama-tower', 'Valderama Tower', 'Marikina', 'Santo Niño', 'Marikina', 14.63515, 121.10492, 19,
+   '[{"name":"Blue Wave Mall","kind":"mall","minutes":7,"mode":"walk"},{"name":"Marikina Sports Complex","kind":"landmark","minutes":10,"mode":"walk"},{"name":"Marikina River Park","kind":"park","minutes":13,"mode":"ride"}]'),
+  ('cordova-tower', 'Cordova Tower', 'Marikina', 'Santo Niño', 'Marikina', 14.6362, 121.10117, 12,
+   '[{"name":"Blue Wave Mall","kind":"mall","minutes":2,"mode":"walk"},{"name":"Marikina Sports Complex","kind":"landmark","minutes":5,"mode":"walk"},{"name":"Marikina City Hall","kind":"landmark","minutes":7,"mode":"walk"}]'),
+  ('torre-de-florencia', 'Torre de Florencia', 'Caloocan', 'Monumento', 'Caloocan', 14.65403, 120.98293, 22,
+   '[{"name":"SM City Grand Central","kind":"mall","minutes":3,"mode":"walk"},{"name":"LRT-1 Monumento","kind":"transit","minutes":2,"mode":"walk"},{"name":"Araneta Square Mall","kind":"mall","minutes":5,"mode":"walk"}]'),
+  ('sun-suites-residences', 'Sun Suites Residences', 'Valenzuela', 'MacArthur Highway', 'Valenzuela', 14.67551, 120.9808, 4,
+   '[{"name":"National Shrine of Our Lady of Fatima","kind":"landmark","minutes":12,"mode":"walk"},{"name":"Valenzuela Family Park","kind":"park","minutes":10,"mode":"ride"},{"name":"Ever Supermarket","kind":"mall","minutes":5,"mode":"walk"}]'),
+  ('bayview-international-1', 'Bayview International Tower 1', 'Parañaque', 'Roxas Boulevard, Tambo', 'Parañaque', 14.51894, 120.99406, 20,
+   '[{"name":"Ayala Malls Manila Bay","kind":"mall","minutes":14,"mode":"walk"},{"name":"Solaire Resort","kind":"landmark","minutes":9,"mode":"ride"},{"name":"Palacio de Memoria","kind":"landmark","minutes":2,"mode":"walk"}]'),
+  ('chateau-de-baie', 'Chateau de Baie', 'Parañaque', 'Roxas Boulevard, Baclaran', 'Parañaque', 14.52758, 120.99404, 21,
+   '[{"name":"Ayala Malls Manila Bay","kind":"mall","minutes":11,"mode":"walk"},{"name":"Solaire Resort","kind":"landmark","minutes":9,"mode":"ride"},{"name":"NAIA Terminal 4","kind":"transit","minutes":12,"mode":"walk"}]'),
+  ('south-residences-1', 'South Residences Tower 1', 'Las Piñas', 'Almanza Uno', 'Las Piñas', 14.43065, 121.0101, 15,
+   '[{"name":"SM Southmall","kind":"mall","minutes":7,"mode":"walk"},{"name":"The Village Square","kind":"mall","minutes":8,"mode":"ride"},{"name":"Las Piñas Doctors Hospital","kind":"landmark","minutes":13,"mode":"walk"}]'),
+  ('elizabeth-tower-2', 'Elizabeth Tower 2', 'Pateros', 'Ususan', 'Taguig', 14.5361, 121.07196, 6,
+   '[{"name":"Garden of Memories","kind":"park","minutes":5,"mode":"walk"},{"name":"Pateros Coliseum","kind":"landmark","minutes":10,"mode":"walk"},{"name":"Plaza de Borja, Pateros","kind":"landmark","minutes":8,"mode":"ride"}]')
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------

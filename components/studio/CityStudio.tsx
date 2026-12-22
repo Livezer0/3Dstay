@@ -5,16 +5,17 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
-import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityData, type Pt } from "@/lib/city";
+import { AREA_CENTER, areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityData, type Pt } from "@/lib/city";
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import { AREAS, type Area, type Tower } from "@/lib/types";
 import { atmosphere, setAtmosphere } from "./atmosphere";
-import { describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
+import { clearSide, describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import Effects from "./Effects";
 import GoogleTiles from "./GoogleTiles";
+import { frameMetro } from "./metroView";
 import LiteDistricts, { parseLite, type LiteDistrict } from "./LiteDistricts";
 import { METRO_ORIGIN } from "./metro";
 import Outskirts from "./Outskirts";
@@ -168,8 +169,10 @@ export default function CityStudio(props: CityStudioProps) {
   const lift = look === "model" && !district ? LIFT_M : 0;
   const clean = look === "clean" ? CLEAN[presetAt(props.hour)] : null;
 
+  // The plain city from OpenStreetMap is only for areas without a built model: its servers are slow and often busy.
+  const needsCity = districtState?.area === area && districtState.meta === null;
   useEffect(() => {
-    if (area === "All") return;
+    if (area === "All" || !needsCity) return;
     let cancelled = false;
     const setLoad = (l: Load) => setLoaded({ area, load: l });
     fetch(`/api/city/${encodeURIComponent(area)}`)
@@ -183,7 +186,7 @@ export default function CityStudio(props: CityStudioProps) {
     return () => {
       cancelled = true;
     };
-  }, [area]);
+  }, [area, needsCity]);
 
   const fallbackCenter = useMemo(() => {
     if (area === "All") return METRO_VIEW;
@@ -264,7 +267,7 @@ export default function CityStudio(props: CityStudioProps) {
       .map((r) => {
         const pin = toLocal(center, r.tower.lat, r.tower.lng);
         const floors = r.tower.total_floors;
-        const real = districtWorld ? matchBuilding(districtWorld, pin, r.tower.name) : null;
+        const real = districtWorld ? matchBuilding(districtWorld, pin, r.tower.name, floors) : null;
         if (real) {
           const fh = real.h / floors;
           return { result: r, pos: centroid(real.pts), footprint: real.pts, fh, height: real.h, onReal: true };
@@ -272,7 +275,7 @@ export default function CityStudio(props: CityStudioProps) {
         const pos = pin;
         let footprint = defaultFootprint(pos);
         let fh = FLOOR_HEIGHT_M;
-        const named = city ? matchBuilding(city.buildings, pin, r.tower.name) : null;
+        const named = city ? matchBuilding(city.buildings, pin, r.tower.name, floors) : null;
         if (named) {
           footprint = named.pts;
           skipIds.add(named.id);
@@ -339,10 +342,10 @@ export default function CityStudio(props: CityStudioProps) {
           <button
             type="button"
             onClick={() => props.onSelectArea(d.area)}
-            className="flex flex-col items-center rounded-xl bg-neutral-900/85 px-3 py-1.5 whitespace-nowrap text-white shadow-lg ring-1 ring-white/15 backdrop-blur hover:bg-orange-500 focus-visible:bg-orange-500"
+            className="flex items-baseline gap-1.5 rounded-lg bg-neutral-900/85 px-2 py-0.5 whitespace-nowrap md:px-2.5 md:py-1 text-white shadow-lg ring-1 ring-white/15 backdrop-blur hover:bg-orange-500 focus-visible:bg-orange-500"
           >
-            <span className="text-sm font-semibold">{d.area}</span>
-            <span className="text-[11px] text-white/75">{n ? `${n} tower${n === 1 ? "" : "s"}` : "Explore"}</span>
+            <span className="text-xs font-semibold md:text-sm">{d.area}</span>
+            {n > 0 && <span className="text-[11px] text-white/75" title={`${n} tower${n === 1 ? "" : "s"} with listings`}>{n}</span>}
           </button>
         ),
       });
@@ -414,9 +417,9 @@ export default function CityStudio(props: CityStudioProps) {
         }}
         // the effect composer does the anti-aliasing (MSAA), so the canvas itself needs none
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
-        camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 0.8, radius * 1.1, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
+        camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} districtIndex={districtIndex} buildings={districtWorld} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -556,6 +559,8 @@ interface SceneProps extends CityStudioProps {
   onFocus: BuildingPick;
   /** Hover/click lookup for the Blender district's buildings (model coordinates). */
   districtIndex: FootprintIndex | null;
+  /** Footprints of the open district in studio coordinates. */
+  buildings: NamedFootprint[] | null;
   look: Look;
   lift: number;
   onTilesError: (message: string) => void;
@@ -614,18 +619,52 @@ function Clock() {
   return null;
 }
 
-/** Moves the HTML labels to where their 3D anchor points are on screen. */
-function LabelProjector({ labels, labelEls }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>> }) {
+/** Thins the haze as the camera climbs, so that the whole metro stays clear from far above. */
+function HighHaze({ density }: { density: number }) {
+  useFrame(({ scene, camera }) => {
+    if (scene.fog instanceof THREE.FogExp2) scene.fog.density = density * Math.min(1, 7500 / Math.max(1, camera.position.y)) ** 0.8;
+  });
+  return null;
+}
+
+/** Space kept between area names, in pixels. */
+const LABEL_GAP = 4;
+
+/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up. */
+function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; apart: boolean }) {
   const camera = useThree((st) => st.camera);
   const size = useThree((st) => st.size);
   const v = useMemo(() => new THREE.Vector3(), []);
+  const sizes = useRef(new WeakMap<HTMLElement, { screen: number; w: number; h: number }>());
   useFrame(() => {
+    const spots: { el: HTMLDivElement; x: number; y: number; w: number; h: number; shown: boolean }[] = [];
     for (const l of labels) {
       const el = labelEls.current.get(l.key);
       if (!el) continue;
       v.set(l.at[0], l.at[1], l.at[2]).project(camera);
+      let box = sizes.current.get(el);
+      if (apart && (!box || box.screen !== size.width)) {
+        box = { screen: size.width, w: el.offsetWidth, h: el.offsetHeight };
+        sizes.current.set(el, box);
+      }
+      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
+    }
+    if (apart) {
+      // nearest (lowest) first; each next name goes above the ones it would cover
+      spots.sort((a, b) => b.y - a.y);
+      for (let i = 1; i < spots.length; i++) {
+        const s = spots[i];
+        for (let k = 0; k < i; k++) {
+          const o = spots[k];
+          if (!o.shown || Math.abs(s.x - o.x) >= (s.w + o.w) / 2 + LABEL_GAP || Math.abs(s.y - o.y) >= (s.h + o.h) / 2 + LABEL_GAP - 0.01) continue;
+          s.y = o.y - (s.h + o.h) / 2 - LABEL_GAP;
+          k = -1; // moved: look at the earlier ones again
+        }
+      }
+    }
+    for (const { el, x, y, shown } of spots) {
       // write to the DOM only when a label moves, so a still camera costs no style recalculation
-      const next = v.z > 1 || v.z < -1 ? "hidden" : `translate3d(${(((v.x + 1) / 2) * size.width).toFixed(1)}px, ${(((1 - v.y) / 2) * size.height).toFixed(1)}px, 0)`;
+      const next = shown ? `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)` : "hidden";
       if (el.dataset.at === next) continue;
       el.dataset.at = next;
       if (next === "hidden") {
@@ -655,7 +694,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, buildings, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -664,6 +703,7 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
   const showSurroundings = look !== "real";
   const hasGround = showSurroundings && surroundings !== null;
   const isAll = area === "All";
+  const size = useThree((st) => st.size);
   const mainZone = useMemo<Zone | null>(
     () => (isAll ? null : district?.bounds ? { kind: "box", ...district.bounds } : { kind: "circle", lat: center.lat, lng: center.lng, radius: radius * 1.05 }),
     [isAll, district, center.lat, center.lng, radius],
@@ -746,10 +786,13 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       // Aim at the selected floor (or the tower's upper half) from a 3/4 view.
       const fy = selectedFloor !== null ? (selectedFloor - 1) * selected.fh + lift / 2 : h * 0.62;
       const d = selectedFloor !== null ? 150 : h * 1.15 + 120;
-      void c.setLookAt(x + d, fy + d * (selectedFloor !== null ? 0.35 : 0.22), z + d, x, fy, z, true);
+      const reach = d * Math.SQRT2;
+      const eye = fy + d * (selectedFloor !== null ? 0.35 : 0.22);
+      const side = buildings ? clearSide(buildings, selected.footprint, [x, z], fy, reach, eye) : Math.PI / 4;
+      void c.setLookAt(x + Math.cos(side) * reach, eye, z + Math.sin(side) * reach, x, fy, z, true);
     } else if (isAll) {
-      // from over the bay, looking north-east across the whole metro
-      void c.setLookAt(-radius * 0.8, radius * 1.1, radius * 2, 900, 0, 1900, true);
+      const { position, target } = frameMetro(AREAS.map((a) => toLocal(center, AREA_CENTER[a].lat, AREA_CENTER[a].lng)), size.width, size.height, 45);
+      void c.setLookAt(...position, ...target, true);
     } else {
       void c.setLookAt(radius * 0.6, radius * 0.5, radius * 0.8, 0, 0, 0, true);
     }
@@ -868,6 +911,7 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
       ) : (
         <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
       )}
+      {isAll && hasGround && <HighHaze density={clean ? 0.000022 : light.haze * 0.42} />}
       {!clean && <SkyDome radius={60000} />}
       {!clean && light.stars > 0.05 && <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />}
       {showSurroundings && <Surroundings center={center} preset={lightPreset} clean={clean} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
@@ -939,9 +983,9 @@ function Scene({ area, lite, extras, city, center, radius, towers, skip, hover, 
 
       <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${clean ? "c" : "d"}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
       <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} />
-      <LabelProjector labels={labels} labelEls={labelEls} />
+      <LabelProjector labels={labels} labelEls={labelEls} apart={isAll} />
       <Clock />
-      <CameraControls ref={controls} makeDefault minDistance={isAll ? 900 : 40} maxDistance={isAll ? 26000 : Math.max(radius * 4, 9000)} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
+      <CameraControls ref={controls} makeDefault minDistance={isAll ? 900 : 40} maxDistance={isAll ? 60000 : Math.max(radius * 4, 9000)} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
       {/* priority 2: draw the gizmo over the effect composer's frame. At the default (1) the gizmo's HUD
           renders the whole city a second time, without the effects, on top of the composed frame. */}
       <GizmoHelper alignment="top-left" margin={[80, 330]} renderPriority={2}>

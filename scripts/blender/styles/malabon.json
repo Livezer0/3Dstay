@@ -1,0 +1,51 @@
+{
+ "district": "malabon",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/156205078": {
+   "name": "Francis Market",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#a8343a",
+   "glass": "#4b4a48",
+   "photo": "metro_manila/malabon/006_francis-market.jpg"
+  },
+  "way/225855278": {
+   "name": "Malabon Citisquare",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#8f98a3",
+   "glass": "#3f6f9a",
+   "accent": "#b23440",
+   "accent_as": "pier",
+   "photo": "metro_manila/malabon/009_malabon-citisquare.jpg"
+  },
+  "way/139821302": {
+   "name": "Oreta Sports Complex",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#d98a9c",
+   "glass": "#6a5a60",
+   "photo": "metro_manila/malabon/011_oreta-sports-complex.jpg"
+  },
+  "way/353765109": {
+   "name": "Malabon City Hall",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#a9afb5",
+   "glass": "#8c9aa6",
+   "photo": "metro_manila/malabon/019_malabon-city-hall.jpg"
+  }
+ }
+}

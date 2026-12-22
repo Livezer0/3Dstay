@@ -54,8 +54,8 @@ export function toLocal(center: { lat: number; lng: number }, lat: number, lng: 
   return [Math.round(x * 10) / 10, Math.round(z * 10) / 10];
 }
 
-/** Where to look in an area that has no listed towers yet. */
-const AREA_CENTER: Record<Area, { lat: number; lng: number }> = {
+/** The middle of each area: where to look when it has no listed towers yet. */
+export const AREA_CENTER: Record<Area, { lat: number; lng: number }> = {
   BGC: { lat: 14.5557, lng: 121.05 },
   Makati: { lat: 14.562, lng: 121.022 },
   "Pasay MOA": { lat: 14.5362, lng: 120.987 },
@@ -65,6 +65,17 @@ const AREA_CENTER: Record<Area, { lat: number; lng: number }> = {
   Malate: { lat: 14.576, lng: 120.9909 },
   Binondo: { lat: 14.6014, lng: 120.9754 },
   Alabang: { lat: 14.4218, lng: 121.0348 },
+  Mandaluyong: { lat: 14.5770, lng: 121.0360 },
+  "San Juan": { lat: 14.6040, lng: 121.0320 },
+  Pasig: { lat: 14.5875, lng: 121.0780 },
+  Marikina: { lat: 14.6345, lng: 121.0945 },
+  Caloocan: { lat: 14.6565, lng: 120.9825 },
+  Malabon: { lat: 14.6655, lng: 120.9603 },
+  Navotas: { lat: 14.6468, lng: 120.9540 },
+  Valenzuela: { lat: 14.6800, lng: 120.9810 },
+  Parañaque: { lat: 14.5173, lng: 120.9900 },
+  "Las Piñas": { lat: 14.4347, lng: 121.0112 },
+  Pateros: { lat: 14.5457, lng: 121.0715 },
 };
 
 /** Bounding box (deg) covering an area's towers plus a margin, and its center. */

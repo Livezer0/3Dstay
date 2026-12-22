@@ -1,0 +1,48 @@
+{
+  "name": "caloocan",
+  "bounds": {
+    "south": 14.6455,
+    "west": 120.9715,
+    "north": 14.6675,
+    "east": 120.9935
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 12918,
+    "roads": 1272,
+    "rails": 11,
+    "water": 9,
+    "parks": 21,
+    "trees": 7073,
+    "flyovers": 19,
+    "street_bridges": 1,
+    "building_parts": 21,
+    "styled": 4,
+    "promenade_m": 434,
+    "channel_m": 497,
+    "sites": 9,
+    "parts_built": 15,
+    "buildings_with_parts": 10,
+    "flyover_m": 7533,
+    "loose_parts": 5,
+    "open_lots": 1023,
+    "open_lots_m2": 1237052,
+    "lot_trees": 700,
+    "car_parks": 38,
+    "parked_cars": 612,
+    "roof_items": 5363,
+    "sidewalk_km": 172.0,
+    "crossings": 838,
+    "lamps": 378,
+    "poles": 2321,
+    "median_km": 9.3,
+    "shrubs": 2001
+  },
+  "sizeBytes": 3320192,
+  "generatedAt": "2026-12-22T14:05:50Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

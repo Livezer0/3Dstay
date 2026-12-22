@@ -1,0 +1,49 @@
+{
+  "name": "san-juan",
+  "bounds": {
+    "south": 14.5935,
+    "west": 121.0215,
+    "north": 14.6145,
+    "east": 121.0425
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 11984,
+    "roads": 2185,
+    "rails": 2,
+    "water": 32,
+    "parks": 46,
+    "trees": 6541,
+    "flyovers": 5,
+    "street_bridges": 19,
+    "building_parts": 26,
+    "flyover_m": 2772,
+    "channel_m": 4539,
+    "styled": 26,
+    "promenade_m": 1356,
+    "plazas": 7,
+    "sites": 39,
+    "parts_built": 10,
+    "buildings_with_parts": 12,
+    "loose_parts": 1,
+    "open_lots": 1224,
+    "open_lots_m2": 802092,
+    "lot_trees": 700,
+    "car_parks": 60,
+    "parked_cars": 801,
+    "roof_items": 3797,
+    "sidewalk_km": 140.0,
+    "crossings": 1150,
+    "lamps": 209,
+    "poles": 1771,
+    "median_km": 7.1,
+    "shrubs": 1514
+  },
+  "sizeBytes": 3559936,
+  "generatedAt": "2026-12-22T14:05:58Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

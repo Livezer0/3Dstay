@@ -200,15 +200,17 @@ function nameKey(s: string): string {
 /**
  * The real building a listed tower stands in: one with the same name within 600 m (the tallest
  * part, when OpenStreetMap splits it into podium and tower), else the tall building under its map
- * pin or right beside it. Footprints and pos are in the same frame.
+ * pin or right beside it. A building too low for the tower's floors is never it (a petrol station can
+ * share a condo's name). Footprints and pos are in the same frame.
  */
-export function matchBuilding<T extends NamedFootprint>(items: readonly T[], pos: Pt, name: string): T | null {
+export function matchBuilding<T extends NamedFootprint>(items: readonly T[], pos: Pt, name: string, floors: number): T | null {
   const want = nameKey(name);
   let best: T | null = null;
   let bestScore = Infinity;
   for (const b of items) {
+    if (b.h < floors * 2) continue;
     const area = polygonArea(b.pts);
-    if (area < 150 || area > 15000) continue;
+    if (area < 150 || area > 20000) continue;
     const c = centroid(b.pts);
     const d = pointInPolygon(pos, b.pts) ? 0 : Math.hypot(c[0] - pos[0], c[1] - pos[1]);
     if (d > 600) continue;
@@ -223,6 +225,41 @@ export function matchBuilding<T extends NamedFootprint>(items: readonly T[], pos
       best = b;
       bestScore = score;
     }
+  }
+  return best;
+}
+
+/**
+ * From which side (radians, in the ground plane) a camera at this distance and height sees the point best:
+ * the usual three-quarter view if nothing stands in the way, else the nearest side with a clear line.
+ */
+export function clearSide(items: readonly NamedFootprint[], own: Pt[], at: Pt, targetY: number, distance: number, cameraY: number): number {
+  const base = Math.PI / 4;
+  const near = items.filter((b) => {
+    const [x, z] = b.pts[0];
+    return b.h > targetY * 0.6 && b.pts !== own && Math.hypot(x - at[0], z - at[1]) < distance + 150;
+  });
+  let best = base;
+  let least = Infinity;
+  for (const turn of [0, 25, -25, 50, -50, 80, -80, 115, -115, 150, -150, 180]) {
+    const angle = base + (turn * Math.PI) / 180;
+    let blocked = 0;
+    const ux = Math.cos(angle), uz = Math.sin(angle);
+    for (const edge of [-16, 0, 16]) {
+      // towards the camera from the tower's middle and from both its edges
+      for (let t = 0.1; t <= 1.05; t += 0.05) {
+        const aside = edge * Math.max(0, 1 - t);
+        const p: Pt = [at[0] + ux * distance * t - uz * aside, at[1] + uz * distance * t + ux * aside];
+        if (pointInPolygon(p, own)) continue;
+        const y = targetY + (cameraY - targetY) * t;
+        if (near.some((b) => b.h + 6 > y && pointInPolygon(p, b.pts))) blocked++;
+      }
+    }
+    if (blocked < least) {
+      least = blocked;
+      best = angle;
+    }
+    if (least === 0) break;
   }
   return best;
 }

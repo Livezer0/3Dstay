@@ -1,4 +1,5 @@
-export const AREAS = ["BGC", "Makati", "Pasay MOA", "Ortigas", "Quezon City", "Cubao", "Malate", "Binondo", "Alabang"] as const;
+export const AREAS = ["BGC", "Makati", "Pasay MOA", "Ortigas", "Quezon City", "Cubao", "Malate", "Binondo", "Alabang",
+  "Mandaluyong", "San Juan", "Pasig", "Marikina", "Caloocan", "Malabon", "Navotas", "Valenzuela", "Parañaque", "Las Piñas", "Pateros"] as const;
 export type Area = (typeof AREAS)[number];
 
 export type PoiKind = "mall" | "transit" | "park" | "landmark";

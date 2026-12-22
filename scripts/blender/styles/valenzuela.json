@@ -1,0 +1,33 @@
+{
+ "district": "valenzuela",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/50982871": {
+   "name": "College of Medicine",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d5d2cb",
+   "glass": "#59606a",
+   "photo": "metro_manila/valenzuela/001_college-of-medicine.jpg"
+  },
+  "way/50982922": {
+   "name": "RISE Tower 1",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#c9ced3",
+   "glass": "#56646e",
+   "photo": "metro_manila/valenzuela/002_rise-tower-1.jpg"
+  }
+ }
+}

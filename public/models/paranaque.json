@@ -1,0 +1,50 @@
+{
+  "name": "paranaque",
+  "bounds": {
+    "south": 14.5065,
+    "west": 120.979,
+    "north": 14.528,
+    "east": 121.001
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 4340,
+    "roads": 1642,
+    "rails": 10,
+    "water": 13,
+    "parks": 35,
+    "trees": 3745,
+    "shore_m": 1147,
+    "flyovers": 58,
+    "street_bridges": 7,
+    "building_parts": 67,
+    "flyover_m": 9468,
+    "channel_m": 2616,
+    "sites": 33,
+    "styled": 26,
+    "parts_built": 58,
+    "buildings_with_parts": 17,
+    "promenade_m": 417,
+    "raised_parts": 1,
+    "bike_lane_m": 159,
+    "open_lots": 890,
+    "open_lots_m2": 1317840,
+    "lot_trees": 700,
+    "car_parks": 18,
+    "parked_cars": 2520,
+    "roof_items": 2006,
+    "sidewalk_km": 114.5,
+    "crossings": 764,
+    "lamps": 859,
+    "poles": 1490,
+    "median_km": 10.5,
+    "shrubs": 2256
+  },
+  "sizeBytes": 3207416,
+  "generatedAt": "2026-12-22T14:06:06Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

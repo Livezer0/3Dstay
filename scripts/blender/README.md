@@ -96,7 +96,8 @@ for windowless cladding), podium colour, and optionally a second colour: `accent
 `pier` (a painted column up each long side), `block` (a coloured corner block) or `bands` (every other floor). These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
 Commons) in the Livezer0/3dpic repository and the photo finder (`docs/buildings/<district>-photo-finder.html`).
 They cover 200 buildings in Makati, 62 in BGC, 23 in Pasay MOA, 98 in Ortigas, 43 in Quezon City, 56 in
-Cubao, 27 in Malate, 41 in Binondo and 43 in Alabang, keyed by OpenStreetMap id (`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
+Cubao, 27 in Malate, 41 in Binondo, 43 in Alabang and 128 in the eleven newest districts (31 in Mandaluyong, 26 in San Juan, 26 in
+Parañaque, 11 in Marikina, fewer in the low-rise cities), keyed by OpenStreetMap id (`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
 December 2026 photo set in 3dpic; buildings hidden in their photo were left out. To restyle a
 building, edit its entry; to add one, copy an entry and change the id. A tower without an entry takes its
 colour from its OpenStreetMap `building:colour` tag when a mapper set one (counted as `osm_coloured` in the
@@ -133,8 +134,10 @@ blender -b -P scripts/blender/build_district.py -- --district bgc
 blender -b -P scripts/blender/build_district.py -- --district pasay-moa
 ```
 
-The six districts added in December 2026 (`ortigas`, `quezon-city`, `cubao`, `malate`, `binondo`, `alabang`)
-build in one go. The script retries when a map server is busy:
+Every Metro Manila city has a district: also `ortigas`, `quezon-city`, `cubao`, `malate`, `binondo`, `alabang`,
+`mandaluyong`, `san-juan`, `pasig`, `marikina`, `caloocan`, `malabon`, `navotas`, `valenzuela`, `paranaque`,
+`las-pinas` and `pateros`. They are already built; to build all of these again in one go (the script retries when
+a map server is busy):
 
 ```bash
 bash scripts/blender/build-districts.sh
@@ -162,7 +165,7 @@ git add public/models docs/buildings && git commit -m "Add Makati 3D district" &
 
 | Option | What it does |
 | --- | --- |
-| `--bbox S,W,N,E --name ortigas` | Build any other area, e.g. `--bbox 14.578,121.052,14.592,121.066 --name ortigas`. The site only shows the nine preset districts. |
+| `--bbox S,W,N,E --name ortigas` | Build any other area, e.g. `--bbox 14.578,121.052,14.592,121.066 --name ortigas`. The site only shows the twenty preset districts. |
 | `--input file.json` | Use saved Overpass JSON instead of downloading. |
 | `--overpass URL` | Try this Overpass server first. |
 | `--no-draco` | Skip compression (bigger file). |
@@ -176,7 +179,7 @@ download fails it falls back to the older cache). Delete the file to fetch fresh
 
 - **`Could not download OpenStreetMap data`**: the script already tried 7 free Overpass servers 3 times.
   Wait a few minutes and run it again, or add a server you know works with `--overpass URL`, or download
-  the data yourself and pass `--input file.json`.
+  the data yourself (see `scripts/osm/README.md`) and pass `--input file.json`.
 - **`No module named 'numpy'`**: this is the Ubuntu `apt` version of Blender. Use the installer in Step 1
   instead, or run `sudo apt install python3-numpy`.
 - **`Draco compression unavailable`**: that is fine; the file is just bigger.

@@ -1,0 +1,50 @@
+{
+  "name": "mandaluyong",
+  "bounds": {
+    "south": 14.5655,
+    "west": 121.0275,
+    "north": 14.5885,
+    "east": 121.0445
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 17313,
+    "roads": 1536,
+    "rails": 2,
+    "water": 26,
+    "parks": 62,
+    "trees": 11744,
+    "flyovers": 5,
+    "street_bridges": 13,
+    "building_parts": 20,
+    "flyover_m": 1221,
+    "styled": 31,
+    "sites": 18,
+    "parts_built": 13,
+    "buildings_with_parts": 10,
+    "landmarks": 2,
+    "channel_m": 2822,
+    "promenade_m": 1991,
+    "plazas": 3,
+    "open_lots": 755,
+    "open_lots_m2": 549264,
+    "lot_trees": 700,
+    "car_parks": 32,
+    "parked_cars": 879,
+    "tombs": 0,
+    "roof_items": 1973,
+    "sidewalk_km": 127.7,
+    "crossings": 835,
+    "lamps": 117,
+    "poles": 1633,
+    "median_km": 9.6,
+    "shrubs": 2069
+  },
+  "sizeBytes": 4118736,
+  "generatedAt": "2026-12-22T14:05:36Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

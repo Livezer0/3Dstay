@@ -1,0 +1,53 @@
+{
+ "district": "caloocan",
+ "about": "Facade style per building (OSM id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look, unless a neighbouring tower of the same development is visible.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/559912017": {
+   "name": "Caloocan City Hall",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e9ebea",
+   "glass": "#5a3f30",
+   "podium": "#7fd0a8",
+   "photo": "metro_manila/caloocan/002_caloocan-city-hall.jpg"
+  },
+  "way/266413070": {
+   "name": "Tan Yan Kee Building",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d8dce2",
+   "glass": "#2b3038",
+   "podium": "#8fcdd8",
+   "photo": "metro_manila/caloocan/004_tan-yan-kee-building.jpg"
+  },
+  "way/114098680": {
+   "name": "Victory Plaza Caloocan",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e4e6e6",
+   "glass": "#8fb0bc",
+   "photo": "metro_manila/caloocan/013_victory-plaza-caloocan.jpg"
+  },
+  "way/114098682": {
+   "name": "Araneta Square Mall",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#b98b46",
+   "glass": "#5a4a3a",
+   "accent": "#7a2f36",
+   "accent_as": "block",
+   "photo": "metro_manila/caloocan/027_araneta-square-mall.jpg"
+  }
+ }
+}
