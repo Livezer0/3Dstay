@@ -1,0 +1,51 @@
+{
+  "name": "cubao",
+  "bounds": {
+    "south": 14.6015,
+    "west": 121.035,
+    "north": 14.6235,
+    "east": 121.0588
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 10569,
+    "roads": 2392,
+    "rails": 22,
+    "water": 47,
+    "parks": 42,
+    "trees": 6953,
+    "flyovers": 4,
+    "street_bridges": 19,
+    "building_parts": 34,
+    "parts_built": 26,
+    "buildings_with_parts": 16,
+    "styled": 56,
+    "sites": 10,
+    "channel_m": 7536,
+    "flyover_m": 1127,
+    "plazas": 1,
+    "bike_lane_m": 116,
+    "promenade_m": 125,
+    "loose_parts": 1,
+    "open_lots": 1372,
+    "open_lots_m2": 1042960,
+    "lot_trees": 700,
+    "car_parks": 58,
+    "parked_cars": 1373,
+    "tombs": 1023,
+    "roof_items": 4905,
+    "sidewalk_km": 162.8,
+    "crossings": 1427,
+    "lamps": 292,
+    "poles": 2005,
+    "median_km": 15.2,
+    "shrubs": 3306
+  },
+  "sizeBytes": 9055308,
+  "generatedAt": "2026-12-22T10:13:42Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "ortigas",
+  "bounds": {
+    "south": 14.5685,
+    "west": 121.0445,
+    "north": 14.5935,
+    "east": 121.067
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 6192,
+    "roads": 2827,
+    "rails": 18,
+    "water": 41,
+    "parks": 105,
+    "trees": 6955,
+    "flyovers": 13,
+    "street_bridges": 3,
+    "building_parts": 122,
+    "flyover_m": 4824,
+    "channel_m": 5943,
+    "parts_built": 101,
+    "buildings_with_parts": 46,
+    "styled": 98,
+    "sites": 44,
+    "promenade_m": 478,
+    "raised_parts": 1,
+    "bike_lane_m": 6,
+    "loose_parts": 11,
+    "open_lots": 1183,
+    "open_lots_m2": 985700,
+    "lot_trees": 700,
+    "car_parks": 112,
+    "parked_cars": 3500,
+    "roof_items": 4050,
+    "sidewalk_km": 129.0,
+    "crossings": 1534,
+    "lamps": 435,
+    "poles": 1588,
+    "median_km": 16.2,
+    "shrubs": 3472
+  },
+  "sizeBytes": 10470808,
+  "generatedAt": "2026-12-22T10:10:45Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}

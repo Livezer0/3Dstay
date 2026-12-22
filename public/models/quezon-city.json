@@ -1,0 +1,50 @@
+{
+  "name": "quezon-city",
+  "bounds": {
+    "south": 14.632,
+    "west": 121.0265,
+    "north": 14.654,
+    "east": 121.051
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 9354,
+    "roads": 2072,
+    "rails": 45,
+    "water": 25,
+    "parks": 86,
+    "trees": 12097,
+    "flyovers": 9,
+    "street_bridges": 6,
+    "building_parts": 57,
+    "parts_built": 45,
+    "buildings_with_parts": 32,
+    "channel_m": 3663,
+    "flyover_m": 1843,
+    "styled": 43,
+    "sites": 31,
+    "plazas": 4,
+    "osm_coloured": 2,
+    "promenade_m": 166,
+    "bike_lane_m": 2205,
+    "open_lots": 1382,
+    "open_lots_m2": 1118184,
+    "lot_trees": 700,
+    "car_parks": 65,
+    "parked_cars": 3409,
+    "roof_items": 3725,
+    "sidewalk_km": 130.7,
+    "crossings": 1471,
+    "lamps": 856,
+    "poles": 1527,
+    "median_km": 23.2,
+    "shrubs": 5026
+  },
+  "sizeBytes": 11452996,
+  "generatedAt": "2026-12-22T10:12:54Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+}
