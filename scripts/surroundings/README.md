@@ -11,6 +11,8 @@
 - in the app: haze that fades the distance into the sky, a cloud layer, and stars at night.
 
 The district models and the OSM city still draw everything close by; the surroundings leave that zone out.
+Hills are flattened under the district being shown and rise to full height 4 km away (`Surroundings.tsx`),
+because the district models stand on flat ground.
 
 ## Rebuild the data (only needed to refresh it)
 

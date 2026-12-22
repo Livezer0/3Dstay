@@ -1,0 +1,257 @@
+{
+  "district": "malate",
+  "about": "Facade style per building (OSM way id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look.",
+  "keys": {
+    "facade": "glass | concrete",
+    "wall": "main wall or frame colour",
+    "glass": "window tint",
+    "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+    "podium": "colour of the lower floors",
+    "accent": "a second facade colour (optional)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+    "photo": "the photo the style was read from (optional)",
+    "note": "how a style was read when its own photo does not show it (optional)"
+  },
+  "buildings": {
+    "way/308673931": {
+      "name": "Aspire Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d4cec4",
+      "glass": "#4a4f50",
+      "photo": "metro_manila/manila/002_aspire-tower.jpg"
+    },
+    "way/68194576": {
+      "name": "Brother Andrew Gonzalez Hall",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#cfa898",
+      "glass": "#5a6a66",
+      "photo": "metro_manila/manila/046_brother-andrew-gonzalez-hall.jpg"
+    },
+    "way/277977986": {
+      "name": "Astral Tower",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#a89f94",
+      "glass": "#3f3c3a",
+      "photo": "metro_manila/manila/078_astral-tower.jpg"
+    },
+    "way/1068060799": {
+      "name": "Mahogany Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d99a80",
+      "glass": "#5f7a78",
+      "accent": "#cfc8c0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/079_mahogany-tower.jpg"
+    },
+    "way/601629815": {
+      "name": "Mango Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d99a80",
+      "glass": "#5f7a78",
+      "accent": "#cfc8c0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/085_mango-tower.jpg"
+    },
+    "way/567079367": {
+      "name": "Narra Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d99a80",
+      "glass": "#5f7a78",
+      "accent": "#cfc8c0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/086_narra-tower.jpg"
+    },
+    "way/277961469": {
+      "name": "Spiol Resources",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d9c9a6",
+      "glass": "#6a6e66",
+      "photo": "metro_manila/manila/087_spiol-resources.jpg"
+    },
+    "way/567079366": {
+      "name": "Mandarin Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d99a80",
+      "glass": "#5f7a78",
+      "accent": "#cfc8c0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/094_mandarin-tower.jpg",
+      "note": "its own photo is hidden by trees; same complex as Mahogany Tower"
+    },
+    "way/89846391": {
+      "name": "G.E. Antonino Building",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#d9d2c6",
+      "glass": "#4a5058",
+      "photo": "metro_manila/manila/100_g-e-antonino-building.jpg"
+    },
+    "way/567079368": {
+      "name": "Maple Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d99a80",
+      "glass": "#5f7a78",
+      "accent": "#cfc8c0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/116_maple-tower.jpg",
+      "note": "its own photo is hidden by a truck; same complex as Mahogany Tower"
+    },
+    "way/1068060796": {
+      "name": "Mimosa Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d99a80",
+      "glass": "#5f7a78",
+      "accent": "#cfc8c0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/117_mimosa-tower.jpg"
+    },
+    "way/601629817": {
+      "name": "Narra Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#e3cdb8",
+      "glass": "#6a8a86",
+      "accent": "#d98e74",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/118_narra-tower.jpg"
+    },
+    "way/302444283": {
+      "name": "Paco Catholic School Residences",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcb878",
+      "glass": "#5a6a5c",
+      "podium": "#6fd0a8",
+      "photo": "metro_manila/manila/198_paco-catholic-school-residences.jpg"
+    },
+    "way/377696638": {
+      "name": "Plaza Towers",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#a89e8e",
+      "glass": "#55584f",
+      "photo": "metro_manila/manila/200_plaza-towers.jpg"
+    },
+    "way/824007360": {
+      "name": "1010 Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#8f8070",
+      "glass": "#4a4744",
+      "photo": "metro_manila/manila/233_1010-building.jpg"
+    },
+    "way/308673937": {
+      "name": "Armada Hotel",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d8cbb0",
+      "glass": "#6f7c7c",
+      "photo": "metro_manila/manila/236_armada-hotel.jpg"
+    },
+    "way/308678669": {
+      "name": "Hop Inn",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e4e8ec",
+      "glass": "#4a5058",
+      "accent": "#2fb4e6",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/250_hop-inn.jpg"
+    },
+    "way/567079365": {
+      "name": "Narra Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#e3cdb8",
+      "glass": "#6a8a86",
+      "accent": "#d98e74",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/251_narra-tower.jpg"
+    },
+    "way/90125779": {
+      "name": "Paragon Tower",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#5a5e66",
+      "glass": "#33363c",
+      "accent": "#cfd2d4",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/279_paragon-tower.jpg"
+    },
+    "way/231044603": {
+      "name": "Orlando Suites",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b8553c",
+      "glass": "#5a3a30",
+      "photo": "metro_manila/manila/302_orlando-suites.jpg"
+    },
+    "way/533298902": {
+      "name": "Birch Tower",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e0a070",
+      "glass": "#6b5a4c",
+      "photo": "metro_manila/manila/321_birch-tower.jpg"
+    },
+    "way/90139029": {
+      "name": "T.M. Kalaw Center",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d8d6ce",
+      "glass": "#4c5256",
+      "photo": "metro_manila/manila/349_t-m-kalaw-center.jpg"
+    },
+    "way/277961445": {
+      "name": "GCK Building",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#5f9a78",
+      "glass": "#4a5a50",
+      "photo": "metro_manila/manila/380_gck-building.jpg"
+    },
+    "way/830623049": {
+      "name": "Kaizen Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#a89a98",
+      "glass": "#55505a",
+      "photo": "metro_manila/manila/384_kaizen-building.jpg"
+    },
+    "way/90160687": {
+      "name": "Magsaysay",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#d8dadc",
+      "glass": "#4f565c",
+      "podium": "#3a8a70",
+      "photo": "metro_manila/manila/390_magsaysay.jpg"
+    },
+    "way/74866702": {
+      "name": "Times Plaza",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#a9bccb",
+      "glass": "#3f4a54",
+      "photo": "metro_manila/manila/413_times-plaza.jpg"
+    },
+    "way/562621531": {
+      "name": "Jaime Cardinal Sin Building",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b5403c",
+      "glass": "#5a4a4a",
+      "photo": "metro_manila/manila/418_jaime-cardinal-sin-building.jpg"
+    }
+  }
+}

@@ -69,7 +69,6 @@ export default function Surroundings({ center, preset, clean, hide, windows, onR
   const geo = useMemo(() => {
     if (!data) return null;
     return {
-      terrain: terrainGeometry(data.terrain, GROUND_Y),
       sea: waterGeometry(data.sea, -0.3),
       lakes: waterGeometry(data.lakes, -0.25),
       rivers: waterGeometry(data.rivers, -0.2),
@@ -84,11 +83,29 @@ export default function Surroundings({ center, preset, clean, hide, windows, onR
     const mLng = 111_320 * Math.cos((lat * Math.PI) / 180);
     if (hide.kind === "box") {
       const v = [(hide.west - lng) * mLng, (hide.east - lng) * mLng, (hide.south - lat) * 110_540, (hide.north - lat) * 110_540];
-      return { kind: 0, v, test: (x: number, n: number) => x > v[0] && x < v[1] && n > v[2] && n < v[3] };
+      return {
+        kind: 0,
+        v,
+        test: (x: number, n: number) => x > v[0] && x < v[1] && n > v[2] && n < v[3],
+        // metres outside the zone
+        dist: (x: number, n: number) => Math.hypot(Math.max(v[0] - x, x - v[1], 0), Math.max(v[2] - n, n - v[3], 0)),
+      };
     }
     const v = [(hide.lng - lng) * mLng, (hide.lat - lat) * 110_540, hide.radius, 0];
-    return { kind: 1, v, test: (x: number, n: number) => Math.hypot(x - v[0], n - v[1]) < v[2] };
+    return {
+      kind: 1,
+      v,
+      test: (x: number, n: number) => Math.hypot(x - v[0], n - v[1]) < v[2],
+      dist: (x: number, n: number) => Math.max(0, Math.hypot(x - v[0], n - v[1]) - v[2]),
+    };
   }, [data, hide]);
+
+  // Hills start a grid cell (500 m) outside the zone and reach their full height 4 km out.
+  const terrain = useMemo(
+    () => (data && zone ? terrainGeometry(data.terrain, GROUND_Y, (x, n) => THREE.MathUtils.smoothstep(zone.dist(x, n), 700, 4000)) : null),
+    [data, zone],
+  );
+  useEffect(() => () => terrain?.dispose(), [terrain]);
 
   const towers = useMemo(() => (data && zone ? towersGeometry(data.towers, zone.test) : null), [data, zone]);
 
@@ -187,7 +204,7 @@ export default function Surroundings({ center, preset, clean, hide, windows, onR
     }
   });
 
-  if (!data || !geo) return null;
+  if (!data || !geo || !terrain) return null;
   const w = WATER[preset];
   const waterProps = (color: string, offset: number) =>
     clean
@@ -206,7 +223,7 @@ export default function Surroundings({ center, preset, clean, hide, windows, onR
 
   return (
     <group position={[offset[0], 0, offset[1]]}>
-      <mesh geometry={geo.terrain} material={terrainMat} receiveShadow />
+      <mesh geometry={terrain} material={terrainMat} receiveShadow />
       {geo.sea && (
         <mesh geometry={geo.sea} receiveShadow>
           <meshStandardMaterial ref={seaMat} {...waterProps(w.sea, -6)} />

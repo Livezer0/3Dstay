@@ -3,7 +3,7 @@
  * Tower coordinates are approximate building locations (verify before launch).
  * Mirrors the seed rows in supabase/schema.sql.
  */
-import type { BlockedDate, ListingType, Tower, Unit } from "@/lib/types";
+import type { Area, BlockedDate, ListingType, Tower, Unit } from "@/lib/types";
 import { addDays, manilaToday } from "@/lib/dates";
 
 export const DEMO_HOST_ID = "00000000-0000-4000-8000-000000000001";
@@ -91,6 +91,114 @@ export const MOCK_TOWERS: Tower[] = [
       { name: "Market! Market!", kind: "mall", minutes: 8, mode: "ride" },
     ],
   },
+  {
+    id: "exchange-regency", name: "The Exchange Regency", area: "Ortigas", district: "Ortigas Center", city: "Pasig",
+    lat: 14.5832, lng: 121.0634, total_floors: 42,
+    nearby_pois: [
+      { name: "SM Megamall", kind: "mall", minutes: 11, mode: "walk" },
+      { name: "Robinsons Galleria", kind: "mall", minutes: 12, mode: "walk" },
+      { name: "MRT-3 Ortigas", kind: "transit", minutes: 13, mode: "walk" },
+    ],
+  },
+  {
+    id: "ga-tower-1", name: "GA Tower 1", area: "Ortigas", district: "EDSA Boni", city: "Mandaluyong",
+    lat: 14.5741, lng: 121.0478, total_floors: 30,
+    nearby_pois: [
+      { name: "MRT-3 Boni", kind: "transit", minutes: 3, mode: "walk" },
+      { name: "SM Megamall", kind: "mall", minutes: 10, mode: "ride" },
+      { name: "Greenfield District", kind: "landmark", minutes: 9, mode: "walk" },
+    ],
+  },
+  {
+    id: "banhao-tower", name: "Banhao Tower", area: "Binondo", district: "San Nicolas", city: "Manila",
+    lat: 14.5978, lng: 120.9702, total_floors: 40,
+    nearby_pois: [
+      { name: "Binondo Church", kind: "landmark", minutes: 8, mode: "walk" },
+      { name: "Lucky Chinatown Mall", kind: "mall", minutes: 11, mode: "walk" },
+      { name: "Escolta Street", kind: "landmark", minutes: 12, mode: "walk" },
+    ],
+  },
+  {
+    id: "chateau-lorraine", name: "Chateau Lorraine", area: "Binondo", district: "Santa Cruz", city: "Manila",
+    lat: 14.6051, lng: 120.9806, total_floors: 22,
+    nearby_pois: [
+      { name: "LRT-1 Doroteo Jose", kind: "transit", minutes: 3, mode: "walk" },
+      { name: "LRT-2 Recto", kind: "transit", minutes: 6, mode: "walk" },
+      { name: "Quiapo Church", kind: "landmark", minutes: 11, mode: "walk" },
+    ],
+  },
+  {
+    id: "aspire-tower", name: "Aspire Tower", area: "Malate", district: "Malate", city: "Manila",
+    lat: 14.5665, lng: 120.9853, total_floors: 48,
+    nearby_pois: [
+      { name: "Manila Baywalk", kind: "landmark", minutes: 5, mode: "walk" },
+      { name: "Robinsons Manila", kind: "mall", minutes: 14, mode: "walk" },
+      { name: "LRT-1 Vito Cruz", kind: "transit", minutes: 7, mode: "ride" },
+    ],
+  },
+  {
+    id: "mahogany-tower", name: "Mahogany Tower", area: "Malate", district: "Paco", city: "Manila",
+    lat: 14.5855, lng: 120.9965, total_floors: 19,
+    nearby_pois: [
+      { name: "Paco Park", kind: "park", minutes: 13, mode: "walk" },
+      { name: "SM City Manila", kind: "mall", minutes: 9, mode: "ride" },
+      { name: "LRT-1 United Nations", kind: "transit", minutes: 8, mode: "ride" },
+    ],
+  },
+  {
+    id: "the-crestmont", name: "The Crestmont", area: "Quezon City", district: "South Triangle", city: "Quezon City",
+    lat: 14.643, lng: 121.0373, total_floors: 49,
+    nearby_pois: [
+      { name: "MRT-3 Quezon Ave", kind: "transit", minutes: 3, mode: "walk" },
+      { name: "Eton Centris", kind: "mall", minutes: 4, mode: "walk" },
+      { name: "Tomas Morato restaurants", kind: "landmark", minutes: 9, mode: "ride" },
+    ],
+  },
+  {
+    id: "high-park-tower-2", name: "High Park Tower 2", area: "Quezon City", district: "Vertis North", city: "Quezon City",
+    lat: 14.6477, lng: 121.0384, total_floors: 48,
+    nearby_pois: [
+      { name: "Ayala Malls Vertis North", kind: "mall", minutes: 3, mode: "walk" },
+      { name: "MRT-3 Quezon Ave", kind: "transit", minutes: 9, mode: "walk" },
+      { name: "Ninoy Aquino Parks & Wildlife", kind: "park", minutes: 11, mode: "walk" },
+    ],
+  },
+  {
+    id: "manhattan-heights-c", name: "Manhattan Heights Tower C", area: "Cubao", district: "Araneta City", city: "Quezon City",
+    lat: 14.6206, lng: 121.0572, total_floors: 31,
+    nearby_pois: [
+      { name: "Smart Araneta Coliseum", kind: "landmark", minutes: 6, mode: "walk" },
+      { name: "Gateway Mall", kind: "mall", minutes: 8, mode: "walk" },
+      { name: "LRT-2 Araneta Center-Cubao", kind: "transit", minutes: 8, mode: "walk" },
+    ],
+  },
+  {
+    id: "one-beverly-place", name: "One Beverly Place", area: "Cubao", district: "Greenhills", city: "San Juan",
+    lat: 14.6045, lng: 121.0526, total_floors: 32,
+    nearby_pois: [
+      { name: "Greenhills Shopping Center", kind: "mall", minutes: 8, mode: "walk" },
+      { name: "MRT-3 Santolan-Annapolis", kind: "transit", minutes: 8, mode: "walk" },
+      { name: "Smart Araneta Coliseum", kind: "landmark", minutes: 12, mode: "ride" },
+    ],
+  },
+  {
+    id: "studio-city-tower-1", name: "Studio City Tower 1", area: "Alabang", district: "Filinvest City", city: "Muntinlupa",
+    lat: 14.4245, lng: 121.0343, total_floors: 18,
+    nearby_pois: [
+      { name: "Festival Mall", kind: "mall", minutes: 13, mode: "walk" },
+      { name: "Alabang Town Center", kind: "mall", minutes: 6, mode: "ride" },
+      { name: "South Station bus terminal", kind: "transit", minutes: 9, mode: "ride" },
+    ],
+  },
+  {
+    id: "mondrian-residences", name: "Mondrian Residences", area: "Alabang", district: "Filinvest City", city: "Muntinlupa",
+    lat: 14.4191, lng: 121.0353, total_floors: 22,
+    nearby_pois: [
+      { name: "Festival Mall", kind: "mall", minutes: 8, mode: "walk" },
+      { name: "Alabang Town Center", kind: "mall", minutes: 7, mode: "ride" },
+      { name: "South Station bus terminal", kind: "transit", minutes: 8, mode: "ride" },
+    ],
+  },
 ];
 
 const BASE_AMENITIES = ["Fast Wi-Fi", "Air conditioning", "Smart TV", "Hot shower", "Kitchenette"];
@@ -135,6 +243,30 @@ const SEEDS: Seed[] = [
   ["forbeswood-heights", "Leafy 1BR by Burgos Circle", 8, "E · Manila Golf greens", 1, 3500, 650, 3, ["Pool access", "Gym", "Pet-friendly"], P("pool", "living", "bedroom")],
   ["forbeswood-heights", "2BR family home in Forbestown", 14, "S · Forbes Town Center", 2, 5800, 950, 5, ["Pool access", "Washer", "Parking", "Crib"], P("living", "bedroom", "kitchen")],
   ["forbeswood-heights", "Studio for BGC weekenders", 17, "W · Makati skyline sunset", 0, 2700, 500, 2, ["Pool access", "Netflix"], P("view-city", "living", "bedroom")],
+  ["exchange-regency", "Ortigas skyline 1BR near Megamall", 32, "W · Ortigas Center skyline", 1, 3300, 600, 3, ["Pool access", "Gym", "Balcony"], P("view-city", "living", "bedroom")],
+  ["exchange-regency", "Work-week studio on Exchange Road", 18, "N · Meralco & Ortigas Ave", 0, 2300, 450, 2, ["Pool access", "Work desk"], P("living", "view-city", "bedroom")],
+  ["ga-tower-1", "MRT-side studio at Boni", 21, "W · Makati skyline sunset", 0, 1900, 400, 2, ["Pool access", "Netflix"], P("view-city", "bedroom", "living")],
+  ["ga-tower-1", "2BR family base on EDSA", 27, "E · Ortigas Center skyline", 2, 3900, 750, 5, ["Pool access", "Washer", "Parking"], P("living", "bedroom", "kitchen")],
+  ["banhao-tower", "Chinatown food-trip 1BR", 24, "S · Pasig River & Intramuros", 1, 2900, 550, 3, ["Balcony", "Washer"], P("view-city", "living", "kitchen")],
+  ["banhao-tower", "High-floor studio over Binondo", 36, "W · Manila Bay sunset", 0, 2400, 450, 2, ["Balcony"], P("view-bay", "living", "bedroom")],
+  ["chateau-lorraine", "Budget studio by LRT Doroteo Jose", 9, "E · Santa Cruz rooftops", 0, 1500, 350, 2, ["Netflix"], P("living", "bedroom", "kitchen")],
+  ["chateau-lorraine", "Heritage-walk 1BR in Santa Cruz", 16, "S · Quiapo & the Pasig River", 1, 2100, 450, 3, ["Washer"], P("view-city", "bedroom", "living")],
+  ["aspire-tower", "Baywalk sunset 1BR", 39, "W · Manila Bay sunset", 1, 3400, 600, 3, ["Pool access", "Gym", "Balcony"], P("view-bay", "living", "pool")],
+  ["aspire-tower", "Malate weekender studio", 20, "N · Malate & Ermita rooftops", 0, 2300, 450, 2, ["Pool access", "Gym"], P("view-city", "bedroom", "living")],
+  ["mahogany-tower", "Quiet garden 2BR in Paco", 11, "S · Courtyard & gardens", 2, 3000, 650, 5, ["Pool access", "Washer", "Parking"], P("pool", "living", "bedroom")],
+  ["mahogany-tower", "Old Manila studio", 15, "W · Rizal Park & the bay", 0, 1700, 400, 2, ["Pool access"], P("living", "view-city", "bedroom")],
+  ["the-crestmont", "Studio steps from MRT Quezon Ave", 26, "S · Tomas Morato lights", 0, 2200, 450, 2, ["Pool access", "Gym", "Work desk"], P("view-city", "living", "bedroom")],
+  ["the-crestmont", "Skyline 1BR in the Triangle", 43, "SE · Cubao & Ortigas skyline", 1, 3300, 600, 3, ["Pool access", "Gym", "Balcony"], P("view-city", "bedroom", "pool")],
+  ["high-park-tower-2", "1BR above Vertis North", 37, "W · SM North & sunset", 1, 3500, 650, 3, ["Pool access", "Gym", "Balcony", "Washer"], P("view-city", "living", "kitchen")],
+  ["high-park-tower-2", "Family 2BR by Ayala Malls", 22, "E · Quezon Memorial Circle", 2, 5200, 900, 5, ["Pool access", "Washer", "Parking", "Crib"], P("living", "bedroom", "pool")],
+  ["manhattan-heights-c", "Concert-night studio in Araneta City", 19, "W · Araneta City lights", 0, 1900, 400, 2, ["Pool access", "Netflix"], P("view-city", "living", "bedroom")],
+  ["manhattan-heights-c", "1BR by Gateway Mall", 28, "S · Ortigas Center skyline", 1, 2700, 500, 3, ["Pool access", "Balcony"], P("view-city", "bedroom", "kitchen")],
+  ["one-beverly-place", "Greenhills shopping 1BR", 17, "S · Greenhills & Ortigas", 1, 2900, 550, 3, ["Pool access", "Gym"], P("living", "bedroom", "view-city")],
+  ["one-beverly-place", "2BR home in Greenhills", 25, "E · Camp Crame & EDSA", 2, 4400, 800, 5, ["Pool access", "Washer", "Parking"], P("living", "kitchen", "bedroom")],
+  ["studio-city-tower-1", "Filinvest City studio", 9, "E · Filinvest City towers", 0, 1800, 400, 2, ["Pool access", "Work desk"], P("living", "pool", "bedroom")],
+  ["studio-city-tower-1", "South-side 1BR near the offices", 15, "S · Civic Drive gardens", 1, 2500, 500, 3, ["Pool access", "Balcony"], P("view-city", "living", "bedroom")],
+  ["mondrian-residences", "Festival Mall 1BR", 14, "E · Laguna de Bay sunrise", 1, 2700, 500, 3, ["Pool access", "Gym"], P("pool", "living", "bedroom")],
+  ["mondrian-residences", "Alabang family 2BR", 19, "W · Alabang village greens", 2, 4100, 750, 5, ["Pool access", "Washer", "Parking"], P("living", "bedroom", "kitchen")],
 ];
 
 /** A few units are long-term rentals or for sale (index in SEEDS -> type + title). */
@@ -147,10 +279,21 @@ const NON_STAY: Record<number, { type: Exclude<ListingType, "stay">; title: stri
   18: { type: "sale", title: "2BR sky suite with balcony · for sale" },
   20: { type: "rent", title: "1BR with BGC skyline · monthly lease" },
   22: { type: "sale", title: "2BR family home in Forbestown · for sale" },
+  25: { type: "rent", title: "Work-week studio · monthly lease" },
+  27: { type: "sale", title: "2BR family base on EDSA · for sale" },
+  30: { type: "rent", title: "Studio near the University Belt · monthly lease" },
+  34: { type: "sale", title: "Quiet garden 2BR in Paco · for sale" },
+  37: { type: "rent", title: "Skyline 1BR in the Triangle · 1-year lease" },
+  39: { type: "sale", title: "Family 2BR by Ayala Malls · for sale" },
+  43: { type: "rent", title: "2BR home in Greenhills · 1-year lease" },
+  45: { type: "sale", title: "South-side 1BR near the offices · for sale" },
 };
 
 const AREA_SQM = [26, 40, 68]; // studio, 1BR, 2BR
-const PRICE_PER_SQM: Record<string, number> = { "Pasay MOA": 165_000, Makati: 215_000, BGC: 270_000 };
+const PRICE_PER_SQM: Record<Area, number> = {
+  "Pasay MOA": 165_000, Makati: 215_000, BGC: 270_000, Ortigas: 190_000, Binondo: 170_000,
+  Malate: 160_000, "Quezon City": 185_000, Cubao: 165_000, Alabang: 150_000,
+};
 
 export const MOCK_UNITS: Unit[] = SEEDS.map(
   ([towerId, title, floor, view, bedrooms, rate, cleaning, maxGuests, extras, photos], i) => {
@@ -172,7 +315,7 @@ export const MOCK_UNITS: Unit[] = SEEDS.map(
       nightly_rate_php: type === "stay" ? rate : null,
       cleaning_fee_php: type === "stay" ? cleaning : 0,
       monthly_rent_php: type === "rent" ? Math.round((rate * 11) / 1000) * 1000 : null,
-      sale_price_php: type === "sale" ? Math.round((area * (PRICE_PER_SQM[tower?.area ?? "Makati"] ?? 200_000)) / 50_000) * 50_000 : null,
+      sale_price_php: type === "sale" ? Math.round((area * PRICE_PER_SQM[tower?.area ?? "Makati"]) / 50_000) * 50_000 : null,
       max_guests: maxGuests,
       amenities: [...BASE_AMENITIES, ...extras],
       photos,

@@ -63,7 +63,7 @@ create trigger on_auth_user_created
 create table if not exists public.towers (
   id            text primary key,                 -- slug, e.g. 'shore-residences'
   name          text not null,
-  area          text not null check (area in ('BGC', 'Makati', 'Pasay MOA')),
+  area          text not null check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang')),
   district      text not null,
   city          text not null,
   lat           double precision not null check (lat between -90 and 90),
@@ -74,6 +74,10 @@ create table if not exists public.towers (
   nearby_pois   jsonb not null default '[]'::jsonb, -- [{name, kind, minutes, mode}]
   created_at    timestamptz not null default now()
 );
+-- Databases created before the other districts were added: widen the area list.
+alter table public.towers drop constraint if exists towers_area_check;
+alter table public.towers add constraint towers_area_check
+  check (area in ('BGC', 'Makati', 'Pasay MOA', 'Ortigas', 'Quezon City', 'Cubao', 'Malate', 'Binondo', 'Alabang'));
 create index if not exists towers_location_gix on public.towers using gist (location);
 
 -- ---------------------------------------------------------------------------
@@ -406,7 +410,31 @@ insert into public.towers (id, name, area, district, city, lat, lng, total_floor
   ('uptown-parksuites', 'Uptown Parksuites', 'BGC', 'Uptown Bonifacio', 'Taguig', 14.5582, 121.0550, 47,
    '[{"name":"Uptown Mall","kind":"mall","minutes":3,"mode":"walk"},{"name":"Uptown Parade","kind":"landmark","minutes":3,"mode":"walk"},{"name":"BGC Bus Uptown stop","kind":"transit","minutes":5,"mode":"walk"}]'),
   ('forbeswood-heights', 'Forbeswood Heights', 'BGC', 'Forbes Town Center', 'Taguig', 14.5531, 121.0451, 20,
-   '[{"name":"Burgos Circle","kind":"park","minutes":3,"mode":"walk"},{"name":"BGC High Street","kind":"mall","minutes":12,"mode":"walk"},{"name":"Market! Market!","kind":"mall","minutes":8,"mode":"ride"}]')
+   '[{"name":"Burgos Circle","kind":"park","minutes":3,"mode":"walk"},{"name":"BGC High Street","kind":"mall","minutes":12,"mode":"walk"},{"name":"Market! Market!","kind":"mall","minutes":8,"mode":"ride"}]'),
+  ('exchange-regency', 'The Exchange Regency', 'Ortigas', 'Ortigas Center', 'Pasig', 14.5832, 121.0634, 42,
+   '[{"name":"SM Megamall","kind":"mall","minutes":11,"mode":"walk"},{"name":"Robinsons Galleria","kind":"mall","minutes":12,"mode":"walk"},{"name":"MRT-3 Ortigas","kind":"transit","minutes":13,"mode":"walk"}]'),
+  ('ga-tower-1', 'GA Tower 1', 'Ortigas', 'EDSA Boni', 'Mandaluyong', 14.5741, 121.0478, 30,
+   '[{"name":"MRT-3 Boni","kind":"transit","minutes":3,"mode":"walk"},{"name":"SM Megamall","kind":"mall","minutes":10,"mode":"ride"},{"name":"Greenfield District","kind":"landmark","minutes":9,"mode":"walk"}]'),
+  ('banhao-tower', 'Banhao Tower', 'Binondo', 'San Nicolas', 'Manila', 14.5978, 120.9702, 40,
+   '[{"name":"Binondo Church","kind":"landmark","minutes":8,"mode":"walk"},{"name":"Lucky Chinatown Mall","kind":"mall","minutes":11,"mode":"walk"},{"name":"Escolta Street","kind":"landmark","minutes":12,"mode":"walk"}]'),
+  ('chateau-lorraine', 'Chateau Lorraine', 'Binondo', 'Santa Cruz', 'Manila', 14.6051, 120.9806, 22,
+   '[{"name":"LRT-1 Doroteo Jose","kind":"transit","minutes":3,"mode":"walk"},{"name":"LRT-2 Recto","kind":"transit","minutes":6,"mode":"walk"},{"name":"Quiapo Church","kind":"landmark","minutes":11,"mode":"walk"}]'),
+  ('aspire-tower', 'Aspire Tower', 'Malate', 'Malate', 'Manila', 14.5665, 120.9853, 48,
+   '[{"name":"Manila Baywalk","kind":"landmark","minutes":5,"mode":"walk"},{"name":"Robinsons Manila","kind":"mall","minutes":14,"mode":"walk"},{"name":"LRT-1 Vito Cruz","kind":"transit","minutes":7,"mode":"ride"}]'),
+  ('mahogany-tower', 'Mahogany Tower', 'Malate', 'Paco', 'Manila', 14.5855, 120.9965, 19,
+   '[{"name":"Paco Park","kind":"park","minutes":13,"mode":"walk"},{"name":"SM City Manila","kind":"mall","minutes":9,"mode":"ride"},{"name":"LRT-1 United Nations","kind":"transit","minutes":8,"mode":"ride"}]'),
+  ('the-crestmont', 'The Crestmont', 'Quezon City', 'South Triangle', 'Quezon City', 14.643, 121.0373, 49,
+   '[{"name":"MRT-3 Quezon Ave","kind":"transit","minutes":3,"mode":"walk"},{"name":"Eton Centris","kind":"mall","minutes":4,"mode":"walk"},{"name":"Tomas Morato restaurants","kind":"landmark","minutes":9,"mode":"ride"}]'),
+  ('high-park-tower-2', 'High Park Tower 2', 'Quezon City', 'Vertis North', 'Quezon City', 14.6477, 121.0384, 48,
+   '[{"name":"Ayala Malls Vertis North","kind":"mall","minutes":3,"mode":"walk"},{"name":"MRT-3 Quezon Ave","kind":"transit","minutes":9,"mode":"walk"},{"name":"Ninoy Aquino Parks & Wildlife","kind":"park","minutes":11,"mode":"walk"}]'),
+  ('manhattan-heights-c', 'Manhattan Heights Tower C', 'Cubao', 'Araneta City', 'Quezon City', 14.6206, 121.0572, 31,
+   '[{"name":"Smart Araneta Coliseum","kind":"landmark","minutes":6,"mode":"walk"},{"name":"Gateway Mall","kind":"mall","minutes":8,"mode":"walk"},{"name":"LRT-2 Araneta Center-Cubao","kind":"transit","minutes":8,"mode":"walk"}]'),
+  ('one-beverly-place', 'One Beverly Place', 'Cubao', 'Greenhills', 'San Juan', 14.6045, 121.0526, 32,
+   '[{"name":"Greenhills Shopping Center","kind":"mall","minutes":8,"mode":"walk"},{"name":"MRT-3 Santolan-Annapolis","kind":"transit","minutes":8,"mode":"walk"},{"name":"Smart Araneta Coliseum","kind":"landmark","minutes":12,"mode":"ride"}]'),
+  ('studio-city-tower-1', 'Studio City Tower 1', 'Alabang', 'Filinvest City', 'Muntinlupa', 14.4245, 121.0343, 18,
+   '[{"name":"Festival Mall","kind":"mall","minutes":13,"mode":"walk"},{"name":"Alabang Town Center","kind":"mall","minutes":6,"mode":"ride"},{"name":"South Station bus terminal","kind":"transit","minutes":9,"mode":"ride"}]'),
+  ('mondrian-residences', 'Mondrian Residences', 'Alabang', 'Filinvest City', 'Muntinlupa', 14.4191, 121.0353, 22,
+   '[{"name":"Festival Mall","kind":"mall","minutes":8,"mode":"walk"},{"name":"Alabang Town Center","kind":"mall","minutes":7,"mode":"ride"},{"name":"South Station bus terminal","kind":"transit","minutes":8,"mode":"ride"}]')
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------

@@ -1,0 +1,360 @@
+{
+  "district": "binondo",
+  "about": "Facade style per building (OSM way id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look.",
+  "keys": {
+    "facade": "glass | concrete",
+    "wall": "main wall or frame colour",
+    "glass": "window tint",
+    "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+    "podium": "colour of the lower floors",
+    "accent": "a second facade colour (optional)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+    "photo": "the photo the style was read from (optional)",
+    "note": "how a style was read when its own photo does not show it (optional)"
+  },
+  "buildings": {
+    "way/183550353": {
+      "name": "Banhao Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#e3dccf",
+      "glass": "#a8824a",
+      "photo": "metro_manila/manila/005_banhao-tower.jpg"
+    },
+    "way/183550995": {
+      "name": "Chinatown Steel Towers Condo Corporation",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#e6e0d4",
+      "glass": "#5a5c58",
+      "podium": "#d98a3c",
+      "photo": "metro_manila/manila/026_chinatown-steel-towers-condo-corporation.jpg"
+    },
+    "way/354743683": {
+      "name": "KP Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#b0604e",
+      "glass": "#7a6a60",
+      "photo": "metro_manila/manila/054_kp-tower.jpg"
+    },
+    "way/769251740": {
+      "name": "Chateau Lorraine",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d8d4ca",
+      "glass": "#5a5c5a",
+      "photo": "metro_manila/manila/058_chateau-lorraine.jpg"
+    },
+    "way/187141380": {
+      "name": "High Infinity One",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcdad6",
+      "glass": "#5c646a",
+      "accent": "#d8452f",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/059_high-infinity-one.jpg"
+    },
+    "way/324120276": {
+      "name": "FEU Institute of Technology Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#a89c8a",
+      "glass": "#4a4c4c",
+      "photo": "metro_manila/manila/067_feu-institute-of-technology-building.jpg"
+    },
+    "way/834075292": {
+      "name": "Bellagio Residences",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b9bcc4",
+      "glass": "#4f5a68",
+      "accent": "#2f5fa0",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/091_bellagio-residences.jpg"
+    },
+    "way/108850880": {
+      "name": "Tytana Plaza",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#b0a698",
+      "glass": "#4a4846",
+      "photo": "metro_manila/manila/097_tytana-plaza.jpg"
+    },
+    "way/176432954": {
+      "name": "Manly Mansion",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#a89f94",
+      "glass": "#5a5854",
+      "photo": "metro_manila/manila/102_manly-mansion.jpg"
+    },
+    "way/186735536": {
+      "name": "K Place",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d8d0bc",
+      "glass": "#5a5854",
+      "photo": "metro_manila/manila/114_k-place.jpg"
+    },
+    "way/1061242896": {
+      "name": "You.Suites",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e8e8e6",
+      "glass": "#5a6268",
+      "photo": "metro_manila/manila/122_you-suites.jpg"
+    },
+    "way/184095353": {
+      "name": "Elcano Tower 2",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#e6d6c8",
+      "glass": "#7a6a60",
+      "photo": "metro_manila/manila/188_elcano-tower-2.jpg"
+    },
+    "way/182973552": {
+      "name": "Belton Mansion",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#a09a96",
+      "glass": "#4a4a4e",
+      "photo": "metro_manila/manila/210_belton-mansion.jpg"
+    },
+    "way/189479159": {
+      "name": "United Group Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d9a088",
+      "glass": "#5a5c60",
+      "photo": "metro_manila/manila/217_united-group-building.jpg"
+    },
+    "way/287975626": {
+      "name": "North Forbes",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d9c4b4",
+      "glass": "#5f5a58",
+      "accent": "#dd5f3c",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/219_north-forbes.jpg"
+    },
+    "way/183947778": {
+      "name": "A. CBK Building",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#b8a898",
+      "glass": "#4a4844",
+      "photo": "metro_manila/manila/234_a-cbk-building.jpg"
+    },
+    "way/181381941": {
+      "name": "Moraga Mansion",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#c9bfb2",
+      "glass": "#8a7a5a",
+      "photo": "metro_manila/manila/239_moraga-mansion.jpg"
+    },
+    "way/184107646": {
+      "name": "UBE Tower",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#b0a598",
+      "glass": "#4a4846",
+      "photo": "metro_manila/manila/242_ube-tower.jpg"
+    },
+    "way/189479161": {
+      "name": "Wilson Fishing Supply",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#de6038",
+      "glass": "#8a8a8a",
+      "accent": "#3a4a9a",
+      "accent_as": "bands",
+      "photo": "metro_manila/manila/243_wilson-fishing-supply.jpg"
+    },
+    "way/179238115": {
+      "name": "Golden Valley",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#a8a09c",
+      "glass": "#5f5a5a",
+      "podium": "#8a4a44",
+      "photo": "metro_manila/manila/244_golden-valley.jpg"
+    },
+    "way/59342709": {
+      "name": "Gaisano Tower",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcd0a0",
+      "glass": "#5f6058",
+      "photo": "metro_manila/manila/249_gaisano-tower.jpg"
+    },
+    "way/182973535": {
+      "name": "One Soler",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b8ae98",
+      "glass": "#5a5c5c",
+      "accent": "#6f9aac",
+      "accent_as": "pier",
+      "photo": "metro_manila/manila/268_one-soler.jpg"
+    },
+    "way/184107820": {
+      "name": "Regina Garden I",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#c9cac8",
+      "glass": "#6fb0a8",
+      "photo": "metro_manila/manila/269_regina-garden-i.jpg"
+    },
+    "way/548866888": {
+      "name": "Cathay Mansion",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d0b8a8",
+      "glass": "#8a9088",
+      "photo": "metro_manila/manila/283_cathay-mansion.jpg"
+    },
+    "way/182920368": {
+      "name": "Diamond Tower",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d8cca8",
+      "glass": "#4a4c4a",
+      "photo": "metro_manila/manila/285_diamond-tower.jpg"
+    },
+    "way/183947794": {
+      "name": "Downtown Center Building",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#b5a99a",
+      "glass": "#4a4844",
+      "photo": "metro_manila/manila/286_downtown-center-building.jpg"
+    },
+    "way/180923149": {
+      "name": "UST Hospital Extension Building",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e6cf80",
+      "glass": "#6a6c68",
+      "photo": "metro_manila/manila/307_ust-hospital-extension-building.jpg"
+    },
+    "way/183946669": {
+      "name": "Charisland Building",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d99a98",
+      "glass": "#6a5a5a",
+      "photo": "metro_manila/manila/323_charisland-building.jpg"
+    },
+    "way/183947766": {
+      "name": "Enterprise Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d8d4c8",
+      "glass": "#3f7f70",
+      "photo": "metro_manila/manila/328_enterprise-building.jpg"
+    },
+    "way/183729633": {
+      "name": "Gedisco Tower",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d9824f",
+      "glass": "#4a4640",
+      "accent": "#e6d8bc",
+      "accent_as": "bands",
+      "photo": "metro_manila/manila/329_gedisco-tower.jpg"
+    },
+    "way/30106371": {
+      "name": "Isetann Cinerama Carriedo",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#e6e6e4",
+      "glass": "#5a5e64",
+      "photo": "metro_manila/manila/333_isetann-cinerama-carriedo.jpg"
+    },
+    "way/713606285": {
+      "name": "School Buliding FEU",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#cfc8b8",
+      "glass": "#4a4a46",
+      "photo": "metro_manila/manila/347_school-buliding-feu.jpg"
+    },
+    "way/179231580": {
+      "name": "Skylark Condo",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d9cba0",
+      "glass": "#5f5a50",
+      "photo": "metro_manila/manila/348_skylark-condo.jpg"
+    },
+    "way/807409976": {
+      "name": "Four Seasons Riviera Tower 1-2",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#cfc8c0",
+      "glass": "#5a5450",
+      "photo": "metro_manila/manila/360_four-seasons-riviera-tower-1-2.jpg"
+    },
+    "way/181382667": {
+      "name": "Birch Tree Plaza",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d4d0c4",
+      "glass": "#8fb8a4",
+      "photo": "metro_manila/manila/366_birch-tree-plaza.jpg"
+    },
+    "way/181381942": {
+      "name": "Bureau of Land",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#6f9ccc",
+      "glass": "#55606a",
+      "podium": "#d0b074",
+      "photo": "metro_manila/manila/367_bureau-of-land.jpg"
+    },
+    "way/808403269": {
+      "name": "Chinatown Lai Lai Hotel",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#e0508c",
+      "glass": "#7a6a74",
+      "photo": "metro_manila/manila/370_chinatown-lai-lai-hotel.jpg"
+    },
+    "way/181382670": {
+      "name": "Federation Center",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d0d0d0",
+      "glass": "#a8483e",
+      "photo": "metro_manila/manila/379_federation-center.jpg"
+    },
+    "way/182994400": {
+      "name": "K.B. Lepanto II",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d8dad4",
+      "glass": "#4f6a60",
+      "photo": "metro_manila/manila/383_k-b-lepanto-ii.jpg"
+    },
+    "way/59342716": {
+      "name": "La Tondeña Distillers",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcccc4",
+      "glass": "#55504e",
+      "photo": "metro_manila/manila/386_la-tondena-distillers.jpg"
+    },
+    "way/183696001": {
+      "name": "Oversea Mansion•I",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e8e6de",
+      "glass": "#55606a",
+      "photo": "metro_manila/manila/395_oversea-mansioni.jpg"
+    }
+  }
+}

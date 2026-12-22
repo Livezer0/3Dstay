@@ -5,7 +5,8 @@ a .glb for the website's 3D Studio.
 Run (from the repo root):
     blender -b -P scripts/blender/build_district.py -- --district makati
 Options:
-    --district makati|bgc|pasay-moa   preset area (same areas as the app)
+    --district NAME                   preset area (same areas as the app): makati, bgc, pasay-moa,
+                                      ortigas, binondo, malate, quezon-city, cubao, alabang
     --bbox S,W,N,E                    custom area instead of a preset (degrees)
     --name NAME                       output name for a custom bbox
     --input FILE.json                 use a saved Overpass JSON instead of downloading
@@ -52,6 +53,12 @@ DISTRICTS = {
     "makati": (14.552, 121.006, 14.572, 121.034),
     "bgc": (14.547, 121.039, 14.5645, 121.061),
     "pasay-moa": (14.528, 120.978, 14.5445, 120.996),
+    "ortigas": (14.5685, 121.0445, 14.5935, 121.067),
+    "binondo": (14.5945, 120.968, 14.6135, 120.991),
+    "malate": (14.5625, 120.977, 14.5865, 120.998),
+    "quezon-city": (14.632, 121.0265, 14.654, 121.051),
+    "cubao": (14.6015, 121.035, 14.6235, 121.0588),
+    "alabang": (14.413, 121.0225, 14.4315, 121.0435),
 }
 
 # Public Overpass servers, tried in order (each with retries). Add your own with --overpass URL.
@@ -80,10 +87,17 @@ ROAD_Z = {"motorway": 0.12, "trunk": 0.12, "primary": 0.11, "secondary": 0.10, "
 # How each district's streets look where the map doesn't say. Avenues in BGC and around the Mall of Asia
 # are concrete (pale slabs with joints), Makati's are asphalt; a `surface` tag on a road always wins.
 # MOA sits on reclaimed land by the bay: its avenues and parks are lined with royal and coconut palms.
+# Old Manila (Binondo, Malate) and Quezon City's Triangle drive on worn concrete in the street photos.
 DISTRICT_STREETS = {
     "makati": {"roads": "asphalt"},
     "bgc": {"roads": "concrete"},
     "pasay-moa": {"roads": "concrete", "trees": "coast"},
+    "ortigas": {"roads": "asphalt"},
+    "binondo": {"roads": "concrete"},
+    "malate": {"roads": "concrete"},
+    "quezon-city": {"roads": "concrete"},
+    "cubao": {"roads": "asphalt"},
+    "alabang": {"roads": "asphalt"},
 }
 STREETS = {"roads": "asphalt"}  # set from DISTRICT_STREETS in main()
 
@@ -2497,6 +2511,122 @@ def canopy(mb, L, x, y, z, R, Rz, n, rng, cr=0.6, flat=0.8, light=(2, 3, 1)):
              crown=(x, y, z, R, R, Rz + R * cr * flat))
 
 
+EDGE_M = 120.0  # streets, rails and creeks run on this far past the district's edge
+SEA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public", "geo", "metro-manila.json")
+
+
+def trim_edges(elements, x0, y0, x1, y1):
+    """Cut the loose ends of long lines (skyways, railways, creeks) a little past the edge of the district,
+    and drop mapped trees outside it. Lines that only pass outside in the middle are left alone."""
+    def outside(p):
+        return max(x0 - p[0], p[0] - x1, y0 - p[1], p[1] - y1)  # metres past the edge
+
+    out = []
+    for el in elements:
+        t = el.get("tags", {}) or {}
+        if el.get("type") == "node":
+            if t.get("natural") != "tree" or outside(local(el["lat"], el["lon"])) < 0:
+                out.append(el)
+            continue
+        g = el.get("geometry")
+        if el.get("type") != "way" or not g or not (t.get("highway") or t.get("railway") or t.get("waterway")) or g[0] == g[-1]:
+            out.append(el)
+            continue
+        d = [outside(local(q["lat"], q["lon"])) for q in g]
+        near = [i for i, v in enumerate(d) if v < EDGE_M]
+        if not near:
+            # both ends far out: keep it only if it really crosses the district
+            if any(outside(local((a["lat"] + b["lat"]) / 2, (a["lon"] + b["lon"]) / 2)) < 0 for a, b in zip(g, g[1:])):
+                out.append(el)
+            continue
+        i, j = near[0], near[-1]
+        pts = [dict(q) for q in g[i:j + 1]]
+        for k, m, front in ((i, i - 1, True), (j, j + 1, False)):  # end each cut line on the edge itself
+            if 0 <= m < len(g):
+                f = (EDGE_M - d[k]) / (d[m] - d[k])
+                q = {c: g[k][c] + (g[m][c] - g[k][c]) * f for c in ("lat", "lon")}
+                pts.insert(0, q) if front else pts.append(q)
+        out.append({**el, "geometry": pts} if len(pts) != len(g) or i or j < len(g) - 1 else el)
+    return out
+
+
+def load_sea(x0, y0, x1, y1):
+    """Manila Bay's outline where it reaches into the district (the app draws the water itself)."""
+    if not os.path.exists(SEA_PATH):
+        return []
+    with open(SEA_PATH) as f:
+        polys = json.load(f).get("sea", [])
+    rings = [[list(zip(r[::2], r[1::2])) for r in poly] for poly in polys]
+    return [p for p in rings if box_touches(p[0], x0, y0, x1, y1)]
+
+
+def box_touches(ring, x0, y0, x1, y1):
+    """True if a ring has a point in the box, or covers one of its corners."""
+    if any(x0 < x < x1 and y0 < y < y1 for x, y in ring):
+        return True
+    return any(point_in(c, ring) for c in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
+
+
+def clip_line(a, b, x0, y0, x1, y1):
+    """The part of a segment inside a box, or None."""
+    t0, t1 = 0.0, 1.0
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+        if p == 0:
+            if q < 0:
+                return None
+        elif p < 0:
+            t0 = max(t0, q / p)
+        else:
+            t1 = min(t1, q / p)
+    if t1 - t0 < 1e-9:
+        return None
+    return (a[0] + dx * t0, a[1] + dy * t0), (a[0] + dx * t1, a[1] + dy * t1)
+
+
+def add_shore(land_mb, street_mb, mats, grid, sea, x0, y0, x1, y1):
+    """The district's ground with the sea left open, and a low concrete seawall along the shore."""
+    from mathutils import Vector
+    from mathutils.geometry import delaunay_2d_cdt
+
+    verts = [Vector(c) for c in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    edges = [(0, 1), (1, 2), (2, 3), (3, 0)]
+    shore, chain = [], []
+    for poly in sea:
+        for ring in poly:
+            for a, b in zip(ring, ring[1:] + ring[:1]):
+                seg = clip_line(a, b, x0, y0, x1, y1)
+                if seg:
+                    edges.append((len(verts), len(verts) + 1))
+                    verts += [Vector(seg[0]), Vector(seg[1])]
+                    if chain and math.dist(chain[-1], seg[0]) < 0.01:
+                        chain.append(seg[1])
+                    else:
+                        shore.append(chain)
+                        chain = [seg[0], seg[1]]
+        water = grid.blank()
+        water.fill(poly[0])
+        for hole in poly[1:]:
+            land = grid.blank()
+            land.fill(hole)
+            water.used &= ~land.used
+        grid.used |= water.used
+    shore.append(chain)
+    vs, _, faces, *_ = delaunay_2d_cdt(verts, edges, [], 0, 0.01)
+    for f in faces:
+        tri = [(vs[i].x, vs[i].y) for i in f]
+        cx, cy = sum(p[0] for p in tri) / 3, sum(p[1] for p in tri) / 3
+        wet = any(point_in((cx, cy), poly[0]) and not any(point_in((cx, cy), h) for h in poly[1:]) for poly in sea)
+        if not wet and abs(ring_area(tri)) > 0.01:
+            land_mb.flat(tri if ring_area(tri) > 0 else tri[::-1], 0.0, mats.ground, scale=8.0)
+    length = 0.0
+    for line in shore:
+        if len(line) >= 2 and not all(min(p[0] - x0, x1 - p[0], p[1] - y0, y1 - p[1]) < 0.5 for p in line):
+            ribbon(street_mb, line, 0.7, 0.8, mats.channel_wall, v_len=3, sides=1.4)
+            length += arc_lengths(line)[-1]
+    return round(length)
+
+
 def build(data, bounds, mats, styles=None, cover_path=None):
     styles = styles or {}
     coll = bpy.data.collections.new("Manila3D")
@@ -2509,7 +2639,6 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     s, w, n, e = bounds
     x0, y0 = local(s, w)
     x1, y1 = local(n, e)
-    land_mb.flat([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0, mats.ground, scale=8.0)
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
     parks, street_roads, tree_nodes, house_spots, ground_roads = [], [], [], [], []
@@ -2517,7 +2646,13 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     grid = ground_cover.Grid(x0, y0, x1, y1)  # what covers the ground, to find the lots left blank
     records = []  # one per building, for the hover names and the building list
 
-    elements = data.get("elements", [])
+    sea = load_sea(x0, y0, x1, y1)
+    if sea:
+        counts["shore_m"] = add_shore(land_mb, street_mb, mats, grid, sea, x0, y0, x1, y1)
+    else:
+        land_mb.flat([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.0, mats.ground, scale=8.0)
+
+    elements = trim_edges(data.get("elements", []), x0, y0, x1, y1)
     site = Site(elements)
     bridge_plan, fly_ends = site.bridge_plan, site.fly_ends
     counts["flyovers"] = sum(1 for v in bridge_plan.values() if v)

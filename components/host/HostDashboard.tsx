@@ -21,6 +21,7 @@ const VIEW_OPTIONS = [
   "W · Manila Bay sunset",
   "E · Makati CBD skyline",
   "SE · BGC skyline",
+  "E · Ortigas Center skyline",
   "N · Rockwell & Pasig River",
   "NE · Laguna de Bay sunrise",
   "S · Amenity deck & gardens",

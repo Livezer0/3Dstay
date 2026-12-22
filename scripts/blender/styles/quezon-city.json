@@ -1,0 +1,376 @@
+{
+  "district": "quezon-city",
+  "about": "Facade style per building (OSM way id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look.",
+  "keys": {
+    "facade": "glass | concrete",
+    "wall": "main wall or frame colour",
+    "glass": "window tint",
+    "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+    "podium": "colour of the lower floors",
+    "accent": "a second facade colour (optional)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+    "photo": "the photo the style was read from (optional)",
+    "note": "how a style was read when its own photo does not show it (optional)"
+  },
+  "buildings": {
+    "way/693142678": {
+      "name": "The Crestmont",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e6e7e5",
+      "glass": "#6f8088",
+      "photo": "metro_manila/quezon-city/002_the-crestmont.jpg"
+    },
+    "way/800231670": {
+      "name": "High Park Tower 2",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e4e6e4",
+      "glass": "#4a9aa8",
+      "photo": "metro_manila/quezon-city/003_high-park-tower-2.jpg"
+    },
+    "way/1060944461": {
+      "name": "One Vertis Plaza",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#e6e6e6",
+      "glass": "#7c8288",
+      "photo": "metro_manila/quezon-city/004_one-vertis-plaza.jpg"
+    },
+    "way/1060944462": {
+      "name": "Tower 1",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e4e6e4",
+      "glass": "#4a9aa8",
+      "photo": "metro_manila/quezon-city/010_tower-1.jpg"
+    },
+    "way/800231669": {
+      "name": "High Park Tower 1",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#e3e4e2",
+      "glass": "#7b8b92",
+      "photo": "metro_manila/quezon-city/026_high-park-tower-1.jpg"
+    },
+    "way/261524953": {
+      "name": "DILG–NAPOLCOM Center",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#d0d2ce",
+      "glass": "#9db0b5",
+      "photo": "metro_manila/quezon-city/061_dilgnapolcom-center.jpg"
+    },
+    "way/134365832": {
+      "name": "El Jardin del Presidente 2",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d9c08f",
+      "glass": "#6b6a60",
+      "photo": "metro_manila/quezon-city/072_el-jardin-del-presidente-2.jpg"
+    },
+    "way/731140220": {
+      "name": "Symphony Tower 1",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#dfe0d4",
+      "glass": "#3f7a5c",
+      "photo": "metro_manila/quezon-city/074_symphony-tower-1.jpg"
+    },
+    "way/731140218": {
+      "name": "Symphony Tower 2",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#dfe0d4",
+      "glass": "#3f7a5c",
+      "photo": "metro_manila/quezon-city/075_symphony-tower-2.jpg",
+      "note": "its own photo is hidden by trees; twin of Symphony Tower 1"
+    },
+    "way/1115119279": {
+      "name": "Suntrust Capitol Plaza",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e3dfd2",
+      "glass": "#5f7078",
+      "photo": "metro_manila/quezon-city/083_suntrust-capitol-plaza.jpg"
+    },
+    "way/133340753": {
+      "name": "Francesca Tower",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#c4c0b6",
+      "glass": "#5c6266",
+      "photo": "metro_manila/quezon-city/085_francesca-tower.jpg"
+    },
+    "way/844735913": {
+      "name": "La Breza Hotel",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b9b9c2",
+      "glass": "#4a4c55",
+      "photo": "metro_manila/quezon-city/086_la-breza-hotel.jpg"
+    },
+    "way/844734091": {
+      "name": "MPlace Residences Tower B",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d8bf9a",
+      "glass": "#6c8078",
+      "photo": "metro_manila/quezon-city/101_mplace-residences-tower-b.jpg"
+    },
+    "way/813773013": {
+      "name": "Studio 7 Building 1",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d9dadc",
+      "glass": "#4e5560",
+      "podium": "#4a4c52",
+      "photo": "metro_manila/quezon-city/103_studio-7-building-1.jpg"
+    },
+    "way/109696363": {
+      "name": "West Trade Center",
+      "facade": "glass",
+      "pattern": "ribbon",
+      "wall": "#dfe3e2",
+      "glass": "#2f7a78",
+      "photo": "metro_manila/quezon-city/109_west-trade-center.jpg"
+    },
+    "way/38896770": {
+      "name": "Future Point Plaza 1",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#7fcfc2",
+      "glass": "#4d5a5c",
+      "photo": "metro_manila/quezon-city/113_future-point-plaza-1.jpg"
+    },
+    "way/927868909": {
+      "name": "Triumph Square",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#ebebe8",
+      "glass": "#3f474c",
+      "photo": "metro_manila/quezon-city/115_triumph-square.jpg"
+    },
+    "way/354590717": {
+      "name": "Hexagon Corporate Center",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#8f7466",
+      "glass": "#4c4f55",
+      "photo": "metro_manila/quezon-city/120_hexagon-corporate-center.jpg"
+    },
+    "way/260902214": {
+      "name": "Bright Place Condominium",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e6dfcc",
+      "glass": "#6c7478",
+      "accent": "#d8b877",
+      "accent_as": "pier",
+      "photo": "metro_manila/quezon-city/128_bright-place-condominium.jpg"
+    },
+    "way/260880729": {
+      "name": "Jenkinsen Tower",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d6d8d8",
+      "glass": "#4f5a62",
+      "photo": "metro_manila/quezon-city/131_jenkinsen-tower.jpg"
+    },
+    "way/260892280": {
+      "name": "The Richwell Center",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#8d6b5f",
+      "glass": "#4c4f58",
+      "photo": "metro_manila/quezon-city/132_the-richwell-center.jpg"
+    },
+    "way/260881184": {
+      "name": "Go Hotels Timog",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#eef0ec",
+      "glass": "#6c7a80",
+      "photo": "metro_manila/quezon-city/140_go-hotels-timog.jpg"
+    },
+    "way/29493005": {
+      "name": "Imperial Palace Suites",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b8b0a4",
+      "glass": "#4b4f55",
+      "photo": "metro_manila/quezon-city/149_imperial-palace-suites.jpg"
+    },
+    "way/261044995": {
+      "name": "Triumph Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#8b877f",
+      "glass": "#3a3c3c",
+      "photo": "metro_manila/quezon-city/152_triumph-building.jpg"
+    },
+    "way/525356139": {
+      "name": "MPire Center",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#a9a5a8",
+      "glass": "#5a7fa8",
+      "accent": "#b8564c",
+      "accent_as": "bands",
+      "photo": "metro_manila/quezon-city/158_mpire-center.jpg"
+    },
+    "way/731140217": {
+      "name": "Victoria Sports Tower B",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#7d7f80",
+      "glass": "#4c5560",
+      "photo": "metro_manila/quezon-city/168_victoria-sports-tower-b.jpg"
+    },
+    "way/251261183": {
+      "name": "Cyberpod Three",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#aeb2b8",
+      "glass": "#5a6570",
+      "photo": "metro_manila/quezon-city/179_cyberpod-three.jpg"
+    },
+    "way/123745123": {
+      "name": "Cyberpod Two",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#e2e4e6",
+      "glass": "#4f8f8a",
+      "photo": "metro_manila/quezon-city/180_cyberpod-two.jpg"
+    },
+    "way/1060960825": {
+      "name": "Victoria de Tomas Morato",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcdcd4",
+      "glass": "#6b7c86",
+      "accent": "#3f8fd6",
+      "accent_as": "pier",
+      "photo": "metro_manila/quezon-city/197_victoria-de-tomas-morato.jpg"
+    },
+    "way/560350226": {
+      "name": "TAM Building",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#cbb09c",
+      "glass": "#6b6058",
+      "photo": "metro_manila/quezon-city/199_tam-building.jpg"
+    },
+    "way/987560997": {
+      "name": "Pacific Century Tower",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#b9c4c8",
+      "glass": "#6f98a6",
+      "photo": "metro_manila/quezon-city/201_pacific-century-tower.jpg"
+    },
+    "way/261031114": {
+      "name": "Great Eastern Hotel",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d8d4cc",
+      "glass": "#5a5650",
+      "photo": "metro_manila/quezon-city/206_great-eastern-hotel.jpg"
+    },
+    "way/261031556": {
+      "name": "Coher Center",
+      "facade": "concrete",
+      "pattern": "balcony",
+      "wall": "#d9d8d2",
+      "glass": "#566468",
+      "photo": "metro_manila/quezon-city/214_coher-center.jpg"
+    },
+    "way/223101349": {
+      "name": "QC Civic Center B",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#e2c38e",
+      "glass": "#5f6a66",
+      "accent": "#e8e4d8",
+      "accent_as": "bands",
+      "photo": "metro_manila/quezon-city/219_qc-civic-center-b.jpg"
+    },
+    "way/82700009": {
+      "name": "South Insula",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#e3e3dd",
+      "glass": "#6a7478",
+      "photo": "metro_manila/quezon-city/222_south-insula.jpg"
+    },
+    "way/261031076": {
+      "name": "Aberdeen Court",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcd6cc",
+      "glass": "#5a5852",
+      "photo": "metro_manila/quezon-city/229_aberdeen-court.jpg"
+    },
+    "way/123745129": {
+      "name": "Hotel Sogo",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#f0ebe2",
+      "glass": "#5a5a5a",
+      "podium": "#c8232c",
+      "accent": "#c8232c",
+      "accent_as": "bands",
+      "photo": "metro_manila/quezon-city/232_hotel-sogo.jpg"
+    },
+    "way/695762188": {
+      "name": "Universal Tower",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#d9c46a",
+      "glass": "#5f9a92",
+      "photo": "metro_manila/quezon-city/235_universal-tower.jpg"
+    },
+    "way/107508751": {
+      "name": "The Ignacia Place",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#a8977c",
+      "glass": "#4c5248",
+      "photo": "metro_manila/quezon-city/238_the-ignacia-place.jpg"
+    },
+    "way/60615713": {
+      "name": "Torre Venezia",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b98a76",
+      "glass": "#5a4c46",
+      "photo": "metro_manila/quezon-city/240_torre-venezia.jpg"
+    },
+    "way/177930639": {
+      "name": "National Electrification Administration",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d4d8d4",
+      "glass": "#5a6a64",
+      "accent": "#2f8a62",
+      "accent_as": "pier",
+      "photo": "metro_manila/quezon-city/245_national-electrification-administration.jpg"
+    },
+    "way/260771998": {
+      "name": "Caswynn Building",
+      "facade": "glass",
+      "pattern": "ribbon",
+      "wall": "#dfe2e2",
+      "glass": "#4fb0b4",
+      "photo": "metro_manila/quezon-city/248_caswynn-building.jpg"
+    },
+    "way/30262887": {
+      "name": "The Skysuites Tower",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#565c66",
+      "glass": "#3b4350",
+      "photo": "metro_manila/quezon-city/267_the-skysuites-tower.jpg"
+    }
+  }
+}

@@ -12,8 +12,15 @@ export function FallbackMap({
   selectedTowerId: string | null;
   onSelectTower: (id: string) => void;
 }) {
-  // Bounds covering MOA (W) to BGC (E).
-  const minLng = 120.98, maxLng = 121.06, minLat = 14.53, maxLat = 14.568;
+  // Fit the listed towers, but never closer than about 4 km across.
+  const lngs = results.map((r) => r.tower.lng), lats = results.map((r) => r.tower.lat);
+  const fit = (v: number[], fallback: number, least: number) => {
+    const lo = v.length ? Math.min(...v) : fallback, hi = v.length ? Math.max(...v) : fallback;
+    const pad = Math.max(0, least - (hi - lo)) / 2;
+    return [lo - pad, hi + pad] as const;
+  };
+  const [minLng, maxLng] = fit(lngs, 121.02, 0.04);
+  const [minLat, maxLat] = fit(lats, 14.55, 0.04);
   return (
     <div className="absolute inset-0 overflow-hidden bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950">
       <div className="absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-sky-700/60 to-transparent" aria-hidden />

@@ -107,7 +107,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
       )}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 md:right-[400px] md:p-4">
-        <div className={`pointer-events-auto flex w-full max-w-3xl items-center justify-between px-4 py-2 ${GLASS}`}>
+        <div className={`pointer-events-auto flex w-full max-w-4xl items-center justify-between px-4 py-2 ${GLASS}`}>
           <Link href="/" className="font-semibold tracking-tight text-white">
             Manila<span className="text-orange-500">3D</span> Stays
           </Link>

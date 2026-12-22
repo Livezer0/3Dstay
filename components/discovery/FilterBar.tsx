@@ -23,9 +23,9 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
   const range = filters.type === "all" ? null : PRICE_RANGE[filters.type];
 
   return (
-    <div className="pointer-events-auto w-full max-w-3xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
+    <div className="pointer-events-auto w-full max-w-4xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
       <div className="flex items-center gap-2">
-        <div className="flex flex-1 gap-1 overflow-x-auto" role="radiogroup" aria-label="Area">
+        <div className="flex flex-1 gap-1 overflow-x-auto md:flex-wrap" role="radiogroup" aria-label="Area">
           {AREA_OPTIONS.map((area) => (
             <button
               key={area}
@@ -33,7 +33,7 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
               role="radio"
               aria-checked={filters.area === area}
               onClick={() => set({ area })}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
+              className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition ${
                 filters.area === area ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"
               }`}
             >

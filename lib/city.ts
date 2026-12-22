@@ -54,9 +54,23 @@ export function toLocal(center: { lat: number; lng: number }, lat: number, lng: 
   return [Math.round(x * 10) / 10, Math.round(z * 10) / 10];
 }
 
+/** Where to look in an area that has no listed towers yet. */
+const AREA_CENTER: Record<Area, { lat: number; lng: number }> = {
+  BGC: { lat: 14.5557, lng: 121.05 },
+  Makati: { lat: 14.562, lng: 121.022 },
+  "Pasay MOA": { lat: 14.5362, lng: 120.987 },
+  Ortigas: { lat: 14.5787, lng: 121.0556 },
+  "Quezon City": { lat: 14.6453, lng: 121.0379 },
+  Cubao: { lat: 14.6126, lng: 121.0549 },
+  Malate: { lat: 14.576, lng: 120.9909 },
+  Binondo: { lat: 14.6014, lng: 120.9754 },
+  Alabang: { lat: 14.4218, lng: 121.0348 },
+};
+
 /** Bounding box (deg) covering an area's towers plus a margin, and its center. */
 export function areaBounds(towers: Tower[], area: Area, marginM = 650) {
-  const list = towers.filter((t) => t.area === area);
+  const own = towers.filter((t) => t.area === area);
+  const list = own.length ? own : [AREA_CENTER[area]];
   const lats = list.map((t) => t.lat);
   const lngs = list.map((t) => t.lng);
   const center = {

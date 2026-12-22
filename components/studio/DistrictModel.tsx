@@ -26,6 +26,12 @@ export const DISTRICT_SLUG: Record<Area, string> = {
   Makati: "makati",
   BGC: "bgc",
   "Pasay MOA": "pasay-moa",
+  Ortigas: "ortigas",
+  "Quezon City": "quezon-city",
+  Cubao: "cubao",
+  Malate: "malate",
+  Binondo: "binondo",
+  Alabang: "alabang",
 };
 
 export function isDistrictMeta(v: unknown): v is DistrictMeta {

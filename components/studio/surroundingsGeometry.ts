@@ -100,10 +100,11 @@ export function ribbonGeometry(lines: { w: number; p: number[] }[], y: number): 
 }
 
 /**
- * Terrain grid: real heights on the horizon (flat under the districts), coloured by land cover.
+ * Terrain grid: real heights on the horizon, coloured by land cover. `rise` (0..1) scales the height at a
+ * point: 0 under the district being shown, whose own ground is flat, so hills never poke through its streets.
  * `urban` (0..1) tells the shader where to lay the city-roofs texture.
  */
-export function terrainGeometry(t: SurroundingsData["terrain"], y: number): THREE.BufferGeometry {
+export function terrainGeometry(t: SurroundingsData["terrain"], y: number, rise: (x: number, north: number) => number): THREE.BufferGeometry {
   const { n, half, h, c } = t;
   const step = (2 * half) / (n - 1);
   const pos = new Float32Array(n * n * 3);
@@ -118,7 +119,7 @@ export function terrainGeometry(t: SurroundingsData["terrain"], y: number): THRE
       const north = half - j * step;
       const water = c[k] === 6;
       pos[k * 3] = x;
-      pos[k * 3 + 1] = y + (water ? -0.4 : Math.max(0, h[k]));
+      pos[k * 3 + 1] = y + (water ? -0.4 : Math.max(0, h[k]) * rise(x, north));
       pos[k * 3 + 2] = -north;
       const cc = colors[c[k]] ?? colors[1];
       // hills get greener and darker with height
