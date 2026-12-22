@@ -68,10 +68,13 @@ condos (deeper with balconies), spandrel bands on ribbon-window offices, and alu
 fins on glass curtain walls.
 
 **Photo styles.** `styles/<district>.json` gives some buildings their real look: wall colour, glass
-tint, window pattern (curtain wall, ribbon windows, punched windows, balconies or vertical fins) and
-podium colour. These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
+tint, window pattern (curtain wall, ribbon windows, punched windows, balconies, vertical fins, or `blank`
+for windowless cladding), podium colour, and optionally a second colour: `accent` with `accent_as` set to
+`pier` (a painted column up each long side), `block` (a coloured corner block) or `bands` (every other floor). These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
 Commons) in the Livezer0/3dpic repository and the photo finder (`docs/buildings/<district>-photo-finder.html`).
-`styles/makati.json` covers 176 Makati buildings, keyed by OpenStreetMap way id (`"way/123"`). To restyle a
+They cover 200 buildings in Makati, 62 in BGC and 23 in Pasay MOA, keyed by OpenStreetMap way id
+(`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
+December 2026 photo set in 3dpic; buildings hidden in their photo were left out. To restyle a
 building, edit its entry; to add one, copy an entry and change the id. A tower without an entry takes its
 colour from its OpenStreetMap `building:colour` tag when a mapper set one (counted as `osm_coloured` in the
 log; blue or teal towers become glass); the rest keep the generic style. Only colours and patterns
@@ -144,7 +147,7 @@ download fails it falls back to the older cache). Delete the file to fetch fresh
 - **`No module named 'numpy'`**: this is the Ubuntu `apt` version of Blender. Use the installer in Step 1
   instead, or run `sudo apt install python3-numpy`.
 - **`Draco compression unavailable`**: that is fine; the file is just bigger.
-- **File size**: textures are saved as JPEG (quality 85). With PNG, the ~170 photo styles made the
+- **File size**: textures are saved as JPEG (quality 85). With PNG, the photo styles made the
   Makati file about 20 MB; with JPEG it is roughly 7 MB.
 - **The site still shows the plain model**: check that `public/models/makati.json` exists, then hard-refresh
   the browser.

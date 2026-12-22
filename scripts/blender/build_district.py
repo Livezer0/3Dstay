@@ -568,8 +568,9 @@ def tex_house(wall, seed):
     return a[::-1], lit[::-1]
 
 
-def tex_styled(wall, glass, pattern, seed):
-    """2 floors x 8 m, drawn from a street-photo style: wall/frame colour, glass tint, window pattern."""
+def tex_styled(wall, glass, pattern, seed, band=None):
+    """2 floors x 8 m, drawn from a street-photo style: wall/frame colour, glass tint, window pattern.
+    band: a second wall colour on every other floor (red and yellow bands, brown and white bands)."""
     H = W = 256
     wall_c, glass_c = srgb(wall), srgb(glass)
     frame = wall_c
@@ -580,12 +581,21 @@ def tex_styled(wall, glass, pattern, seed):
 
     def pane(y0, y1, x0, x1):
         a[y0:y1, x0:x1] = glass_px[: y1 - y0] + noise(y1 - y0, x1 - x0, 0.02, rng.randrange(1 << 30))
-        if rng.random() < 0.45:
-            lit[y0:y1, x0:x1] = srgb("#ffe2b0") * rng.uniform(0.5, 0.95)
+        cells = max(1, round((x1 - x0) / 42))  # wide panes light up room by room, not as one 8 m strip
+        for c in range(cells):
+            if rng.random() < 0.45:
+                lit[y0:y1, x0 + (x1 - x0) * c // cells:x0 + (x1 - x0) * (c + 1) // cells] = srgb("#ffe2b0") * rng.uniform(0.5, 0.95)
 
     for fl in range(2):
         y0 = fl * 128
-        if pattern == "curtain":
+        if band and fl == 1:
+            frame = srgb(band)
+            a[y0:y0 + 128] = frame + noise(128, W, 0.025, seed + 9)
+        if pattern == "blank":  # a mall's windowless cladding: panel joints only
+            a[y0:y0 + 3] = frame * 0.8
+            for x in range(0, W, 64):
+                a[y0:y0 + 128, x:x + 2] = frame * 0.86
+        elif pattern == "curtain":
             pane(y0 + 4, y0 + 128, 0, W)
             a[y0:y0 + 14] = glass_c * 0.6  # spandrel
             for x in range(0, W, 32):
@@ -1031,11 +1041,12 @@ class Materials:
         pattern = style.get("pattern") or ("curtain" if glass else "punched")
         glass_c = style.get("glass") or (style.get("wall") if glass else None) or "#3a4650"
         wall = style.get("wall") or ("#b9c0c7" if glass else "#e6e4de")
-        key = (glass, wall, glass_c, pattern)
+        band = style.get("accent") if style.get("accent_as") == "bands" else None
+        key = (glass, wall, glass_c, pattern, band)
         if key not in self.styled:
             i = len(self.styled)
             name = f"facade_office_s{i}" if glass else f"facade_condo_s{i}"
-            base, lit = tex_styled(wall, glass_c, pattern, 700 + i)
+            base, lit = tex_styled(wall, glass_c, pattern, 700 + i, band)
             self.styled[key] = material(name, image=make_image(f"styled_{i}", base), emit=make_image(f"styled_{i}_lit", lit),
                                         rough=0.25 if glass else 0.7, metal=0.12 if glass else 0.0)
         return self.styled[key]
@@ -1243,15 +1254,19 @@ RELIEF = {
     "curtain": ("fin", 0.22, 0.16, 3.0),  # glass curtain wall: aluminium mullions
     "fins": ("fin", 0.7, 0.3, 2.6),       # deep vertical fins
     "punched": None,                      # punched windows: the texture and its bump map carry them
+    "blank": None,                        # windowless cladding
 }
 
 
 def tower_look(t, rng, h, style, mats):
-    """Facade material, texture tile, relief pattern and frame colour of a tower."""
+    """Facade material, texture tile, relief pattern and frame colour of a tower. The frame is a pair of
+    colours when the photo shows bands that alternate from floor to floor."""
     if style:  # colours and window pattern read from a street photo of this building
         glass = style.get("facade") == "glass"
         pattern = style.get("pattern") or ("curtain" if glass else "punched")
         frame = style.get("wall") or ("#b9c0c7" if glass else "#e6e4de")
+        if style.get("accent") and style.get("accent_as") == "bands":
+            frame = (frame, style["accent"])
         return mats.facade_for(style), (8.0, 2 * FLOOR_M), pattern, frame
     if is_office(t, rng, h):
         return rng.choice(mats.office), (6.0, 2 * FLOOR_M), "curtain", "#a4abb0"
@@ -1268,7 +1283,8 @@ def relief(mb, mats, ring, z0, z1, pattern, frame):
     if len(body) > 28:
         body = simplify_ring(ring, 1.5)
     if kind == "band":
-        mat = mats.relief_mat("slab", frame)
+        colours = frame if isinstance(frame, tuple) else (frame,)
+        slabs = [mats.relief_mat("slab", c) for c in colours]
         outer = offset_ring(body, depth)
         n = len(body)
         k0 = int(math.ceil((z0 + FLOOR_M * 0.5) / FLOOR_M))
@@ -1276,6 +1292,7 @@ def relief(mb, mats, ring, z0, z1, pattern, frame):
         for k in range(k0, k1 + 1):
             zt = k * FLOOR_M + 0.05  # aligned with the floor lines of the facade textures
             zb = zt - size
+            mat = slabs[(k - 1) % len(slabs)]  # the band hangs below the floor line, on the storey under it
             for i in range(n):
                 a, b = body[i], body[(i + 1) % n]
                 A, B = outer[i], outer[(i + 1) % n]
@@ -1283,7 +1300,7 @@ def relief(mb, mats, ring, z0, z1, pattern, frame):
                 mb.quad((*a, zt), (*A, zt), (*B, zt), (*b, zt), mat)  # top
                 mb.quad((*a, zb), (*b, zb), (*B, zb), (*A, zb), mat)  # underside
         return
-    mat = mats.relief_mat("fin", frame)
+    mat = mats.relief_mat("fin", frame[0] if isinstance(frame, tuple) else frame)
     n = len(body)
     for i in range(n):
         (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
@@ -1304,6 +1321,44 @@ def relief(mb, mats, ring, z0, z1, pattern, frame):
             mb.quad((*a, z0), (*A, z0), (*A, z1), (*a, z1), mat)
             mb.quad((*A, z0), (*B, z0), (*B, z1), (*A, z1), mat)
             mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), mat)
+
+
+def accent_panels(mb, mats, ring, z0, z1, style):
+    """The coloured feature a photo shows on a facade: a painted pier up the middle of each long side
+    ("pier") or a block of coloured windows at one end of it ("block")."""
+    kind = style.get("accent_as") if style and style.get("accent") else None
+    if kind not in ("pier", "block") or z1 - z0 < 3 * FLOOR_M:
+        return
+    body = simplify_ring(ring, 0.6)
+    n = len(body)
+    sides = [math.hypot(body[(i + 1) % n][0] - body[i][0], body[(i + 1) % n][1] - body[i][1]) for i in range(n)]
+    longest = max(sides)
+    if kind == "block":
+        mat = mats.facade_for({"facade": "concrete", "wall": style["accent"], "glass": style.get("glass"), "pattern": "punched"})
+        floors = int((z1 - z0) / FLOOR_M)
+        z0 = math.ceil(z0 / FLOOR_M + floors * 0.35) * FLOOR_M
+        depth = 0.6
+    else:
+        mat = mats.relief_mat("slab", style["accent"])
+        depth = 1.1  # proud of the balcony slabs
+    for i in range(n):
+        L = sides[i]
+        if L < 12 or L < 0.6 * longest:
+            continue
+        (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
+        ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        nx, ny = uy, -ux
+        s0, s1 = (L * 0.62, L - 0.4) if kind == "block" else (L / 2 - min(2.2, L * 0.06), L / 2 + min(2.2, L * 0.06))
+        a, b = (x1 + ux * s0, y1 + uy * s0), (x1 + ux * s1, y1 + uy * s1)
+        A, B = (a[0] + nx * depth, a[1] + ny * depth), (b[0] + nx * depth, b[1] + ny * depth)
+        th = 2 * FLOOR_M
+        v0, v1, w = z0 / th, z1 / th, (s1 - s0) / 8.0
+        mb.quad((*A, z0), (*B, z0), (*B, z1), (*A, z1), mat, ((0, v0), (w, v0), (w, v1), (0, v1)))
+        side = mats.relief_mat("slab", style["accent"])
+        mb.quad((*a, z0), (*A, z0), (*A, z1), (*a, z1), side)
+        mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), side)
+        mb.quad((*a, z1), (*A, z1), (*B, z1), (*b, z1), side)
+        mb.quad((*a, z0), (*b, z0), (*B, z0), (*A, z0), side)
 
 
 def tower_section(mb, mats, ring, z0, z1, facade, tile, uoff, pattern, frame, roof=True, bottom=False):
@@ -1417,6 +1472,7 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None):
         relief(mb, mats, ring, base, wall_top, pattern, frame)
         return
     tower_section(mb, mats, ring, base, h, facade, tile, uoff, pattern, frame, bottom=floating)
+    accent_panels(mb, mats, ring, base, h, style)
     if top and h >= 40:  # the plant room and parapet on the highest part
         plant = scale_ring(ring, 0.45)
         if abs(ring_area(plant)) > 10:
@@ -1429,7 +1485,12 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
     area = abs(ring_area(ring))
     kind = t.get("building", "yes")
     if podium:  # the base of a building whose tower is mapped as separate parts
-        mat = mats.podium_for(style["podium"]) if style and style.get("podium") else rng.choice(mats.condo[:3])
+        if style and style.get("podium"):
+            mat = mats.podium_for(style["podium"])
+        elif style and podium == "main":  # a mall or low block: the base is the building the photo shows
+            mat = mats.facade_for(style)
+        else:
+            mat = rng.choice(mats.condo[:3])
         mb.prism(ring, minh, h, mat, mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=rng.random() * 8)
         roof_details(roofs, mats, ring, h, rng)
         return None
@@ -1469,6 +1530,7 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
         else:
             tower_section(mb, mats, body, base, h, facade, tile, uoff, pattern, frame)
             top_ring = body
+        accent_panels(mb, mats, body, base, h * 0.86 if crown_kind == "setback" else h, style)
         cx, cy = centroid(top_ring)
         if crown_kind == "pyramid":
             cap = rng.choice([mats.crown_metal, mats.concrete])
@@ -2379,7 +2441,8 @@ def build(data, bounds, mats, styles=None):
             if not explicit:
                 podium_h = min(30.0, max(podium_h, 0.1 * tallest))
             podium_h = min(podium_h, tallest)
-            add_building(b_mb, r_mb, mats, ring, podium_h, max(0.0, min_height(t)), t, oid, style, podium=True)
+            add_building(b_mb, r_mb, mats, ring, podium_h, max(0.0, min_height(t)), t, oid, style,
+                         podium="main" if podium_h >= 0.4 * tallest else True)
         # sloped (skillion) parts of one building lean the same way: down from the tallest towards the lowest
         sk = [p for p in mine if str(p["t"].get("roof:shape", "")).lower() == "skillion"]
         down = None

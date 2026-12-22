@@ -1,0 +1,206 @@
+{
+ "district": "pasay-moa",
+ "about": "Facade style per building (OSM way id), read by eye from the street photos in metro_manila/ of the Livezer0/3dpic repository (Mapillary, CC BY-SA 4.0). Only colours and window patterns are taken; no photo is copied into the model. Buildings hidden by trees, scaffolding or a nearer building in their photo are left out and keep the generic look.",
+ "keys": {
+  "facade": "glass | concrete",
+  "wall": "main wall or frame colour",
+  "glass": "window tint",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
+  "podium": "colour of the lower floors",
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
+ },
+ "buildings": {
+  "way/295828569": {
+   "name": "Antel Seaview Tower A",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d6cbbb",
+   "glass": "#5d7f78",
+   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg"
+  },
+  "way/295828570": {
+   "name": "Antel Seaview Tower B",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d6cbbb",
+   "glass": "#5d7f78",
+   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg"
+  },
+  "way/295828571": {
+   "name": "Antel Seaview Tower C",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d6cbbb",
+   "glass": "#5d7f78",
+   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg"
+  },
+  "way/927689959": {
+   "name": "Boracay",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#ddd8c6",
+   "glass": "#7d8a7c",
+   "photo": "metro_manila/pasay/027_boracay.jpg"
+  },
+  "way/927689960": {
+   "name": "Panglao",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#ddd8c6",
+   "glass": "#7d8a7c",
+   "photo": "metro_manila/pasay/028_panglao.jpg"
+  },
+  "way/24063525": {
+   "name": "Midas Hotel and Casino",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#cdb98a",
+   "glass": "#4a5a62",
+   "podium": "#c9b07a",
+   "photo": "metro_manila/pasay/032_midas-hotel-and-casino.jpg"
+  },
+  "way/241125080": {
+   "name": "Hong Ji Gardens",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#a3c3da",
+   "glass": "#6d675a",
+   "photo": "metro_manila/pasay/036_hong-ji-gardens.jpg"
+  },
+  "way/927685939": {
+   "name": "S Residences Tower 1",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#d0d0cd",
+   "glass": "#565c60",
+   "photo": "metro_manila/pasay/038_s-residences-tower-1.jpg"
+  },
+  "way/927685941": {
+   "name": "S Residences Tower 3",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#d0d0cd",
+   "glass": "#565c60",
+   "photo": "metro_manila/pasay/039_s-residences-tower-3.jpg"
+  },
+  "way/35356285": {
+   "name": "Copacabana Apartment Hotel",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#cfcbc6",
+   "glass": "#5a5a66",
+   "photo": "metro_manila/pasay/042_copacabana-apartment-hotel.jpg"
+  },
+  "way/1018918357": {
+   "name": "DoubleDragon Center East",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dcd6ca",
+   "glass": "#5c6f82",
+   "accent": "#b8343a",
+   "accent_as": "block",
+   "photo": "metro_manila/pasay/045_doubledragon-center-east.jpg"
+  },
+  "way/927682138": {
+   "name": "DoubleDragon Center West",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe0e6",
+   "glass": "#4a5270",
+   "accent": "#2f9a72",
+   "accent_as": "block",
+   "photo": "metro_manila/pasay/046_doubledragon-center-west.jpg"
+  },
+  "way/1018918355": {
+   "name": "DoubleDragon Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#9fc0d4",
+   "glass": "#3f86b3",
+   "photo": "metro_manila/pasay/047_doubledragon-tower.jpg"
+  },
+  "way/538669623": {
+   "name": "Filinvest Cyberzone Bay City",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe5e8",
+   "glass": "#4aa5ad",
+   "photo": "metro_manila/pasay/049_filinvest-cyberzone-bay-city.jpg"
+  },
+  "way/1381659184": {
+   "name": "Philflex",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#7f98a8",
+   "glass": "#3d5c74",
+   "photo": "metro_manila/pasay/051_philflex.jpg"
+  },
+  "way/1186703111": {
+   "name": "DD Meridian Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#d6d8d4",
+   "glass": "#50585a",
+   "photo": "metro_manila/pasay/059_dd-meridian-tower.jpg"
+  },
+  "way/662356072": {
+   "name": "NexGen Tower",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d3d5d6",
+   "glass": "#3f4650",
+   "photo": "metro_manila/pasay/063_nexgen-tower.jpg"
+  },
+  "way/684169667": {
+   "name": "National University",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#cfd0d4",
+   "glass": "#5a6478",
+   "photo": "metro_manila/pasay/067_national-university.jpg"
+  },
+  "way/356577528": {
+   "name": "Oceanaire",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#bfc4cf",
+   "glass": "#6b7084",
+   "photo": "metro_manila/pasay/074_oceanaire.jpg"
+  },
+  "way/48954382": {
+   "name": "MAAX Building",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e3e5ee",
+   "glass": "#4c5672",
+   "photo": "metro_manila/pasay/075_maax-building.jpg"
+  },
+  "way/131561646": {
+   "name": "Main Mall",
+   "facade": "concrete",
+   "pattern": "blank",
+   "wall": "#dedcd4",
+   "glass": "#8fa3a8",
+   "note": "the mall is behind trees in its photo; plain pale cladding taken from the mall wing at the photo edge"
+  },
+  "way/710769425": {
+   "name": "Pixel Residences",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#d3d6d4",
+   "glass": "#5c6668",
+   "photo": "metro_manila/paranaque/061_pixel-residences.jpg"
+  },
+  "way/706248370": {
+   "name": "Sinocan Corporate Center",
+   "facade": "glass",
+   "pattern": "fins",
+   "wall": "#4a4f5e",
+   "glass": "#3a4152",
+   "photo": "metro_manila/paranaque/086_sinocan-corporate-center.jpg"
+  }
+ }
+}

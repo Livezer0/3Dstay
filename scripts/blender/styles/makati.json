@@ -1,13 +1,16 @@
 {
  "district": "makati",
- "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set. A further 10 buildings were added and 10 corrected from the Wikipedia/Commons photos in the makati_T001_T309_multi_building_photos set (photos showing the actual tower, not demolished or nearby buildings). Entries with a \"photo\" field name the Commons photo found with docs/buildings/makati-photo-finder.html.",
+ "about": "Facade style per building (OSM way id), read by eye from street photos: Mapillary images (CC BY-SA 4.0, mostly by kaart_3/kaart_4) and Wikimedia Commons photos, collected in the Livezer0/3dpic repository. Only colours and window patterns are taken; no photo is copied into the model. Later additions (North and South Tower, Pryce Center, Valero Telepark, PDCP Bank Centre) come from the Wikimedia Commons photos in the makati_T_towers_manual_photos set. A further 10 buildings were added and 10 corrected from the Wikipedia/Commons photos in the makati_T001_T309_multi_building_photos set (photos showing the actual tower, not demolished or nearby buildings). Entries with a \"photo\" field name the Commons photo found with docs/buildings/makati-photo-finder.html. In December 2026 the styles were checked against the second photo set (metro_manila/makati/ in 3dpic): entries whose \"photo\" starts with metro_manila/ were confirmed, corrected or added from it.",
  "keys": {
   "facade": "glass | concrete",
   "wall": "main wall or frame colour",
   "glass": "window tint",
-  "pattern": "curtain | ribbon | punched | balcony | fins",
+  "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
-  "photo": "the photo the style was read from (optional)"
+  "accent": "a second facade colour (optional)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "photo": "the photo the style was read from (optional)",
+  "note": "how a style was read when its own photo does not show it (optional)"
  },
  "buildings": {
   "way/27323722": {
@@ -26,9 +29,10 @@
   "way/35893545": {
    "name": "LKG Tower",
    "facade": "concrete",
-   "wall": "#c4c2bd",
-   "glass": "#5c6c76",
-   "pattern": "ribbon"
+   "pattern": "ribbon",
+   "wall": "#d2d4d5",
+   "glass": "#6f8798",
+   "photo": "metro_manila/makati/018_lkg-tower.jpg"
   },
   "way/35982644": {
    "name": "The Shang Grand Tower",
@@ -53,7 +57,9 @@
    "name": "Tower One & Exchange Plaza",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#2c353d"
+   "wall": "#80838a",
+   "glass": "#2c353d",
+   "photo": "metro_manila/makati/027_tower-one-exchange-plaza.jpg"
   },
   "way/115951431": {
    "name": "I’M Hotel",
@@ -71,7 +77,8 @@
    "name": "Zuellig Building",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#8fa9b8"
+   "glass": "#8fa9b8",
+   "photo": "metro_manila/makati/034_zuellig-building.jpg"
   },
   "way/35992834": {
    "name": "Greenbelt Parkplace",
@@ -94,14 +101,20 @@
   "way/35912247": {
    "name": "The Peak",
    "facade": "concrete",
+   "pattern": "punched",
    "wall": "#6a6c6e",
-   "pattern": "punched"
+   "photo": "metro_manila/makati/042_the-peak.jpg"
   },
   "way/36992594": {
    "name": "Makati Executive Tower II",
    "facade": "concrete",
-   "wall": "#9a6a55",
-   "pattern": "balcony"
+   "pattern": "balcony",
+   "wall": "#d9c67c",
+   "glass": "#5a5648",
+   "podium": "#b0704a",
+   "accent": "#a8603f",
+   "accent_as": "pier",
+   "photo": "metro_manila/makati/046_makati-executive-tower-ii.jpg"
   },
   "way/36730842": {
    "name": "Senta",
@@ -119,9 +132,10 @@
   "way/115951433": {
    "name": "Antel Spa Suites",
    "facade": "concrete",
-   "wall": "#d9d9d5",
    "pattern": "punched",
-   "podium": "#3a3d42"
+   "wall": "#d9d9d5",
+   "podium": "#3a3d42",
+   "photo": "metro_manila/makati/050_antel-spa-suites.jpg"
   },
   "way/154422832": {
    "name": "Palm Towers",
@@ -133,7 +147,8 @@
    "name": "BPI-Philam Life Makati",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#6f93ad"
+   "glass": "#6f93ad",
+   "photo": "metro_manila/makati/054_bpi-philam-life-makati.jpg"
   },
   "way/35394225": {
    "name": "BDO Towers Valero",
@@ -191,8 +206,10 @@
   "way/29005188": {
    "name": "Trafalgar Plaza",
    "facade": "concrete",
+   "pattern": "punched",
    "wall": "#8f8d8a",
-   "pattern": "punched"
+   "glass": "#55687a",
+   "photo": "metro_manila/makati/082_trafalgar-plaza.jpg"
   },
   "way/36705063": {
    "name": "Greenbelt Radissons Condotel",
@@ -210,8 +227,9 @@
   "way/35344930": {
    "name": "Grand Tower",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#e7e2d8",
-   "pattern": "ribbon"
+   "photo": "metro_manila/makati/088_grand-tower.jpg"
   },
   "way/35423083": {
    "name": "Antel Platinum Tower",
@@ -222,20 +240,26 @@
   "way/162249369": {
    "name": "Ritz Tower 2",
    "facade": "concrete",
+   "pattern": "balcony",
    "wall": "#ecebe6",
-   "pattern": "balcony"
+   "glass": "#3c4258",
+   "photo": "metro_manila/makati/091_ritz-tower-2.jpg"
   },
   "way/162249485": {
    "name": "Ritz Tower 1",
    "facade": "concrete",
+   "pattern": "balcony",
    "wall": "#ecebe6",
-   "pattern": "balcony"
+   "glass": "#3c4258",
+   "photo": "metro_manila/makati/090_ritz-tower-1.jpg"
   },
   "way/27663639": {
    "name": "The Makati Tuscany",
    "facade": "concrete",
+   "pattern": "balcony",
    "wall": "#b3a9a1",
-   "pattern": "balcony"
+   "glass": "#4b4a4c",
+   "photo": "metro_manila/makati/092_the-makati-tuscany.jpg"
   },
   "way/36776835": {
    "name": "Keyland Centre",
@@ -246,9 +270,10 @@
   "way/35396478": {
    "name": "Citiland Herrera Tower",
    "facade": "concrete",
-   "wall": "#e8e8e6",
-   "pattern": "fins",
-   "glass": "#5a6068"
+   "pattern": "punched",
+   "wall": "#a97f62",
+   "glass": "#5a4a40",
+   "photo": "metro_manila/makati/094_citiland-herrera-tower.jpg"
   },
   "way/80482888": {
    "name": "The Frabella I",
@@ -274,13 +299,16 @@
    "facade": "glass",
    "pattern": "curtain",
    "glass": "#7a96a8",
-   "podium": "#b59877"
+   "podium": "#b59877",
+   "photo": "metro_manila/makati/099_sunette-tower.jpg"
   },
   "way/213015946": {
    "name": "Kingswood Tower B",
    "facade": "concrete",
+   "pattern": "balcony",
    "wall": "#d8cfc0",
-   "pattern": "balcony"
+   "podium": "#aaa59c",
+   "photo": "metro_manila/makati/103_kingswood-tower-b.jpg"
   },
   "way/35396479": {
    "name": "Antel Corporate Center",
@@ -298,14 +326,16 @@
    "name": "Mandarin Oriental Hotel",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#7f9eae"
+   "glass": "#7f9eae",
+   "photo": "metro_manila/makati/108_mandarin-oriental-hotel.jpg"
   },
   "way/27880652": {
    "name": "Multinational Bancorporation Centre",
    "facade": "concrete",
-   "wall": "#75787b",
    "pattern": "punched",
-   "glass": "#5fa0c0"
+   "wall": "#75787b",
+   "glass": "#5fa0c0",
+   "photo": "metro_manila/makati/115_multinational-bancorporation-centre.jpg"
   },
   "way/35909195": {
    "name": "Ponte Salcedo",
@@ -316,8 +346,10 @@
   "way/35915676": {
    "name": "LPL Manor",
    "facade": "concrete",
-   "wall": "#b9ab95",
-   "pattern": "ribbon"
+   "pattern": "ribbon",
+   "wall": "#ab9883",
+   "glass": "#4e4a48",
+   "photo": "metro_manila/makati/114_lpl-manor.jpg"
   },
   "way/29005223": {
    "name": "BDO North Tower",
@@ -328,23 +360,26 @@
   "way/34236366": {
    "name": "Splendido Gardens",
    "facade": "concrete",
+   "pattern": "balcony",
    "wall": "#9e6b55",
-   "pattern": "balcony"
+   "photo": "metro_manila/makati/121_splendido-gardens.jpg"
   },
   "way/35769190": {
    "name": "The Asia Tower",
    "facade": "concrete",
-   "wall": "#cfcac0",
    "pattern": "punched",
-   "glass": "#4fa39a"
+   "wall": "#cfcac0",
+   "glass": "#4fa39a",
+   "photo": "metro_manila/makati/125_the-asia-tower.jpg"
   },
   "way/844522094": {
    "name": "Makati City Hall",
    "facade": "glass",
-   "wall": "#d9cdb3",
-   "glass": "#4f6e94",
    "pattern": "fins",
-   "podium": "#b9b0a0"
+   "wall": "#e3dcc6",
+   "glass": "#2a6672",
+   "podium": "#b9b0a0",
+   "photo": "metro_manila/makati/119_makati-city-hall.jpg"
   },
   "way/28955054": {
    "name": "LPL Center",
@@ -355,8 +390,9 @@
   "way/36701386": {
    "name": "BSA Mansion",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#ecebe8",
-   "pattern": "ribbon"
+   "photo": "metro_manila/makati/127_bsa-mansion.jpg"
   },
   "way/260727179": {
    "name": "Eton Parkview Greenbelt",
@@ -400,14 +436,17 @@
   "way/36702554": {
    "name": "KL Tower",
    "facade": "concrete",
-   "wall": "#c9a98e",
-   "pattern": "punched"
+   "pattern": "punched",
+   "wall": "#bfa493",
+   "photo": "metro_manila/makati/149_kl-tower.jpg"
   },
   "way/38795411": {
    "name": "Calcan Building",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#b6b6b2",
-   "pattern": "ribbon"
+   "glass": "#7f8a83",
+   "photo": "metro_manila/makati/147_calcan-building.jpg"
   },
   "way/32945966": {
    "name": "Frabelle Corporate Plaza",
@@ -430,20 +469,24 @@
   "way/35915681": {
    "name": "LPL Plaza",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#b7a28c",
-   "pattern": "ribbon"
+   "photo": "metro_manila/makati/162_lpl-plaza.jpg"
   },
   "way/35938025": {
    "name": "M1 Tower",
    "facade": "glass",
    "pattern": "fins",
-   "glass": "#7f8f99"
+   "glass": "#7f8f99",
+   "photo": "metro_manila/makati/163_m1-tower.jpg"
   },
   "way/35938027": {
    "name": "ACT Tower",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#4f5a63"
+   "glass": "#4f5a63",
+   "podium": "#a39d94",
+   "photo": "metro_manila/makati/158_act-tower.jpg"
   },
   "way/36784672": {
    "name": "Centro Escolar University",
@@ -488,9 +531,10 @@
   "way/34128573": {
    "name": "Bankmer",
    "facade": "concrete",
-   "wall": "#ecebe7",
    "pattern": "fins",
-   "glass": "#45494f"
+   "wall": "#ecebe7",
+   "glass": "#45494f",
+   "photo": "metro_manila/makati/172_bankmer.jpg"
   },
   "way/35895371": {
    "name": "SGV II",
@@ -503,16 +547,19 @@
   "way/35909198": {
    "name": "The Valero Tower",
    "facade": "concrete",
-   "wall": "#dcdcd8",
    "pattern": "ribbon",
-   "podium": "#8a8c8c"
+   "wall": "#dfd5d1",
+   "glass": "#5f6c70",
+   "podium": "#d78f8a",
+   "photo": "metro_manila/makati/184_the-valero-tower.jpg"
   },
   "way/35938023": {
    "name": "Telecom Plaza",
    "facade": "concrete",
-   "wall": "#d9cdb5",
    "pattern": "fins",
-   "glass": "#49a9c9"
+   "wall": "#d9cdb5",
+   "glass": "#49a9c9",
+   "photo": "metro_manila/makati/183_telecom-plaza.jpg"
   },
   "way/253869976": {
    "name": "Frabelle Business Center",
@@ -538,21 +585,27 @@
   "way/22788814": {
    "name": "Insular Life Building",
    "facade": "concrete",
-   "wall": "#a9a7a3",
-   "pattern": "punched",
-   "glass": "#5d8fa0"
+   "pattern": "fins",
+   "wall": "#dadcdc",
+   "glass": "#3a7560",
+   "podium": "#e2e2e0",
+   "photo": "metro_manila/makati/207_insular-life-building.jpg"
   },
   "way/27787196": {
    "name": "STI Holdings Center",
    "facade": "concrete",
-   "wall": "#b8a58d",
-   "pattern": "punched"
+   "pattern": "ribbon",
+   "wall": "#e8e8e9",
+   "glass": "#3f3a3c",
+   "photo": "metro_manila/makati/221_sti-holdings-center.jpg"
   },
   "way/34128569": {
    "name": "Noble Square",
    "facade": "concrete",
+   "pattern": "punched",
    "wall": "#ddd3c2",
-   "pattern": "punched"
+   "glass": "#4a4f58",
+   "photo": "metro_manila/makati/212_noble-square.jpg"
   },
   "way/35344927": {
    "name": "Liroville Apartments",
@@ -584,13 +637,17 @@
    "facade": "glass",
    "pattern": "curtain",
    "glass": "#6f8fa4",
-   "podium": "#cbb79b"
+   "podium": "#cbb79b",
+   "photo": "metro_manila/makati/218_royal-bellagio-hotel.jpg"
   },
   "way/291200710": {
    "name": "Makati City Building II",
    "facade": "concrete",
+   "pattern": "punched",
    "wall": "#ecebe6",
-   "pattern": "punched"
+   "glass": "#4d5654",
+   "podium": "#4f8577",
+   "photo": "metro_manila/makati/211_makati-city-building-ii.jpg"
   },
   "way/22927862": {
    "name": "The Atrium of Makati",
@@ -608,8 +665,10 @@
   "way/35799058": {
    "name": "The Parklane",
    "facade": "concrete",
-   "wall": "#d8cbb3",
-   "pattern": "punched"
+   "pattern": "punched",
+   "wall": "#d5cfc8",
+   "glass": "#5a5754",
+   "photo": "metro_manila/makati/243_the-parklane.jpg"
   },
   "way/22648530": {
    "name": "The Peninsula Manila",
@@ -627,15 +686,20 @@
   },
   "way/35893547": {
    "name": "Vicente Madrigal Building",
-   "facade": "glass",
-   "pattern": "curtain",
-   "glass": "#5f84a3"
+   "facade": "concrete",
+   "pattern": "fins",
+   "wall": "#d6d6d8",
+   "glass": "#4f5662",
+   "podium": "#cfcac4",
+   "photo": "metro_manila/makati/247_vicente-madrigal-building.jpg"
   },
   "way/35893549": {
    "name": "The KPMG Center",
    "facade": "concrete",
-   "wall": "#b9b5ac",
-   "pattern": "ribbon"
+   "pattern": "punched",
+   "wall": "#cfd0d3",
+   "glass": "#6fa0b8",
+   "photo": "metro_manila/makati/246_the-kpmg-center.jpg"
   },
   "way/32946219": {
    "name": "Four Seasons",
@@ -678,9 +742,13 @@
   "way/35992848": {
    "name": "Legaspi Parkview",
    "facade": "concrete",
-   "wall": "#dfe4e8",
-   "pattern": "balcony",
-   "podium": "#2f6fae"
+   "pattern": "ribbon",
+   "wall": "#bf8a5a",
+   "glass": "#40383a",
+   "podium": "#e0d6c2",
+   "accent": "#e6dcc8",
+   "accent_as": "pier",
+   "photo": "metro_manila/makati/264_legaspi-parkview.jpg"
   },
   "way/36785753": {
    "name": "Feliza Building",
@@ -691,9 +759,10 @@
   "way/36993530": {
    "name": "Grepalife",
    "facade": "concrete",
-   "wall": "#e5e6e4",
    "pattern": "ribbon",
-   "podium": "#5d6064"
+   "wall": "#e5e6e4",
+   "podium": "#5d6064",
+   "photo": "metro_manila/makati/259_grepalife.jpg"
   },
   "way/36993531": {
    "name": "Grepalife Building",
@@ -705,7 +774,8 @@
    "name": "eWestPod",
    "facade": "glass",
    "pattern": "ribbon",
-   "glass": "#56636c"
+   "glass": "#56636c",
+   "photo": "metro_manila/makati/273_ewestpod.jpg"
   },
   "way/208167741": {
    "name": "Hop Inn",
@@ -719,14 +789,17 @@
    "facade": "glass",
    "pattern": "curtain",
    "glass": "#6f97b5",
-   "podium": "#c0283a"
+   "podium": "#c0283a",
+   "photo": "metro_manila/makati/270_t-tower-condominium.jpg"
   },
   "way/929035707": {
    "name": "Maxx Hotel Makati",
    "facade": "concrete",
-   "wall": "#e1e1dd",
    "pattern": "punched",
-   "podium": "#2f6fae"
+   "wall": "#e1e1dd",
+   "glass": "#3f5f94",
+   "podium": "#2f6fae",
+   "photo": "metro_manila/makati/274_maxx-hotel-makati.jpg"
   },
   "way/1068373263": {
    "name": "Paseo de Roces",
@@ -737,8 +810,11 @@
   "way/36776827": {
    "name": "Maxicare Tower",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#b8403c",
-   "pattern": "ribbon"
+   "accent": "#e0b64a",
+   "accent_as": "bands",
+   "photo": "metro_manila/makati/281_maxicare-tower.jpg"
   },
   "way/36776828": {
    "name": "Fedman Suites",
@@ -749,8 +825,12 @@
   "way/35064600": {
    "name": "Adamson Centre",
    "facade": "concrete",
-   "wall": "#e6dccb",
-   "pattern": "balcony"
+   "pattern": "balcony",
+   "wall": "#cfa995",
+   "glass": "#5a4a48",
+   "accent": "#933a44",
+   "accent_as": "pier",
+   "photo": "metro_manila/makati/282_adamson-centre.jpg"
   },
   "way/35912254": {
    "name": "Y Tower II",
@@ -767,8 +847,10 @@
   "way/35462243": {
    "name": "NDC Building",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#8f5a4a",
-   "pattern": "ribbon"
+   "podium": "#9a948c",
+   "photo": "metro_manila/makati/295_ndc-building.jpg"
   },
   "way/35915677": {
    "name": "PCCI Corporate Center",
@@ -815,14 +897,18 @@
   "way/301875276": {
    "name": "Century City Mall",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#ecebe7",
-   "pattern": "ribbon"
+   "photo": "metro_manila/makati/304_century-city-mall.jpg"
   },
   "way/28955225": {
    "name": "Convergys One",
-   "facade": "glass",
-   "pattern": "curtain",
-   "glass": "#7e9fb4"
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dcdccf",
+   "glass": "#4f5a58",
+   "podium": "#5f8a68",
+   "photo": "metro_manila/makati/308_convergys-one.jpg"
   },
   "way/34236578": {
    "name": "Cocolife",
@@ -841,14 +927,17 @@
   "way/32946212": {
    "name": "Mareic Building",
    "facade": "concrete",
+   "pattern": "punched",
    "wall": "#ecebe7",
-   "pattern": "punched"
+   "photo": "metro_manila/makati/315_mareic-building.jpg"
   },
   "way/35912242": {
    "name": "Don Chua Lamko Building",
    "facade": "concrete",
-   "wall": "#c9b89c",
-   "pattern": "punched"
+   "pattern": "ribbon",
+   "wall": "#b0a295",
+   "glass": "#4d4a4c",
+   "photo": "metro_manila/makati/313_don-chua-lamko-building.jpg"
   },
   "way/36776393": {
    "name": "Queensway",
@@ -865,8 +954,9 @@
   "way/36776825": {
    "name": "Erechem",
    "facade": "concrete",
+   "pattern": "fins",
    "wall": "#e5e5e1",
-   "pattern": "fins"
+   "photo": "metro_manila/makati/321_erechem.jpg"
   },
   "way/36782189": {
    "name": "Golden Rock Building",
@@ -883,9 +973,12 @@
   "way/262829345": {
    "name": "Avida Towers Asten",
    "facade": "concrete",
-   "wall": "#ecebe6",
    "pattern": "balcony",
-   "podium": "#e07b2c"
+   "wall": "#ecebe6",
+   "podium": "#e07b2a",
+   "accent": "#e07b2a",
+   "accent_as": "pier",
+   "photo": "metro_manila/makati/326_avida-towers-asten.jpg"
   },
   "way/36776399": {
    "name": "Medical Plaza",
@@ -935,8 +1028,10 @@
   "way/35677016": {
    "name": "Pioneer House",
    "facade": "concrete",
-   "wall": "#d9cbb0",
-   "pattern": "punched"
+   "pattern": "punched",
+   "wall": "#6a4f48",
+   "glass": "#4a5a72",
+   "photo": "metro_manila/makati/366_pioneer-house.jpg"
   },
   "way/35677018": {
    "name": "Banco Filipino",
@@ -997,9 +1092,10 @@
   "way/36785748": {
    "name": "Coherco Corporate Center",
    "facade": "concrete",
-   "wall": "#ecebe7",
    "pattern": "ribbon",
-   "glass": "#5b7d8c"
+   "wall": "#ecebe7",
+   "glass": "#5b7d8c",
+   "photo": "metro_manila/makati/343_coherco-corporate-center.jpg"
   },
   "way/213015950": {
    "name": "Mapua University Makati",
@@ -1120,23 +1216,28 @@
   "way/29103538": {
    "name": "L.V. Locsin Building",
    "facade": "concrete",
+   "pattern": "ribbon",
    "wall": "#a3a6a6",
    "glass": "#24272b",
-   "pattern": "ribbon"
+   "photo": "metro_manila/makati/137_l-v-locsin-building.jpg"
   },
   "way/27787251": {
    "name": "Ramon Cojuangco Building",
    "facade": "concrete",
-   "wall": "#8b8987",
+   "pattern": "ribbon",
+   "wall": "#b7b4b3",
    "glass": "#2d2a2e",
-   "pattern": "ribbon"
+   "accent": "#a3283c",
+   "accent_as": "pier",
+   "photo": "metro_manila/makati/165_ramon-cojuangco-building.jpg"
   },
   "way/1071895623": {
    "name": "Alveo Financial Tower",
    "facade": "glass",
+   "pattern": "curtain",
    "wall": "#a8a7a6",
    "glass": "#4a5f73",
-   "pattern": "curtain"
+   "photo": "metro_manila/makati/228_alveo-financial-tower.jpg"
   },
   "way/658568356": {
    "name": "Exportbank Plaza",
@@ -1157,10 +1258,200 @@
   "way/27649869": {
    "name": "Pacific Star Building",
    "facade": "concrete",
+   "pattern": "punched",
    "wall": "#e6e6e2",
    "glass": "#2a2f38",
+   "photo": "metro_manila/makati/363_pacific-star-building.jpg"
+  },
+  "way/301875277": {
+   "name": "The Stratford Residences",
+   "facade": "concrete",
    "pattern": "punched",
-   "photo": "Commons: File:Makati cityscape at morning.jpg (CC BY 4.0, JGBlue1509)"
+   "wall": "#b9bcc2",
+   "glass": "#4f5662",
+   "photo": "metro_manila/makati/001_the-stratford-residences.jpg"
+  },
+  "way/1331269502": {
+   "name": "Century Spire Residence",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#c6cac8",
+   "glass": "#5c6a70",
+   "podium": "#b9bfbc",
+   "photo": "metro_manila/makati/005_century-spire-residence.jpg"
+  },
+  "way/253778125": {
+   "name": "Knightsbridge Residences",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#8d8f98",
+   "glass": "#4c4f5c",
+   "photo": "metro_manila/makati/009_knightsbridge-residences.jpg"
+  },
+  "way/36987506": {
+   "name": "Pacific Plaza Condominium",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#dcd6d2",
+   "glass": "#6d6a80",
+   "photo": "metro_manila/makati/030_pacific-plaza-condominium.jpg"
+  },
+  "way/97048327": {
+   "name": "St Giles Hotel",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#56626d",
+   "glass": "#5f7890",
+   "podium": "#8a7f72",
+   "photo": "metro_manila/makati/051_st-giles-hotel.jpg"
+  },
+  "way/363501341": {
+   "name": "City Garden Grand Hotel",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e2ddd8",
+   "glass": "#8a7674",
+   "podium": "#7a8894",
+   "photo": "metro_manila/makati/055_city-garden-grand-hotel.jpg"
+  },
+  "way/35775471": {
+   "name": "139 Corporate Center",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#b9ab9f",
+   "glass": "#6a7680",
+   "photo": "metro_manila/makati/067_139-corporate-center.jpg"
+  },
+  "way/1061369088": {
+   "name": "Salcedo Square",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e6e9e8",
+   "glass": "#7f9096",
+   "photo": "metro_manila/makati/079_salcedo-square.jpg"
+  },
+  "way/162248652": {
+   "name": "Twin Towers I",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "wall": "#8f8a86",
+   "glass": "#4a4a4c",
+   "photo": "metro_manila/makati/100_twin-towers-i.jpg"
+  },
+  "way/97048329": {
+   "name": "City Garden Hotel",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#dcd5cb",
+   "glass": "#8a6f68",
+   "podium": "#6f7f7c",
+   "photo": "metro_manila/makati/113_city-garden-hotel.jpg"
+  },
+  "way/35914406": {
+   "name": "Westgate Plaza",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#d99c92",
+   "glass": "#4a4644",
+   "podium": "#c9877e",
+   "accent": "#ead9c8",
+   "accent_as": "bands",
+   "photo": "metro_manila/makati/126_westgate-plaza.jpg"
+  },
+  "way/35914408": {
+   "name": "Classica Tower",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dedbd5",
+   "glass": "#6f8f8c",
+   "podium": "#c9c5be",
+   "photo": "metro_manila/makati/148_classica-tower.jpg"
+  },
+  "way/34205568": {
+   "name": "MCC Center",
+   "facade": "glass",
+   "pattern": "ribbon",
+   "wall": "#45b5a6",
+   "glass": "#3f8a8c",
+   "podium": "#dfe0de",
+   "photo": "metro_manila/makati/195_mcc-center.jpg"
+  },
+  "way/34205369": {
+   "name": "VGP Center",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#e4e4e6",
+   "glass": "#4a4b50",
+   "photo": "metro_manila/makati/197_vgp-center.jpg"
+  },
+  "way/28618299": {
+   "name": "SSS Makati",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#c2bdbf",
+   "glass": "#4a464c",
+   "podium": "#5a5558",
+   "photo": "metro_manila/makati/220_sss-makati.jpg"
+  },
+  "way/35912255": {
+   "name": "Solar Century Tower",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#d8cdb6",
+   "glass": "#6f6a58",
+   "podium": "#d9d0bf",
+   "photo": "metro_manila/makati/222_solar-century-tower.jpg"
+  },
+  "way/35915684": {
+   "name": "Vernida 4",
+   "facade": "concrete",
+   "pattern": "fins",
+   "wall": "#6d655f",
+   "glass": "#cfcba6",
+   "photo": "metro_manila/makati/224_vernida-4.jpg"
+  },
+  "way/36969052": {
+   "name": "King's Court",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#8a8e90",
+   "glass": "#3c4548",
+   "photo": "metro_manila/makati/234_king-s-court.jpg"
+  },
+  "way/36785365": {
+   "name": "Sterling Centre",
+   "facade": "concrete",
+   "pattern": "fins",
+   "wall": "#dcd6cf",
+   "glass": "#5e6468",
+   "photo": "metro_manila/makati/240_sterling-centre.jpg"
+  },
+  "way/35125808": {
+   "name": "The Picasso",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#e8e8e4",
+   "glass": "#6a7478",
+   "podium": "#3a3a3c",
+   "photo": "metro_manila/makati/283_the-picasso.jpg"
+  },
+  "way/35582803": {
+   "name": "Alexander House",
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "wall": "#dedcc8",
+   "glass": "#5f6a70",
+   "photo": "metro_manila/makati/335_alexander-house.jpg"
+  },
+  "way/35569373": {
+   "name": "VM Condominium",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe4dc",
+   "glass": "#2f9574",
+   "accent": "#7fb09a",
+   "accent_as": "pier",
+   "photo": "metro_manila/makati/373_vm-condominium.jpg"
   }
  }
 }
