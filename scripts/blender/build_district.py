@@ -1398,9 +1398,10 @@ def relief(mb, mats, ring, z0, z1, pattern, frame):
 
 def accent_panels(mb, mats, ring, z0, z1, style):
     """The coloured feature a photo shows on a facade: a painted pier up the middle of each long side
-    ("pier") or a block of coloured windows at one end of it ("block")."""
+    ("pier"), several thinner strips ("strips"), a dark recess ("slot"), a block of coloured windows at one
+    end of it ("block") or coloured glass bays at both ends ("corners")."""
     kind = style.get("accent_as") if style and style.get("accent") else None
-    if kind not in ("pier", "block") or z1 - z0 < 3 * FLOOR_M:
+    if kind not in ("pier", "block", "strips", "slot", "corners") or z1 - z0 < 3 * FLOOR_M:
         return
     body = simplify_ring(ring, 0.6)
     n = len(body)
@@ -1411,6 +1412,9 @@ def accent_panels(mb, mats, ring, z0, z1, style):
         floors = int((z1 - z0) / FLOOR_M)
         z0 = math.ceil(z0 / FLOOR_M + floors * 0.35) * FLOOR_M
         depth = 0.6
+    elif kind == "corners":
+        mat = mats.facade_for({"facade": "glass", "wall": style.get("wall"), "glass": style["accent"], "pattern": "curtain"})
+        depth = 1.05
     else:
         mat = mats.relief_mat("slab", style["accent"])
         depth = 1.1  # proud of the balcony slabs
@@ -1421,17 +1425,21 @@ def accent_panels(mb, mats, ring, z0, z1, style):
         (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
         ux, uy = (x2 - x1) / L, (y2 - y1) / L
         nx, ny = uy, -ux
-        s0, s1 = (L * 0.62, L - 0.4) if kind == "block" else (L / 2 - min(2.2, L * 0.06), L / 2 + min(2.2, L * 0.06))
-        a, b = (x1 + ux * s0, y1 + uy * s0), (x1 + ux * s1, y1 + uy * s1)
-        A, B = (a[0] + nx * depth, a[1] + ny * depth), (b[0] + nx * depth, b[1] + ny * depth)
-        th = 2 * FLOOR_M
-        v0, v1, w = z0 / th, z1 / th, (s1 - s0) / 8.0
-        mb.quad((*A, z0), (*B, z0), (*B, z1), (*A, z1), mat, ((0, v0), (w, v0), (w, v1), (0, v1)))
-        side = mats.relief_mat("slab", style["accent"])
-        mb.quad((*a, z0), (*A, z0), (*A, z1), (*a, z1), side)
-        mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), side)
-        mb.quad((*a, z1), (*A, z1), (*B, z1), (*b, z1), side)
-        mb.quad((*a, z0), (*b, z0), (*B, z0), (*A, z0), side)
+        w = min(2.2, L * 0.06)
+        spans = {"block": [(L * 0.62, L - 0.4)], "pier": [(L / 2 - w, L / 2 + w)], "slot": [(L / 2 - w * 0.7, L / 2 + w * 0.7)],
+                 "strips": [(L * f - w * 0.45, L * f + w * 0.45) for f in (0.2, 0.4, 0.6, 0.8)],
+                 "corners": [(0.2, min(6.0, L * 0.2)), (L - min(6.0, L * 0.2), L - 0.2)]}[kind]
+        side = mats.relief_mat("slab", style.get("wall") or style["accent"]) if kind == "corners" else mats.relief_mat("slab", style["accent"])
+        for s0, s1 in spans:
+            a, b = (x1 + ux * s0, y1 + uy * s0), (x1 + ux * s1, y1 + uy * s1)
+            A, B = (a[0] + nx * depth, a[1] + ny * depth), (b[0] + nx * depth, b[1] + ny * depth)
+            th = 2 * FLOOR_M
+            v0, v1, wu = z0 / th, z1 / th, (s1 - s0) / 8.0
+            mb.quad((*A, z0), (*B, z0), (*B, z1), (*A, z1), mat, ((0, v0), (wu, v0), (wu, v1), (0, v1)))
+            mb.quad((*a, z0), (*A, z0), (*A, z1), (*a, z1), side)
+            mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), side)
+            mb.quad((*a, z1), (*A, z1), (*B, z1), (*b, z1), side)
+            mb.quad((*a, z0), (*b, z0), (*B, z0), (*A, z0), side)
 
 
 def tower_section(mb, mats, ring, z0, z1, facade, tile, uoff, pattern, frame, roof=True, bottom=False):
@@ -1528,6 +1536,263 @@ def shaped_roof(mb, roofs, mats, ring, z0, h, shape, t, facade, tile, uoff, down
     return base
 
 
+# ------------------------------------------------------------------------------------------------
+# Tops of towers. Only a top somebody can see in a photo is modelled ("crown" in the style file);
+# every other tower gets a plain flat roof with a plant room, never an invented crown.
+# ------------------------------------------------------------------------------------------------
+CROWNS = ("flat", "plant", "mast", "cornice", "mansard", "pergola", "frame", "setback", "slant", "peaks", "barrel",
+          "canopy", "blade", "pyramid", "spire", "dome")
+
+
+def crown_above(style):
+    """How far the top of this style rises over the last roof (m), to fit a published total height."""
+    style = style or {}
+    crown = style.get("crown")
+    size = float(style.get("crown_h") or {"pergola": 5.0, "frame": 6.0, "canopy": 8.0, "blade": 14.0, "mast": 20.0}.get(crown, 0))
+    if crown in ("slant", "peaks", "barrel", "mansard", "pyramid", "spire", "dome", "cornice"):
+        size = 0.0
+    mast = float(style.get("mast") or 0) + (0 if crown != "mast" or style.get("mast") else size)
+    return max(size if crown != "mast" else 0.0, 6.0 + mast if mast else 0.0, 0.0 if crown else 6.0)
+
+
+def clip_half(ring, px, py, nx, ny):
+    """The part of a ring on the side of the line through (px, py) that (nx, ny) points to."""
+    out = []
+    n = len(ring)
+    for i in range(n):
+        a, b = ring[i], ring[(i + 1) % n]
+        da, db = (a[0] - px) * nx + (a[1] - py) * ny, (b[0] - px) * nx + (b[1] - py) * ny
+        if da >= 0:
+            out.append(a)
+        if (da >= 0) != (db >= 0):
+            k = da / (da - db)
+            out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+    return clean_ring(out)
+
+
+def post_frame(mb, ring, z, rise, mat, size=0.7, every=7.0):
+    """Posts round the edge of a roof carrying a beam."""
+    body = simplify_ring(ring, 1.0)
+    n = len(body)
+    for i in range(n):
+        (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
+        L = math.hypot(x2 - x1, y2 - y1)
+        k = max(1, int(L / every))
+        for j in range(k):
+            x, y = x1 + (x2 - x1) * j / k, y1 + (y2 - y1) * j / k
+            beam(mb, (x, y, z), (x, y, z + rise), size, mat)
+        beam(mb, (x1, y1, z + rise), (x2, y2, z + rise), size, mat)
+
+
+def sloped_top(mb, roofs, ring, z0, top_of, facade, tile, uoff, mat):
+    """Walls from z0 up to the height top_of(x, y) gives at each corner, and the roof over them."""
+    tw, th = tile
+    run = uoff
+    n = len(ring)
+    tops = [top_of(x, y) for x, y in ring]
+    for i in range(n):
+        (x1, y1), (x2, y2) = ring[i], ring[(i + 1) % n]
+        seg = math.hypot(x2 - x1, y2 - y1)
+        if seg < 0.01:
+            continue
+        u0, u1, za, zb = run / tw, (run + seg) / tw, tops[i], tops[(i + 1) % n]
+        mb.quad((x1, y1, z0), (x2, y2, z0), (x2, y2, zb), (x1, y1, za), facade,
+                ((u0, z0 / th), (u1, z0 / th), (u1, zb / th), (u0, za / th)))
+        run += seg
+    roofs.face([(x, y, z) for (x, y), z in zip(ring, tops)], [(x / 10, y / 10) for x, y in ring], mat)
+
+
+def end_walls(mb, mats, ring, z0, z1, style):
+    """"ends": "blank" - the short sides of a slab are windowless concrete, as on many older towers."""
+    rect = min_rect(ring) if len(ring) >= 4 else None
+    if rect is None or rect[2] < 1.15 * rect[3]:
+        return
+    ux, uy = math.cos(rect[4]), math.sin(rect[4])
+    mat = mats.facade_for({"facade": "concrete", "wall": style.get("end_color") or style.get("wall") or "#d8d5cc", "pattern": "blank"})
+    body = simplify_ring(ring, 0.6)
+    n = len(body)
+    d = 0.35
+    for i in range(n):
+        (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
+        L = math.hypot(x2 - x1, y2 - y1)
+        if L < 4 or abs((x2 - x1) * ux + (y2 - y1) * uy) / L > 0.45:
+            continue
+        nx, ny = (y2 - y1) / L * d, -(x2 - x1) / L * d
+        a, b, A, B = (x1, y1), (x2, y2), (x1 + nx, y1 + ny), (x2 + nx, y2 + ny)
+        th = 2 * FLOOR_M
+        mb.quad((*A, z0), (*B, z0), (*B, z1), (*A, z1), mat, ((0, z0 / th), (L / 8, z0 / th), (L / 8, z1 / th), (0, z1 / th)))
+        mb.quad((*a, z0), (*A, z0), (*A, z1), (*a, z1), mat)
+        mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), mat)
+        mb.quad((*a, z1), (*A, z1), (*B, z1), (*b, z1), mat)
+
+
+def tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pattern, frame, rng, bottom=False):
+    """A tower from base to h with the top its style names. Crowns that stand on the roof rise above h."""
+    style = style or {}
+    crown = style.get("crown") or "plant"
+    color = style.get("crown_color")
+    rect = min_rect(ring) if len(ring) >= 4 else None
+    if rect is None or h - base < 20:
+        crown = crown if crown in ("flat", "plant", "cornice", "mast", "pergola", "frame") else "plant"
+    trim = mats.relief_mat("slab", color or (frame[0] if isinstance(frame, tuple) else frame))
+    metal = mats.relief_mat("slab", color) if color else mats.crown_metal
+    size = float(style.get("crown_h") or 0)
+
+    # the last floors in another glass (a penthouse level, a lit crown)
+    cap = 0.0
+    if style.get("cap_glass"):
+        cap = min(h * 0.3, float(style.get("cap_h") or 3 * FLOOR_M))
+        cap_look = dict(style, facade="glass", pattern="curtain", glass=style["cap_glass"], wall=style.get("cap_wall") or style.get("wall"))
+        cap_facade = mats.facade_for(cap_look)
+
+    def section(r, z0, z1, roof=True, low=False):
+        """One straight piece of the tower; the part above the cap line gets the cap's glass."""
+        cut = h - cap if cap else z1
+        if cap and z1 > cut + 0.5:
+            if z0 < cut - 0.5:
+                tower_section(mb, mats, r, z0, cut, facade, tile, uoff, pattern, frame, roof=False, bottom=low)
+            mb.prism(r, max(z0, cut), z1, cap_facade, mats.roof_flat if roof else None, tile=tile, u_off=uoff)
+            relief(mb, mats, r, max(z0, cut), z1, "curtain", style.get("cap_wall") or "#c4c9cc")
+        else:
+            tower_section(mb, mats, r, z0, z1, facade, tile, uoff, pattern, frame, roof=roof, bottom=low)
+
+    top, straight = ring, h  # the outline at roof level, and where the full-size body ends
+    if crown == "setback" or style.get("steps"):  # [scale of the outline, share of the height it starts at]
+        steps = style.get("steps") or [[0.84, 0.86], [0.66, 0.94]]
+        z, cur = base, ring
+        for scale, at in steps:
+            zt = max(z + 1, h * at)
+            section(cur, z, zt, low=bottom and z == base)
+            roof_details(roofs, mats, cur, zt, rng, items=False)
+            straight = min(straight, zt)
+            z, cur = zt, scale_ring(ring, scale)
+        section(cur, z, h)
+        top = cur
+    elif crown in ("slant", "peaks", "barrel", "mansard", "pyramid", "spire", "dome"):
+        cx, cy, hl, hs, ang, _ = rect
+        ux, uy = math.cos(ang), math.sin(ang)
+        if style.get("crown_dir"):  # the compass side the roof falls towards
+            d = roof_direction({"roof:direction": style["crown_dir"]})
+        else:
+            d = (ux, uy)
+        rise = size or {"slant": 12.0, "peaks": 22.0, "barrel": min(9.0, hs), "mansard": 9.0, "pyramid": 14.0,
+                        "spire": 26.0, "dome": hs}[crown]
+        rise = min(rise, (h - base) * 0.4)
+        z1 = h - rise
+        straight = z1
+        if crown == "slant":
+            proj = [x * d[0] + y * d[1] for x, y in ring]
+            lo, span = min(proj), (max(proj) - min(proj)) or 1.0
+            section(ring, base, z1, roof=False, low=bottom)
+            sloped_top(mb, roofs, ring, z1, lambda x, y: h - rise * (x * d[0] + y * d[1] - lo) / span, facade, tile, uoff, metal)
+        elif crown == "peaks":  # two blades side by side whose roofs climb in opposite directions, a slot between them
+            section(ring, base, z1, low=bottom)
+            for side in (1, -1):
+                half = clip_half(ring, cx - uy * 0.8 * side, cy + ux * 0.8 * side, -uy * side, ux * side)
+                if not half:
+                    continue
+                proj = [x * ux * side + y * uy * side for x, y in half]
+                lo, span = min(proj), (max(proj) - min(proj)) or 1.0
+                low_h = z1 + rise * (0.0 if side == 1 else 0.12)
+                sloped_top(mb, roofs, half, z1, lambda x, y: low_h + (h - (0 if side == 1 else rise * 0.2) - low_h) * ((x * ux + y * uy) * side - lo) / span,
+                           facade, tile, uoff, metal)
+        elif crown == "barrel":  # a vault running along the building
+            section(ring, base, z1, low=bottom)
+            hw = hs * 0.98
+            n = 10
+            arc = [(-hw * math.cos(math.pi * k / n), rise * math.sin(math.pi * k / n)) for k in range(n + 1)]
+
+            def at(along, across, z):
+                return (cx + ux * along - uy * across, cy + uy * along + ux * across, z1 + z)
+
+            L = hl * 0.98
+            vault = cap_facade if cap else metal
+            for k in range(n):
+                (v1, w1), (v2, w2) = arc[k], arc[k + 1]
+                mb.quad(at(L, v1, w1), at(L, v2, w2), at(-L, v2, w2), at(-L, v1, w1), vault,
+                        ((0, k / 6), (0, (k + 1) / 6), (L / 4, (k + 1) / 6), (L / 4, k / 6)))
+            for s in (1, -1):
+                pts = [at(L * s, v, w) for v, w in (arc if s == 1 else arc[::-1])]
+                pts = pts[::-1]
+                mb.face(pts, [(p[2] / 8, p[0] / 8) for p in pts], trim)
+        elif crown == "mansard":
+            section(ring, base, z1, roof=False, low=bottom)
+            low, up = offset_ring(simplify_ring(ring, 0.6), 0.6), scale_ring(simplify_ring(ring, 0.6), 1 - min(0.35, rise * 0.55 / max(hs, 1)))
+            for i in range(len(low)):
+                j = (i + 1) % len(low)
+                roofs.quad((*low[i], z1), (*low[j], z1), (*up[j], h), (*up[i], h), metal)
+            roofs.flat(low, z1 - 0.02, trim)
+            roofs.flat(up, h, mats.roof_flat)
+            top = up
+        elif crown == "dome":
+            shaped_roof(mb, roofs, mats, ring, base, h, "dome", {"roof:height": rise}, facade, tile, uoff)
+            relief(mb, mats, ring, base, z1, pattern, frame)
+        else:  # pyramid, spire
+            section(ring, base, z1, low=bottom)
+            foot = scale_ring(simplify_ring(ring, 0.6), 0.94)
+            tip = z1 + (rise if crown == "pyramid" else rise * 0.55)
+            px, py = centroid(foot)
+            for i in range(len(foot)):
+                roofs.face([(*foot[i], z1), (*foot[(i + 1) % len(foot)], z1), (px, py, tip)], [(0, 0), (1, 0), (0.5, 1)], metal)
+            if crown == "spire":
+                beam(mb, (px, py, tip - 1), (px, py, h), 0.9, mats.crown_metal)
+    else:
+        section(ring, base, h, low=bottom)
+
+    # what stands on the roof
+    if crown in ("slant", "peaks", "barrel", "pyramid", "spire", "dome"):
+        return straight
+    cx, cy = centroid(top)
+    tall = h > 100
+    room = scale_ring(top, 0.35 if crown == "flat" else 0.45)
+    room_h = 3.0 if crown == "flat" else 6.0 if tall else 4.0
+    if crown == "pergola":  # a slab of slats held over the roof on posts, past the edge of the building
+        rise = size or 5.0
+        rim = offset_ring(simplify_ring(top, 1.0), 1.2)
+        post_frame(mb, scale_ring(simplify_ring(top, 1.0), 0.96), h, rise, trim, 0.6)
+        rx, ry, rl, rs, ra, _ = min_rect(rim) or (cx, cy, 5, 5, 0, 0)
+        c, s = math.cos(ra), math.sin(ra)
+        z = h + rise + 0.3
+        for k in range(int(2 * rl / 2.4) + 1):
+            u = -rl + k * 2.4
+            beam(mb, (rx + u * c + rs * s, ry + u * s - rs * c, z), (rx + u * c - rs * s, ry + u * s + rs * c, z), 0.55, trim)
+        for v in (-rs, 0.0, rs):
+            beam(mb, (rx - rl * c - v * s, ry - rl * s + v * c, z), (rx + rl * c - v * s, ry + rl * s + v * c, z), 0.75, trim)
+    elif crown == "frame":
+        post_frame(mb, scale_ring(top, 0.98), h, size or 6.0, trim)
+    elif crown == "canopy":  # a rim that flares out from the last floor
+        rise = size or 8.0
+        body = simplify_ring(top, 0.8)
+        out = offset_ring(body, rise * 0.4)
+        n = len(body)
+        for i in range(n):
+            j = (i + 1) % n
+            mb.quad((*body[i], h), (*body[j], h), (*out[j], h + rise), (*out[i], h + rise), metal)
+            mb.quad((*body[j], h + 0.2), (*body[i], h + 0.2), (*out[i], h + rise), (*out[j], h + rise), metal)
+    elif crown == "cornice":  # a roof slab reaching past the walls
+        rim = offset_ring(simplify_ring(top, 0.6), size or 1.3)
+        mb.prism(rim, h - 0.6, h + 0.7, trim, mats.roof_flat, bottom=True)
+    elif crown == "blade" and rect:  # a tall thin wall standing on the roof along the building
+        rx, ry, rl, rs, ra, _ = min_rect(top) or rect
+        c, s = math.cos(ra), math.sin(ra)
+        rise = size or 14.0
+        a, b = rl * 0.55, max(0.8, rs * 0.12)
+        blade = [(rx + u * c - v * s, ry + u * s + v * c) for u, v in ((-a, -b), (a, -b), (a, b), (-a, b))]
+        mb.prism(blade, h, h + rise, facade, mats.roof_flat, tile=tile)
+    if crown != "cornice":
+        roof_details(roofs, mats, top, h, rng, items=False, parapet=True)
+    if abs(ring_area(room)) > 10:
+        mb.prism(room, h, h + room_h, mats.concrete, mats.roof_flat)
+    mast = float(style.get("mast") or (size or 20.0 if crown == "mast" else 0))
+    if mast:
+        z = h + room_h
+        beam(mb, (cx, cy, z - 0.5), (cx, cy, z + mast * 0.6), 1.0, mats.crown_metal)
+        beam(mb, (cx, cy, z + mast * 0.6), (cx, cy, z + mast), 0.45, mats.crown_metal)
+    if style.get("cap_color"):  # a painted band round the last floor
+        mb.prism(offset_ring(simplify_ring(top, 0.6), 0.5), h - 1.4 * FLOOR_M, h + 0.9, mats.relief_mat("slab", style["cap_color"]), mats.roof_flat, bottom=True)
+    return straight
+
+
 def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None):
     """One mapped 3D building part (a tower, a podium wing, a crown), in its building's facade."""
     rng = random.Random(seed)
@@ -1544,13 +1809,15 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None):
     if wall_top is not None:
         relief(mb, mats, ring, base, wall_top, pattern, frame)
         return
-    tower_section(mb, mats, ring, base, h, facade, tile, uoff, pattern, frame, bottom=floating)
-    accent_panels(mb, mats, ring, base, h, style)
-    if top and h >= 40:  # the plant room and parapet on the highest part
-        plant = scale_ring(ring, 0.45)
-        if abs(ring_area(plant)) > 10:
-            mb.prism(plant, h, h + (6 if h > 100 else 4), mats.concrete, mats.roof_flat)
-    roof_details(roofs, mats, ring, h, rng, items=False, parapet=True)
+    if top:
+        z = tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pattern, frame, rng, bottom=floating)
+    else:
+        z = h
+        tower_section(mb, mats, ring, base, h, facade, tile, uoff, pattern, frame, bottom=floating)
+        roof_details(roofs, mats, ring, h, rng, items=False, parapet=True)
+    accent_panels(mb, mats, ring, base, z, style)
+    if style and style.get("ends") == "blank":
+        end_walls(mb, mats, ring, base, z, style)
 
 
 def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=False):
@@ -1572,59 +1839,32 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
         uoff = rng.random() * 20
         base = minh
         podium_mat = mats.podium_for(style["podium"]) if style and style.get("podium") else None
-        if area > 1500 and h > 60:
-            podium = min(5, int(h / FLOOR_M / 4)) * FLOOR_M
-            mb.prism(ring, minh, podium, podium_mat or rng.choice(mats.condo), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
-            body = scale_ring(ring, 0.72)
+        tower = float((style or {}).get("tower") or 0)  # how much of the outline the tower fills, when a photo shows it
+        floors = int((style or {}).get("podium_floors") or 0)
+        if tower != 1 and (tower or (area > 1500 and h > 60)):
+            podium = (floors or min(5, int(h / FLOOR_M / 4))) * FLOOR_M
+            mb.prism(ring, minh, podium, podium_mat or (mats.facade_for(style) if style else rng.choice(mats.condo)), mats.roof_flat,
+                     tile=(8.0, 2 * FLOOR_M), u_off=uoff)
+            roof_details(roofs, mats, ring, podium, rng, items=False)
+            body = scale_ring(ring, tower or 0.72)
             base = podium
         elif podium_mat is not None:  # a differently coloured base, flush with the tower
-            podium = max(minh + FLOOR_M, min(4, int(h / FLOOR_M / 5)) * FLOOR_M)
+            podium = max(minh + FLOOR_M, (floors or min(4, int(h / FLOOR_M / 5))) * FLOOR_M)
             mb.prism(ring, minh, podium, podium_mat, None, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
             body = ring
             base = podium
         else:
             body = ring
-        # A roof shape the mappers recorded wins; otherwise a top in the styles seen on Makati's towers:
-        # mostly a plant room or an open crown frame, sometimes setbacks, now and then a pyramid cap.
-        shape = str(t.get("roof:shape", "")).lower()
+        # A top read from a photo wins, then a roof shape the mappers recorded, then a plain roof.
+        shape = "" if style and style.get("crown") else str(t.get("roof:shape", "")).lower()
         wall_top = shaped_roof(mb, roofs, mats, body, base, h, shape, t, facade, tile, uoff)
         if wall_top is not None:
             relief(mb, mats, body, base, wall_top, pattern, frame)
-            return None
-        crown_kind = "plant"
-        if h > 90:
-            crown_kind = rng.choices(["setback", "pyramid", "frame", "plant"], weights=[3, 1, 3, 3])[0]
-        if crown_kind == "setback":
-            mid, upper = scale_ring(body, 0.84), scale_ring(body, 0.66)
-            tower_section(mb, mats, body, base, h * 0.86, facade, tile, uoff, pattern, frame)
-            tower_section(mb, mats, mid, h * 0.86, h * 0.94, facade, tile, uoff, pattern, frame)
-            tower_section(mb, mats, upper, h * 0.94, h, facade, tile, uoff, pattern, frame)
-            top_ring = upper
         else:
-            tower_section(mb, mats, body, base, h, facade, tile, uoff, pattern, frame)
-            top_ring = body
-        accent_panels(mb, mats, body, base, h * 0.86 if crown_kind == "setback" else h, style)
-        cx, cy = centroid(top_ring)
-        if crown_kind == "pyramid":
-            cap = rng.choice([mats.crown_metal, mats.concrete])
-            rise = min(28.0, max(8.0, h * 0.09))
-            cring = scale_ring(top_ring, 0.92)
-            for i in range(len(cring)):
-                (x1, y1), (x2, y2) = cring[i], cring[(i + 1) % len(cring)]
-                roofs.face([(x1, y1, h), (x2, y2, h), (cx, cy, h + rise)], [(0, 0), (1, 0), (0.5, 1)], cap)
-            if rng.random() < 0.4:
-                mb.box(cx, cy, h + rise - 1, 0.9, 0.9, 14 + rng.random() * 12, mats.crown_metal)  # spire
-        elif crown_kind == "frame":
-            # parapet frame: open walls rising above the roof
-            mb.prism(scale_ring(top_ring, 1.0), h, h + 7, mats.crown_metal, None)
-            mb.prism(scale_ring(top_ring, 0.45), h, h + 4, mats.concrete, mats.roof_flat)
-        else:
-            plant = scale_ring(top_ring, 0.45)
-            if abs(ring_area(plant)) > 10:
-                mb.prism(plant, h, h + (6 if h > 100 else 4), mats.concrete, mats.roof_flat)
-            roof_details(roofs, mats, top_ring, h, rng, items=False, parapet=True)
-            if h > 150 and crown_kind != "setback":
-                mb.box(cx, cy, h + 4, 1.2, 1.2, 18, mats.concrete)  # antenna
+            wall_top = tower_with_top(mb, roofs, mats, body, base, h, style, facade, tile, uoff, pattern, frame, rng)
+        accent_panels(mb, mats, body, base, wall_top, style)
+        if style and style.get("ends") == "blank":
+            end_walls(mb, mats, body, base, wall_top, style)
         return None
     # low-rise
     if style:
@@ -2731,14 +2971,15 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     if known and total >= 24 and abs(known - total) < 40:
                         total = known  # the published height, to the architectural top
                     counts["buildings"] += 1
-                    records.append(building_record(t, ring, total, oid, otype))
+                    records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
+                    records[-1]["parts"] = 1  # its shape is mapped in 3D
                 elif ring:
                     h = building_height(t)
                     known = landmark_height(t)
                     total = h
                     if known and h >= 24:
                         total = known
-                        h = known - 6  # the crown and spire make up the rest
+                        h = known - crown_above(styles.get(f"{otype}/{oid}"))  # what stands on the roof makes up the rest
                         counts["landmarks"] = counts.get("landmarks", 0) + 1
                     minh = min(min_height(t), h - 1)
                     style = styles.get(f"{otype}/{oid}")
@@ -2752,7 +2993,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     if spot:
                         house_spots.append(spot)
                     counts["buildings"] += 1
-                    records.append(building_record(t, ring, total, oid, otype))
+                    records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
             elif t.get("highway") in ROAD_WIDTH:
                 kind = t["highway"]
                 width = road_width(t)
@@ -3064,7 +3305,7 @@ def building_name(t):
     return None
 
 
-def building_record(t, ring, h, oid, otype):
+def building_record(t, ring, h, oid, otype, style=None):
     """Name, type, height and footprint of one building. The footprint is in the glb's own
     frame ([x, z] meters, z = -north), so the app can look up the building under the mouse."""
     rec = {"h": round(h, 1), "p": [v for x, y in ring for v in (round(x, 1), round(-y, 1))], "id": f"{otype}/{oid}"}
@@ -3086,6 +3327,8 @@ def building_record(t, ring, h, oid, otype):
         rec["src"] = "osm-height"
     elif "l" in rec:
         rec["src"] = "osm-levels"
+    if h >= 24:  # how much of its look comes from a photo: full, front, sister, base or none
+        rec["seen"] = (style or {}).get("seen", "none")
     return rec
 
 

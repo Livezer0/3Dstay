@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/840455849": {
@@ -19,7 +25,8 @@
    "pattern": "ribbon",
    "wall": "#d9dde0",
    "glass": "#6f8fa0",
-   "photo": "metro_manila/pasig/071_christ-commision-fellowship.jpg"
+   "photo": "metro_manila/pasig/071_christ-commision-fellowship.jpg",
+   "seen": "front"
   },
   "way/285472077": {
    "name": "One Paseo",
@@ -27,7 +34,8 @@
    "pattern": "fins",
    "wall": "#b8bcbc",
    "glass": "#8fa3a8",
-   "photo": "metro_manila/pasig/079_one-paseo.jpg"
+   "photo": "metro_manila/pasig/079_one-paseo.jpg",
+   "seen": "front"
   },
   "way/156578258": {
    "name": "Rockwell Tower 1",
@@ -37,7 +45,8 @@
    "glass": "#4a93b8",
    "accent": "#b5573a",
    "accent_as": "pier",
-   "photo": "metro_manila/pasig/085_rockwell-tower-1.jpg"
+   "photo": "metro_manila/pasig/085_rockwell-tower-1.jpg",
+   "seen": "sister"
   },
   "way/156578259": {
    "name": "Rockwell Tower 2",
@@ -47,7 +56,8 @@
    "glass": "#4a93b8",
    "accent": "#b5573a",
    "accent_as": "pier",
-   "photo": "metro_manila/pasig/086_rockwell-tower-2.jpg"
+   "photo": "metro_manila/pasig/086_rockwell-tower-2.jpg",
+   "seen": "front"
   },
   "way/130570075": {
    "name": "Rockwell Tower 3",
@@ -57,7 +67,8 @@
    "glass": "#4a93b8",
    "accent": "#b5573a",
    "accent_as": "pier",
-   "photo": "metro_manila/pasig/087_rockwell-tower-3.jpg"
+   "photo": "metro_manila/pasig/087_rockwell-tower-3.jpg",
+   "seen": "front"
   },
   "way/1110151516": {
    "name": "Opus Mall",
@@ -67,7 +78,8 @@
    "glass": "#7fa0ac",
    "accent": "#a65a3a",
    "accent_as": "block",
-   "photo": "metro_manila/quezon-city/226_opus-mall.jpg"
+   "photo": "metro_manila/quezon-city/226_opus-mall.jpg",
+   "seen": "base"
   },
   "way/929523581": {
    "name": "Giga Tower",
@@ -75,7 +87,8 @@
    "pattern": "curtain",
    "wall": "#39434e",
    "glass": "#2c3e55",
-   "photo": "metro_manila/quezon-city/236_giga-tower.jpg"
+   "photo": "metro_manila/quezon-city/236_giga-tower.jpg",
+   "seen": "front"
   },
   "way/1162292395": {
    "name": "Zeta Tower",
@@ -83,7 +96,8 @@
    "pattern": "ribbon",
    "wall": "#c8cdd2",
    "glass": "#3b4554",
-   "photo": "metro_manila/quezon-city/237_zeta-tower.jpg"
+   "photo": "metro_manila/quezon-city/237_zeta-tower.jpg",
+   "seen": "front"
   },
   "way/840455847": {
    "name": "Christ's Commision Fellowship",
@@ -91,7 +105,8 @@
    "pattern": "ribbon",
    "wall": "#e8ecec",
    "glass": "#4f9a98",
-   "photo": "metro_manila/pasig/108_christ-s-commision-fellowship.jpg"
+   "photo": "metro_manila/pasig/108_christ-s-commision-fellowship.jpg",
+   "seen": "front"
   }
  }
 }

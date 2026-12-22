@@ -17,7 +17,7 @@
     "rails": 2,
     "water": 27,
     "parks": 137,
-    "trees": 9544,
+    "trees": 9475,
     "shore_m": 1842,
     "flyovers": 18,
     "street_bridges": 21,
@@ -27,7 +27,7 @@
     "channel_m": 2211,
     "sites": 22,
     "promenade_m": 3636,
-    "styled": 27,
+    "styled": 30,
     "raised_parts": 3,
     "osm_coloured": 1,
     "flyover_m": 3553,
@@ -46,7 +46,7 @@
     "median_km": 22.6,
     "shrubs": 4843
   },
-  "sizeBytes": 5840016,
-  "generatedAt": "2026-12-22T10:14:55Z",
+  "sizeBytes": 4282624,
+  "generatedAt": "2026-12-22T16:29:21Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

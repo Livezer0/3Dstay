@@ -8,18 +8,27 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
-    "note": "how a style was read when its own photo does not show it (optional)"
+    "note": "how a style was read when its own photo does not show it (optional)",
+    "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+    "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+    "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+    "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+    "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
   },
   "buildings": {
     "way/568837224": {
       "name": "Crimson Hotel",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#d5dadb",
-      "glass": "#7fb0b8",
-      "photo": "metro_manila/muntinlupa/001_crimson-hotel.jpg"
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#eef0ef",
+      "glass": "#5f8f96",
+      "photo": "metro_manila/muntinlupa/001_crimson-hotel.jpg",
+      "seen": "full",
+      "crown": "flat",
+      "note": "Commons: Category:Crimson Hotel - Alabang"
     },
     "way/568837223": {
       "name": "Entrata",
@@ -27,7 +36,10 @@
       "pattern": "curtain",
       "wall": "#cfd3d8",
       "glass": "#5f86a8",
-      "photo": "metro_manila/muntinlupa/002_entrata.jpg"
+      "photo": "metro_manila/muntinlupa/002_entrata.jpg",
+      "accent": "#a9a6b0",
+      "accent_as": "pier",
+      "seen": "front"
     },
     "way/560878894": {
       "name": "Tower Four",
@@ -35,7 +47,8 @@
       "pattern": "curtain",
       "wall": "#5d6670",
       "glass": "#4a6a82",
-      "photo": "metro_manila/muntinlupa/003_tower-four.jpg"
+      "photo": "metro_manila/muntinlupa/003_tower-four.jpg",
+      "seen": "front"
     },
     "way/555943180": {
       "name": "Tower One",
@@ -43,7 +56,8 @@
       "pattern": "ribbon",
       "wall": "#d9dde0",
       "glass": "#2f4a63",
-      "photo": "metro_manila/muntinlupa/004_tower-one.jpg"
+      "photo": "metro_manila/muntinlupa/004_tower-one.jpg",
+      "seen": "front"
     },
     "way/766529448": {
       "name": "Tower Three",
@@ -51,7 +65,8 @@
       "pattern": "fins",
       "wall": "#cfcfd0",
       "glass": "#3a4248",
-      "photo": "metro_manila/muntinlupa/005_tower-three.jpg"
+      "photo": "metro_manila/muntinlupa/005_tower-three.jpg",
+      "seen": "front"
     },
     "way/555943181": {
       "name": "Tower Two",
@@ -59,7 +74,10 @@
       "pattern": "curtain",
       "wall": "#a9adb0",
       "glass": "#5f8f9a",
-      "photo": "metro_manila/muntinlupa/006_tower-two.jpg"
+      "photo": "metro_manila/muntinlupa/006_tower-two.jpg",
+      "accent": "#6f7470",
+      "accent_as": "strips",
+      "seen": "front"
     },
     "way/32977003": {
       "name": "Asian Star Building",
@@ -67,7 +85,8 @@
       "pattern": "curtain",
       "wall": "#dfe4e2",
       "glass": "#7fb0a6",
-      "photo": "metro_manila/muntinlupa/007_asian-star-building.jpg"
+      "photo": "metro_manila/muntinlupa/007_asian-star-building.jpg",
+      "seen": "front"
     },
     "way/451478030": {
       "name": "Somerset Alabang Manila",
@@ -75,7 +94,8 @@
       "pattern": "ribbon",
       "wall": "#cfc7ba",
       "glass": "#5b6468",
-      "photo": "metro_manila/muntinlupa/008_somerset-alabang-manila.jpg"
+      "photo": "metro_manila/muntinlupa/008_somerset-alabang-manila.jpg",
+      "seen": "front"
     },
     "way/555425390": {
       "name": "La Vie Flats",
@@ -83,7 +103,9 @@
       "pattern": "balcony",
       "wall": "#e6e4de",
       "glass": "#7b8a90",
-      "photo": "metro_manila/muntinlupa/009_la-vie-flats.jpg"
+      "photo": "metro_manila/muntinlupa/009_la-vie-flats.jpg",
+      "crown": "plant",
+      "seen": "full"
     },
     "way/32976359": {
       "name": "Mondrian Residences",
@@ -91,7 +113,8 @@
       "pattern": "punched",
       "wall": "#dcdcd0",
       "glass": "#8a9a92",
-      "photo": "metro_manila/muntinlupa/010_mondrian-residences.jpg"
+      "photo": "metro_manila/muntinlupa/010_mondrian-residences.jpg",
+      "seen": "front"
     },
     "way/107662052": {
       "name": "Vivant Flats",
@@ -99,7 +122,8 @@
       "pattern": "balcony",
       "wall": "#dcd8d4",
       "glass": "#6f7c86",
-      "photo": "metro_manila/muntinlupa/011_vivant-flats.jpg"
+      "photo": "metro_manila/muntinlupa/011_vivant-flats.jpg",
+      "seen": "front"
     },
     "way/451485139": {
       "name": "Polaris Corporate Center",
@@ -107,7 +131,8 @@
       "pattern": "ribbon",
       "wall": "#e4e6ea",
       "glass": "#3f5a7d",
-      "photo": "metro_manila/muntinlupa/012_polaris-corporate-center.jpg"
+      "photo": "metro_manila/muntinlupa/012_polaris-corporate-center.jpg",
+      "seen": "front"
     },
     "way/32976372": {
       "name": "Parque España Residence Hotel",
@@ -115,7 +140,9 @@
       "pattern": "punched",
       "wall": "#d9a994",
       "glass": "#6f7478",
-      "photo": "metro_manila/muntinlupa/014_parque-espana-residence-hotel.jpg"
+      "photo": "metro_manila/muntinlupa/014_parque-espana-residence-hotel.jpg",
+      "crown": "mansard",
+      "seen": "full"
     },
     "way/598250784": {
       "name": "Studio City Tower 1",
@@ -125,7 +152,10 @@
       "glass": "#6b7478",
       "accent": "#c99a7a",
       "accent_as": "pier",
-      "photo": "metro_manila/muntinlupa/015_studio-city-tower-1.jpg"
+      "photo": "metro_manila/muntinlupa/015_studio-city-tower-1.jpg",
+      "crown_color": "#c99a78",
+      "crown": "cornice",
+      "seen": "full"
     },
     "way/598250783": {
       "name": "Studio City Tower 2",
@@ -135,7 +165,10 @@
       "glass": "#6b7478",
       "accent": "#c99a7a",
       "accent_as": "pier",
-      "photo": "metro_manila/muntinlupa/016_studio-city-tower-2.jpg"
+      "photo": "metro_manila/muntinlupa/016_studio-city-tower-2.jpg",
+      "crown_color": "#c99a78",
+      "crown": "cornice",
+      "seen": "full"
     },
     "way/1061229882": {
       "name": "Studio City Tower 3",
@@ -145,7 +178,10 @@
       "glass": "#6b7478",
       "accent": "#c99a7a",
       "accent_as": "pier",
-      "photo": "metro_manila/muntinlupa/017_studio-city-tower-3.jpg"
+      "photo": "metro_manila/muntinlupa/017_studio-city-tower-3.jpg",
+      "crown_color": "#c99a78",
+      "crown": "cornice",
+      "seen": "front"
     },
     "way/1061229881": {
       "name": "Studio City Tower 4",
@@ -156,7 +192,10 @@
       "accent": "#c99a7a",
       "accent_as": "pier",
       "photo": "metro_manila/muntinlupa/018_studio-city-tower-4.jpg",
-      "note": "its own photo is hidden by trees; same complex as Studio City Tower 1"
+      "note": "its own photo is hidden by trees; same complex as Studio City Tower 1",
+      "crown_color": "#c99a78",
+      "crown": "cornice",
+      "seen": "sister"
     },
     "way/1061511913": {
       "name": "Studio City Tower 5",
@@ -166,7 +205,10 @@
       "glass": "#6b7478",
       "accent": "#c99a7a",
       "accent_as": "pier",
-      "photo": "metro_manila/muntinlupa/019_studio-city-tower-5.jpg"
+      "photo": "metro_manila/muntinlupa/019_studio-city-tower-5.jpg",
+      "crown_color": "#c99a78",
+      "crown": "cornice",
+      "seen": "full"
     },
     "way/360783195": {
       "name": "Aeon Center",
@@ -174,15 +216,18 @@
       "pattern": "ribbon",
       "wall": "#c9ccd0",
       "glass": "#3c4350",
-      "photo": "metro_manila/muntinlupa/020_aeon-center.jpg"
+      "photo": "metro_manila/muntinlupa/020_aeon-center.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/560879312": {
       "name": "3 Forty Fifth Residences",
       "facade": "concrete",
-      "pattern": "punched",
+      "pattern": "fins",
       "wall": "#d6d4cc",
       "glass": "#59636a",
-      "photo": "metro_manila/muntinlupa/021_3-forty-fifth-residences.jpg"
+      "photo": "metro_manila/muntinlupa/021_3-forty-fifth-residences.jpg",
+      "seen": "front"
     },
     "way/249284379": {
       "name": "Filinvest Three",
@@ -190,7 +235,8 @@
       "pattern": "fins",
       "wall": "#b9b9c0",
       "glass": "#3a3f48",
-      "photo": "metro_manila/muntinlupa/025_filinvest-three.jpg"
+      "photo": "metro_manila/muntinlupa/025_filinvest-three.jpg",
+      "seen": "front"
     },
     "way/249284380": {
       "name": "HSBC",
@@ -198,7 +244,8 @@
       "pattern": "fins",
       "wall": "#e4e6e8",
       "glass": "#3b454f",
-      "photo": "metro_manila/muntinlupa/026_hsbc.jpg"
+      "photo": "metro_manila/muntinlupa/026_hsbc.jpg",
+      "seen": "front"
     },
     "way/64624496": {
       "name": "Vector 1",
@@ -206,7 +253,8 @@
       "pattern": "curtain",
       "wall": "#8e949b",
       "glass": "#55708a",
-      "photo": "metro_manila/muntinlupa/027_vector-1.jpg"
+      "photo": "metro_manila/muntinlupa/027_vector-1.jpg",
+      "seen": "base"
     },
     "way/64624497": {
       "name": "Vector 2",
@@ -214,7 +262,8 @@
       "pattern": "ribbon",
       "wall": "#e3e6e6",
       "glass": "#4b5f68",
-      "photo": "metro_manila/muntinlupa/028_vector-2.jpg"
+      "photo": "metro_manila/muntinlupa/028_vector-2.jpg",
+      "seen": "base"
     },
     "way/555943179": {
       "name": "Alder Building",
@@ -222,7 +271,9 @@
       "pattern": "ribbon",
       "wall": "#e6dfcb",
       "glass": "#4fa7a5",
-      "photo": "metro_manila/muntinlupa/029_alder-building.jpg"
+      "photo": "metro_manila/muntinlupa/029_alder-building.jpg",
+      "crown": "cornice",
+      "seen": "full"
     },
     "way/555943178": {
       "name": "Birch Building",
@@ -230,7 +281,9 @@
       "pattern": "ribbon",
       "wall": "#e6dfcb",
       "glass": "#4fa7a5",
-      "photo": "metro_manila/muntinlupa/030_birch-building.jpg"
+      "photo": "metro_manila/muntinlupa/030_birch-building.jpg",
+      "crown": "cornice",
+      "seen": "full"
     },
     "way/555943177": {
       "name": "Cedar Building",
@@ -238,7 +291,9 @@
       "pattern": "ribbon",
       "wall": "#e6dfcb",
       "glass": "#4fa7a5",
-      "photo": "metro_manila/muntinlupa/031_cedar-building.jpg"
+      "photo": "metro_manila/muntinlupa/031_cedar-building.jpg",
+      "crown": "cornice",
+      "seen": "full"
     },
     "way/205386540": {
       "name": "Prime Land Building",
@@ -246,7 +301,8 @@
       "pattern": "ribbon",
       "wall": "#ecebe6",
       "glass": "#3d4246",
-      "photo": "metro_manila/muntinlupa/032_prime-land-building.jpg"
+      "photo": "metro_manila/muntinlupa/032_prime-land-building.jpg",
+      "seen": "base"
     },
     "way/28092866": {
       "name": "BPI-AIA Center",
@@ -254,7 +310,8 @@
       "pattern": "ribbon",
       "wall": "#c5cbd2",
       "glass": "#4c5f78",
-      "photo": "metro_manila/muntinlupa/033_bpi-aia-center.jpg"
+      "photo": "metro_manila/muntinlupa/033_bpi-aia-center.jpg",
+      "seen": "front"
     },
     "way/1060931495": {
       "name": "CTP Asean Tower",
@@ -262,7 +319,9 @@
       "pattern": "ribbon",
       "wall": "#dfe3e6",
       "glass": "#5f7d94",
-      "photo": "metro_manila/muntinlupa/036_ctp-asean-tower.jpg"
+      "photo": "metro_manila/muntinlupa/036_ctp-asean-tower.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/1061229880": {
       "name": "Workspace",
@@ -270,7 +329,8 @@
       "pattern": "ribbon",
       "wall": "#b9bbbb",
       "glass": "#4d6076",
-      "photo": "metro_manila/muntinlupa/038_workspace.jpg"
+      "photo": "metro_manila/muntinlupa/038_workspace.jpg",
+      "seen": "front"
     },
     "way/44782958": {
       "name": "2301 Civic Place",
@@ -278,7 +338,8 @@
       "pattern": "ribbon",
       "wall": "#d6d3dc",
       "glass": "#3f5f94",
-      "photo": "metro_manila/muntinlupa/039_2301-civic-place.jpg"
+      "photo": "metro_manila/muntinlupa/039_2301-civic-place.jpg",
+      "seen": "front"
     },
     "way/942801772": {
       "name": "One Prime Tower",
@@ -286,7 +347,8 @@
       "pattern": "curtain",
       "wall": "#6a6d75",
       "glass": "#4a5468",
-      "photo": "metro_manila/muntinlupa/040_one-prime-tower.jpg"
+      "photo": "metro_manila/muntinlupa/040_one-prime-tower.jpg",
+      "seen": "front"
     },
     "way/300878924": {
       "name": "Plaz@ E",
@@ -296,7 +358,9 @@
       "glass": "#4f9a8c",
       "accent": "#3f9a86",
       "accent_as": "block",
-      "photo": "metro_manila/muntinlupa/041_plaz-e.jpg"
+      "photo": "metro_manila/muntinlupa/041_plaz-e.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/28092856": {
       "name": "JD Tower",
@@ -304,7 +368,8 @@
       "pattern": "ribbon",
       "wall": "#eceef0",
       "glass": "#5f7f95",
-      "photo": "metro_manila/muntinlupa/044_jd-tower.jpg"
+      "photo": "metro_manila/muntinlupa/044_jd-tower.jpg",
+      "seen": "front"
     },
     "way/111730003": {
       "name": "Kingston Tower",
@@ -312,7 +377,8 @@
       "pattern": "ribbon",
       "wall": "#dfe4e2",
       "glass": "#3f9a86",
-      "photo": "metro_manila/muntinlupa/045_kingston-tower.jpg"
+      "photo": "metro_manila/muntinlupa/045_kingston-tower.jpg",
+      "seen": "front"
     },
     "way/682261594": {
       "name": "Paz Madrigal Plaza",
@@ -320,7 +386,8 @@
       "pattern": "fins",
       "wall": "#d2d0d0",
       "glass": "#6b6f7a",
-      "photo": "metro_manila/muntinlupa/049_paz-madrigal-plaza.jpg"
+      "photo": "metro_manila/muntinlupa/049_paz-madrigal-plaza.jpg",
+      "seen": "front"
     },
     "way/87902026": {
       "name": "Mapfre Insular Building",
@@ -328,7 +395,8 @@
       "pattern": "punched",
       "wall": "#a2867c",
       "glass": "#6e4f45",
-      "photo": "metro_manila/muntinlupa/054_mapfre-insular-building.jpg"
+      "photo": "metro_manila/muntinlupa/054_mapfre-insular-building.jpg",
+      "seen": "front"
     },
     "way/50292475": {
       "name": "Civic Prime",
@@ -337,7 +405,8 @@
       "wall": "#c39a5e",
       "glass": "#5a4a3c",
       "podium": "#d98a35",
-      "photo": "metro_manila/muntinlupa/065_civic-prime.jpg"
+      "photo": "metro_manila/muntinlupa/065_civic-prime.jpg",
+      "seen": "front"
     },
     "way/203862698": {
       "name": "Filinvest One",
@@ -345,7 +414,9 @@
       "pattern": "ribbon",
       "wall": "#c9ccd0",
       "glass": "#3c4854",
-      "photo": "metro_manila/muntinlupa/066_filinvest-one.jpg"
+      "photo": "metro_manila/muntinlupa/066_filinvest-one.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/560879956": {
       "name": "SouthKey Hub",
@@ -353,7 +424,8 @@
       "pattern": "ribbon",
       "wall": "#c2c7cc",
       "glass": "#5a7488",
-      "photo": "metro_manila/muntinlupa/067_southkey-hub.jpg"
+      "photo": "metro_manila/muntinlupa/067_southkey-hub.jpg",
+      "seen": "base"
     },
     "way/32975781": {
       "name": "Unioil Center",
@@ -361,7 +433,8 @@
       "pattern": "curtain",
       "wall": "#d8dcd8",
       "glass": "#3f8f84",
-      "photo": "metro_manila/muntinlupa/070_unioil-center.jpg"
+      "photo": "metro_manila/muntinlupa/070_unioil-center.jpg",
+      "seen": "front"
     },
     "way/965275905": {
       "name": "Parkway Corporate Center",
@@ -369,7 +442,8 @@
       "pattern": "ribbon",
       "wall": "#e6e8ec",
       "glass": "#4a5260",
-      "photo": "metro_manila/muntinlupa/086_parkway-corporate-center.jpg"
+      "photo": "metro_manila/muntinlupa/086_parkway-corporate-center.jpg",
+      "seen": "base"
     }
   }
 }

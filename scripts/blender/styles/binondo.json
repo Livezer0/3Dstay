@@ -8,9 +8,15 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
-    "note": "how a style was read when its own photo does not show it (optional)"
+    "note": "how a style was read when its own photo does not show it (optional)",
+    "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+    "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+    "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+    "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+    "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
   },
   "buildings": {
     "way/183550353": {
@@ -19,7 +25,8 @@
       "pattern": "balcony",
       "wall": "#e3dccf",
       "glass": "#a8824a",
-      "photo": "metro_manila/manila/005_banhao-tower.jpg"
+      "photo": "metro_manila/manila/005_banhao-tower.jpg",
+      "seen": "front"
     },
     "way/183550995": {
       "name": "Chinatown Steel Towers Condo Corporation",
@@ -28,7 +35,8 @@
       "wall": "#e6e0d4",
       "glass": "#5a5c58",
       "podium": "#d98a3c",
-      "photo": "metro_manila/manila/026_chinatown-steel-towers-condo-corporation.jpg"
+      "photo": "metro_manila/manila/026_chinatown-steel-towers-condo-corporation.jpg",
+      "seen": "front"
     },
     "way/354743683": {
       "name": "KP Tower",
@@ -36,7 +44,9 @@
       "pattern": "balcony",
       "wall": "#b0604e",
       "glass": "#7a6a60",
-      "photo": "metro_manila/manila/054_kp-tower.jpg"
+      "photo": "metro_manila/manila/054_kp-tower.jpg",
+      "crown": "plant",
+      "seen": "full"
     },
     "way/769251740": {
       "name": "Chateau Lorraine",
@@ -44,7 +54,8 @@
       "pattern": "punched",
       "wall": "#d8d4ca",
       "glass": "#5a5c5a",
-      "photo": "metro_manila/manila/058_chateau-lorraine.jpg"
+      "photo": "metro_manila/manila/058_chateau-lorraine.jpg",
+      "seen": "front"
     },
     "way/187141380": {
       "name": "High Infinity One",
@@ -54,7 +65,8 @@
       "glass": "#5c646a",
       "accent": "#d8452f",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/059_high-infinity-one.jpg"
+      "photo": "metro_manila/manila/059_high-infinity-one.jpg",
+      "seen": "front"
     },
     "way/324120276": {
       "name": "FEU Institute of Technology Building",
@@ -62,7 +74,8 @@
       "pattern": "ribbon",
       "wall": "#a89c8a",
       "glass": "#4a4c4c",
-      "photo": "metro_manila/manila/067_feu-institute-of-technology-building.jpg"
+      "photo": "metro_manila/manila/067_feu-institute-of-technology-building.jpg",
+      "seen": "front"
     },
     "way/834075292": {
       "name": "Bellagio Residences",
@@ -72,7 +85,8 @@
       "glass": "#4f5a68",
       "accent": "#2f5fa0",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/091_bellagio-residences.jpg"
+      "photo": "metro_manila/manila/091_bellagio-residences.jpg",
+      "seen": "front"
     },
     "way/108850880": {
       "name": "Tytana Plaza",
@@ -80,7 +94,8 @@
       "pattern": "ribbon",
       "wall": "#b0a698",
       "glass": "#4a4846",
-      "photo": "metro_manila/manila/097_tytana-plaza.jpg"
+      "photo": "metro_manila/manila/097_tytana-plaza.jpg",
+      "seen": "front"
     },
     "way/176432954": {
       "name": "Manly Mansion",
@@ -88,7 +103,9 @@
       "pattern": "balcony",
       "wall": "#a89f94",
       "glass": "#5a5854",
-      "photo": "metro_manila/manila/102_manly-mansion.jpg"
+      "photo": "metro_manila/manila/102_manly-mansion.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/186735536": {
       "name": "K Place",
@@ -96,7 +113,8 @@
       "pattern": "punched",
       "wall": "#d8d0bc",
       "glass": "#5a5854",
-      "photo": "metro_manila/manila/114_k-place.jpg"
+      "photo": "metro_manila/manila/114_k-place.jpg",
+      "seen": "front"
     },
     "way/1061242896": {
       "name": "You.Suites",
@@ -104,7 +122,8 @@
       "pattern": "punched",
       "wall": "#e8e8e6",
       "glass": "#5a6268",
-      "photo": "metro_manila/manila/122_you-suites.jpg"
+      "photo": "metro_manila/manila/122_you-suites.jpg",
+      "seen": "front"
     },
     "way/184095353": {
       "name": "Elcano Tower 2",
@@ -112,7 +131,8 @@
       "pattern": "balcony",
       "wall": "#e6d6c8",
       "glass": "#7a6a60",
-      "photo": "metro_manila/manila/188_elcano-tower-2.jpg"
+      "photo": "metro_manila/manila/188_elcano-tower-2.jpg",
+      "seen": "base"
     },
     "way/182973552": {
       "name": "Belton Mansion",
@@ -120,7 +140,8 @@
       "pattern": "punched",
       "wall": "#a09a96",
       "glass": "#4a4a4e",
-      "photo": "metro_manila/manila/210_belton-mansion.jpg"
+      "photo": "metro_manila/manila/210_belton-mansion.jpg",
+      "seen": "base"
     },
     "way/189479159": {
       "name": "United Group Building",
@@ -128,7 +149,8 @@
       "pattern": "ribbon",
       "wall": "#d9a088",
       "glass": "#5a5c60",
-      "photo": "metro_manila/manila/217_united-group-building.jpg"
+      "photo": "metro_manila/manila/217_united-group-building.jpg",
+      "seen": "front"
     },
     "way/287975626": {
       "name": "North Forbes",
@@ -138,7 +160,8 @@
       "glass": "#5f5a58",
       "accent": "#dd5f3c",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/219_north-forbes.jpg"
+      "photo": "metro_manila/manila/219_north-forbes.jpg",
+      "seen": "front"
     },
     "way/183947778": {
       "name": "A. CBK Building",
@@ -146,7 +169,8 @@
       "pattern": "fins",
       "wall": "#b8a898",
       "glass": "#4a4844",
-      "photo": "metro_manila/manila/234_a-cbk-building.jpg"
+      "photo": "metro_manila/manila/234_a-cbk-building.jpg",
+      "seen": "base"
     },
     "way/181381941": {
       "name": "Moraga Mansion",
@@ -154,7 +178,8 @@
       "pattern": "punched",
       "wall": "#c9bfb2",
       "glass": "#8a7a5a",
-      "photo": "metro_manila/manila/239_moraga-mansion.jpg"
+      "photo": "metro_manila/manila/239_moraga-mansion.jpg",
+      "seen": "front"
     },
     "way/184107646": {
       "name": "UBE Tower",
@@ -162,7 +187,8 @@
       "pattern": "ribbon",
       "wall": "#b0a598",
       "glass": "#4a4846",
-      "photo": "metro_manila/manila/242_ube-tower.jpg"
+      "photo": "metro_manila/manila/242_ube-tower.jpg",
+      "seen": "base"
     },
     "way/189479161": {
       "name": "Wilson Fishing Supply",
@@ -172,7 +198,8 @@
       "glass": "#8a8a8a",
       "accent": "#3a4a9a",
       "accent_as": "bands",
-      "photo": "metro_manila/manila/243_wilson-fishing-supply.jpg"
+      "photo": "metro_manila/manila/243_wilson-fishing-supply.jpg",
+      "seen": "front"
     },
     "way/179238115": {
       "name": "Golden Valley",
@@ -181,7 +208,9 @@
       "wall": "#a8a09c",
       "glass": "#5f5a5a",
       "podium": "#8a4a44",
-      "photo": "metro_manila/manila/244_golden-valley.jpg"
+      "photo": "metro_manila/manila/244_golden-valley.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/59342709": {
       "name": "Gaisano Tower",
@@ -189,7 +218,9 @@
       "pattern": "punched",
       "wall": "#dcd0a0",
       "glass": "#5f6058",
-      "photo": "metro_manila/manila/249_gaisano-tower.jpg"
+      "photo": "metro_manila/manila/249_gaisano-tower.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/182973535": {
       "name": "One Soler",
@@ -199,7 +230,8 @@
       "glass": "#5a5c5c",
       "accent": "#6f9aac",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/268_one-soler.jpg"
+      "photo": "metro_manila/manila/268_one-soler.jpg",
+      "seen": "base"
     },
     "way/184107820": {
       "name": "Regina Garden I",
@@ -207,7 +239,8 @@
       "pattern": "ribbon",
       "wall": "#c9cac8",
       "glass": "#6fb0a8",
-      "photo": "metro_manila/manila/269_regina-garden-i.jpg"
+      "photo": "metro_manila/manila/269_regina-garden-i.jpg",
+      "seen": "base"
     },
     "way/548866888": {
       "name": "Cathay Mansion",
@@ -215,7 +248,8 @@
       "pattern": "punched",
       "wall": "#d0b8a8",
       "glass": "#8a9088",
-      "photo": "metro_manila/manila/283_cathay-mansion.jpg"
+      "photo": "metro_manila/manila/283_cathay-mansion.jpg",
+      "seen": "base"
     },
     "way/182920368": {
       "name": "Diamond Tower",
@@ -223,7 +257,8 @@
       "pattern": "punched",
       "wall": "#d8cca8",
       "glass": "#4a4c4a",
-      "photo": "metro_manila/manila/285_diamond-tower.jpg"
+      "photo": "metro_manila/manila/285_diamond-tower.jpg",
+      "seen": "base"
     },
     "way/183947794": {
       "name": "Downtown Center Building",
@@ -231,7 +266,8 @@
       "pattern": "fins",
       "wall": "#b5a99a",
       "glass": "#4a4844",
-      "photo": "metro_manila/manila/286_downtown-center-building.jpg"
+      "photo": "metro_manila/manila/286_downtown-center-building.jpg",
+      "seen": "base"
     },
     "way/180923149": {
       "name": "UST Hospital Extension Building",
@@ -239,7 +275,8 @@
       "pattern": "punched",
       "wall": "#e6cf80",
       "glass": "#6a6c68",
-      "photo": "metro_manila/manila/307_ust-hospital-extension-building.jpg"
+      "photo": "metro_manila/manila/307_ust-hospital-extension-building.jpg",
+      "seen": "front"
     },
     "way/183946669": {
       "name": "Charisland Building",
@@ -247,7 +284,8 @@
       "pattern": "punched",
       "wall": "#d99a98",
       "glass": "#6a5a5a",
-      "photo": "metro_manila/manila/323_charisland-building.jpg"
+      "photo": "metro_manila/manila/323_charisland-building.jpg",
+      "seen": "front"
     },
     "way/183947766": {
       "name": "Enterprise Building",
@@ -255,7 +293,8 @@
       "pattern": "ribbon",
       "wall": "#d8d4c8",
       "glass": "#3f7f70",
-      "photo": "metro_manila/manila/328_enterprise-building.jpg"
+      "photo": "metro_manila/manila/328_enterprise-building.jpg",
+      "seen": "base"
     },
     "way/183729633": {
       "name": "Gedisco Tower",
@@ -265,7 +304,9 @@
       "glass": "#4a4640",
       "accent": "#e6d8bc",
       "accent_as": "bands",
-      "photo": "metro_manila/manila/329_gedisco-tower.jpg"
+      "photo": "metro_manila/manila/329_gedisco-tower.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/30106371": {
       "name": "Isetann Cinerama Carriedo",
@@ -273,7 +314,9 @@
       "pattern": "fins",
       "wall": "#e6e6e4",
       "glass": "#5a5e64",
-      "photo": "metro_manila/manila/333_isetann-cinerama-carriedo.jpg"
+      "photo": "metro_manila/manila/333_isetann-cinerama-carriedo.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/713606285": {
       "name": "School Buliding FEU",
@@ -281,7 +324,8 @@
       "pattern": "ribbon",
       "wall": "#cfc8b8",
       "glass": "#4a4a46",
-      "photo": "metro_manila/manila/347_school-buliding-feu.jpg"
+      "photo": "metro_manila/manila/347_school-buliding-feu.jpg",
+      "seen": "base"
     },
     "way/179231580": {
       "name": "Skylark Condo",
@@ -289,7 +333,8 @@
       "pattern": "punched",
       "wall": "#d9cba0",
       "glass": "#5f5a50",
-      "photo": "metro_manila/manila/348_skylark-condo.jpg"
+      "photo": "metro_manila/manila/348_skylark-condo.jpg",
+      "seen": "front"
     },
     "way/807409976": {
       "name": "Four Seasons Riviera Tower 1-2",
@@ -297,7 +342,8 @@
       "pattern": "ribbon",
       "wall": "#cfc8c0",
       "glass": "#5a5450",
-      "photo": "metro_manila/manila/360_four-seasons-riviera-tower-1-2.jpg"
+      "photo": "metro_manila/manila/360_four-seasons-riviera-tower-1-2.jpg",
+      "seen": "base"
     },
     "way/181382667": {
       "name": "Birch Tree Plaza",
@@ -305,7 +351,8 @@
       "pattern": "ribbon",
       "wall": "#d4d0c4",
       "glass": "#8fb8a4",
-      "photo": "metro_manila/manila/366_birch-tree-plaza.jpg"
+      "photo": "metro_manila/manila/366_birch-tree-plaza.jpg",
+      "seen": "base"
     },
     "way/181381942": {
       "name": "Bureau of Land",
@@ -314,7 +361,8 @@
       "wall": "#6f9ccc",
       "glass": "#55606a",
       "podium": "#d0b074",
-      "photo": "metro_manila/manila/367_bureau-of-land.jpg"
+      "photo": "metro_manila/manila/367_bureau-of-land.jpg",
+      "seen": "front"
     },
     "way/808403269": {
       "name": "Chinatown Lai Lai Hotel",
@@ -322,7 +370,8 @@
       "pattern": "ribbon",
       "wall": "#e0508c",
       "glass": "#7a6a74",
-      "photo": "metro_manila/manila/370_chinatown-lai-lai-hotel.jpg"
+      "photo": "metro_manila/manila/370_chinatown-lai-lai-hotel.jpg",
+      "seen": "front"
     },
     "way/181382670": {
       "name": "Federation Center",
@@ -330,7 +379,9 @@
       "pattern": "ribbon",
       "wall": "#d0d0d0",
       "glass": "#a8483e",
-      "photo": "metro_manila/manila/379_federation-center.jpg"
+      "photo": "metro_manila/manila/379_federation-center.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/182994400": {
       "name": "K.B. Lepanto II",
@@ -338,7 +389,9 @@
       "pattern": "punched",
       "wall": "#d8dad4",
       "glass": "#4f6a60",
-      "photo": "metro_manila/manila/383_k-b-lepanto-ii.jpg"
+      "photo": "metro_manila/manila/383_k-b-lepanto-ii.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/59342716": {
       "name": "La Tondeña Distillers",
@@ -346,7 +399,8 @@
       "pattern": "punched",
       "wall": "#dcccc4",
       "glass": "#55504e",
-      "photo": "metro_manila/manila/386_la-tondena-distillers.jpg"
+      "photo": "metro_manila/manila/386_la-tondena-distillers.jpg",
+      "seen": "base"
     },
     "way/183696001": {
       "name": "Oversea Mansion•I",
@@ -354,7 +408,57 @@
       "pattern": "punched",
       "wall": "#e8e6de",
       "glass": "#55606a",
-      "photo": "metro_manila/manila/395_oversea-mansioni.jpg"
+      "photo": "metro_manila/manila/395_oversea-mansioni.jpg",
+      "crown": "setback",
+      "seen": "full"
+    },
+    "way/189162906": {
+      "name": "Park Royal",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/178_park-royal.jpg",
+      "pattern": "ribbon",
+      "wall": "#8f919c",
+      "glass": "#5a5f6b",
+      "crown": "flat",
+      "seen": "full"
+    },
+    "way/181385588": {
+      "name": "S&N Building",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/157_s-n-building.jpg",
+      "pattern": "punched",
+      "wall": "#cbb565",
+      "glass": "#4a4a48",
+      "ends": "blank",
+      "crown": "flat",
+      "seen": "full"
+    },
+    "way/184710389": {
+      "name": "Dona Amparo",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/375_dona-amparo.jpg",
+      "pattern": "ribbon",
+      "wall": "#b5aa98",
+      "glass": "#565a5c",
+      "seen": "front"
+    },
+    "way/181382671": {
+      "name": "Federal Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/092_federal-tower.jpg",
+      "seen": "none"
+    },
+    "way/112548020": {
+      "name": "Emerald Circle Avenida",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#8fd0ae",
+      "glass": "#4f6a60",
+      "podium": "#3fae74",
+      "crown": "slant",
+      "crown_h": 4,
+      "seen": "full",
+      "note": "Commons: Category:Emerald Circle - Avenida Condominium"
     }
   }
 }

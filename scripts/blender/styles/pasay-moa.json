@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/295828569": {
@@ -19,7 +25,8 @@
    "pattern": "punched",
    "wall": "#d6cbbb",
    "glass": "#5d7f78",
-   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg"
+   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg",
+   "seen": "sister"
   },
   "way/295828570": {
    "name": "Antel Seaview Tower B",
@@ -27,7 +34,8 @@
    "pattern": "punched",
    "wall": "#d6cbbb",
    "glass": "#5d7f78",
-   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg"
+   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg",
+   "seen": "base"
   },
   "way/295828571": {
    "name": "Antel Seaview Tower C",
@@ -35,7 +43,8 @@
    "pattern": "punched",
    "wall": "#d6cbbb",
    "glass": "#5d7f78",
-   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg"
+   "photo": "metro_manila/pasay/019_antel-seaview-tower-c.jpg",
+   "seen": "front"
   },
   "way/927689959": {
    "name": "Boracay",
@@ -43,7 +52,9 @@
    "pattern": "balcony",
    "wall": "#ddd8c6",
    "glass": "#7d8a7c",
-   "photo": "metro_manila/pasay/027_boracay.jpg"
+   "photo": "metro_manila/pasay/027_boracay.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/927689960": {
    "name": "Panglao",
@@ -51,7 +62,9 @@
    "pattern": "balcony",
    "wall": "#ddd8c6",
    "glass": "#7d8a7c",
-   "photo": "metro_manila/pasay/028_panglao.jpg"
+   "photo": "metro_manila/pasay/028_panglao.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/24063525": {
    "name": "Midas Hotel and Casino",
@@ -60,7 +73,8 @@
    "wall": "#cdb98a",
    "glass": "#4a5a62",
    "podium": "#c9b07a",
-   "photo": "metro_manila/pasay/032_midas-hotel-and-casino.jpg"
+   "photo": "metro_manila/pasay/032_midas-hotel-and-casino.jpg",
+   "seen": "front"
   },
   "way/241125080": {
    "name": "Hong Ji Gardens",
@@ -68,7 +82,9 @@
    "pattern": "ribbon",
    "wall": "#a3c3da",
    "glass": "#6d675a",
-   "photo": "metro_manila/pasay/036_hong-ji-gardens.jpg"
+   "photo": "metro_manila/pasay/036_hong-ji-gardens.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/927685939": {
    "name": "S Residences Tower 1",
@@ -76,7 +92,8 @@
    "pattern": "balcony",
    "wall": "#d0d0cd",
    "glass": "#565c60",
-   "photo": "metro_manila/pasay/038_s-residences-tower-1.jpg"
+   "photo": "metro_manila/pasay/038_s-residences-tower-1.jpg",
+   "seen": "front"
   },
   "way/927685941": {
    "name": "S Residences Tower 3",
@@ -84,7 +101,9 @@
    "pattern": "balcony",
    "wall": "#d0d0cd",
    "glass": "#565c60",
-   "photo": "metro_manila/pasay/039_s-residences-tower-3.jpg"
+   "photo": "metro_manila/pasay/039_s-residences-tower-3.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/35356285": {
    "name": "Copacabana Apartment Hotel",
@@ -92,7 +111,9 @@
    "pattern": "balcony",
    "wall": "#cfcbc6",
    "glass": "#5a5a66",
-   "photo": "metro_manila/pasay/042_copacabana-apartment-hotel.jpg"
+   "photo": "metro_manila/pasay/042_copacabana-apartment-hotel.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/1018918357": {
    "name": "DoubleDragon Center East",
@@ -102,7 +123,9 @@
    "glass": "#5c6f82",
    "accent": "#b8343a",
    "accent_as": "block",
-   "photo": "metro_manila/pasay/045_doubledragon-center-east.jpg"
+   "photo": "metro_manila/pasay/045_doubledragon-center-east.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/927682138": {
    "name": "DoubleDragon Center West",
@@ -112,7 +135,8 @@
    "glass": "#4a5270",
    "accent": "#2f9a72",
    "accent_as": "block",
-   "photo": "metro_manila/pasay/046_doubledragon-center-west.jpg"
+   "photo": "metro_manila/pasay/046_doubledragon-center-west.jpg",
+   "seen": "front"
   },
   "way/1018918355": {
    "name": "DoubleDragon Tower",
@@ -120,7 +144,9 @@
    "pattern": "curtain",
    "wall": "#9fc0d4",
    "glass": "#3f86b3",
-   "photo": "metro_manila/pasay/047_doubledragon-tower.jpg"
+   "photo": "metro_manila/pasay/047_doubledragon-tower.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/538669623": {
    "name": "Filinvest Cyberzone Bay City",
@@ -128,7 +154,8 @@
    "pattern": "punched",
    "wall": "#dfe5e8",
    "glass": "#4aa5ad",
-   "photo": "metro_manila/pasay/049_filinvest-cyberzone-bay-city.jpg"
+   "photo": "metro_manila/pasay/049_filinvest-cyberzone-bay-city.jpg",
+   "seen": "front"
   },
   "way/1381659184": {
    "name": "Philflex",
@@ -136,7 +163,9 @@
    "pattern": "curtain",
    "wall": "#7f98a8",
    "glass": "#3d5c74",
-   "photo": "metro_manila/pasay/051_philflex.jpg"
+   "photo": "metro_manila/pasay/051_philflex.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/1186703111": {
    "name": "DD Meridian Tower",
@@ -144,7 +173,8 @@
    "pattern": "punched",
    "wall": "#d6d8d4",
    "glass": "#50585a",
-   "photo": "metro_manila/pasay/059_dd-meridian-tower.jpg"
+   "photo": "metro_manila/pasay/059_dd-meridian-tower.jpg",
+   "seen": "front"
   },
   "way/662356072": {
    "name": "NexGen Tower",
@@ -152,7 +182,9 @@
    "pattern": "ribbon",
    "wall": "#d3d5d6",
    "glass": "#3f4650",
-   "photo": "metro_manila/pasay/063_nexgen-tower.jpg"
+   "photo": "metro_manila/pasay/063_nexgen-tower.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/684169667": {
    "name": "National University",
@@ -160,7 +192,8 @@
    "pattern": "punched",
    "wall": "#cfd0d4",
    "glass": "#5a6478",
-   "photo": "metro_manila/pasay/067_national-university.jpg"
+   "photo": "metro_manila/pasay/067_national-university.jpg",
+   "seen": "base"
   },
   "way/356577528": {
    "name": "Oceanaire",
@@ -168,7 +201,9 @@
    "pattern": "balcony",
    "wall": "#bfc4cf",
    "glass": "#6b7084",
-   "photo": "metro_manila/pasay/074_oceanaire.jpg"
+   "photo": "metro_manila/pasay/074_oceanaire.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/48954382": {
    "name": "MAAX Building",
@@ -176,7 +211,8 @@
    "pattern": "ribbon",
    "wall": "#e3e5ee",
    "glass": "#4c5672",
-   "photo": "metro_manila/pasay/075_maax-building.jpg"
+   "photo": "metro_manila/pasay/075_maax-building.jpg",
+   "seen": "front"
   },
   "way/131561646": {
    "name": "Main Mall",
@@ -184,7 +220,8 @@
    "pattern": "blank",
    "wall": "#dedcd4",
    "glass": "#8fa3a8",
-   "note": "the mall is behind trees in its photo; plain pale cladding taken from the mall wing at the photo edge"
+   "note": "the mall is behind trees in its photo; plain pale cladding taken from the mall wing at the photo edge",
+   "seen": "front"
   },
   "way/710769425": {
    "name": "Pixel Residences",
@@ -192,7 +229,9 @@
    "pattern": "balcony",
    "wall": "#d3d6d4",
    "glass": "#5c6668",
-   "photo": "metro_manila/paranaque/061_pixel-residences.jpg"
+   "photo": "metro_manila/paranaque/061_pixel-residences.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/706248370": {
    "name": "Sinocan Corporate Center",
@@ -200,7 +239,9 @@
    "pattern": "fins",
    "wall": "#4a4f5e",
    "glass": "#3a4152",
-   "photo": "metro_manila/paranaque/086_sinocan-corporate-center.jpg"
+   "photo": "metro_manila/paranaque/086_sinocan-corporate-center.jpg",
+   "crown": "flat",
+   "seen": "full"
   }
  }
 }

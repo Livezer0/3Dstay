@@ -20,12 +20,31 @@ export interface NamedFootprint {
   h: number;
   /** Floors, when OpenStreetMap records them. */
   levels?: number;
+  /** How much of the model's look was read from a photo (buildings of 24 m and up in a Blender district). */
+  seen?: Seen;
   pts: Pt[];
+}
+
+/** full: front and top; front: not the top; sister: an identical tower next to it; base: only the lower floors; none: a guess. */
+export type Seen = "full" | "front" | "sister" | "base" | "none";
+
+const DESIGN: Record<Seen, string> = {
+  full: "Design from photos",
+  front: "Design from photos, roof not confirmed",
+  sister: "Design from its sister tower",
+  base: "Upper floors estimated",
+  none: "Design estimated, no clear photo yet",
+};
+
+function isSeen(v: unknown): v is Seen {
+  return typeof v === "string" && v in DESIGN;
 }
 
 export interface HoverInfo {
   title: string;
   detail: string;
+  /** How sure the design is, for tall buildings. */
+  design?: string;
 }
 
 const CELL = 60;
@@ -184,6 +203,7 @@ export function describeBuilding(b: NamedFootprint): HoverInfo {
   return {
     title: b.name ?? kind,
     detail: `${tag}${b.name ? `${kind} · ` : ""}${known ? "" : "~"}${floors} floor${floors === 1 ? "" : "s"} · ${Math.round(b.h)} m`,
+    design: b.seen && DESIGN[b.seen],
   };
 }
 
@@ -194,7 +214,7 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
   const out: NamedFootprint[] = [];
   for (const raw of list) {
     if (typeof raw !== "object" || raw === null) continue;
-    const r = raw as { id?: unknown; n?: unknown; k?: unknown; h?: unknown; l?: unknown; p?: unknown };
+    const r = raw as { id?: unknown; n?: unknown; k?: unknown; h?: unknown; l?: unknown; p?: unknown; seen?: unknown };
     if (typeof r.h !== "number" || !Array.isArray(r.p) || r.p.length < 6) continue;
     const pts: Pt[] = [];
     for (let i = 0; i + 1 < r.p.length; i += 2) {
@@ -208,6 +228,7 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
       kind: typeof r.k === "string" ? r.k : undefined,
       h: r.h,
       levels: typeof r.l === "number" ? r.l : undefined,
+      seen: isSeen(r.seen) ? r.seen : undefined,
       pts,
     });
   }

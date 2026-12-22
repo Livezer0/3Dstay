@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/153301774": {
@@ -19,7 +25,8 @@
    "pattern": "punched",
    "wall": "#dfe3e6",
    "glass": "#6f9ab8",
-   "photo": "metro_manila/las-pinas/008_one-townsquare-place.jpg"
+   "photo": "metro_manila/las-pinas/008_one-townsquare-place.jpg",
+   "seen": "front"
   },
   "way/620079147": {
    "name": "Aria",
@@ -29,7 +36,9 @@
    "glass": "#4d4a4b",
    "accent": "#e3dedb",
    "accent_as": "bands",
-   "photo": "metro_manila/las-pinas/013_aria.jpg"
+   "photo": "metro_manila/las-pinas/013_aria.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/620079148": {
    "name": "Blanca",
@@ -39,7 +48,9 @@
    "glass": "#4d4a4b",
    "accent": "#e3dedb",
    "accent_as": "bands",
-   "photo": "metro_manila/las-pinas/014_blanca.jpg"
+   "photo": "metro_manila/las-pinas/014_blanca.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/691423367": {
    "name": "Clara",
@@ -49,7 +60,8 @@
    "glass": "#4d4a4b",
    "accent": "#e3dedb",
    "accent_as": "bands",
-   "photo": "metro_manila/las-pinas/015_clara.jpg"
+   "photo": "metro_manila/las-pinas/015_clara.jpg",
+   "seen": "sister"
   },
   "way/153302286": {
    "name": "Eurotel",
@@ -59,7 +71,9 @@
    "glass": "#5a5c60",
    "accent": "#c7586a",
    "accent_as": "bands",
-   "photo": "metro_manila/las-pinas/016_eurotel.jpg"
+   "photo": "metro_manila/las-pinas/016_eurotel.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/24956046": {
    "name": "SM Southmall Main Building",
@@ -67,7 +81,8 @@
    "pattern": "blank",
    "wall": "#c9cfd4",
    "glass": "#6f7f8a",
-   "photo": "metro_manila/las-pinas/017_sm-southmall-main-building.jpg"
+   "photo": "metro_manila/las-pinas/017_sm-southmall-main-building.jpg",
+   "seen": "front"
   },
   "way/311492427": {
    "name": "Village Square",
@@ -77,7 +92,8 @@
    "glass": "#5f6b70",
    "accent": "#a99668",
    "accent_as": "block",
-   "photo": "metro_manila/las-pinas/026_village-square.jpg"
+   "photo": "metro_manila/las-pinas/026_village-square.jpg",
+   "seen": "front"
   }
  }
 }

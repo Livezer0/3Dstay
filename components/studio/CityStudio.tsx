@@ -374,9 +374,10 @@ export default function CityStudio(props: CityStudioProps) {
     const box = el.parentElement?.getBoundingClientRect();
     const x = clientX - (box?.left ?? 0);
     const y = clientY - (box?.top ?? 0);
-    const [title, detail] = Array.from(el.children);
+    const [title, detail, design] = Array.from(el.children);
     if (title) title.textContent = info.title;
     if (detail) detail.textContent = info.detail;
+    if (design) design.textContent = info.design ?? "";
     el.style.display = "block";
     el.style.transform = `translate(${x + 16}px, ${y + 18}px)`;
   }, []);
@@ -511,6 +512,7 @@ export default function CityStudio(props: CityStudioProps) {
       <div ref={tipRef} className="pointer-events-none absolute top-0 left-0 z-20 max-w-xs rounded-lg bg-neutral-900/90 px-3 py-2 shadow-2xl ring-1 ring-white/15 backdrop-blur" style={{ display: "none" }}>
         <p className="text-sm font-semibold text-white" />
         <p className="text-xs text-neutral-300" />
+        <p className="text-xs text-neutral-400" />
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
       {focus && !chosen && (

@@ -8,9 +8,15 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
-    "note": "how a style was read when its own photo does not show it (optional)"
+    "note": "how a style was read when its own photo does not show it (optional)",
+    "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+    "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+    "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+    "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+    "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
   },
   "buildings": {
     "way/308673931": {
@@ -19,7 +25,8 @@
       "pattern": "balcony",
       "wall": "#d4cec4",
       "glass": "#4a4f50",
-      "photo": "metro_manila/manila/002_aspire-tower.jpg"
+      "photo": "metro_manila/manila/002_aspire-tower.jpg",
+      "seen": "base"
     },
     "way/68194576": {
       "name": "Brother Andrew Gonzalez Hall",
@@ -27,7 +34,8 @@
       "pattern": "ribbon",
       "wall": "#cfa898",
       "glass": "#5a6a66",
-      "photo": "metro_manila/manila/046_brother-andrew-gonzalez-hall.jpg"
+      "photo": "metro_manila/manila/046_brother-andrew-gonzalez-hall.jpg",
+      "seen": "base"
     },
     "way/277977986": {
       "name": "Astral Tower",
@@ -35,7 +43,8 @@
       "pattern": "ribbon",
       "wall": "#a89f94",
       "glass": "#3f3c3a",
-      "photo": "metro_manila/manila/078_astral-tower.jpg"
+      "photo": "metro_manila/manila/078_astral-tower.jpg",
+      "seen": "base"
     },
     "way/1068060799": {
       "name": "Mahogany Tower",
@@ -45,7 +54,8 @@
       "glass": "#5f7a78",
       "accent": "#cfc8c0",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/079_mahogany-tower.jpg"
+      "photo": "metro_manila/manila/079_mahogany-tower.jpg",
+      "seen": "front"
     },
     "way/601629815": {
       "name": "Mango Tower",
@@ -55,7 +65,8 @@
       "glass": "#5f7a78",
       "accent": "#cfc8c0",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/085_mango-tower.jpg"
+      "photo": "metro_manila/manila/085_mango-tower.jpg",
+      "seen": "front"
     },
     "way/567079367": {
       "name": "Narra Tower",
@@ -65,7 +76,9 @@
       "glass": "#5f7a78",
       "accent": "#cfc8c0",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/086_narra-tower.jpg"
+      "photo": "metro_manila/manila/086_narra-tower.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/277961469": {
       "name": "Spiol Resources",
@@ -73,7 +86,8 @@
       "pattern": "ribbon",
       "wall": "#d9c9a6",
       "glass": "#6a6e66",
-      "photo": "metro_manila/manila/087_spiol-resources.jpg"
+      "photo": "metro_manila/manila/087_spiol-resources.jpg",
+      "seen": "base"
     },
     "way/567079366": {
       "name": "Mandarin Tower",
@@ -84,7 +98,8 @@
       "accent": "#cfc8c0",
       "accent_as": "pier",
       "photo": "metro_manila/manila/094_mandarin-tower.jpg",
-      "note": "its own photo is hidden by trees; same complex as Mahogany Tower"
+      "note": "its own photo is hidden by trees; same complex as Mahogany Tower",
+      "seen": "sister"
     },
     "way/89846391": {
       "name": "G.E. Antonino Building",
@@ -92,7 +107,8 @@
       "pattern": "fins",
       "wall": "#d9d2c6",
       "glass": "#4a5058",
-      "photo": "metro_manila/manila/100_g-e-antonino-building.jpg"
+      "photo": "metro_manila/manila/100_g-e-antonino-building.jpg",
+      "seen": "base"
     },
     "way/567079368": {
       "name": "Maple Tower",
@@ -103,7 +119,8 @@
       "accent": "#cfc8c0",
       "accent_as": "pier",
       "photo": "metro_manila/manila/116_maple-tower.jpg",
-      "note": "its own photo is hidden by a truck; same complex as Mahogany Tower"
+      "note": "its own photo is hidden by a truck; same complex as Mahogany Tower",
+      "seen": "sister"
     },
     "way/1068060796": {
       "name": "Mimosa Tower",
@@ -113,7 +130,9 @@
       "glass": "#5f7a78",
       "accent": "#cfc8c0",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/117_mimosa-tower.jpg"
+      "photo": "metro_manila/manila/117_mimosa-tower.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/601629817": {
       "name": "Narra Tower",
@@ -123,7 +142,9 @@
       "glass": "#6a8a86",
       "accent": "#d98e74",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/118_narra-tower.jpg"
+      "photo": "metro_manila/manila/118_narra-tower.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/302444283": {
       "name": "Paco Catholic School Residences",
@@ -132,7 +153,8 @@
       "wall": "#dcb878",
       "glass": "#5a6a5c",
       "podium": "#6fd0a8",
-      "photo": "metro_manila/manila/198_paco-catholic-school-residences.jpg"
+      "photo": "metro_manila/manila/198_paco-catholic-school-residences.jpg",
+      "seen": "base"
     },
     "way/377696638": {
       "name": "Plaza Towers",
@@ -140,7 +162,8 @@
       "pattern": "punched",
       "wall": "#a89e8e",
       "glass": "#55584f",
-      "photo": "metro_manila/manila/200_plaza-towers.jpg"
+      "photo": "metro_manila/manila/200_plaza-towers.jpg",
+      "seen": "front"
     },
     "way/824007360": {
       "name": "1010 Building",
@@ -148,7 +171,8 @@
       "pattern": "ribbon",
       "wall": "#8f8070",
       "glass": "#4a4744",
-      "photo": "metro_manila/manila/233_1010-building.jpg"
+      "photo": "metro_manila/manila/233_1010-building.jpg",
+      "seen": "front"
     },
     "way/308673937": {
       "name": "Armada Hotel",
@@ -156,7 +180,8 @@
       "pattern": "punched",
       "wall": "#d8cbb0",
       "glass": "#6f7c7c",
-      "photo": "metro_manila/manila/236_armada-hotel.jpg"
+      "photo": "metro_manila/manila/236_armada-hotel.jpg",
+      "seen": "front"
     },
     "way/308678669": {
       "name": "Hop Inn",
@@ -166,7 +191,8 @@
       "glass": "#4a5058",
       "accent": "#2fb4e6",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/250_hop-inn.jpg"
+      "photo": "metro_manila/manila/250_hop-inn.jpg",
+      "seen": "front"
     },
     "way/567079365": {
       "name": "Narra Tower",
@@ -176,7 +202,8 @@
       "glass": "#6a8a86",
       "accent": "#d98e74",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/251_narra-tower.jpg"
+      "photo": "metro_manila/manila/251_narra-tower.jpg",
+      "seen": "front"
     },
     "way/90125779": {
       "name": "Paragon Tower",
@@ -186,7 +213,8 @@
       "glass": "#33363c",
       "accent": "#cfd2d4",
       "accent_as": "pier",
-      "photo": "metro_manila/manila/279_paragon-tower.jpg"
+      "photo": "metro_manila/manila/279_paragon-tower.jpg",
+      "seen": "front"
     },
     "way/231044603": {
       "name": "Orlando Suites",
@@ -194,7 +222,9 @@
       "pattern": "punched",
       "wall": "#b8553c",
       "glass": "#5a3a30",
-      "photo": "metro_manila/manila/302_orlando-suites.jpg"
+      "photo": "metro_manila/manila/302_orlando-suites.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/533298902": {
       "name": "Birch Tower",
@@ -202,7 +232,8 @@
       "pattern": "punched",
       "wall": "#e0a070",
       "glass": "#6b5a4c",
-      "photo": "metro_manila/manila/321_birch-tower.jpg"
+      "photo": "metro_manila/manila/321_birch-tower.jpg",
+      "seen": "base"
     },
     "way/90139029": {
       "name": "T.M. Kalaw Center",
@@ -210,7 +241,8 @@
       "pattern": "ribbon",
       "wall": "#d8d6ce",
       "glass": "#4c5256",
-      "photo": "metro_manila/manila/349_t-m-kalaw-center.jpg"
+      "photo": "metro_manila/manila/349_t-m-kalaw-center.jpg",
+      "seen": "front"
     },
     "way/277961445": {
       "name": "GCK Building",
@@ -218,7 +250,8 @@
       "pattern": "punched",
       "wall": "#5f9a78",
       "glass": "#4a5a50",
-      "photo": "metro_manila/manila/380_gck-building.jpg"
+      "photo": "metro_manila/manila/380_gck-building.jpg",
+      "seen": "front"
     },
     "way/830623049": {
       "name": "Kaizen Building",
@@ -226,7 +259,8 @@
       "pattern": "ribbon",
       "wall": "#a89a98",
       "glass": "#55505a",
-      "photo": "metro_manila/manila/384_kaizen-building.jpg"
+      "photo": "metro_manila/manila/384_kaizen-building.jpg",
+      "seen": "base"
     },
     "way/90160687": {
       "name": "Magsaysay",
@@ -235,7 +269,9 @@
       "wall": "#d8dadc",
       "glass": "#4f565c",
       "podium": "#3a8a70",
-      "photo": "metro_manila/manila/390_magsaysay.jpg"
+      "photo": "metro_manila/manila/390_magsaysay.jpg",
+      "crown": "flat",
+      "seen": "full"
     },
     "way/74866702": {
       "name": "Times Plaza",
@@ -243,7 +279,8 @@
       "pattern": "ribbon",
       "wall": "#a9bccb",
       "glass": "#3f4a54",
-      "photo": "metro_manila/manila/413_times-plaza.jpg"
+      "photo": "metro_manila/manila/413_times-plaza.jpg",
+      "seen": "front"
     },
     "way/562621531": {
       "name": "Jaime Cardinal Sin Building",
@@ -251,7 +288,35 @@
       "pattern": "punched",
       "wall": "#b5403c",
       "glass": "#5a4a4a",
-      "photo": "metro_manila/manila/418_jaime-cardinal-sin-building.jpg"
+      "photo": "metro_manila/manila/418_jaime-cardinal-sin-building.jpg",
+      "seen": "front"
+    },
+    "way/91233254": {
+      "name": "The Pearl Manila Hotel",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/406_the-pearl-manila-hotel.jpg",
+      "pattern": "fins",
+      "wall": "#d9dcda",
+      "glass": "#6b5a50",
+      "seen": "front"
+    },
+    "way/38744402": {
+      "name": "Royal Plaza",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/403_royal-plaza.jpg",
+      "pattern": "balcony",
+      "wall": "#e4e2dc",
+      "glass": "#6a6e72",
+      "seen": "front"
+    },
+    "relation/61326": {
+      "name": "National Museum of Fine Arts",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/277_national-museum-of-fine-arts.jpg",
+      "pattern": "fins",
+      "wall": "#cdcbca",
+      "glass": "#5b5d63",
+      "seen": "front"
     }
   }
 }

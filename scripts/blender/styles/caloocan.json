@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/559912017": {
@@ -20,7 +26,8 @@
    "wall": "#e9ebea",
    "glass": "#5a3f30",
    "podium": "#7fd0a8",
-   "photo": "metro_manila/caloocan/002_caloocan-city-hall.jpg"
+   "photo": "metro_manila/caloocan/002_caloocan-city-hall.jpg",
+   "seen": "front"
   },
   "way/266413070": {
    "name": "Tan Yan Kee Building",
@@ -29,7 +36,8 @@
    "wall": "#d8dce2",
    "glass": "#2b3038",
    "podium": "#8fcdd8",
-   "photo": "metro_manila/caloocan/004_tan-yan-kee-building.jpg"
+   "photo": "metro_manila/caloocan/004_tan-yan-kee-building.jpg",
+   "seen": "front"
   },
   "way/114098680": {
    "name": "Victory Plaza Caloocan",
@@ -37,7 +45,8 @@
    "pattern": "punched",
    "wall": "#e4e6e6",
    "glass": "#8fb0bc",
-   "photo": "metro_manila/caloocan/013_victory-plaza-caloocan.jpg"
+   "photo": "metro_manila/caloocan/013_victory-plaza-caloocan.jpg",
+   "seen": "front"
   },
   "way/114098682": {
    "name": "Araneta Square Mall",
@@ -47,7 +56,8 @@
    "glass": "#5a4a3a",
    "accent": "#7a2f36",
    "accent_as": "block",
-   "photo": "metro_manila/caloocan/027_araneta-square-mall.jpg"
+   "photo": "metro_manila/caloocan/027_araneta-square-mall.jpg",
+   "seen": "front"
   }
  }
 }

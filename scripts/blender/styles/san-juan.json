@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/1061038512": {
@@ -20,7 +26,8 @@
    "wall": "#d8dfd8",
    "glass": "#5f8a7a",
    "podium": "#b8b6b0",
-   "photo": "metro_manila/quezon-city/021_tower-b.jpg"
+   "photo": "metro_manila/quezon-city/021_tower-b.jpg",
+   "seen": "none"
   },
   "way/803104339": {
    "name": "Tower C",
@@ -29,7 +36,8 @@
    "wall": "#d8dfd8",
    "glass": "#5f8a7a",
    "podium": "#b8b6b0",
-   "photo": "metro_manila/quezon-city/022_tower-c.jpg"
+   "photo": "metro_manila/quezon-city/022_tower-c.jpg",
+   "seen": "none"
   },
   "way/795248370": {
    "name": "Tower D",
@@ -38,7 +46,8 @@
    "wall": "#d8dfd8",
    "glass": "#5f8a7a",
    "podium": "#b8b6b0",
-   "photo": "metro_manila/quezon-city/028_tower-d.jpg"
+   "photo": "metro_manila/quezon-city/028_tower-d.jpg",
+   "seen": "none"
   },
   "way/311074620": {
    "name": "Winland Tower 5",
@@ -48,7 +57,8 @@
    "glass": "#4d5355",
    "accent": "#b08a7c",
    "accent_as": "pier",
-   "photo": "metro_manila/quezon-city/039_winland-tower-5.jpg"
+   "photo": "metro_manila/quezon-city/039_winland-tower-5.jpg",
+   "seen": "none"
   },
   "way/1551262785": {
    "name": "West Residences",
@@ -56,7 +66,8 @@
    "pattern": "punched",
    "wall": "#e4e2dc",
    "glass": "#6f8a92",
-   "photo": "metro_manila/san-juan/012_west-residences.jpg"
+   "photo": "metro_manila/san-juan/012_west-residences.jpg",
+   "seen": "none"
   },
   "way/1061038508": {
    "name": "Valencia Hills Tower E",
@@ -67,7 +78,9 @@
    "accent": "#7d4f48",
    "accent_as": "pier",
    "podium": "#d8cfbf",
-   "photo": "metro_manila/quezon-city/058_valencia-hills-tower-e.jpg"
+   "photo": "metro_manila/quezon-city/058_valencia-hills-tower-e.jpg",
+   "crown": "frame",
+   "seen": "sister"
   },
   "way/276909939": {
    "name": "Valencia Hills Tower C",
@@ -78,7 +91,9 @@
    "accent": "#7d4f48",
    "accent_as": "pier",
    "podium": "#d8cfbf",
-   "photo": "metro_manila/quezon-city/088_valencia-hills-tower-c.jpg"
+   "photo": "metro_manila/quezon-city/088_valencia-hills-tower-c.jpg",
+   "crown": "frame",
+   "seen": "full"
   },
   "way/276909938": {
    "name": "Valencia Hills Tower D",
@@ -89,7 +104,9 @@
    "accent": "#7d4f48",
    "accent_as": "pier",
    "podium": "#d8cfbf",
-   "photo": "metro_manila/quezon-city/089_valencia-hills-tower-d.jpg"
+   "photo": "metro_manila/quezon-city/089_valencia-hills-tower-d.jpg",
+   "crown": "frame",
+   "seen": "sister"
   },
   "way/48958657": {
    "name": "Gilmore Heights",
@@ -97,7 +114,8 @@
    "pattern": "punched",
    "wall": "#d9cdb4",
    "glass": "#4b3b34",
-   "photo": "metro_manila/quezon-city/094_gilmore-heights.jpg"
+   "photo": "metro_manila/quezon-city/094_gilmore-heights.jpg",
+   "seen": "none"
   },
   "way/523401216": {
    "name": "Garden Island Condoville 1",
@@ -105,7 +123,8 @@
    "pattern": "punched",
    "wall": "#dfe4e2",
    "glass": "#6fa09c",
-   "photo": "metro_manila/quezon-city/102_garden-island-condoville-1.jpg"
+   "photo": "metro_manila/quezon-city/102_garden-island-condoville-1.jpg",
+   "seen": "front"
   },
   "way/183176192": {
    "name": "Little Baguio Terraces Tower 1",
@@ -116,7 +135,8 @@
    "accent": "#d39a8c",
    "accent_as": "pier",
    "podium": "#dba79a",
-   "photo": "metro_manila/san-juan/022_little-baguio-terraces-tower-1.jpg"
+   "photo": "metro_manila/san-juan/022_little-baguio-terraces-tower-1.jpg",
+   "seen": "sister"
   },
   "way/183176923": {
    "name": "Little Baguio Terraces Tower 2",
@@ -127,7 +147,8 @@
    "accent": "#d39a8c",
    "accent_as": "pier",
    "podium": "#dba79a",
-   "photo": "metro_manila/san-juan/023_little-baguio-terraces-tower-2.jpg"
+   "photo": "metro_manila/san-juan/023_little-baguio-terraces-tower-2.jpg",
+   "seen": "base"
   },
   "way/183176924": {
    "name": "Little Baguio Terraces Tower 3",
@@ -138,7 +159,8 @@
    "accent": "#d39a8c",
    "accent_as": "pier",
    "podium": "#dba79a",
-   "photo": "metro_manila/san-juan/024_little-baguio-terraces-tower-3.jpg"
+   "photo": "metro_manila/san-juan/024_little-baguio-terraces-tower-3.jpg",
+   "seen": "front"
   },
   "way/183176195": {
    "name": "Little Baguio Terraces Tower 4",
@@ -149,7 +171,8 @@
    "accent": "#d39a8c",
    "accent_as": "pier",
    "podium": "#dba79a",
-   "photo": "metro_manila/san-juan/025_little-baguio-terraces-tower-4.jpg"
+   "photo": "metro_manila/san-juan/025_little-baguio-terraces-tower-4.jpg",
+   "seen": "sister"
   },
   "way/533526861": {
    "name": "Xavier Hills Condominium Tower 3",
@@ -158,7 +181,8 @@
    "wall": "#d2c7a9",
    "glass": "#54524c",
    "podium": "#a4604a",
-   "photo": "metro_manila/quezon-city/104_xavier-hills-condominium-tower-3.jpg"
+   "photo": "metro_manila/quezon-city/104_xavier-hills-condominium-tower-3.jpg",
+   "seen": "none"
   },
   "way/523401215": {
    "name": "Garden Island Condoville 2",
@@ -166,7 +190,8 @@
    "pattern": "punched",
    "wall": "#dfe4e2",
    "glass": "#6fa09c",
-   "photo": "metro_manila/quezon-city/116_garden-island-condoville-2.jpg"
+   "photo": "metro_manila/quezon-city/116_garden-island-condoville-2.jpg",
+   "seen": "none"
   },
   "way/27441567": {
    "name": "Valencia Hills Tower A",
@@ -177,7 +202,8 @@
    "accent": "#7d4f48",
    "accent_as": "pier",
    "podium": "#d8cfbf",
-   "photo": "metro_manila/quezon-city/122_valencia-hills-tower-a.jpg"
+   "photo": "metro_manila/quezon-city/122_valencia-hills-tower-a.jpg",
+   "seen": "base"
   },
   "way/27441625": {
    "name": "Valencia Hills Tower B",
@@ -188,7 +214,9 @@
    "accent": "#7d4f48",
    "accent_as": "pier",
    "podium": "#d8cfbf",
-   "photo": "metro_manila/quezon-city/123_valencia-hills-tower-b.jpg"
+   "photo": "metro_manila/quezon-city/123_valencia-hills-tower-b.jpg",
+   "crown": "frame",
+   "seen": "full"
   },
   "way/153733801": {
    "name": "One Wilson Place",
@@ -196,7 +224,9 @@
    "pattern": "balcony",
    "wall": "#d3d5d2",
    "glass": "#8a9aa0",
-   "photo": "metro_manila/san-juan/031_one-wilson-place.jpg"
+   "photo": "metro_manila/san-juan/031_one-wilson-place.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/1061038510": {
    "name": "Xavier Hills Condominium Tower 2",
@@ -205,7 +235,8 @@
    "wall": "#d2c7a9",
    "glass": "#54524c",
    "podium": "#a4604a",
-   "photo": "metro_manila/quezon-city/137_xavier-hills-condominium-tower-2.jpg"
+   "photo": "metro_manila/quezon-city/137_xavier-hills-condominium-tower-2.jpg",
+   "seen": "none"
   },
   "way/533526862": {
    "name": "Xavier Hills Condominium Tower 4",
@@ -214,7 +245,8 @@
    "wall": "#d2c7a9",
    "glass": "#54524c",
    "podium": "#a4604a",
-   "photo": "metro_manila/quezon-city/164_xavier-hills-condominium-tower-4.jpg"
+   "photo": "metro_manila/quezon-city/164_xavier-hills-condominium-tower-4.jpg",
+   "seen": "none"
   },
   "way/35153349": {
    "name": "Avalon Condominium",
@@ -224,7 +256,8 @@
    "glass": "#4b4440",
    "accent": "#e6ddd0",
    "accent_as": "bands",
-   "photo": "metro_manila/san-juan/034_avalon-condominium.jpg"
+   "photo": "metro_manila/san-juan/034_avalon-condominium.jpg",
+   "seen": "none"
   },
   "way/1061038511": {
    "name": "Xavier Hills Condominium Tower 1",
@@ -233,7 +266,8 @@
    "wall": "#d2c7a9",
    "glass": "#54524c",
    "podium": "#a4604a",
-   "photo": "metro_manila/quezon-city/185_xavier-hills-condominium-tower-1.jpg"
+   "photo": "metro_manila/quezon-city/185_xavier-hills-condominium-tower-1.jpg",
+   "seen": "none"
   },
   "way/131291377": {
    "name": "Strata Views",
@@ -241,7 +275,9 @@
    "pattern": "punched",
    "wall": "#d8cdb4",
    "glass": "#5d5a54",
-   "photo": "metro_manila/san-juan/039_strata-views.jpg"
+   "photo": "metro_manila/san-juan/039_strata-views.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/446748904": {
    "name": "Greenhils Washington Residences",
@@ -249,7 +285,8 @@
    "pattern": "punched",
    "wall": "#8f9093",
    "glass": "#454a50",
-   "photo": "metro_manila/san-juan/043_greenhils-washington-residences.jpg"
+   "photo": "metro_manila/san-juan/043_greenhils-washington-residences.jpg",
+   "seen": "none"
   },
   "way/1061038504": {
    "name": "Robinsons Cybergate Magnolia",
@@ -257,7 +294,8 @@
    "pattern": "ribbon",
    "wall": "#c2beb4",
    "glass": "#3f5a66",
-   "photo": "metro_manila/quezon-city/266_robinsons-cybergate-magnolia.jpg"
+   "photo": "metro_manila/quezon-city/266_robinsons-cybergate-magnolia.jpg",
+   "seen": "none"
   }
  }
 }

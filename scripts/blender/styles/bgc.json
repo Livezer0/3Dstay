@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/323731649": {
@@ -20,7 +26,8 @@
    "wall": "#c9ccd2",
    "glass": "#5b7fa8",
    "podium": "#8e8e94",
-   "photo": "metro_manila/taguig/004_the-financial-centre.jpg"
+   "photo": "metro_manila/taguig/004_the-financial-centre.jpg",
+   "seen": "front"
   },
   "way/27442841": {
    "name": "Pacific Plaza North Tower",
@@ -28,7 +35,8 @@
    "pattern": "ribbon",
    "wall": "#d3ccc2",
    "glass": "#41619a",
-   "photo": "metro_manila/taguig/005_pacific-plaza-north-tower.jpg"
+   "photo": "metro_manila/taguig/005_pacific-plaza-north-tower.jpg",
+   "seen": "base"
   },
   "way/27442849": {
    "name": "Pacific Plaza South Tower",
@@ -36,7 +44,8 @@
    "pattern": "ribbon",
    "wall": "#d3ccc2",
    "glass": "#41619a",
-   "photo": "metro_manila/taguig/006_pacific-plaza-south-tower.jpg"
+   "photo": "metro_manila/taguig/006_pacific-plaza-south-tower.jpg",
+   "seen": "front"
   },
   "way/713418275": {
    "name": "One Uptown Residence",
@@ -45,7 +54,8 @@
    "wall": "#eef0ee",
    "glass": "#86aebb",
    "podium": "#6cc4c4",
-   "photo": "metro_manila/taguig/009_one-uptown-residence.jpg"
+   "photo": "metro_manila/taguig/009_one-uptown-residence.jpg",
+   "seen": "front"
   },
   "way/1070584575": {
    "name": "West Gallery Place",
@@ -53,7 +63,8 @@
    "pattern": "fins",
    "wall": "#a9a79c",
    "glass": "#5f6f72",
-   "photo": "metro_manila/taguig/012_west-gallery-place.jpg"
+   "photo": "metro_manila/taguig/012_west-gallery-place.jpg",
+   "seen": "front"
   },
   "way/538341464": {
    "name": "East Gallery Place",
@@ -62,7 +73,8 @@
    "wall": "#a9a79c",
    "glass": "#5f6f72",
    "podium": "#e4e1d8",
-   "photo": "metro_manila/taguig/008_east-gallery-place.jpg"
+   "photo": "metro_manila/taguig/008_east-gallery-place.jpg",
+   "seen": "sister"
   },
   "way/72861479": {
    "name": "East Tower",
@@ -70,7 +82,8 @@
    "pattern": "balcony",
    "wall": "#6d6a6c",
    "glass": "#4a5258",
-   "photo": "metro_manila/taguig/013_east-tower.jpg"
+   "photo": "metro_manila/taguig/013_east-tower.jpg",
+   "seen": "base"
   },
   "way/188703205": {
    "name": "The Meranti",
@@ -78,7 +91,8 @@
    "pattern": "punched",
    "wall": "#e2e6e0",
    "glass": "#6f8a90",
-   "photo": "metro_manila/taguig/014_the-meranti.jpg"
+   "photo": "metro_manila/taguig/014_the-meranti.jpg",
+   "seen": "base"
   },
   "way/37075972": {
    "name": "One McKinley Place",
@@ -86,7 +100,8 @@
    "pattern": "ribbon",
    "wall": "#e1e1e4",
    "glass": "#4f8f82",
-   "photo": "metro_manila/taguig/015_one-mckinley-place.jpg"
+   "photo": "metro_manila/taguig/015_one-mckinley-place.jpg",
+   "seen": "front"
   },
   "way/1481757995": {
    "name": "W Sixth Building",
@@ -94,7 +109,8 @@
    "pattern": "curtain",
    "wall": "#b9c4c4",
    "glass": "#8aa9ad",
-   "photo": "metro_manila/taguig/016_w-sixth-building.jpg"
+   "photo": "metro_manila/taguig/016_w-sixth-building.jpg",
+   "seen": "base"
   },
   "way/66405486": {
    "name": "The Curve",
@@ -102,7 +118,8 @@
    "pattern": "curtain",
    "wall": "#8f9aa8",
    "glass": "#7d8ea6",
-   "photo": "metro_manila/taguig/017_the-curve.jpg"
+   "photo": "metro_manila/taguig/017_the-curve.jpg",
+   "seen": "front"
   },
   "way/783121691": {
    "name": "Park Triangle Corporate Plaza, North Tower",
@@ -111,7 +128,8 @@
    "wall": "#b4c0c6",
    "glass": "#9fc4cf",
    "podium": "#4a4d52",
-   "photo": "metro_manila/taguig/018_park-triangle-corporate-plaza-north-tower.jpg"
+   "photo": "metro_manila/taguig/018_park-triangle-corporate-plaza-north-tower.jpg",
+   "seen": "base"
   },
   "way/763323140": {
    "name": "Ecoprime Tower",
@@ -120,7 +138,8 @@
    "wall": "#8b98a4",
    "glass": "#6f90ad",
    "podium": "#8d8580",
-   "photo": "metro_manila/taguig/023_ecoprime-tower.jpg"
+   "photo": "metro_manila/taguig/023_ecoprime-tower.jpg",
+   "seen": "base"
   },
   "way/112311962": {
    "name": "The Aston",
@@ -128,7 +147,8 @@
    "pattern": "balcony",
    "wall": "#cfccbb",
    "glass": "#5d7274",
-   "photo": "metro_manila/taguig/031_the-aston.jpg"
+   "photo": "metro_manila/taguig/031_the-aston.jpg",
+   "seen": "front"
   },
   "way/131229047": {
    "name": "Cork Elite",
@@ -136,7 +156,8 @@
    "pattern": "curtain",
    "wall": "#cfd8df",
    "glass": "#5d7fa6",
-   "photo": "metro_manila/taguig/032_cork-elite.jpg"
+   "photo": "metro_manila/taguig/032_cork-elite.jpg",
+   "seen": "front"
   },
   "way/32080481": {
    "name": "Seibu Tower",
@@ -144,7 +165,8 @@
    "pattern": "curtain",
    "wall": "#c4d2d0",
    "glass": "#a0c2c0",
-   "photo": "metro_manila/taguig/034_seibu-tower.jpg"
+   "photo": "metro_manila/taguig/034_seibu-tower.jpg",
+   "seen": "front"
   },
   "way/30446142": {
    "name": "Marajo Tower",
@@ -152,7 +174,8 @@
    "pattern": "fins",
    "wall": "#d6d6d4",
    "glass": "#3d454d",
-   "photo": "metro_manila/taguig/043_marajo-tower.jpg"
+   "photo": "metro_manila/taguig/043_marajo-tower.jpg",
+   "seen": "front"
   },
   "way/32487518": {
    "name": "One Global Place",
@@ -160,7 +183,8 @@
    "pattern": "ribbon",
    "wall": "#a9adb0",
    "glass": "#6f8a8c",
-   "photo": "metro_manila/taguig/046_one-global-place.jpg"
+   "photo": "metro_manila/taguig/046_one-global-place.jpg",
+   "seen": "front"
   },
   "way/919829861": {
    "name": "Park Triangle Corporate Center",
@@ -168,7 +192,8 @@
    "pattern": "curtain",
    "wall": "#c6c9ce",
    "glass": "#434c5e",
-   "photo": "metro_manila/taguig/047_park-triangle-corporate-center.jpg"
+   "photo": "metro_manila/taguig/047_park-triangle-corporate-center.jpg",
+   "seen": "front"
   },
   "way/32487669": {
    "name": "Penhurst Parkplace",
@@ -176,7 +201,8 @@
    "pattern": "ribbon",
    "wall": "#e8e8ea",
    "glass": "#4d7d80",
-   "photo": "metro_manila/taguig/053_penhurst-parkplace.jpg"
+   "photo": "metro_manila/taguig/053_penhurst-parkplace.jpg",
+   "seen": "front"
   },
   "way/763416701": {
    "name": "World Commerce Place",
@@ -185,7 +211,8 @@
    "wall": "#a9bccb",
    "glass": "#8fb4cf",
    "podium": "#5e6166",
-   "photo": "metro_manila/taguig/055_world-commerce-place.jpg"
+   "photo": "metro_manila/taguig/055_world-commerce-place.jpg",
+   "seen": "front"
   },
   "way/32487545": {
    "name": "Three/Neo",
@@ -194,7 +221,8 @@
    "wall": "#8b918f",
    "glass": "#7fae9b",
    "podium": "#8f9290",
-   "photo": "metro_manila/taguig/060_three-neo.jpg"
+   "photo": "metro_manila/taguig/060_three-neo.jpg",
+   "seen": "front"
   },
   "way/32487622": {
    "name": "The Grand Hamptons Tower II",
@@ -202,7 +230,8 @@
    "pattern": "balcony",
    "wall": "#e2ddd0",
    "glass": "#4a877a",
-   "photo": "metro_manila/taguig/071_the-grand-hamptons-tower-ii.jpg"
+   "photo": "metro_manila/taguig/071_the-grand-hamptons-tower-ii.jpg",
+   "seen": "front"
   },
   "way/538344758": {
    "name": "Bonifacio Stop Over Corporate Center",
@@ -210,7 +239,8 @@
    "pattern": "punched",
    "wall": "#dcdedd",
    "glass": "#3b4448",
-   "photo": "metro_manila/taguig/076_bonifacio-stop-over-corporate-center.jpg"
+   "photo": "metro_manila/taguig/076_bonifacio-stop-over-corporate-center.jpg",
+   "seen": "front"
   },
   "way/32487557": {
    "name": "Four/Neo",
@@ -219,7 +249,8 @@
    "wall": "#c9c7c6",
    "glass": "#4c5056",
    "podium": "#4a4a4c",
-   "photo": "metro_manila/taguig/077_four-neo.jpg"
+   "photo": "metro_manila/taguig/077_four-neo.jpg",
+   "seen": "front"
   },
   "way/101376478": {
    "name": "HHIC Building",
@@ -227,7 +258,8 @@
    "pattern": "curtain",
    "wall": "#a8b0b4",
    "glass": "#7b8c96",
-   "photo": "metro_manila/taguig/079_hhic-building.jpg"
+   "photo": "metro_manila/taguig/079_hhic-building.jpg",
+   "seen": "front"
   },
   "way/51355717": {
    "name": "Sun Life Centre",
@@ -236,7 +268,8 @@
    "wall": "#b9aca0",
    "glass": "#9fb3b8",
    "podium": "#4a4744",
-   "photo": "metro_manila/taguig/085_sun-life-centre.jpg"
+   "photo": "metro_manila/taguig/085_sun-life-centre.jpg",
+   "seen": "front"
   },
   "way/846377964": {
    "name": "Jasmine",
@@ -244,7 +277,8 @@
    "pattern": "balcony",
    "wall": "#e6ead8",
    "glass": "#7f958c",
-   "photo": "metro_manila/taguig/087_jasmine.jpg"
+   "photo": "metro_manila/taguig/087_jasmine.jpg",
+   "seen": "front"
   },
   "way/317143972": {
    "name": "Panorama Tower",
@@ -252,7 +286,8 @@
    "pattern": "punched",
    "wall": "#5d6672",
    "glass": "#2e343c",
-   "photo": "metro_manila/taguig/089_panorama-tower.jpg"
+   "photo": "metro_manila/taguig/089_panorama-tower.jpg",
+   "seen": "front"
   },
   "way/1070584561": {
    "name": "The Encino",
@@ -260,7 +295,8 @@
    "pattern": "balcony",
    "wall": "#dcd8cc",
    "glass": "#6c8794",
-   "photo": "metro_manila/taguig/094_the-encino.jpg"
+   "photo": "metro_manila/taguig/094_the-encino.jpg",
+   "seen": "front"
   },
   "way/776520737": {
    "name": "The Flats",
@@ -268,7 +304,9 @@
    "pattern": "punched",
    "wall": "#cfccc4",
    "glass": "#4f5a52",
-   "photo": "metro_manila/taguig/095_the-flats.jpg"
+   "photo": "metro_manila/taguig/095_the-flats.jpg",
+   "crown": "frame",
+   "seen": "full"
   },
   "way/846377965": {
    "name": "Narra",
@@ -276,7 +314,8 @@
    "pattern": "balcony",
    "wall": "#dce6c8",
    "glass": "#7d9488",
-   "photo": "metro_manila/taguig/124_narra.jpg"
+   "photo": "metro_manila/taguig/124_narra.jpg",
+   "seen": "front"
   },
   "way/27672267": {
    "name": "The Belize",
@@ -284,7 +323,8 @@
    "pattern": "balcony",
    "wall": "#d2cebb",
    "glass": "#77908a",
-   "photo": "metro_manila/taguig/129_the-belize.jpg"
+   "photo": "metro_manila/taguig/129_the-belize.jpg",
+   "seen": "front"
   },
   "way/118204420": {
    "name": "V & A Law Center",
@@ -292,7 +332,8 @@
    "pattern": "punched",
    "wall": "#8d8480",
    "glass": "#2a2c32",
-   "photo": "metro_manila/taguig/130_v-a-law-center.jpg"
+   "photo": "metro_manila/taguig/130_v-a-law-center.jpg",
+   "seen": "front"
   },
   "way/363498126": {
    "name": "Orè Central",
@@ -300,7 +341,8 @@
    "pattern": "curtain",
    "wall": "#c3d0d6",
    "glass": "#8fbad0",
-   "photo": "metro_manila/taguig/136_ore-central.jpg"
+   "photo": "metro_manila/taguig/136_ore-central.jpg",
+   "seen": "front"
   },
   "way/69740688": {
    "name": "Alveo High Street South Block",
@@ -308,7 +350,8 @@
    "pattern": "ribbon",
    "wall": "#c9bfb8",
    "glass": "#4b4c5c",
-   "photo": "metro_manila/taguig/140_alveo-high-street-south-block.jpg"
+   "photo": "metro_manila/taguig/140_alveo-high-street-south-block.jpg",
+   "seen": "base"
   },
   "way/538697024": {
    "name": "Capital House",
@@ -316,7 +359,8 @@
    "pattern": "fins",
    "wall": "#75706f",
    "glass": "#3d3c40",
-   "photo": "metro_manila/taguig/150_capital-house.jpg"
+   "photo": "metro_manila/taguig/150_capital-house.jpg",
+   "seen": "front"
   },
   "way/580263354": {
    "name": "Grand Hyatt Manila",
@@ -325,7 +369,8 @@
    "wall": "#8fa0ac",
    "glass": "#4e6878",
    "podium": "#6b4f43",
-   "photo": "metro_manila/taguig/151_grand-hyatt-manila.jpg"
+   "photo": "metro_manila/taguig/151_grand-hyatt-manila.jpg",
+   "seen": "base"
   },
   "way/145147832": {
    "name": "A.T. Yuchengco Centre",
@@ -333,7 +378,8 @@
    "pattern": "ribbon",
    "wall": "#e4e7ea",
    "glass": "#5f93c0",
-   "photo": "metro_manila/taguig/153_a-t-yuchengco-centre.jpg"
+   "photo": "metro_manila/taguig/153_a-t-yuchengco-centre.jpg",
+   "seen": "front"
   },
   "way/203893556": {
    "name": "One World Place",
@@ -342,7 +388,8 @@
    "wall": "#9fb3bd",
    "glass": "#8fb0bf",
    "podium": "#4a4649",
-   "photo": "metro_manila/taguig/155_one-world-place.jpg"
+   "photo": "metro_manila/taguig/155_one-world-place.jpg",
+   "seen": "base"
   },
   "way/359969680": {
    "name": "Seven/Neo",
@@ -350,7 +397,8 @@
    "pattern": "curtain",
    "wall": "#cfd9dd",
    "glass": "#7fb0c2",
-   "photo": "metro_manila/taguig/157_seven-neo.jpg"
+   "photo": "metro_manila/taguig/157_seven-neo.jpg",
+   "seen": "base"
   },
   "way/32487732": {
    "name": "HSBC Centre",
@@ -359,7 +407,8 @@
    "wall": "#e4e5e8",
    "glass": "#6f8b90",
    "podium": "#8b8784",
-   "photo": "metro_manila/taguig/161_hsbc-centre.jpg"
+   "photo": "metro_manila/taguig/161_hsbc-centre.jpg",
+   "seen": "base"
   },
   "way/145147831": {
    "name": "W Global Center",
@@ -367,7 +416,8 @@
    "pattern": "punched",
    "wall": "#b3bab6",
    "glass": "#4e5c62",
-   "photo": "metro_manila/taguig/162_w-global-center.jpg"
+   "photo": "metro_manila/taguig/162_w-global-center.jpg",
+   "seen": "front"
   },
   "way/35826504": {
    "name": "Fort Victoria",
@@ -376,7 +426,8 @@
    "wall": "#cfc8b4",
    "glass": "#6a7478",
    "podium": "#9a9a98",
-   "photo": "metro_manila/taguig/164_fort-victoria.jpg"
+   "photo": "metro_manila/taguig/164_fort-victoria.jpg",
+   "seen": "base"
   },
   "way/783113262": {
    "name": "Avida Cityflex Towers",
@@ -386,7 +437,8 @@
    "glass": "#6f7880",
    "accent": "#9c5a58",
    "accent_as": "bands",
-   "photo": "metro_manila/taguig/165_avida-cityflex-towers.jpg"
+   "photo": "metro_manila/taguig/165_avida-cityflex-towers.jpg",
+   "seen": "front"
   },
   "way/35826310": {
    "name": "Globe Telecom Headquarters",
@@ -395,7 +447,8 @@
    "wall": "#dfdfe0",
    "glass": "#5a6f94",
    "podium": "#8a8894",
-   "photo": "metro_manila/taguig/167_globe-telecom-headquarters.jpg"
+   "photo": "metro_manila/taguig/167_globe-telecom-headquarters.jpg",
+   "seen": "front"
   },
   "way/746423902": {
    "name": "Grand Hyatt Manila Residences South",
@@ -403,7 +456,8 @@
    "pattern": "balcony",
    "wall": "#b5c0c6",
    "glass": "#6f93a5",
-   "photo": "metro_manila/taguig/168_grand-hyatt-manila-residences-south.jpg"
+   "photo": "metro_manila/taguig/168_grand-hyatt-manila-residences-south.jpg",
+   "seen": "front"
   },
   "way/302944456": {
    "name": "The Montane",
@@ -411,15 +465,21 @@
    "pattern": "fins",
    "wall": "#d6cebf",
    "glass": "#7a6660",
-   "photo": "metro_manila/taguig/169_the-montane.jpg"
+   "photo": "metro_manila/taguig/169_the-montane.jpg",
+   "seen": "base"
   },
   "way/38063498": {
    "name": "Icon Plaza",
    "facade": "concrete",
    "pattern": "punched",
-   "wall": "#dfe3dc",
-   "glass": "#4e5a5c",
-   "photo": "metro_manila/taguig/171_icon-plaza.jpg"
+   "wall": "#8f8684",
+   "glass": "#4d4f55",
+   "photo": "metro_manila/taguig/171_icon-plaza.jpg",
+   "seen": "full",
+   "crown": "cornice",
+   "crown_h": 1.6,
+   "crown_color": "#6f6866",
+   "note": "Commons: Category:Buildings in Bonifacio Global City"
   },
   "way/452965288": {
    "name": "Menarco Tower",
@@ -427,7 +487,10 @@
    "pattern": "fins",
    "wall": "#6a6e79",
    "glass": "#4d5460",
-   "photo": "metro_manila/taguig/172_menarco-tower.jpg"
+   "photo": "metro_manila/taguig/172_menarco-tower.jpg",
+   "accent": "#a5714f",
+   "accent_as": "block",
+   "seen": "front"
   },
   "way/32487630": {
    "name": "Fort Palm Springs",
@@ -436,7 +499,8 @@
    "wall": "#e6eaea",
    "glass": "#6c9594",
    "podium": "#8fb9b2",
-   "photo": "metro_manila/taguig/175_fort-palm-springs.jpg"
+   "photo": "metro_manila/taguig/175_fort-palm-springs.jpg",
+   "seen": "front"
   },
   "way/205968610": {
    "name": "Central Square",
@@ -444,7 +508,9 @@
    "pattern": "blank",
    "wall": "#57524f",
    "glass": "#3a363c",
-   "photo": "metro_manila/taguig/176_central-square.jpg"
+   "photo": "metro_manila/taguig/176_central-square.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/538697027": {
    "name": "Uptown Parksuites",
@@ -453,7 +519,8 @@
    "wall": "#e9e7e1",
    "glass": "#5a6a78",
    "podium": "#efece4",
-   "photo": "metro_manila/taguig/181_uptown-parksuites.jpg"
+   "photo": "metro_manila/taguig/181_uptown-parksuites.jpg",
+   "seen": "base"
   },
   "way/32488000": {
    "name": "Net Plaza",
@@ -461,7 +528,8 @@
    "pattern": "punched",
    "wall": "#cdd3d9",
    "glass": "#7fa3b5",
-   "photo": "metro_manila/taguig/182_net-plaza.jpg"
+   "photo": "metro_manila/taguig/182_net-plaza.jpg",
+   "seen": "front"
   },
   "way/485453812": {
    "name": "Inoza Tower",
@@ -469,7 +537,8 @@
    "pattern": "curtain",
    "wall": "#c4cfcb",
    "glass": "#8fb0a8",
-   "photo": "metro_manila/taguig/184_inoza-tower.jpg"
+   "photo": "metro_manila/taguig/184_inoza-tower.jpg",
+   "seen": "front"
   },
   "way/1070584578": {
    "name": "The Verve Residences Two",
@@ -477,7 +546,8 @@
    "pattern": "fins",
    "wall": "#e8ecf0",
    "glass": "#8296ad",
-   "photo": "metro_manila/taguig/188_the-verve-residences-two.jpg"
+   "photo": "metro_manila/taguig/188_the-verve-residences-two.jpg",
+   "seen": "base"
   },
   "way/101376481": {
    "name": "Avecshares Center",
@@ -485,7 +555,10 @@
    "pattern": "ribbon",
    "wall": "#e3e5e6",
    "glass": "#6d93ad",
-   "photo": "metro_manila/taguig/191_avecshares-center.jpg"
+   "photo": "metro_manila/taguig/191_avecshares-center.jpg",
+   "cap_glass": "#7fa3ad",
+   "crown": "setback",
+   "seen": "full"
   },
   "way/359973939": {
    "name": "Asian Century Center",
@@ -493,7 +566,8 @@
    "pattern": "punched",
    "wall": "#b0aca6",
    "glass": "#4a5058",
-   "photo": "metro_manila/taguig/192_asian-century-center.jpg"
+   "photo": "metro_manila/taguig/192_asian-century-center.jpg",
+   "seen": "base"
   },
   "way/32487901": {
    "name": "Two/Neo",
@@ -501,7 +575,8 @@
    "pattern": "curtain",
    "wall": "#c5cbd8",
    "glass": "#6a82ae",
-   "photo": "metro_manila/taguig/194_two-neo.jpg"
+   "photo": "metro_manila/taguig/194_two-neo.jpg",
+   "seen": "front"
   },
   "way/153741189": {
    "name": "WT Building",
@@ -509,7 +584,9 @@
    "pattern": "ribbon",
    "wall": "#c6c6c4",
    "glass": "#4e4442",
-   "photo": "metro_manila/makati/156_wt-building.jpg"
+   "photo": "metro_manila/makati/156_wt-building.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/26513604": {
    "name": "Metropolitan Manila Development Authority",
@@ -517,7 +594,9 @@
    "pattern": "balcony",
    "wall": "#d9dade",
    "glass": "#6f8488",
-   "photo": "metro_manila/makati/294_metropolitan-manila-development-authority.jpg"
+   "photo": "metro_manila/makati/294_metropolitan-manila-development-authority.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/317027451": {
    "name": "Metropolitan Manila Development Authority",
@@ -525,7 +604,55 @@
    "pattern": "balcony",
    "wall": "#e1e1da",
    "glass": "#7c8684",
-   "photo": "metro_manila/makati/359_metropolitan-manila-development-authority.jpg"
+   "photo": "metro_manila/makati/359_metropolitan-manila-development-authority.jpg",
+   "crown": "flat",
+   "seen": "full"
+  },
+  "way/203910666": {
+   "name": "The Suites at One Bonifacio High Street",
+   "facade": "concrete",
+   "photo": "metro_manila/taguig/166_the-suites-at-one-bonifacio-high-street.jpg",
+   "pattern": "ribbon",
+   "wall": "#e4e4e6",
+   "glass": "#4c5158",
+   "podium": "#6d6c72",
+   "seen": "front"
+  },
+  "way/1070584580": {
+   "name": "The Verve Residences One",
+   "facade": "glass",
+   "photo": "metro_manila/taguig/187_the-verve-residences-one.jpg",
+   "pattern": "fins",
+   "wall": "#e8ecf0",
+   "glass": "#8296ad",
+   "seen": "base"
+  },
+  "way/203893622": {
+   "name": "NAC Tower",
+   "facade": "glass",
+   "photo": "metro_manila/taguig/173_nac-tower.jpg",
+   "pattern": "ribbon",
+   "wall": "#c9ccca",
+   "glass": "#2f8f86",
+   "seen": "front"
+  },
+  "way/66405543": {
+   "name": "Six/NEO",
+   "facade": "glass",
+   "photo": "metro_manila/taguig/019_six-neo.jpg",
+   "pattern": "ribbon",
+   "wall": "#c4c9cc",
+   "glass": "#4d565c",
+   "seen": "front"
+  },
+  "way/27671928": {
+   "name": "Palm",
+   "facade": "concrete",
+   "photo": "metro_manila/taguig/185_palm.jpg",
+   "pattern": "ribbon",
+   "wall": "#cfcabb",
+   "glass": "#7d8fa0",
+   "seen": "front"
   }
  }
 }

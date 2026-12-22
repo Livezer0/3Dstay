@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/35798765": {
@@ -19,7 +25,8 @@
    "pattern": "balcony",
    "wall": "#d6c8ac",
    "glass": "#6c6a66",
-   "photo": "metro_manila/paranaque/001_chateau-de-baie.jpg"
+   "photo": "metro_manila/paranaque/001_chateau-de-baie.jpg",
+   "seen": "front"
   },
   "way/896427384": {
    "name": "Bayview International Tower 1",
@@ -29,7 +36,8 @@
    "glass": "#4b4540",
    "accent": "#d9b27f",
    "accent_as": "pier",
-   "photo": "metro_manila/paranaque/002_bayview-international-tower-1.jpg"
+   "photo": "metro_manila/paranaque/002_bayview-international-tower-1.jpg",
+   "seen": "front"
   },
   "way/245317904": {
    "name": "Bayview International Tower 2 & 3",
@@ -39,7 +47,8 @@
    "glass": "#4b4540",
    "accent": "#d9b27f",
    "accent_as": "pier",
-   "photo": "metro_manila/paranaque/003_bayview-international-tower-2-3.jpg"
+   "photo": "metro_manila/paranaque/003_bayview-international-tower-2-3.jpg",
+   "seen": "front"
   },
   "way/745291696": {
    "name": "Grand Marina Luxury Residences",
@@ -48,7 +57,8 @@
    "wall": "#c9cbca",
    "glass": "#3a3f42",
    "podium": "#5c6163",
-   "photo": "metro_manila/paranaque/006_grand-marina-luxury-residences.jpg"
+   "photo": "metro_manila/paranaque/006_grand-marina-luxury-residences.jpg",
+   "seen": "base"
   },
   "way/775865048": {
    "name": "Kingsford Hotel",
@@ -57,7 +67,9 @@
    "wall": "#e6e7ea",
    "glass": "#5e6f80",
    "podium": "#b9bfca",
-   "photo": "metro_manila/paranaque/009_kingsford-hotel.jpg"
+   "photo": "metro_manila/paranaque/009_kingsford-hotel.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/85692795": {
    "name": "Crowne Bay Tower",
@@ -65,7 +77,8 @@
    "pattern": "ribbon",
    "wall": "#d98f9d",
    "glass": "#4e4a50",
-   "photo": "metro_manila/paranaque/017_crowne-bay-tower.jpg"
+   "photo": "metro_manila/paranaque/017_crowne-bay-tower.jpg",
+   "seen": "front"
   },
   "way/1063059599": {
    "name": "Tower D",
@@ -75,7 +88,8 @@
    "glass": "#3c3a36",
    "accent": "#c9743f",
    "accent_as": "bands",
-   "photo": "metro_manila/paranaque/018_tower-d.jpg"
+   "photo": "metro_manila/paranaque/018_tower-d.jpg",
+   "seen": "front"
   },
   "way/1063059602": {
    "name": "Tower E",
@@ -85,7 +99,8 @@
    "glass": "#3c3a36",
    "accent": "#c9743f",
    "accent_as": "bands",
-   "photo": "metro_manila/paranaque/019_tower-e.jpg"
+   "photo": "metro_manila/paranaque/019_tower-e.jpg",
+   "seen": "front"
   },
   "way/396615361": {
    "name": "Tower F",
@@ -94,7 +109,8 @@
    "wall": "#d8cf9f",
    "glass": "#5f7f95",
    "podium": "#3a8fc0",
-   "photo": "metro_manila/paranaque/020_tower-f.jpg"
+   "photo": "metro_manila/paranaque/020_tower-f.jpg",
+   "seen": "base"
   },
   "way/181985245": {
    "name": "Pacific Coast Plaza",
@@ -102,7 +118,9 @@
    "pattern": "balcony",
    "wall": "#dcd9da",
    "glass": "#5a5f6b",
-   "photo": "metro_manila/paranaque/021_pacific-coast-plaza.jpg"
+   "photo": "metro_manila/paranaque/021_pacific-coast-plaza.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/572091709": {
    "name": "Building 1",
@@ -113,7 +131,8 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/023_building-1.jpg"
+   "photo": "metro_manila/paranaque/023_building-1.jpg",
+   "seen": "front"
   },
   "way/572091707": {
    "name": "Building 2",
@@ -124,7 +143,8 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/024_building-2.jpg"
+   "photo": "metro_manila/paranaque/024_building-2.jpg",
+   "seen": "sister"
   },
   "way/859965324": {
    "name": "Building 3",
@@ -135,7 +155,9 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/025_building-3.jpg"
+   "photo": "metro_manila/paranaque/025_building-3.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/572091704": {
    "name": "Building 4",
@@ -146,7 +168,8 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/026_building-4.jpg"
+   "photo": "metro_manila/paranaque/026_building-4.jpg",
+   "seen": "sister"
   },
   "way/572091702": {
    "name": "Building 5",
@@ -157,7 +180,8 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/027_building-5.jpg"
+   "photo": "metro_manila/paranaque/027_building-5.jpg",
+   "seen": "sister"
   },
   "way/1063059593": {
    "name": "Building 6",
@@ -168,7 +192,9 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/028_building-6.jpg"
+   "photo": "metro_manila/paranaque/028_building-6.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/859965326": {
    "name": "Building 7",
@@ -179,7 +205,9 @@
    "accent": "#6d6556",
    "accent_as": "pier",
    "podium": "#c4bba0",
-   "photo": "metro_manila/paranaque/029_building-7.jpg"
+   "photo": "metro_manila/paranaque/029_building-7.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/775437523": {
    "name": "Tower A",
@@ -189,7 +217,8 @@
    "glass": "#4c5058",
    "accent": "#c9b9ae",
    "accent_as": "pier",
-   "photo": "metro_manila/paranaque/040_tower-a.jpg"
+   "photo": "metro_manila/paranaque/040_tower-a.jpg",
+   "seen": "base"
   },
   "way/775437524": {
    "name": "Tower B",
@@ -199,7 +228,8 @@
    "glass": "#4c5058",
    "accent": "#c9b9ae",
    "accent_as": "pier",
-   "photo": "metro_manila/paranaque/042_tower-b.jpg"
+   "photo": "metro_manila/paranaque/042_tower-b.jpg",
+   "seen": "sister"
   },
   "way/85692796": {
    "name": "VM Tower Condominium",
@@ -207,7 +237,8 @@
    "pattern": "punched",
    "wall": "#dfe6e8",
    "glass": "#7fc4d0",
-   "photo": "metro_manila/paranaque/059_vm-tower-condominium.jpg"
+   "photo": "metro_manila/paranaque/059_vm-tower-condominium.jpg",
+   "seen": "front"
   },
   "way/1063059598": {
    "name": "Tower A",
@@ -215,7 +246,8 @@
    "pattern": "balcony",
    "wall": "#e6e6e2",
    "glass": "#5f6b70",
-   "photo": "metro_manila/paranaque/074_tower-a.jpg"
+   "photo": "metro_manila/paranaque/074_tower-a.jpg",
+   "seen": "front"
   },
   "way/696675896": {
    "name": "Uzume",
@@ -223,7 +255,8 @@
    "pattern": "punched",
    "wall": "#dfe3e6",
    "glass": "#4f80a5",
-   "photo": "metro_manila/paranaque/077_uzume.jpg"
+   "photo": "metro_manila/paranaque/077_uzume.jpg",
+   "seen": "front"
   },
   "way/499451178": {
    "name": "Aseana Three",
@@ -231,7 +264,8 @@
    "pattern": "ribbon",
    "wall": "#5a6068",
    "glass": "#4f86a8",
-   "photo": "metro_manila/paranaque/079_aseana-three.jpg"
+   "photo": "metro_manila/paranaque/079_aseana-three.jpg",
+   "seen": "front"
   },
   "way/340379043": {
    "name": "Solaire Parking Building",
@@ -239,7 +273,8 @@
    "pattern": "ribbon",
    "wall": "#b3a9a0",
    "glass": "#2e2f31",
-   "photo": "metro_manila/paranaque/082_solaire-parking-building.jpg"
+   "photo": "metro_manila/paranaque/082_solaire-parking-building.jpg",
+   "seen": "front"
   },
   "way/706248370": {
    "name": "Sinocan Corporate Center",
@@ -247,7 +282,8 @@
    "pattern": "curtain",
    "wall": "#3a4048",
    "glass": "#2f3a4a",
-   "photo": "metro_manila/paranaque/086_sinocan-corporate-center.jpg"
+   "photo": "metro_manila/paranaque/086_sinocan-corporate-center.jpg",
+   "seen": "none"
   },
   "way/703809849": {
    "name": "8912 Asean Ave",
@@ -256,7 +292,17 @@
    "wall": "#8b8f92",
    "glass": "#5f7890",
    "podium": "#8b8f92",
-   "photo": "metro_manila/paranaque/094_8912-asean-ave.jpg"
+   "photo": "metro_manila/paranaque/094_8912-asean-ave.jpg",
+   "seen": "front"
+  },
+  "way/315848440": {
+   "name": "Solaire Casino",
+   "facade": "concrete",
+   "photo": "metro_manila/paranaque/087_solaire-casino.jpg",
+   "pattern": "ribbon",
+   "wall": "#a89d93",
+   "glass": "#4a4643",
+   "seen": "front"
   }
  }
 }

@@ -8,9 +8,15 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | block (a coloured corner block) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
-  "note": "how a style was read when its own photo does not show it (optional)"
+  "note": "how a style was read when its own photo does not show it (optional)",
+  "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
+  "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
+  "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
+  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
   "way/261332460": {
@@ -22,7 +28,8 @@
    "accent": "#f0eee6",
    "accent_as": "pier",
    "podium": "#e3d3b0",
-   "photo": "metro_manila/marikina/001_valderama-tower.jpg"
+   "photo": "metro_manila/marikina/001_valderama-tower.jpg",
+   "seen": "base"
   },
   "way/261332449": {
    "name": "Toledo Tower",
@@ -33,7 +40,8 @@
    "accent": "#f0eee6",
    "accent_as": "pier",
    "podium": "#e3d3b0",
-   "photo": "metro_manila/marikina/002_toledo-tower.jpg"
+   "photo": "metro_manila/marikina/002_toledo-tower.jpg",
+   "seen": "base"
   },
   "relation/3428163": {
    "name": "Barcelona Tower",
@@ -44,7 +52,8 @@
    "accent": "#f0eee6",
    "accent_as": "pier",
    "podium": "#e3d3b0",
-   "photo": "metro_manila/marikina/004_barcelona-tower.jpg"
+   "photo": "metro_manila/marikina/004_barcelona-tower.jpg",
+   "seen": "front"
   },
   "relation/3428162": {
    "name": "Cordova Tower",
@@ -55,7 +64,9 @@
    "accent": "#f0eee6",
    "accent_as": "pier",
    "podium": "#e3d3b0",
-   "photo": "metro_manila/marikina/005_cordova-tower.jpg"
+   "photo": "metro_manila/marikina/005_cordova-tower.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/322079513": {
    "name": "Pentecostal Missionary Church Of Christ (4th Watch) Global Headquarters",
@@ -63,7 +74,9 @@
    "pattern": "punched",
    "wall": "#d5dade",
    "glass": "#5b646c",
-   "photo": "metro_manila/marikina/007_pentecostal-missionary-church-of-christ-4th-watch-global-hea.jpg"
+   "photo": "metro_manila/marikina/007_pentecostal-missionary-church-of-christ-4th-watch-global-hea.jpg",
+   "crown": "flat",
+   "seen": "full"
   },
   "way/97546634": {
    "name": "Blue Wave Mall",
@@ -73,7 +86,8 @@
    "glass": "#6a757c",
    "accent": "#a8323a",
    "accent_as": "block",
-   "photo": "metro_manila/marikina/017_blue-wave-mall.jpg"
+   "photo": "metro_manila/marikina/017_blue-wave-mall.jpg",
+   "seen": "front"
   },
   "way/1091221312": {
    "name": "S&R Membership Shopping",
@@ -81,7 +95,8 @@
    "pattern": "blank",
    "wall": "#b6b9c0",
    "glass": "#6a7078",
-   "photo": "metro_manila/marikina/011_s-r-membership-shopping.jpg"
+   "photo": "metro_manila/marikina/011_s-r-membership-shopping.jpg",
+   "seen": "front"
   },
   "way/7972240": {
    "name": "Marikina City Hall",
@@ -89,7 +104,8 @@
    "pattern": "punched",
    "wall": "#eceded",
    "glass": "#5a6468",
-   "photo": "metro_manila/marikina/027_marikina-city-hall.jpg"
+   "photo": "metro_manila/marikina/027_marikina-city-hall.jpg",
+   "seen": "front"
   },
   "way/16827525": {
    "name": "Riverbanks Activity Area",
@@ -97,7 +113,8 @@
    "pattern": "blank",
    "wall": "#d6cbb0",
    "glass": "#6b6a62",
-   "photo": "metro_manila/marikina/014_riverbanks-activity-area.jpg"
+   "photo": "metro_manila/marikina/014_riverbanks-activity-area.jpg",
+   "seen": "front"
   },
   "way/550899550": {
    "name": "Toyota Marikina",
@@ -106,7 +123,8 @@
    "wall": "#e4e6e8",
    "glass": "#9fb6c0",
    "podium": "#c22a34",
-   "photo": "metro_manila/marikina/015_toyota-marikina.jpg"
+   "photo": "metro_manila/marikina/015_toyota-marikina.jpg",
+   "seen": "front"
   },
   "way/881199631": {
    "name": "Xeland Marikina",
@@ -114,7 +132,8 @@
    "pattern": "ribbon",
    "wall": "#a9573f",
    "glass": "#4b5460",
-   "photo": "metro_manila/marikina/026_xeland-marikina.jpg"
+   "photo": "metro_manila/marikina/026_xeland-marikina.jpg",
+   "seen": "front"
   }
  }
 }

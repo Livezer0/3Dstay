@@ -4,7 +4,7 @@ Blender runs without a screen in your Codespace. `build_district.py` downloads o
 OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and styles it:
 
 - towers: their real mapped shapes (podium, tower, crown) where OpenStreetMap has them;
-- condos: painted concrete with slab edges or balconies at every floor, podium and rooftop crown;
+- condos: painted concrete with slab edges or balconies at every floor, podium and plant room;
 - offices: glass curtain walls with mullions or fins, or ribbon windows between spandrel bands;
 - houses: colored walls with gabled or hipped tin roofs;
 - shophouses: a painted shopfront (red, green, yellow, teal or blue sign band, glass or roll-up shutters)
@@ -76,7 +76,7 @@ them: PBCom Tower is its 241 m tower plus the 258 m crown, Discovery Primea its 
 pieces, BSA Tower's pyramid top and GT Tower's sloped crown come from the mapped `roof:shape`. The outline
 stays as the podium where the parts leave it uncovered (counted as `buildings_with_parts` and
 `parts_built` in the log). Mapped roof shapes (`skillion`, `pyramidal`, `dome`, `onion`) are also used on
-plain outlines; towers without mapped shapes get a typical top (plant room, crown frame, setbacks).
+plain outlines; the rest get a flat roof with a plant room, unless a photo shows their real top (below).
 
 Where only the upper floors are mapped as a part ("from level 8 up", as on Mall of Asia's South Wing), the
 outline is built underneath them (counted as `raised_parts`).
@@ -97,17 +97,34 @@ fins on glass curtain walls.
 **Photo styles.** `styles/<district>.json` gives some buildings their real look: wall colour, glass
 tint, window pattern (curtain wall, ribbon windows, punched windows, balconies, vertical fins, or `blank`
 for windowless cladding), podium colour, and optionally a second colour: `accent` with `accent_as` set to
-`pier` (a painted column up each long side), `block` (a coloured corner block) or `bands` (every other floor). These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
+`pier` (a painted column up each long side), `strips` (four thin ones), `slot` (a dark recess), `block` (a coloured corner
+block), `corners` (coloured glass bays) or `bands` (every other floor). These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
 Commons) in the Livezer0/3dpic repository and the photo finder (`docs/buildings/<district>-photo-finder.html`).
-They cover 200 buildings in Makati, 62 in BGC, 23 in Pasay MOA, 98 in Ortigas, 43 in Quezon City, 56 in
-Cubao, 27 in Malate, 41 in Binondo, 43 in Alabang and 128 in the eleven newest districts (31 in Mandaluyong, 26 in San Juan, 26 in
-Parañaque, 11 in Marikina, fewer in the low-rise cities), keyed by OpenStreetMap id (`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
+They cover 742 buildings, about 200 of them in Makati and 100 in Ortigas, keyed by OpenStreetMap id (`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
 December 2026 photo set in 3dpic; buildings hidden in their photo were left out. To restyle a
 building, edit its entry; to add one, copy an entry and change the id. A tower without an entry takes its
 colour from its OpenStreetMap `building:colour` tag when a mapper set one (counted as `osm_coloured` in the
 log; blue or teal towers become glass); the rest keep the generic style. Only colours and patterns
 are used: no photo goes into the model. The result still isn't a photo-exact copy; for that, use the
 **Realistic** (Google) view.
+
+**Tops and shapes.** A tower gets a special top only when a photo shows it; nothing is invented. In a style entry:
+
+| Key | What it does |
+|---|---|
+| `crown` | `flat`, `plant` (default), `mast`, `cornice`, `mansard`, `pergola`, `frame`, `setback`, `slant`, `peaks`, `barrel`, `canopy`, `blade`, `pyramid`, `spire` or `dome` |
+| `crown_h`, `crown_color`, `crown_dir` | height (m), colour, and the compass side a slanted roof falls towards |
+| `steps` | setbacks as `[scale, share of the height]`, e.g. `[[0.86, 0.8], [0.7, 0.9]]` |
+| `mast` | length of a mast (m) |
+| `cap_glass`, `cap_h`, `cap_color` | another glass for the last floors and how deep; a painted band round the last floor |
+| `ends`, `end_color` | `blank`: the short sides have no windows |
+| `tower`, `podium_floors` | how much of the outline the tower fills (1 = all) and how many floors its podium has |
+| `seen` | what the photos show: `full`, `front`, `sister`, `base` or `none` |
+
+**Which designs are confirmed.** `seen` goes into `<slug>.buildings.json`; the site shows it when you point at a tall
+building. `python3 scripts/blender/unsure.py` lists every building that still needs a photo in
+`docs/buildings/not-sure.md` (60 m and up) and `not-sure.csv` (24 m and up). After adding a photo: edit the entry in
+`styles/`, set `seen`, and build the district again.
 
 ## Step 1: install Blender (once, about 3 minutes)
 
