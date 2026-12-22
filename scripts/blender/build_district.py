@@ -23,6 +23,7 @@ The glTF exporter turns this into three.js +X east, -Z north, +Y up.
 import bpy
 import bmesh
 import json
+import colorsys
 import math
 import os
 import random
@@ -119,6 +120,9 @@ def overpass_query(bounds):
     return (
         f"[out:json][timeout:180];("
         f'way["building"]({bb});'
+        # 3D building parts: the real tower, podium and crown shapes mappers drew inside an outline.
+        f'way["building:part"]({bb});'
+        f'relation["type"="multipolygon"]["building:part"]({bb});'
         f'way["highway"~"^({roads})$"]({bb});'
         f'way["railway"~"^(rail|light_rail|subway|monorail)$"]({bb});'
         f'way["natural"~"^(water|wood|scrub|grassland|beach|sand)$"]({bb});'
@@ -192,7 +196,11 @@ def check_overpass(data):
         raise ValueError(f"answer has no buildings ({len(data['elements'])} elements)")
 
 
-def download(bounds, cache_file):
+# Bumped when the query asks for more (v2: building parts), so an older cached download is replaced.
+QUERY_VERSION = 2
+
+
+def download(bounds, cache_file, fallback_file=None):
     if os.path.exists(cache_file):
         log("using cached OpenStreetMap data", cache_file, "(delete it to download fresh data)")
         with open(cache_file) as f:
@@ -219,6 +227,11 @@ def download(bounds, cache_file):
             with open(cache_file, "w") as f:
                 json.dump(data, f)
             return data
+    if fallback_file and os.path.exists(fallback_file):
+        log("could not download fresh data; using the older cache", fallback_file,
+            "(no building parts: towers mapped in parts stay at their outline height)")
+        with open(fallback_file) as f:
+            return json.load(f)
     raise SystemExit(
         "Could not download OpenStreetMap data from any server.\n  "
         + "\n  ".join(failures[-len(OVERPASS):])
@@ -258,6 +271,51 @@ def centroid(pts):
 def scale_ring(pts, k):
     cx, cy = centroid(pts)
     return [(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in pts]
+
+
+def simplify_ring(pts, eps):
+    """Douglas-Peucker on a closed ring: drops vertices closer than eps to the line of their neighbours."""
+    if len(pts) <= 4:
+        return pts
+
+    def rdp(seq):
+        a, b = seq[0], seq[-1]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy) or 1e-9
+        best, k = 0.0, 0
+        for i in range(1, len(seq) - 1):
+            d = abs(dy * (seq[i][0] - a[0]) - dx * (seq[i][1] - a[1])) / L
+            if d > best:
+                best, k = d, i
+        if best <= eps:
+            return [a, b]
+        return rdp(seq[:k + 1])[:-1] + rdp(seq[k:])
+
+    # split at the vertex farthest from the first, so both halves are open chains
+    far = max(range(len(pts)), key=lambda i: math.dist(pts[0], pts[i]))
+    out = rdp(pts[:far + 1])[:-1] + rdp(pts[far:] + [pts[0]])[:-1]
+    return out if len(out) >= 3 and abs(ring_area(out)) > 4 else pts
+
+
+def offset_ring(pts, d):
+    """The ring pushed outwards by d metres (counter-clockwise ring), with mitred corners kept short."""
+    n = len(pts)
+    out = []
+    for i in range(n):
+        (x0, y0), (x1, y1), (x2, y2) = pts[i - 1], pts[i], pts[(i + 1) % n]
+        a = (y1 - y0, x0 - x1)
+        b = (y2 - y1, x1 - x2)
+        la, lb = math.hypot(*a) or 1e-9, math.hypot(*b) or 1e-9
+        a, b = (a[0] / la, a[1] / la), (b[0] / lb, b[1] / lb)
+        m = (a[0] + b[0], a[1] + b[1])
+        lm = math.hypot(*m)
+        if lm < 1e-6:
+            out.append((x1 + a[0] * d, y1 + a[1] * d))
+            continue
+        m = (m[0] / lm, m[1] / lm)
+        k = d / max(0.4, m[0] * a[0] + m[1] * a[1])
+        out.append((x1 + m[0] * k, y1 + m[1] * k))
+    return out
 
 
 def convex_hull(pts):
@@ -803,6 +861,7 @@ class Materials:
         self.wire = material("wire", color="#202224", rough=0.6)
         self.lamp = material("lamp_post", color="#3f6b55", rough=0.5, metal=0.4)
         self.styled = {}
+        self.relief = {}
         self.crown_gold = material("crown_gold", color="#b8955a", rough=0.35, metal=0.8)
         self.crown_metal = material("crown_metal", color="#8d949a", rough=0.4, metal=0.6)
         self.roof_flat = material("roof_concrete", image=make_image("roof_concrete", tex_roof("#a9a8a3", 31)), rough=0.95)
@@ -866,6 +925,17 @@ class Materials:
             self.styled[key] = material(name, image=make_image(f"styled_{i}", base), emit=make_image(f"styled_{i}_lit", lit),
                                         rough=0.25 if glass else 0.7, metal=0.12 if glass else 0.0)
         return self.styled[key]
+
+    def relief_mat(self, kind, color):
+        """Slab edges (named facade_condo_slab*) and mullions (facade_office_fin*): the Clean look turns them to clay."""
+        key = (kind, color)
+        if key not in self.relief:
+            i = len(self.relief)
+            if kind == "slab":
+                self.relief[key] = material(f"facade_condo_slab_{i}", color=color, rough=0.8)
+            else:
+                self.relief[key] = material(f"facade_office_fin_{i}", color=color, rough=0.35, metal=0.5)
+        return self.relief[key]
 
     def podium_for(self, color):
         return self.facade_for({"facade": "concrete", "wall": color, "glass": "#2f3a40", "pattern": "ribbon"})
@@ -967,12 +1037,22 @@ OSM_COLOURS = {
 }
 
 
+def facade_tone(hexstr):
+    """A mapped hex colour as a facade can really look: mappers often pick pure web colours (#FF0000,
+    #0000FF) as shorthand for "red" or "blue", which would make a cartoon tower. Cap the saturation and
+    keep the brightness in the range of painted concrete and tinted glass."""
+    r, g, b = (int(hexstr[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, sat, val = colorsys.rgb_to_hsv(r, g, b)
+    r, g, b = colorsys.hsv_to_rgb(h, min(sat, 0.42), min(0.9, max(0.22, val * (0.92 - 0.3 * sat))))  # vivid paint reads darker
+    return "#" + "".join(f"{round(c * 255):02x}" for c in (r, g, b))
+
+
 def osm_colour(v):
     v = (v or "").strip().lower().replace(" ", "").replace("_", "")
     if re.fullmatch(r"#[0-9a-f]{6}", v):
-        return v
+        return facade_tone(v)
     if re.fullmatch(r"#[0-9a-f]{3}", v):
-        return "#" + "".join(ch * 2 for ch in v[1:])
+        return facade_tone("#" + "".join(ch * 2 for ch in v[1:]))
     return OSM_COLOURS.get(v)
 
 
@@ -1035,17 +1115,210 @@ def roof_details(roofs, mats, ring, h, rng, items=True, parapet=True):
         ROOF_ITEMS[0] += 1
 
 
-def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
+# ------------------------------------------------------------------------------------------------
+# Tower facades in 3D: what makes a real tower read as one from the street and from the air is relief:
+# slab edges and balconies that throw a shadow line at every floor, mullions and fins on glass.
+# ------------------------------------------------------------------------------------------------
+RELIEF = {
+    # pattern: (kind, outward depth m, thickness or fin width m, fin spacing m)
+    "slab": ("band", 0.45, 0.24, 0),      # plain condo: slab edges at every floor
+    "balcony": ("band", 0.95, 0.22, 0),   # condo with balconies all round
+    "ribbon": ("band", 0.28, 0.85, 0),    # office: spandrel bands between ribbon windows
+    "curtain": ("fin", 0.22, 0.16, 3.0),  # glass curtain wall: aluminium mullions
+    "fins": ("fin", 0.7, 0.3, 2.6),       # deep vertical fins
+    "punched": None,                      # punched windows: the texture and its bump map carry them
+}
+
+
+def tower_look(t, rng, h, style, mats):
+    """Facade material, texture tile, relief pattern and frame colour of a tower."""
+    if style:  # colours and window pattern read from a street photo of this building
+        glass = style.get("facade") == "glass"
+        pattern = style.get("pattern") or ("curtain" if glass else "punched")
+        frame = style.get("wall") or ("#b9c0c7" if glass else "#e6e4de")
+        return mats.facade_for(style), (8.0, 2 * FLOOR_M), pattern, frame
+    if is_office(t, rng, h):
+        return rng.choice(mats.office), (6.0, 2 * FLOOR_M), "curtain", "#a4abb0"
+    return rng.choice(mats.condo), (8.0, 2 * FLOOR_M), "slab", "#e2e0da"
+
+
+def relief(mb, mats, ring, z0, z1, pattern, frame):
+    """Slab edges, spandrel bands or mullions on one tower section from z0 to z1."""
+    spec = RELIEF.get(pattern)
+    if not spec or z1 - z0 < 2 * FLOOR_M:
+        return
+    kind, depth, size, spacing = spec
+    body = simplify_ring(ring, 0.6)
+    if len(body) > 28:
+        body = simplify_ring(ring, 1.5)
+    if kind == "band":
+        mat = mats.relief_mat("slab", frame)
+        outer = offset_ring(body, depth)
+        n = len(body)
+        k0 = int(math.ceil((z0 + FLOOR_M * 0.5) / FLOOR_M))
+        k1 = int((z1 - FLOOR_M * 0.5) / FLOOR_M)
+        for k in range(k0, k1 + 1):
+            zt = k * FLOOR_M + 0.05  # aligned with the floor lines of the facade textures
+            zb = zt - size
+            for i in range(n):
+                a, b = body[i], body[(i + 1) % n]
+                A, B = outer[i], outer[(i + 1) % n]
+                mb.quad((*A, zb), (*B, zb), (*B, zt), (*A, zt), mat)  # front
+                mb.quad((*a, zt), (*A, zt), (*B, zt), (*b, zt), mat)  # top
+                mb.quad((*a, zb), (*b, zb), (*B, zb), (*A, zb), mat)  # underside
+        return
+    mat = mats.relief_mat("fin", frame)
+    n = len(body)
+    for i in range(n):
+        (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
+        L = math.hypot(x2 - x1, y2 - y1)
+        if L < spacing * 1.5:
+            continue
+        ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        nx, ny = uy, -ux  # outward for a counter-clockwise ring
+        count = int(L / spacing)
+        step = L / count
+        w = size / 2
+        for j in range(1, count):
+            px, py = x1 + ux * step * j, y1 + uy * step * j
+            a = (px - ux * w, py - uy * w)
+            b = (px + ux * w, py + uy * w)
+            A = (a[0] + nx * depth, a[1] + ny * depth)
+            B = (b[0] + nx * depth, b[1] + ny * depth)
+            mb.quad((*a, z0), (*A, z0), (*A, z1), (*a, z1), mat)
+            mb.quad((*A, z0), (*B, z0), (*B, z1), (*A, z1), mat)
+            mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), mat)
+
+
+def tower_section(mb, mats, ring, z0, z1, facade, tile, uoff, pattern, frame, roof=True, bottom=False):
+    mb.prism(ring, z0, z1, facade, mats.roof_flat if roof else None, tile=tile, u_off=uoff, bottom=bottom)
+    relief(mb, mats, ring, z0, z1, pattern, frame)
+
+
+COMPASS = {"N": 0, "NNE": 22.5, "NE": 45, "ENE": 67.5, "E": 90, "ESE": 112.5, "SE": 135, "SSE": 157.5, "S": 180,
+           "SSW": 202.5, "SW": 225, "WSW": 247.5, "W": 270, "WNW": 292.5, "NW": 315, "NNW": 337.5}
+
+
+def roof_direction(t):
+    """roof:direction as a unit vector pointing down the slope (x east, y north), or None."""
+    v = str(t.get("roof:direction", "")).strip().upper()
+    try:
+        deg = float(v)
+    except ValueError:
+        deg = COMPASS.get(v)
+    if deg is None:
+        return None
+    return (math.sin(math.radians(deg)), math.cos(math.radians(deg)))
+
+
+def roof_rise(t, h, shape):
+    try:
+        r = float(str(t.get("roof:height", "")).split()[0])
+        if r > 0:
+            return min(r, h * 0.5)
+    except (ValueError, IndexError):
+        pass
+    if shape == "skillion":
+        return min(22.0, max(3.0, h * 0.1))
+    if shape in ("dome", "onion"):
+        return None  # from the footprint: a half sphere
+    return min(28.0, max(3.0, h * 0.09))
+
+
+def shaped_roof(mb, roofs, mats, ring, z0, h, shape, t, facade, tile, uoff, down=None):
+    """Walls and roof of a section whose roof is mapped as skillion, pyramidal, dome or onion.
+    Returns the height the walls reach, or None if the shape is not one of these."""
+    if shape not in ("skillion", "pyramidal", "dome", "onion"):
+        return None
+    rise = roof_rise(t, h, shape)
+    cx, cy = centroid(ring)
+    if shape == "skillion":
+        d = roof_direction(t) or down
+        if d is None:
+            rect = min_rect(ring)
+            ang = rect[4] if rect else 0.0
+            d = (math.cos(ang), math.sin(ang))
+        proj = [x * d[0] + y * d[1] for x, y in ring]
+        lo, hi = min(proj), max(proj)
+        span = (hi - lo) or 1.0
+        tops = [h - rise * (p - lo) / span for p in proj]  # high side up-slope, low side down-slope
+        tw, th = tile
+        run = uoff
+        n = len(ring)
+        for i in range(n):
+            (x1, y1), (x2, y2) = ring[i], ring[(i + 1) % n]
+            seg = math.hypot(x2 - x1, y2 - y1)
+            if seg < 0.01:
+                continue
+            u0, u1 = run / tw, (run + seg) / tw
+            z1a, z1b = tops[i], tops[(i + 1) % n]
+            mb.quad((x1, y1, z0), (x2, y2, z0), (x2, y2, z1b), (x1, y1, z1a), facade,
+                    ((u0, z0 / th), (u1, z0 / th), (u1, z1b / th), (u0, z1a / th)))
+            run += seg
+        roofs.face([(x, y, z) for (x, y), z in zip(ring, tops)], [(x / 10, y / 10) for x, y in ring], mats.crown_metal)
+        return h - rise
+    if shape == "pyramidal":
+        mb.prism(ring, z0, h - rise, facade, None, tile=tile, u_off=uoff)
+        for i in range(len(ring)):
+            (x1, y1), (x2, y2) = ring[i], ring[(i + 1) % len(ring)]
+            roofs.face([(x1, y1, h - rise), (x2, y2, h - rise), (cx, cy, h)], [(0, 0), (1, 0), (0.5, 1)], mats.crown_metal)
+        return h - rise
+    # dome / onion: rings closing in on the centre along a quarter circle (an onion bulges first)
+    r = math.sqrt(abs(ring_area(ring)) / math.pi)
+    rise = rise or r
+    base = h - rise
+    mb.prism(ring, z0, base, facade, None, tile=tile, u_off=uoff)
+    steps = 7
+    prev = ring
+    for k in range(1, steps + 1):
+        a = (math.pi / 2) * k / steps
+        scale = math.cos(a) * (1.0 + (0.25 * math.sin(2 * a) if shape == "onion" else 0.0))
+        z = base + rise * math.sin(a)
+        cur = scale_ring(ring, max(scale, 0.02))
+        zp = base + rise * math.sin((math.pi / 2) * (k - 1) / steps)
+        for i in range(len(ring)):
+            p1, p2 = prev[i], prev[(i + 1) % len(ring)]
+            q1, q2 = cur[i], cur[(i + 1) % len(ring)]
+            roofs.quad((*p1, zp), (*p2, zp), (*q2, z), (*q1, z), mats.crown_metal)
+        prev = cur
+    return base
+
+
+def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None):
+    """One mapped 3D building part (a tower, a podium wing, a crown), in its building's facade."""
+    rng = random.Random(seed)
+    uoff = random.Random(seed + 1).random() * 20
+    floating = base > 0.5
+    if h < 24 and not style:
+        mat = rng.choice(mats.condo[:3])
+        mb.prism(ring, base, h, mat, mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff, bottom=floating)
+        roof_details(roofs, mats, ring, h, rng, items=top)
+        return
+    facade, tile, pattern, frame = tower_look(t, rng, h, style, mats)
+    shape = str(t.get("roof:shape", "")).lower()
+    wall_top = shaped_roof(mb, roofs, mats, ring, base, h, shape, t, facade, tile, uoff, down)
+    if wall_top is not None:
+        relief(mb, mats, ring, base, wall_top, pattern, frame)
+        return
+    tower_section(mb, mats, ring, base, h, facade, tile, uoff, pattern, frame, bottom=floating)
+    if top and h >= 40:  # the plant room and parapet on the highest part
+        plant = scale_ring(ring, 0.45)
+        if abs(ring_area(plant)) > 10:
+            mb.prism(plant, h, h + (6 if h > 100 else 4), mats.concrete, mats.roof_flat)
+    roof_details(roofs, mats, ring, h, rng, items=False, parapet=True)
+
+
+def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=False):
     rng = random.Random(oid)
     area = abs(ring_area(ring))
     kind = t.get("building", "yes")
+    if podium:  # the base of a building whose tower is mapped as separate parts
+        mat = mats.podium_for(style["podium"]) if style and style.get("podium") else rng.choice(mats.condo[:3])
+        mb.prism(ring, minh, h, mat, mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=rng.random() * 8)
+        roof_details(roofs, mats, ring, h, rng)
+        return None
     if h >= 24:  # high-rise
-        office = is_office(t, rng, h)
-        facade = rng.choice(mats.office) if office else rng.choice(mats.condo)
-        tile = (6.0, 2 * FLOOR_M) if office else (8.0, 2 * FLOOR_M)
-        if style:  # colours and window pattern read from a street photo of this building
-            facade = mats.facade_for(style)
-            tile = (8.0, 2 * FLOOR_M)
+        facade, tile, pattern, frame = tower_look(t, rng, h, style, mats)
         uoff = rng.random() * 20
         base = minh
         podium_mat = mats.podium_for(style["podium"]) if style and style.get("podium") else None
@@ -1061,28 +1334,34 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None):
             base = podium
         else:
             body = ring
-        # Tall towers end in a real-style top: setbacks, a pyramid cap, a roof frame or a plant room.
+        # A roof shape the mappers recorded wins; otherwise a top in the styles seen on Makati's towers:
+        # mostly a plant room or an open crown frame, sometimes setbacks, now and then a pyramid cap.
+        shape = str(t.get("roof:shape", "")).lower()
+        wall_top = shaped_roof(mb, roofs, mats, body, base, h, shape, t, facade, tile, uoff)
+        if wall_top is not None:
+            relief(mb, mats, body, base, wall_top, pattern, frame)
+            return None
         crown_kind = "plant"
         if h > 90:
-            crown_kind = rng.choices(["setback", "pyramid", "frame", "plant"], weights=[3, 3, 2, 2])[0]
+            crown_kind = rng.choices(["setback", "pyramid", "frame", "plant"], weights=[3, 1, 3, 3])[0]
         if crown_kind == "setback":
             mid, upper = scale_ring(body, 0.84), scale_ring(body, 0.66)
-            mb.prism(body, base, h * 0.86, facade, mats.roof_flat, tile=tile, u_off=uoff)
-            mb.prism(mid, h * 0.86, h * 0.94, facade, mats.roof_flat, tile=tile, u_off=uoff)
-            mb.prism(upper, h * 0.94, h, facade, mats.roof_flat, tile=tile, u_off=uoff)
+            tower_section(mb, mats, body, base, h * 0.86, facade, tile, uoff, pattern, frame)
+            tower_section(mb, mats, mid, h * 0.86, h * 0.94, facade, tile, uoff, pattern, frame)
+            tower_section(mb, mats, upper, h * 0.94, h, facade, tile, uoff, pattern, frame)
             top_ring = upper
         else:
-            mb.prism(body, base, h, facade, mats.roof_flat, tile=tile, u_off=uoff)
+            tower_section(mb, mats, body, base, h, facade, tile, uoff, pattern, frame)
             top_ring = body
         cx, cy = centroid(top_ring)
         if crown_kind == "pyramid":
-            cap = mats.crown_gold if rng.random() < 0.2 else rng.choice([mats.crown_metal, mats.concrete])
+            cap = rng.choice([mats.crown_metal, mats.concrete])
             rise = min(28.0, max(8.0, h * 0.09))
             cring = scale_ring(top_ring, 0.92)
             for i in range(len(cring)):
                 (x1, y1), (x2, y2) = cring[i], cring[(i + 1) % len(cring)]
                 roofs.face([(x1, y1, h), (x2, y2, h), (cx, cy, h + rise)], [(0, 0), (1, 0), (0.5, 1)], cap)
-            if rng.random() < 0.6:
+            if rng.random() < 0.4:
                 mb.box(cx, cy, h + rise - 1, 0.9, 0.9, 14 + rng.random() * 12, mats.crown_metal)  # spire
         elif crown_kind == "frame":
             # parapet frame: open walls rising above the roof
@@ -1835,12 +2114,95 @@ def build(data, bounds, mats, styles=None):
     counts["flyovers"] = sum(1 for v in bridge_plan.values() if v)
     counts["street_bridges"] = sum(1 for v in bridge_plan.values() if not v)
 
+    # Building parts (building:part): the real massing of towers mapped in 3D. Each belongs to the
+    # outline that contains its centre; that outline then becomes the podium, or disappears when its
+    # parts cover it.
+    parts = []
+    part_grid = {}
+    for el in elements:
+        t = el.get("tags", {}) or {}
+        if "building" in t or t.get("building:part") in (None, "no") or el.get("type") == "node":
+            continue
+        for shape in element_shapes(el):
+            ring = clean_ring([local(lat, lon) for lat, lon in shape])
+            if not ring:
+                continue
+            explicit = any(t.get(k) for k in ("height", "building:levels"))
+            parts.append({"ring": ring, "t": t, "oid": int(el.get("id", 0)), "c": centroid(ring), "area": abs(ring_area(ring)),
+                          "h": building_height(t) if explicit else None, "min": min_height(t), "used": False})
+            cx, cy = parts[-1]["c"]
+            part_grid.setdefault((int(cx // 100), int(cy // 100)), []).append(len(parts) - 1)
+    counts["building_parts"] = len(parts)
+
+    def parts_in(ring):
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        found = []
+        for gx in range(int(min(xs) // 100), int(max(xs) // 100) + 1):
+            for gy in range(int(min(ys) // 100), int(max(ys) // 100) + 1):
+                for i in part_grid.get((gx, gy), ()):
+                    if not parts[i]["used"] and point_in(parts[i]["c"], ring):
+                        found.append(parts[i])
+        return found
+
+    def build_parts(mine, t, ring, outline_h, oid, otype, style):
+        """The building as its mapped parts (plus a podium where they leave the outline uncovered).
+        Returns the height to list it at."""
+        tallest = max((p["h"] or outline_h) for p in mine)
+        cover = min(1.0, sum(p["area"] for p in mine) / max(1.0, abs(ring_area(ring))))
+        podium_h = 0.0
+        if cover < 0.8:
+            explicit = any(t.get(k) for k in ("height", "building:levels"))
+            podium_h = outline_h
+            if podium_h > 0.5 * tallest:  # the outline carries the tower's height: keep a podium-sized base
+                podium_h = min(podium_h, max(10.0, 0.12 * tallest))
+            if not explicit:
+                podium_h = min(30.0, max(podium_h, 0.1 * tallest))
+            podium_h = min(podium_h, tallest)
+            add_building(b_mb, r_mb, mats, ring, podium_h, max(0.0, min_height(t)), t, oid, style, podium=True)
+        # sloped (skillion) parts of one building lean the same way: down from the tallest towards the lowest
+        sk = [p for p in mine if str(p["t"].get("roof:shape", "")).lower() == "skillion"]
+        down = None
+        if len(sk) >= 2:
+            hi = max(sk, key=lambda p: p["h"] or 0)["c"]
+            lo = min(sk, key=lambda p: p["h"] or 0)["c"]
+            L = math.dist(hi, lo)
+            if L > 1:
+                down = ((lo[0] - hi[0]) / L, (lo[1] - hi[1]) / L)
+        # the parts inherit the building's name and kind (for its facade), not its roof
+        merged_base = {k: v for k, v in t.items() if not k.startswith("roof:") and k not in ("height", "building:levels", "min_height")}
+        for p in mine:
+            p["used"] = True
+            ph = p["h"] or outline_h
+            base = max(p["min"], podium_h if p["min"] < podium_h else 0.0)
+            if ph - base < 1.0:
+                continue
+            tags = dict(merged_base)
+            tags.update(p["t"])
+            # the photo style first, then the part's own mapped colour, then the building's
+            look = style or osm_tag_style(tags, ph) or osm_tag_style(t, ph)
+            add_part(b_mb, r_mb, mats, p["ring"], base, ph, tags, oid, look, top=ph >= tallest - 1.0, down=down)
+            counts["parts_built"] = counts.get("parts_built", 0) + 1
+        counts["buildings_with_parts"] = counts.get("buildings_with_parts", 0) + 1
+        return max(tallest, outline_h if cover >= 0.8 else podium_h)
+
     def add_shape(t, pts, oid, otype="way"):
         """Build one way or multipolygon ring into the right layer."""
         try:
             if "building" in t:
                 ring = clean_ring(pts)
-                if ring:
+                mine = parts_in(ring) if ring and parts else []
+                if ring and mine:
+                    h = building_height(t)
+                    style = styles.get(f"{otype}/{oid}")
+                    if style:
+                        counts["styled"] = counts.get("styled", 0) + 1
+                    total = build_parts(mine, t, ring, h, oid, otype, style)
+                    known = landmark_height(t)
+                    if known and total >= 24 and abs(known - total) < 40:
+                        total = known  # the published height, to the architectural top
+                    counts["buildings"] += 1
+                    records.append(building_record(t, ring, total, oid, otype))
+                elif ring:
                     h = building_height(t)
                     known = landmark_height(t)
                     total = h
@@ -1970,6 +2332,14 @@ def build(data, bounds, mats, styles=None):
         oid = int(el.get("id", 0))
         for shape in element_shapes(el):
             add_shape(t, [local(lat, lon) for lat, lon in shape], oid, el.get("type", "way"))
+
+    # parts outside every outline: built on their own
+    for p in parts:
+        if p["used"] or not p["h"]:
+            continue
+        p["used"] = True
+        add_part(b_mb, r_mb, mats, p["ring"], p["min"], p["h"], p["t"], p["oid"], styles.get(f"way/{p['oid']}"), top=True)
+        counts["loose_parts"] = counts.get("loose_parts", 0) + 1
 
 
     # Trees: mapped trees, then parks, then street trees (deterministic, capped).
@@ -2161,7 +2531,8 @@ def main():
         with open(opts["input"]) as f:
             data = json.load(f)
     else:
-        data = download(opts["bounds"], os.path.join(cache_dir, f"{opts['name']}.osm.json"))
+        data = download(opts["bounds"], os.path.join(cache_dir, f"{opts['name']}.v{QUERY_VERSION}.osm.json"),
+                        os.path.join(cache_dir, f"{opts['name']}.osm.json"))
     log("OpenStreetMap elements:", len(data.get("elements", [])))
 
     styles_path = opts["styles"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles", f"{opts['name']}.json")
