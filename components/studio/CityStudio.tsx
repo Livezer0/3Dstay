@@ -1,8 +1,8 @@
 "use client";
 
-import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky, Stars } from "@react-three/drei";
+import { CameraControls, Environment, GizmoHelper, GizmoViewport, Lightformer, Sky, Stars, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { areaBounds, centroid, pointInPolygon, polygonArea, toLocal, type CityData, type Pt } from "@/lib/city";
@@ -70,8 +70,63 @@ const CLEAN: Record<LightPreset, CleanPalette> = {
   night: { bg: "#131417", ground: "#1a1b1e", grid: "#232428", road: "#222327", green: "#1d2420", water: "#141b24", low: "#2c2d31", clay: "#9a9284", sun: [500, 900, -700], sunColor: "#9fb4ff", sunI: 0.7, hemi: 0.35 },
 };
 
+/**
+ * Most pixels the studio renders per frame (about 2560 × 1640). Sharp at up to 2x on ordinary screens,
+ * but a large high-density window does not get frame buffers so big (with 4x MSAA and the effects)
+ * that the browser runs out of graphics memory and drops the 3D view.
+ */
+const PIXEL_BUDGET = 4_200_000;
+const subscribeResize = (cb: () => void) => {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+};
+const windowPixels = () => window.innerWidth * window.innerHeight;
+/** After this many lost graphics contexts in a row the studio stops retrying and asks for a reload. */
+const MAX_GPU_RESETS = 3;
+
+/**
+ * Keeps a failed district model download (a dropped connection, a dev-server restart) from taking the
+ * page down: shows the fallback city instead and retries a few times, sooner first.
+ */
+class ModelBoundary extends Component<{ url: string; fallback: ReactNode; children: ReactNode }, { failed: boolean; tries: number }> {
+  state = { failed: false, tries: 0 };
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.warn(`3D model unavailable, showing the basic city instead: ${error instanceof Error ? error.message : String(error)}`);
+    if (this.state.tries >= 3) return;
+    this.timer = setTimeout(() => {
+      useGLTF.clear(this.props.url);
+      this.setState((st) => ({ failed: false, tries: st.tries + 1 }));
+    }, 3000 * (this.state.tries + 1));
+  }
+  componentWillUnmount() {
+    clearTimeout(this.timer);
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 export default function CityStudio(props: CityStudioProps) {
   const { area, allTowers, googleMapsKey } = props;
+  // Graphics memory: render size from the pixel budget, and a fresh canvas (in a lighter mode) if the
+  // browser drops the WebGL context.
+  const pixels = useSyncExternalStore(subscribeResize, windowPixels, () => 0);
+  const [gpuResets, setGpuResets] = useState(0);
+  const [gpuLost, setGpuLost] = useState(false);
+  const lowGpu = gpuResets > 0;
+  const maxDpr = lowGpu ? 1 : pixels > 0 ? Math.max(1, Math.min(2, Math.sqrt(PIXEL_BUDGET / pixels))) : 1;
+  useEffect(() => {
+    if (!gpuLost || gpuResets >= MAX_GPU_RESETS) return;
+    const t = setTimeout(() => {
+      setGpuResets((n) => n + 1);
+      setGpuLost(false);
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [gpuLost, gpuResets]);
   const [lookPref, setLookPref] = useState<Look>("clean");
   const [tilesError, setTilesError] = useState<string | null>(null);
   const [googleAttribution, setGoogleAttribution] = useState("");
@@ -273,15 +328,39 @@ export default function CityStudio(props: CityStudioProps) {
   return (
     <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
       <Canvas
+        key={gpuResets}
         shadows
-        // full screen resolution (up to 2x on high-density screens)
-        dpr={[1, 2]}
+        // full screen resolution (up to 2x on high-density screens, within the pixel budget)
+        dpr={[1, maxDpr]}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener("webglcontextlost", (e) => {
+            e.preventDefault();
+            setGpuLost(true);
+          });
+        }}
         // the effect composer does the anti-aliasing (MSAA), so the canvas itself needs none
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} districtIndex={districtIndex} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
+      {gpuLost && (
+        <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
+          <div className="max-w-sm rounded-2xl bg-neutral-900/95 px-5 py-4 text-center text-sm text-neutral-200 shadow-2xl ring-1 ring-white/10">
+            {gpuResets >= MAX_GPU_RESETS ? (
+              <>
+                <p className="font-semibold text-white">The 3D view stopped</p>
+                <p className="mt-1 text-neutral-400">Your graphics card ran out of memory. Close other heavy tabs, then reload.</p>
+                <button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-full bg-orange-500 px-4 py-1.5 font-medium text-white hover:bg-orange-400">
+                  Reload
+                </button>
+              </>
+            ) : (
+              <p>Graphics memory ran out — restarting the 3D view in a lighter mode…</p>
+            )}
+          </div>
+        </div>
+      )}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
           <div
@@ -389,6 +468,8 @@ interface SceneProps extends CityStudioProps {
   lift: number;
   onTilesError: (message: string) => void;
   onGoogleAttribution: (text: string) => void;
+  /** The WebGL context was lost before: lighter effects. */
+  lowGpu: boolean;
 }
 
 /**
@@ -465,7 +546,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -695,9 +776,11 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       {look === "real" && googleMapsKey ? (
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : district ? (
-        <Suspense fallback={cleanCity ?? procedural}>
-          <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
-        </Suspense>
+        <ModelBoundary url={`/models/${DISTRICT_SLUG[area]}.glb`} fallback={cleanCity ?? procedural}>
+          <Suspense fallback={cleanCity ?? procedural}>
+            <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+          </Suspense>
+        </ModelBoundary>
       ) : (
         cleanCity ?? procedural
       )}
@@ -726,7 +809,7 @@ function Scene({ area, city, center, radius, towers, skip, hover, onHover, label
       )}
 
       <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${clean ? "c" : "d"}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
-      <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} />
+      <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} />
       <LabelProjector labels={labels} labelEls={labelEls} />
       <CameraControls ref={controls} makeDefault minDistance={40} maxDistance={radius * 4} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
       {/* priority 2: draw the gizmo over the effect composer's frame. At the default (1) the gizmo's HUD

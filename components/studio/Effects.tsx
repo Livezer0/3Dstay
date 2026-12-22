@@ -17,14 +17,15 @@ function opaqueOnly(pass: unknown) {
  * Camera-like finish for the studio: ambient occlusion (contact shadows where walls meet the street and
  * between towers, which flat-lit models lack), a soft glow on lit windows, filmic tone mapping and a
  * light colour grade. The composer turns off the renderer's own tone mapping, so it is done here, and
- * it anti-aliases with 4x MSAA, as crisp as the canvas's own anti-aliasing.
+ * it anti-aliases with 4x MSAA, as crisp as the canvas's own anti-aliasing (2x after the browser has
+ * dropped the 3D view for lack of graphics memory).
  *
  * Speed: @react-three/postprocessing builds a new effect (and recompiles its shaders) whenever an
  * effect's props change, so the values that follow the time slider are set on the live effects, and
  * the props stay fixed. Bloom only runs while windows are lit; the AO uses its fastest preset at half
  * resolution and ignores transparency.
  */
-export default function Effects({ windows, saturation, clean }: { windows: number; saturation: number; clean: boolean }) {
+export default function Effects({ windows, saturation, clean, lowGpu = false }: { windows: number; saturation: number; clean: boolean; lowGpu?: boolean }) {
   const bloom = useRef<BloomEffect>(null);
   const grade = useRef<HueSaturationEffect>(null);
   const glow = windows > 0.05;
@@ -38,7 +39,7 @@ export default function Effects({ windows, saturation, clean }: { windows: numbe
   }, [saturation, clean]);
 
   return (
-    <EffectComposer multisampling={4}>
+    <EffectComposer multisampling={lowGpu ? 2 : 4}>
       <N8AO ref={opaqueOnly} aoRadius={clean ? 18 : 24} distanceFalloff={0.6} intensity={clean ? 2.2 : 3} halfRes quality="performance" />
       {glow ? <Bloom ref={bloom} intensity={0.5} luminanceThreshold={0.55} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
       <HueSaturation ref={grade} saturation={0} />
