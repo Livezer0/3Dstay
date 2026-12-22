@@ -44,6 +44,7 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
       <aside
         className={`pointer-events-auto absolute top-0 right-0 bottom-0 z-20 flex w-[400px] transition-transform duration-300 ease-out ${collapsed ? "translate-x-full" : "translate-x-0"}`}
         aria-label="Tower details"
+        data-drawer={collapsed ? "collapsed" : "open"}
       >
         <button
           type="button"

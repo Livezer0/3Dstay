@@ -24,20 +24,38 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
 
   return (
     <div className="pointer-events-auto w-full max-w-4xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
-      <div className="flex items-center gap-2">
-        <div className="flex flex-1 gap-1 overflow-x-auto md:flex-wrap" role="radiogroup" aria-label="Area">
-          {AREA_OPTIONS.map((area) => (
+      <div className="flex gap-1 overflow-x-auto md:flex-wrap" role="radiogroup" aria-label="Area">
+        {AREA_OPTIONS.map((area) => (
+          <button
+            key={area}
+            type="button"
+            role="radio"
+            aria-checked={filters.area === area}
+            onClick={() => set({ area })}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition ${
+              filters.area === area ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"
+            }`}
+          >
+            {area}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-1.5 flex items-center gap-2">
+        <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto" role="radiogroup" aria-label="Listing type">
+          {TYPE_OPTIONS.map((t) => (
             <button
-              key={area}
+              key={t}
               type="button"
               role="radio"
-              aria-checked={filters.area === area}
-              onClick={() => set({ area })}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition ${
-                filters.area === area ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"
+              aria-checked={filters.type === t}
+              onClick={() => set({ type: t, maxPrice: null })}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition ${
+                filters.type === t ? "border-white/30 bg-white/15 text-white" : "border-white/10 text-neutral-300 hover:bg-white/10"
               }`}
             >
-              {area}
+              {t !== "all" && <span className="h-2.5 w-2.5 rounded-full" style={{ background: LISTING_COLOR[t] }} aria-hidden />}
+              {t === "all" ? "All listings" : LISTING_LABEL[t]}
             </button>
           ))}
         </div>
@@ -48,26 +66,8 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
           aria-expanded={expanded}
           aria-controls="filter-details"
         >
-          {expanded ? "Done" : "Dates & price"}
+          {expanded ? "Done" : <><span className="md:hidden">Filters</span><span className="hidden md:inline">Dates &amp; price</span></>}
         </button>
-      </div>
-
-      <div className="mt-1.5 flex gap-1 overflow-x-auto" role="radiogroup" aria-label="Listing type">
-        {TYPE_OPTIONS.map((t) => (
-          <button
-            key={t}
-            type="button"
-            role="radio"
-            aria-checked={filters.type === t}
-            onClick={() => set({ type: t, maxPrice: null })}
-            className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition ${
-              filters.type === t ? "border-white/30 bg-white/15 text-white" : "border-white/10 text-neutral-300 hover:bg-white/10"
-            }`}
-          >
-            {t !== "all" && <span className="h-2.5 w-2.5 rounded-full" style={{ background: LISTING_COLOR[t] }} aria-hidden />}
-            {t === "all" ? "All listings" : LISTING_LABEL[t]}
-          </button>
-        ))}
       </div>
 
       <div

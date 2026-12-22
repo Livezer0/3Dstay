@@ -392,7 +392,7 @@ export default function CityStudio(props: CityStudioProps) {
           </span>
         </div>
       )}
-      <div className="absolute right-3 bottom-[20.5rem] z-10 flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur md:right-[416px] md:bottom-[12rem]" role="radiogroup" aria-label="Building look">
+      <div className="absolute right-3 bottom-[20.5rem] z-10 flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[12rem]" role="radiogroup" aria-label="Building look">
         {(googleMapsKey ? (["real", "clean", "model"] as const) : (["clean", "model"] as const)).map((l) => (
           <button
             key={l}

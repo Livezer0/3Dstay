@@ -65,7 +65,8 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
   const hasControls = view === "studio" || provider !== "fallback";
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-neutral-950 text-white">
+    // --panel: the width the side drawer takes on desktop, so the bars use the whole view when it is closed.
+    <div className="relative h-[100dvh] w-full overflow-hidden bg-neutral-950 text-white [--panel:400px] has-[[data-drawer=collapsed]]:[--panel:0px]">
       {view === "studio" ? (
         <CityStudio
           area={studioArea}
@@ -106,7 +107,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
         <FallbackMap results={results} selectedTowerId={selected?.tower.id ?? null} onSelectTower={onSelectTower} />
       )}
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 md:right-[400px] md:p-4">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 transition-[right] duration-300 ease-out md:right-[var(--panel)] md:p-4">
         <div className={`pointer-events-auto flex w-full max-w-4xl items-center justify-between px-4 py-2 ${GLASS}`}>
           <Link href="/" className="font-semibold tracking-tight text-white">
             Manila<span className="text-orange-500">3D</span> Stays
@@ -129,7 +130,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
         )}
       </div>
 
-      <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 md:right-[416px] md:bottom-6">
+      <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 transition-[right] duration-300 ease-out md:right-[calc(var(--panel)+16px)] md:bottom-6">
         <div className={`flex self-end overflow-hidden ${PILL}`} role="radiogroup" aria-label="View">
           {(["studio", "map"] as const).map((v) => (
             <button
