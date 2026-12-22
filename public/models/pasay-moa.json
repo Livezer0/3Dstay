@@ -1,0 +1,40 @@
+{
+  "name": "pasay-moa",
+  "bounds": {
+    "south": 14.528,
+    "west": 120.978,
+    "north": 14.5445,
+    "east": 120.996
+  },
+  "origin": {
+    "lat": 14.5547,
+    "lng": 121.0244
+  },
+  "frame": "meters; +x east, -z north, +y up; origin = METRO_ORIGIN",
+  "counts": {
+    "buildings": 1390,
+    "roads": 1265,
+    "rails": 4,
+    "water": 7,
+    "parks": 45,
+    "trees": 3270,
+    "flyovers": 3,
+    "street_bridges": 13,
+    "building_parts": 108,
+    "channel_m": 3604,
+    "flyover_m": 1040,
+    "parts_built": 79,
+    "buildings_with_parts": 32,
+    "loose_parts": 23,
+    "roof_items": 1073,
+    "sidewalk_km": 68.0,
+    "crossings": 734,
+    "lamps": 725,
+    "poles": 875,
+    "median_km": 7.8,
+    "shrubs": 1677
+  },
+  "sizeBytes": 3542732,
+  "generatedAt": "2026-12-22T04:59:24Z",
+  "attribution": "Map data (c) OpenStreetMap contributors"
+}
