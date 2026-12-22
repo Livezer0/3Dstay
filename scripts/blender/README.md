@@ -18,6 +18,17 @@ OpenStreetMap (buildings, roads, flyovers, rail, rivers, parks, trees) and style
   avenues and red, yellow or grey on side streets, yellow-black at corners; planted medians with a trimmed
   hedge on divided roads; green lamp posts on avenues, concrete utility poles with overhead wires on side
   streets;
+- district street looks: Makati's avenues are asphalt; BGC's and MOA's are pale concrete in slabs with
+  the same lane lines (a road's `surface` tag always wins). MOA's avenues and parks are lined with royal
+  and coconut palms;
+- open-air car parks (`amenity=parking`): stall-marked asphalt with the rows along the lot, about half
+  full of parked cars (counted as `car_parks` and `parked_cars`; multi-storey car parks stay buildings);
+- promenades (`highway=pedestrian`, e.g. Bonifacio High Street): paved from edge to edge with trees in
+  planters down both sides; paved plazas; green bike lanes (`highway=cycleway`). A mall's indoor
+  corridors, mapped the same way, are left out;
+- building sites (`landuse=construction`): bare earth behind a painted hoarding; vacant lots
+  (`brownfield`, `greenfield`) are earth going to grass (counted as `sites`). No tree is planted inside
+  a building;
 - rail: elevated guideways;
 - flat roofs: stained concrete or worn red, green or blue waterproofing paint, a parapet rim, and stair
   housings, blue plastic or steel water tanks and aircon units (counted as `roof_items`);
@@ -121,7 +132,7 @@ git add public/models docs/buildings && git commit -m "Add Makati 3D district" &
 | `--no-draco` | Skip compression (bigger file). |
 | `--styles file.json` | Use this facade-style file instead of `styles/<district>.json`. |
 
-The download is cached in `.cache/blender/<district>.v2.osm.json` (the number goes up when the script
+The download is cached in `.cache/blender/<district>.v3.osm.json` (the number goes up when the script
 starts downloading more kinds of map data, so the next build fetches fresh data by itself; if the
 download fails it falls back to the older cache). Delete the file to fetch fresh map data.
 

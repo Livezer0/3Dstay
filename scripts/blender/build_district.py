@@ -73,6 +73,17 @@ LINED_ROADS = {"motorway", "trunk", "primary", "secondary", "tertiary"}
 ROAD_Z = {"motorway": 0.12, "trunk": 0.12, "primary": 0.11, "secondary": 0.10, "tertiary": 0.09}
 
 
+# How each district's streets look where the map doesn't say. Avenues in BGC and around the Mall of Asia
+# are concrete (pale slabs with joints), Makati's are asphalt; a `surface` tag on a road always wins.
+# MOA sits on reclaimed land by the bay: its avenues and parks are lined with royal and coconut palms.
+DISTRICT_STREETS = {
+    "makati": {"roads": "asphalt"},
+    "bgc": {"roads": "concrete"},
+    "pasay-moa": {"roads": "concrete", "trees": "coast"},
+}
+STREETS = {"roads": "asphalt"}  # set from DISTRICT_STREETS in main()
+
+
 def log(*a):
     print("[manila3d]", *a, flush=True)
 
@@ -124,6 +135,11 @@ def overpass_query(bounds):
         f'way["building:part"]({bb});'
         f'relation["type"="multipolygon"]["building:part"]({bb});'
         f'way["highway"~"^({roads})$"]({bb});'
+        # Promenades (Bonifacio High Street), bike lanes, open-air car parks and building sites.
+        f'way["highway"~"^(pedestrian|cycleway)$"]({bb});'
+        f'way["amenity"="parking"]({bb});'
+        f'relation["type"="multipolygon"]["amenity"="parking"]({bb});'
+        f'way["landuse"~"^(construction|brownfield|greenfield)$"]({bb});'
         f'way["railway"~"^(rail|light_rail|subway|monorail)$"]({bb});'
         f'way["natural"~"^(water|wood|scrub|grassland|beach|sand)$"]({bb});'
         f'way["waterway"~"^(riverbank|river|canal|stream|drain)$"]({bb});'
@@ -196,8 +212,9 @@ def check_overpass(data):
         raise ValueError(f"answer has no buildings ({len(data['elements'])} elements)")
 
 
-# Bumped when the query asks for more (v2: building parts), so an older cached download is replaced.
-QUERY_VERSION = 2
+# Bumped when the query asks for more (v2: building parts; v3: promenades, bike lanes, car parks and
+# building sites), so an older cached download is replaced.
+QUERY_VERSION = 3
 
 
 def download(bounds, cache_file, fallback_file=None):
@@ -657,6 +674,7 @@ def tex_zebra(seed):
 # Measured across the 308 Mapillary street photos of Makati (median of each photo's road / kerb pixels).
 ASPHALT = "#5e5e5f"      # sunlit road reads #676666 in the photos
 ROAD_YELLOW = "#c4a03e"
+CONCRETE_ROAD = "#97958f"  # weathered concrete pavement (BGC, MOA): paler than asphalt
 PAINT_WHITE = "#dcdcd4"
 
 
@@ -679,22 +697,32 @@ def paint(a, rows, cols, colour, wear):
     a[rows, cols] = a[rows, cols] * (1 - m) + srgb(colour) * m
 
 
-def tex_asphalt(lanes, oneway, edge, marks, seed):
+def tex_asphalt(lanes, oneway, edge, marks, seed, concrete=False):
     """Sun-bleached asphalt with tyre tracks, patch repairs and worn paint; u across (0..1), v along (24 m).
     Lane lines follow the lane count: broken white between lanes, double yellow in the middle of
-    two-way roads of four lanes or more, white edge lines on the big avenues."""
+    two-way roads of four lanes or more, white edge lines on the big avenues.
+    concrete: pale concrete pavement instead (BGC, MOA), in slabs one lane wide and 4.8 m long."""
     H, W = 512, 256
-    a = np.ones((H, W, 3), np.float32) * srgb(ASPHALT)
+    a = np.ones((H, W, 3), np.float32) * srgb(CONCRETE_ROAD if concrete else ASPHALT)
     a *= (0.86 + 0.26 * smooth_noise(H, W, 48, seed))[..., None]
     a *= (0.95 + 0.10 * smooth_noise(H, W, 6, seed + 1))[..., None]
     a += noise(H, W, 0.03, seed + 2)
     rng = random.Random(seed)
     lane = W / lanes
+    if concrete:
+        nrng = np.random.default_rng(seed)
+        step = H // 5
+        for i in range(5):  # each slab a slightly different tone, dark saw-cut joints between them
+            for k in range(lanes):
+                a[i * step:(i + 1) * step, int(k * lane):int((k + 1) * lane)] *= 1 + (nrng.random() - 0.5) * 0.08
+            a[i * step:i * step + 2] *= 0.7
+        for k in range(1, lanes):
+            a[:, int(k * lane) - 1:int(k * lane) + 1] *= 0.72
     for k in range(lanes):  # darker, polished wheel tracks
         for off in (-0.27, 0.27):
             c, hw = int((k + 0.5 + off) * lane), max(2, int(lane * 0.09))
-            a[:, max(0, c - hw):c + hw] *= 0.9
-    for _ in range(rng.randint(1, 3)):  # patch repairs
+            a[:, max(0, c - hw):c + hw] *= 0.93 if concrete else 0.9
+    for _ in range(0 if concrete else rng.randint(1, 3)):  # patch repairs
         x0, y0 = rng.randrange(0, W - 40), rng.randrange(0, H - 90)
         a[y0:y0 + rng.randrange(30, 80), x0:x0 + rng.randrange(20, 60)] *= rng.choice((0.78, 0.84, 1.1))
     if not marks:
@@ -723,6 +751,74 @@ def tex_asphalt(lanes, oneway, edge, marks, seed):
             line(c + lw, ROAD_YELLOW, False)
         else:
             line(c, PAINT_WHITE, True)
+    return a[::-1]
+
+
+def tex_parking(seed):
+    """Open-air car park, one 16 m x 10 m tile (u across the rows, v along them): a row of 5 m stalls,
+    a 6 m aisle, another row; white stall lines every 2.5 m, worn asphalt with oil stains in the stalls."""
+    H, W = 160, 256  # 16 px per metre
+    a = np.ones((H, W, 3), np.float32) * srgb("#646463")
+    a *= (0.88 + 0.22 * smooth_noise(H, W, 30, seed))[..., None]
+    a += noise(H, W, 0.03, seed + 1)
+    wear = np.clip(0.4 + 0.9 * smooth_noise(H, W, 5, seed + 2), 0, 1) ** 0.6
+    for u0 in (0, 176):  # the two stall rows
+        a[:, u0 + 40:u0 + 64] *= 0.9  # oil stains under the engines
+        for v in range(0, H, 40):
+            paint(a, slice(v, v + 2), slice(u0, u0 + 80), PAINT_WHITE, wear)
+    return a[::-1]
+
+
+def tex_pavers(seed):
+    """Promenade paving (High Street, plazas): warm grey and buff pavers in a 0.6 m grid, 6 m tile."""
+    H = W = 160
+    a = np.ones((H, W, 3), np.float32) * srgb("#b9b2a5") + noise(H, W, 0.04, seed)
+    rng = np.random.default_rng(seed)
+    for i in range(10):
+        for j in range(10):
+            tone = rng.choice([1.0, 1.0, 0.93, 1.06])
+            a[i * 16:(i + 1) * 16, j * 16:(j + 1) * 16] *= tone
+    for k in range(0, H, 16):
+        a[k:k + 1, :] *= 0.8
+        a[:, k:k + 1] *= 0.8
+    return a[::-1]
+
+
+def tex_dirt(seed, grass=0.0):
+    """Bare earth of a building site (or a vacant lot going to grass), 8 m tile."""
+    H = W = 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#7d766b")  # grey-brown earth (warmer tones read orange in the sun)
+    a *= (0.82 + 0.3 * tile_noise(H, W, 20, seed))[..., None]
+    a += noise(H, W, 0.05, seed + 1)
+    if grass:
+        g = np.clip((tile_noise(H, W, 14, seed + 2) - (1 - grass)) * 4, 0, 1)[..., None]
+        a = a * (1 - g) + srgb("#68804f") * g
+    return a[::-1]
+
+
+def tex_bike_lane(seed):
+    """A bike lane: green-painted asphalt with white edge lines and a bicycle mark every 12 m (u across)."""
+    H, W = 256, 32
+    a = np.ones((H, W, 3), np.float32) * srgb("#4f7a5a")
+    a *= (0.88 + 0.2 * smooth_noise(H, W, 24, seed))[..., None]
+    a += noise(H, W, 0.03, seed + 1)
+    wear = np.clip(0.4 + 0.9 * smooth_noise(H, W, 4, seed + 2), 0, 1) ** 0.6
+    paint(a, slice(0, H), slice(0, 2), PAINT_WHITE, wear)
+    paint(a, slice(0, H), slice(W - 2, W), PAINT_WHITE, wear)
+    for v in (40, 168):
+        paint(a, slice(v, v + 18), slice(10, 22), "#e4e4dc", wear)
+    return a[::-1]
+
+
+def tex_hoarding(seed):
+    """Site hoarding: painted corrugated sheets, 2.4 m tall, with a darker grime line along the foot."""
+    H, W = 32, 128
+    a = np.ones((H, W, 3), np.float32) * srgb("#c9ccc4") + noise(H, W, 0.03, seed)
+    for x in range(0, W, 4):
+        a[:, x:x + 2] *= 0.9
+    for x in range(0, W, 64):
+        a[:, x:x + 1] *= 0.6
+    a[:5] *= 0.75
     return a[::-1]
 
 
@@ -856,6 +952,18 @@ class Materials:
         self.soil = material("soil_pit", color="#4b4036", rough=1.0)
         self.grass_median = material("grass_median", image=make_image("grass_median", tex_ground("#566f44", 13, 0.1)), rough=1.0)
         self.roads = {}
+        self.parking = material("road_parking", image=make_image("road_parking", tex_parking(31)), rough=0.9)
+        self.pavers = material("sidewalk_pavers", image=make_image("sidewalk_pavers", tex_pavers(32)), rough=0.9)
+        self.bike_lane = material("road_bike_lane", image=make_image("road_bike_lane", tex_bike_lane(33)), rough=0.85)
+        self.site_dirt = material("ground_site", image=make_image("ground_site", tex_dirt(34)), rough=1.0)
+        self.vacant = material("ground_vacant", image=make_image("ground_vacant", tex_dirt(35, grass=0.55)), rough=1.0)
+        self.hoarding = material("site_hoarding", image=make_image("site_hoarding", tex_hoarding(36)), rough=0.8)
+        self.planter = material("planter_concrete", color="#a7a49c", rough=0.9)
+        # Parked cars: the usual Manila mix, mostly white, silver, grey and black, some red and blue.
+        self.cars = [material(f"car_{i}", color=c, rough=0.35, metal=0.4) for i, c in enumerate(
+            ["#e8e8e6", "#e8e8e6", "#b9bcbf", "#8c9094", "#2a2c2f", "#2a2c2f", "#8e2a28", "#2d4a73"])]
+        self.car_glass = material("car_glass", color="#23292f", rough=0.1, metal=0.3)
+        self.car_tyre = material("car_tyre", color="#1c1d1f", rough=0.9)
         self.road_zebra = material("road_zebra", image=make_image("road_zebra", tex_zebra(10)), rough=0.85)
         self.pole = material("pole_concrete", color="#a9a8a2", rough=0.9)
         self.wire = material("wire", color="#202224", rough=0.6)
@@ -893,9 +1001,14 @@ class Materials:
         self.hedge = material("tree_hedge", color="#587745", rough=0.95)
 
     def road_for(self, kind, width, t):
-        """Asphalt with lane lines that follow the lane count; concrete slabs on residential side streets."""
+        """Asphalt (or concrete, by the road's surface tag or the district) with lane lines that follow the
+        lane count; concrete slabs on residential side streets."""
+        surface = (t.get("surface") or "").lower()
+        concrete = surface.startswith("concrete") or (not surface and STREETS["roads"] == "concrete")
         if kind in ("residential", "service", "living_street"):
-            return self.road_concrete
+            if surface != "asphalt":
+                return self.road_concrete
+            concrete = False
         oneway = t.get("oneway") in ("yes", "true", "1", "-1")
         try:
             lanes = int(float(t.get("lanes", "")))
@@ -904,10 +1017,11 @@ class Materials:
         lanes = max(1 if oneway else 2, min(8, lanes))
         marks = kind in LINED_ROADS or kind.endswith("_link")
         edge = kind in ("motorway", "trunk", "primary", "secondary") and width >= 11
-        key = (lanes, oneway, edge) if marks else "plain"
+        key = ((lanes, oneway, edge) if marks else "plain", concrete)
         if key not in self.roads:
-            name = f"road_asphalt_{lanes}{'o' if oneway else 't'}{'e' if edge else ''}" if marks else "road_asphalt"
-            img = make_image(name, tex_asphalt(lanes if marks else 2, oneway, edge, marks, 20 + len(self.roads)))
+            base = "road_concrete" if concrete else "road_asphalt"
+            name = f"{base}_{lanes}{'o' if oneway else 't'}{'e' if edge else ''}" if marks else f"{base}_plain"
+            img = make_image(name, tex_asphalt(lanes if marks else 2, oneway, edge, marks, 20 + len(self.roads), concrete))
             self.roads[key] = material(name, image=img, rough=0.9)
         return self.roads[key]
 
@@ -1043,6 +1157,8 @@ def facade_tone(hexstr):
     keep the brightness in the range of painted concrete and tinted glass."""
     r, g, b = (int(hexstr[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, sat, val = colorsys.rgb_to_hsv(r, g, b)
+    if 0.6 < h < 0.75:  # "blue" towers are blue glass, which leans cyan: desaturated pure blue reads lavender
+        h = 0.59
     r, g, b = colorsys.hsv_to_rgb(h, min(sat, 0.42), min(0.9, max(0.22, val * (0.92 - 0.3 * sat))))  # vivid paint reads darker
     return "#" + "".join(f"{round(c * 255):02x}" for c in (r, g, b))
 
@@ -1745,6 +1861,7 @@ class Site:
 
 
 
+MAX_PARKED = 3500  # parked cars in the open-air car parks (about 15 triangles' worth of boxes each)
 SIDEWALK_KINDS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"}
 AVENUE_KINDS = {"trunk", "primary", "secondary", "tertiary"}
 POLE_KINDS = {"tertiary", "unclassified", "residential"}
@@ -1817,6 +1934,79 @@ def road_junctions(ground_roads):
 def junction_arcs(pts, cum, junctions):
     """(distance along the road, half-width of the widest road) for each junction on this road."""
     return [(cum[i], junctions[node_key(p)]) for i, p in enumerate(pts) if node_key(p) in junctions]
+
+
+def long_axis(ring):
+    """Unit direction of a polygon's longest edge: car-park rows and site hoardings line up with it."""
+    best, d = 0.0, (1.0, 0.0)
+    for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+        L = math.hypot(bx - ax, by - ay)
+        if L > best:
+            best, d = L, ((bx - ax) / L, (by - ay) / L)
+    return d
+
+
+def add_car(mb, mats, x, y, ux, uy, rng):
+    """A parked car, nose along (ux, uy): dark wheels and sills, the body, a glass cabin with a painted roof."""
+    body = mats.cars[rng.randrange(len(mats.cars))]
+    L, W = rng.uniform(4.1, 4.7), rng.uniform(1.7, 1.85)
+    px, py = -uy, ux
+
+    def box(a0, a1, w, z0, z1, wall, top):
+        hw = w / 2
+        ring = [(x + ux * a0 - px * hw, y + uy * a0 - py * hw), (x + ux * a1 - px * hw, y + uy * a1 - py * hw),
+                (x + ux * a1 + px * hw, y + uy * a1 + py * hw), (x + ux * a0 + px * hw, y + uy * a0 + py * hw)]
+        mb.prism(ring, z0, z1, wall, top)
+
+    box(-L / 2 + 0.3, L / 2 - 0.3, W - 0.06, 0.06, 0.42, mats.car_tyre, None)
+    box(-L / 2, L / 2, W, 0.42, 0.95, body, body)
+    box(-L / 2 + 0.95, L / 2 - 1.25, W - 0.16, 0.95, 1.42, mats.car_glass, body)
+
+
+def add_parking(land_mb, furn_mb, mats, ring, rng, budget):
+    """An open-air car park: stall-marked asphalt with the rows along its long side, about half full.
+    Returns the number of cars parked (at most budget)."""
+    ux, uy = long_axis(ring)
+    px, py = -uy, ux  # across the rows
+    land_mb.face([(x, y, 0.07) for x, y in ring], [((x * px + y * py) / 16.0, (x * ux + y * uy) / 10.0) for x, y in ring],
+                 mats.parking)
+    if budget <= 0:
+        return 0
+    us = [x * px + y * py for x, y in ring]
+    vs = [x * ux + y * uy for x, y in ring]
+    cars = 0
+    u0 = math.floor(min(us) / 16.0) * 16.0
+    while u0 < max(us) and cars < budget:
+        for uc in (u0 + 2.5, u0 + 13.5):  # the middle of each stall row
+            v = math.floor(min(vs) / 2.5) * 2.5 + 1.25
+            while v < max(vs) and cars < budget:
+                if rng.random() < 0.55:
+                    cx, cy = px * uc + ux * v, py * uc + uy * v
+                    corners = [(cx + px * a + ux * b, cy + py * a + uy * b) for a in (-2.4, 2.4) for b in (-1.0, 1.0)]
+                    if all(point_in(c, ring) for c in corners):
+                        add_car(furn_mb, mats, cx, cy, px, py, rng)
+                        cars += 1
+                v += 2.5
+        u0 += 16.0
+    return cars
+
+
+def add_site(land_mb, street_mb, mats, ring, kind):
+    """A building site (bare earth behind a 2.4 m painted hoarding) or a vacant lot going to grass."""
+    land_mb.flat(ring, 0.04, mats.site_dirt if kind == "construction" else mats.vacant, scale=8.0)
+    if kind != "construction":
+        return
+    run = 0.0
+    for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+        L = math.hypot(bx - ax, by - ay)
+        if L < 0.05:
+            continue
+        u0, u1 = run / 6.4, (run + L) / 6.4
+        uv = ((u0, 0), (u1, 0), (u1, 1), (u0, 1))
+        street_mb.quad((ax, ay, 0.0), (bx, by, 0.0), (bx, by, 2.4), (ax, ay, 2.4), mats.hoarding, uv)
+        street_mb.quad((bx, by, 0.0), (ax, ay, 0.0), (ax, ay, 2.4), (bx, by, 2.4), mats.hoarding,
+                       ((u1, 0), (u0, 0), (u0, 1), (u1, 1)))
+        run += L
 
 
 def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
@@ -2010,8 +2200,17 @@ TREE_MIX = {  # which trees grow where (from the street photos and Makati's comm
 }
 
 
+COAST_TREE_MIX = {  # MOA and the bay: palm-lined boulevards, talisay and palms in the parks
+    "mapped": (("royal", 30), ("coconut", 25), ("talisay", 25), ("street", 20)),
+    "park": (("coconut", 30), ("royal", 25), ("talisay", 25), ("rain", 10), ("narra", 10)),
+    "avenue": (("royal", 45), ("coconut", 15), ("talisay", 25), ("street", 15)),
+    "side": (("street", 45), ("talisay", 30), ("coconut", 25)),
+    "village": (("coconut", 40), ("talisay", 30), ("narra", 30)),
+}
+
+
 def pick_tree(rng, where):
-    mix = TREE_MIX[where]
+    mix = (COAST_TREE_MIX if STREETS.get("trees") == "coast" else TREE_MIX)[where]
     r = rng.uniform(0, sum(w for _, w in mix))
     for kind, w in mix:
         r -= w
@@ -2106,6 +2305,7 @@ def build(data, bounds, mats, styles=None):
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
     parks, street_roads, tree_nodes, house_spots, ground_roads = [], [], [], [], []
+    promenades, lots = [], []
     records = []  # one per building, for the hover names and the building list
 
     elements = data.get("elements", [])
@@ -2113,6 +2313,25 @@ def build(data, bounds, mats, styles=None):
     bridge_plan, fly_ends = site.bridge_plan, site.fly_ends
     counts["flyovers"] = sum(1 for v in bridge_plan.values() if v)
     counts["street_bridges"] = sum(1 for v in bridge_plan.values() if not v)
+
+    # Building footprints, to keep trees and outdoor promenades out of buildings (malls map their
+    # indoor corridors as pedestrian streets, and some tree nodes sit under roofs).
+    foot_grid = {}
+    for el in elements:
+        t = el.get("tags", {}) or {}
+        if "building" not in t or t.get("building") in ("roof", "no") or el.get("type") == "node":
+            continue
+        for shape in element_shapes(el):
+            ring = clean_ring([local(lat, lon) for lat, lon in shape])
+            if not ring:
+                continue
+            xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+            for gx in range(int(min(xs) // 100), int(max(xs) // 100) + 1):
+                for gy in range(int(min(ys) // 100), int(max(ys) // 100) + 1):
+                    foot_grid.setdefault((gx, gy), []).append(ring)
+
+    def in_building(x, y):
+        return any(point_in((x, y), r) for r in foot_grid.get((int(x // 100), int(y // 100)), ()))
 
     # Building parts (building:part): the real massing of towers mapped in 3D. Each belongs to the
     # outline that contains its centre; that outline then becomes the podium, or disappears when its
@@ -2153,7 +2372,9 @@ def build(data, bounds, mats, styles=None):
         if cover < 0.8:
             explicit = any(t.get(k) for k in ("height", "building:levels"))
             podium_h = outline_h
-            if podium_h > 0.5 * tallest:  # the outline carries the tower's height: keep a podium-sized base
+            if podium_h > 30 and tallest >= 60 and podium_h > 0.5 * tallest:
+                # the outline carries the tower's height: keep a podium-sized base (malls with a few
+                # mapped parts keep their own height)
                 podium_h = min(podium_h, max(10.0, 0.12 * tallest))
             if not explicit:
                 podium_h = min(30.0, max(podium_h, 0.1 * tallest))
@@ -2285,6 +2506,41 @@ def build(data, bounds, mats, styles=None):
                 else:
                     ribbon(rail_mb, pts, 4.0, 0.1, mats.rail)
                 counts["rails"] += 1
+            elif t.get("highway") in ("pedestrian", "cycleway"):
+                if t.get("tunnel") not in (None, "no") or t.get("covered") == "yes" or t.get("indoor") == "yes":
+                    return
+                if t.get("bridge") not in (None, "no") or road_layer(t) != 0:
+                    return  # footbridges and skyways: not drawn
+                mid = pts[len(pts) // 2]
+                if in_building(*mid) or in_building(*pts[0]) and in_building(*pts[-1]):
+                    return  # a mall's indoor corridor
+                ring = clean_ring(pts) if t.get("area") == "yes" else None
+                if ring:  # a plaza
+                    land_mb.flat(ring, 0.15, mats.pavers, scale=6.0)
+                    counts["plazas"] = counts.get("plazas", 0) + 1
+                elif t["highway"] == "pedestrian":  # a promenade: paved from edge to edge, trees down both sides
+                    try:
+                        width = float(t.get("width", "").split()[0])
+                    except (ValueError, IndexError):
+                        width = 8.0
+                    width = max(4.0, min(20.0, width))
+                    ribbon(street_mb, pts, width, 0.16, mats.pavers, v_len=6.0)
+                    promenades.append((pts, width))
+                    counts["promenade_m"] = counts.get("promenade_m", 0) + round(arc_lengths(pts)[-1])
+                else:  # a bike lane
+                    ribbon(street_mb, pts, 2.0, 0.21, mats.bike_lane, v_len=12.0)
+                    counts["bike_lane_m"] = counts.get("bike_lane_m", 0) + round(arc_lengths(pts)[-1])
+            elif t.get("amenity") == "parking":
+                if t.get("parking") not in (None, "surface", "lane", "street_side"):
+                    return  # multi-storey, underground and rooftop car parks are buildings
+                ring = clean_ring(pts)
+                if ring:
+                    lots.append(ring)
+            elif t.get("landuse") in ("construction", "brownfield", "greenfield"):
+                ring = clean_ring(pts)
+                if ring:
+                    add_site(land_mb, street_mb, mats, ring, t["landuse"])
+                    counts["sites"] = counts.get("sites", 0) + 1
             elif t.get("natural") == "water" or t.get("waterway") == "riverbank" or t.get("landuse") == "reservoir":
                 ring = clean_ring(pts)
                 if ring:
@@ -2342,9 +2598,17 @@ def build(data, bounds, mats, styles=None):
         counts["loose_parts"] = counts.get("loose_parts", 0) + 1
 
 
+    # Open-air car parks, smallest first so every lot gets some cars before the budget runs out.
+    car_rng = random.Random(11)
+    cars = 0
+    for ring in sorted(lots, key=lambda r: abs(ring_area(r))):
+        cars += add_parking(land_mb, furn_mb, mats, ring, car_rng, min(MAX_PARKED - cars, 400))
+    counts["car_parks"], counts["parked_cars"] = len(lots), cars
+
     # Trees: mapped trees, then parks, then street trees (deterministic, capped).
     rng = random.Random(7)
     cap = 12000
+    tree_nodes = [p for p in tree_nodes if not in_building(*p)]
     for x, y in tree_nodes[:cap]:
         add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "mapped"))
     trees = min(len(tree_nodes), cap)
@@ -2358,7 +2622,7 @@ def build(data, bounds, mats, styles=None):
             gy = min(ys)
             while gy < max(ys) and trees < cap:
                 px, py = gx + rng.uniform(-step / 3, step / 3), gy + rng.uniform(-step / 3, step / 3)
-                if point_in((px, py), ring):
+                if point_in((px, py), ring) and not in_building(px, py):
                     add_tree(tree_mb, mats, px, py, rng, pick_tree(rng, "park"))
                     trees += 1
                 gy += step
@@ -2393,6 +2657,9 @@ def build(data, bounds, mats, styles=None):
                     off = width / 2 + sw * 0.55
                     kind_t = "royal" if palm and rng.random() < 0.5 else pick_tree(rng, "avenue" if avenue else "side")
                 px, py = ax + (bx - ax) * tt + nx * off * side, ay + (by - ay) * tt + ny * off * side
+                if in_building(px, py):
+                    nxt += 16.0
+                    continue
                 if not (side == 1 and median_left):
                     q = 0.6
                     street_mb.flat([(px + (-ux - nx) * q, py + (-uy - ny) * q), (px + (ux - nx) * q, py + (uy - ny) * q),
@@ -2402,6 +2669,26 @@ def build(data, bounds, mats, styles=None):
                 trees += 1
                 nxt += 16.0
             run += seg
+    # Promenades: a row of trees in planters down each side, every 12 m.
+    for pts, width in promenades:
+        cum = arc_lengths(pts)
+        d = 6.0
+        while d < cum[-1] - 3 and trees < cap + 3000:
+            i = max(0, min(len(pts) - 2, next((k for k in range(len(cum) - 1) if cum[k + 1] >= d), len(pts) - 2)))
+            (ax, ay), (bx, by) = pts[i], pts[i + 1]
+            seg = max(0.01, cum[i + 1] - cum[i])
+            f = (d - cum[i]) / seg
+            ux, uy = (bx - ax) / seg, (by - ay) / seg
+            for side in ((1, -1) if width >= 7 else (1,)):
+                off = (width / 2 - 1.3) * side
+                x, y = ax + (bx - ax) * f - uy * off, ay + (by - ay) * f + ux * off
+                if in_building(x, y):
+                    continue
+                street_mb.box(x, y, 0.16, 1.6, 1.6, 0.45, mats.planter)
+                street_mb.flat([(x - 0.7, y - 0.7), (x + 0.7, y - 0.7), (x + 0.7, y + 0.7), (x - 0.7, y + 0.7)], 0.6, mats.soil, scale=1.4)
+                add_tree(tree_mb, mats, x, y, rng, pick_tree(rng, "park" if STREETS.get("trees") == "coast" else "avenue"))
+                trees += 1
+            d += 12.0
     # Village trees: beside about a third of the houses (rich villages sit under a tree canopy).
     for cx, cy, hl, hs, ang in house_spots:
         if trees >= cap + 6000:
@@ -2411,7 +2698,10 @@ def build(data, bounds, mats, styles=None):
         c, s_ = math.cos(ang), math.sin(ang)
         u = (hl + rng.uniform(1.8, 3.0)) * rng.choice([-1, 1])
         v = rng.uniform(-hs, hs)
-        add_tree(tree_mb, mats, cx + u * c - v * s_, cy + u * s_ + v * c, rng, pick_tree(rng, "village"))
+        tx, ty = cx + u * c - v * s_, cy + u * s_ + v * c
+        if in_building(tx, ty):
+            continue
+        add_tree(tree_mb, mats, tx, ty, rng, pick_tree(rng, "village"))
         trees += 1
     counts["trees"] = trees
     counts["roof_items"] = ROOF_ITEMS[0]
@@ -2544,6 +2834,9 @@ def main():
     elif opts["styles"]:
         raise SystemExit(f"Styles file not found: {styles_path}")
 
+    STREETS.clear()
+    STREETS.update(DISTRICT_STREETS.get(opts["name"], {"roads": "asphalt"}))
+    log("street look:", STREETS)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = Materials()
     objs, counts, records = build(data, opts["bounds"], mats, styles)
