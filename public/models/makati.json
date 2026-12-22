@@ -24,7 +24,7 @@
     "flyover_m": 7702,
     "parts_built": 183,
     "buildings_with_parts": 107,
-    "styled": 178,
+    "styled": 200,
     "sites": 54,
     "channel_m": 6676,
     "osm_coloured": 2,
@@ -41,7 +41,7 @@
     "median_km": 25.9,
     "shrubs": 5550
   },
-  "sizeBytes": 13775808,
-  "generatedAt": "2026-12-22T05:44:42Z",
+  "sizeBytes": 14597412,
+  "generatedAt": "2026-12-22T08:24:03Z",
   "attribution": "Map data (c) OpenStreetMap contributors"
 }

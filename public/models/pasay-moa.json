@@ -25,6 +25,7 @@
     "bike_lane_m": 5679,
     "channel_m": 3604,
     "flyover_m": 1040,
+    "styled": 23,
     "sites": 17,
     "parts_built": 78,
     "buildings_with_parts": 32,
@@ -40,7 +41,7 @@
     "median_km": 7.8,
     "shrubs": 1677
   },
-  "sizeBytes": 3989760,
-  "generatedAt": "2026-12-22T05:43:13Z",
+  "sizeBytes": 4190868,
+  "generatedAt": "2026-12-22T08:26:58Z",
   "attribution": "Map data (c) OpenStreetMap contributors"
 }

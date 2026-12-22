@@ -26,7 +26,8 @@
     "parts_built": 137,
     "buildings_with_parts": 81,
     "sites": 29,
-    "osm_coloured": 17,
+    "styled": 62,
+    "osm_coloured": 8,
     "channel_m": 3542,
     "plazas": 2,
     "loose_parts": 5,
@@ -40,7 +41,7 @@
     "median_km": 20.4,
     "shrubs": 4391
   },
-  "sizeBytes": 9129932,
-  "generatedAt": "2026-12-22T05:33:15Z",
+  "sizeBytes": 10013460,
+  "generatedAt": "2026-12-22T08:26:46Z",
   "attribution": "Map data (c) OpenStreetMap contributors"
 }
