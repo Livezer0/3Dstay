@@ -1,0 +1,22 @@
+{
+  "Makati": {"typical": 9, "low": 3, "high": 28},
+  "BGC": {"typical": 20, "low": 8, "high": 33},
+  "Pasay MOA": {"typical": 3, "low": 0, "high": 5},
+  "Ortigas": {"typical": 36, "low": 15, "high": 43},
+  "Quezon City": {"typical": 46, "low": 10, "high": 85},
+  "Cubao": {"typical": 34, "low": 18, "high": 46},
+  "Malate": {"typical": 4, "low": 1, "high": 6},
+  "Binondo": {"typical": 3, "low": 1, "high": 6},
+  "Alabang": {"typical": 23, "low": 11, "high": 36},
+  "Mandaluyong": {"typical": 18, "low": 3, "high": 39},
+  "San Juan": {"typical": 20, "low": 5, "high": 34},
+  "Pasig": {"typical": 7, "low": 2, "high": 39},
+  "Marikina": {"typical": 13, "low": 6, "high": 30},
+  "Caloocan": {"typical": 19, "low": 2, "high": 47},
+  "Malabon": {"typical": 2, "low": 0, "high": 16},
+  "Navotas": {"typical": 2, "low": 1, "high": 4},
+  "Valenzuela": {"typical": 11, "low": 1, "high": 30},
+  "Parañaque": {"typical": 14, "low": 3, "high": 31},
+  "Las Piñas": {"typical": 17, "low": 4, "high": 43},
+  "Pateros": {"typical": 4, "low": 3, "high": 6}
+}

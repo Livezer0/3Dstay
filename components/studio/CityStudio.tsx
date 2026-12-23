@@ -10,6 +10,7 @@ import { loadBuildings } from "@/components/ui/BuildingSearch";
 import { towerIdFor, type Building } from "@/lib/buildings";
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
+import { AREA_HEIGHT } from "@/lib/elevation";
 import { AREAS, type Area, type Tower } from "@/lib/types";
 import { atmosphere, setAtmosphere } from "./atmosphere";
 import { clearSide, describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
@@ -401,7 +402,10 @@ export default function CityStudio(props: CityStudioProps) {
             className="flex items-baseline gap-1.5 rounded-lg bg-neutral-900/85 px-2 py-0.5 whitespace-nowrap md:px-2.5 md:py-1 text-white shadow-lg ring-1 ring-white/15 backdrop-blur hover:bg-orange-500 focus-visible:bg-orange-500"
           >
             <span className="text-xs font-semibold md:text-sm">{d.area}</span>
-            {n > 0 && <span className="text-[11px] text-white/75" title={`${n} tower${n === 1 ? "" : "s"} with listings`}>{n}</span>}
+            <span className="text-[11px] text-white/80" title={`Ground height above sea level: about ${AREA_HEIGHT[d.area].typical} m, mostly ${AREA_HEIGHT[d.area].low} to ${AREA_HEIGHT[d.area].high} m`}>
+              {AREA_HEIGHT[d.area].typical} m
+            </span>
+            {n > 0 && <span className="rounded-full bg-white/20 px-1.5 text-[10px] font-semibold" title={`${n} tower${n === 1 ? "" : "s"} with listings`}>{n}</span>}
           </button>
         ),
       });
@@ -515,6 +519,19 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="text-xs text-neutral-400" />
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
+      <p className={`pointer-events-none absolute ${area === "All" ? "bottom-[21rem] left-3 md:left-auto" : "right-3 bottom-[23.75rem]"} z-10 rounded-full bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem]`}>
+        {area === "All" ? (
+          <>
+            ⛰️ <span className="md:hidden">m above sea</span>
+            <span className="hidden md:inline">Metres next to each name: ground above sea level</span>
+          </>
+        ) : (
+          <>
+            ⛰️ {area}: ground about <span className="font-semibold text-white">{AREA_HEIGHT[area].typical} m above sea level</span>
+            <span className="hidden md:inline"> · mostly {AREA_HEIGHT[area].low}–{AREA_HEIGHT[area].high} m</span>
+          </>
+        )}
+      </p>
       {focus && !chosen && (
         <div className="pointer-events-none absolute inset-x-0 bottom-44 z-10 flex justify-center md:bottom-24">
           <span className="pointer-events-auto flex items-center gap-2 rounded-full bg-neutral-900/90 py-1.5 pr-1.5 pl-4 text-sm text-white shadow-xl ring-1 ring-orange-400/50 backdrop-blur">
@@ -709,15 +726,17 @@ function OverGround({ at }: { at: Terrain["at"] }) {
 
 /** Space kept between area names, in pixels. */
 const LABEL_GAP = 4;
+/** Middle of the highest name (px): below the search bar, the filters and the demo notice. */
+const LABEL_TOP = 212;
 
-/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up. */
+/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up or down. */
 function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; apart: boolean }) {
   const camera = useThree((st) => st.camera);
   const size = useThree((st) => st.size);
   const v = useMemo(() => new THREE.Vector3(), []);
   const sizes = useRef(new WeakMap<HTMLElement, { screen: number; w: number; h: number }>());
   useFrame(() => {
-    const spots: { el: HTMLDivElement; x: number; y: number; w: number; h: number; shown: boolean }[] = [];
+    const spots: { el: HTMLDivElement; x: number; y: number; anchor: number; w: number; h: number; shown: boolean }[] = [];
     for (const l of labels) {
       const el = labelEls.current.get(l.key);
       if (!el) continue;
@@ -727,20 +746,29 @@ function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls
         box = { screen: size.width, w: el.offsetWidth, h: el.offsetHeight };
         sizes.current.set(el, box);
       }
-      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
+      const y = ((1 - v.y) / 2) * size.height;
+      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y, anchor: y, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
     }
     if (apart) {
-      // nearest (lowest) first; each next name goes above the ones it would cover
-      spots.sort((a, b) => b.y - a.y);
-      for (let i = 1; i < spots.length; i++) {
-        const s = spots[i];
-        for (let k = 0; k < i; k++) {
-          const o = spots[k];
-          if (!o.shown || Math.abs(s.x - o.x) >= (s.w + o.w) / 2 + LABEL_GAP || Math.abs(s.y - o.y) >= (s.h + o.h) / 2 + LABEL_GAP - 0.01) continue;
-          s.y = o.y - (s.h + o.h) / 2 - LABEL_GAP;
-          k = -1; // moved: look at the earlier ones again
+      // from the middle outwards; each next name takes the free place nearest to its own, above or below
+      const seen = spots.filter((s) => s.shown);
+      const mid = seen.reduce((sum, s) => sum + s.y, 0) / Math.max(1, seen.length);
+      seen.sort((a, b) => Math.abs(a.y - mid) - Math.abs(b.y - mid));
+      seen.forEach((s, i) => {
+        const near = seen.slice(0, i).filter((o) => Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP);
+        const free = (y: number) => near.every((o) => Math.abs(y - o.y) >= (s.h + o.h) / 2 + LABEL_GAP - 0.01);
+        const places = [s.y, ...near.flatMap((o) => [o.y - (s.h + o.h) / 2 - LABEL_GAP, o.y + (s.h + o.h) / 2 + LABEL_GAP])];
+        s.y = places.filter(free).reduce((best, y) => (Math.abs(y - s.y) < Math.abs(best - s.y) ? y : best), Infinity);
+      });
+      // names of places in view that ended up under the bars at the top come out from there and push the ones below on
+      seen.sort((a, b) => a.y - b.y);
+      seen.forEach((s, i) => {
+        if (s.anchor > 0 && s.y < LABEL_TOP) s.y = LABEL_TOP;
+        for (const o of seen.slice(0, i)) {
+          const need = (s.h + o.h) / 2 + LABEL_GAP;
+          if (Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP && s.y < o.y + need && s.y > o.y - need) s.y = o.y + need;
         }
-      }
+      });
     }
     for (const { el, x, y, shown } of spots) {
       // write to the DOM only when a label moves, so a still camera costs no style recalculation
