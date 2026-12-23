@@ -17,6 +17,7 @@
 - 3D Studio looks: Clean (default; cream clay towers, dark ground, orange `ACCENT` for selection and floor rings), Detailed (textured model / glass towers with cutaway), Realistic (Google tiles, only with a key).
 - Time of day: one hour value (`TimeBar` slider, 5:00–21:00, with play) drives the sun's path, colour, sky, haze, lit windows and Google-tile tint through `components/studio/timeOfDay.ts`; post-processing (AO, bloom, ACES tone mapping) lives in `components/studio/Effects.tsx`. Keep the sun well above the ambient fill, or shadows wash out and the city looks like flat blocks.
 - Supabase via `@supabase/supabase-js` + `@supabase/ssr`. When Supabase env keys are missing or placeholders, the app falls back to `data/mock-stays.ts` (in-memory store) so it runs immediately.
+- Database rules: `units.airbnb_ical_url`/`sync_error` and `bookings.access_token` are not readable with the public key, so never `select("*")` on those tables: use `UNIT_COLUMNS`, `my_units()` and `my_bookings()`. A new public unit column goes in both the grant in `supabase/schema.sql` and `UNIT_COLUMNS` (`lib/repo/supabase.ts`). Bookings are written only by the database functions. After changing `schema.sql`, run `supabase/check-security.sql`: every row must say PASS.
 
 ## Commands
 - `npm run dev` — dev server

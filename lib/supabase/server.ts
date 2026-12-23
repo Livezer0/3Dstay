@@ -24,6 +24,17 @@ export async function getServerSupabase(): Promise<SupabaseClient> {
   });
 }
 
+/**
+ * Client without the visitor's session, for what everyone may read. Pages use this one: they can't save cookies,
+ * so a session renewed while a page renders would be lost and the visitor signed out.
+ */
+export function getPublicSupabase(): SupabaseClient {
+  if (!isSupabaseConfigured() || !env.supabaseUrl || !env.supabaseAnonKey) {
+    throw new Error("Supabase is not configured");
+  }
+  return createClient(env.supabaseUrl, env.supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
 /** Service-role client for trusted server jobs (cron sync, payout release). Bypasses RLS. */
 export function getAdminSupabase(): SupabaseClient | null {
   const key = serviceRoleKey();

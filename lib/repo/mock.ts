@@ -30,6 +30,9 @@ function state(): MockState {
 
 const clone = <T,>(v: T): T => structuredClone(v);
 
+/** What visitors may see: the host's private calendar address stays here. */
+const publicUnit = (u: Unit): Unit => ({ ...clone(u), airbnb_ical_url: null, sync_error: null });
+
 function mustUnit(id: string): Unit {
   const unit = state().units.find((u) => u.id === id);
   if (!unit) throw new RepoError("not_found", "Unit not found");
@@ -46,10 +49,11 @@ export const mockRepo: Repo = {
     return clone(state().towers.find((t) => t.id === id) ?? null);
   },
   async listUnits() {
-    return clone(state().units);
+    return state().units.map(publicUnit);
   },
   async getUnit(id) {
-    return clone(state().units.find((u) => u.id === id) ?? null);
+    const unit = state().units.find((u) => u.id === id);
+    return unit ? publicUnit(unit) : null;
   },
   async listBlocks(unitIds) {
     const all = state().blocks;
@@ -121,6 +125,10 @@ export const mockRepo: Repo = {
     return clone(state().bookings.filter((b) => tokens.includes(b.access_token)));
   },
 
+  async listMyBookings() {
+    return []; // no guest accounts in demo mode: trips come from this device's tokens
+  },
+
   async applyGuestAction(bookingId, token, action, reason) {
     const booking = state().bookings.find((b) => b.id === bookingId && b.access_token === token);
     if (!booking) throw new RepoError("not_found", "Booking not found");
@@ -170,6 +178,9 @@ export const mockRepo: Repo = {
   async listUnitsByHost(hostId) {
     return clone(state().units.filter((u) => u.host_id === hostId));
   },
+  async listUnitsToSync() {
+    return clone(state().units.filter((u) => u.listing_type === "stay" && u.airbnb_ical_url));
+  },
   async addTower(input: NewTowerInput) {
     const s = state();
     const known = s.towers.find((t) => t.id === input.id);
@@ -182,6 +193,7 @@ export const mockRepo: Repo = {
     const s = state();
     const tower = s.towers.find((t) => t.id === input.towerId);
     if (!tower) throw new RepoError("not_found", "Tower not found");
+    if (input.floorNumber > tower.total_floors) throw new RepoError("forbidden", `${tower.name} has ${tower.total_floors} floors`);
     const unit: Unit = {
       id: `${tower.id}-${crypto.randomUUID().slice(0, 8)}`,
       tower_id: tower.id,

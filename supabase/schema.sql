@@ -57,6 +57,11 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Accounts made before this file was first run have no profile yet, and could not list or book.
+insert into public.profiles (id, full_name)
+select id, coalesce(raw_user_meta_data ->> 'full_name', email) from auth.users
+on conflict (id) do nothing;
+
 -- ---------------------------------------------------------------------------
 -- towers
 -- ---------------------------------------------------------------------------
@@ -144,6 +149,23 @@ drop trigger if exists units_floor_check on public.units;
 create trigger units_floor_check
   before insert or update of floor_number, tower_id on public.units
   for each row execute function public.check_unit_floor();
+
+-- The other way round: a tower can't be made lower than a unit that is listed in it.
+create or replace function public.check_tower_floors()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare top_unit integer;
+begin
+  select max(floor_number) into top_unit from public.units where tower_id = new.id;
+  if top_unit > new.total_floors then
+    raise exception 'total_floors % is below a listed unit on floor %', new.total_floors, top_unit;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists towers_floor_check on public.towers;
+create trigger towers_floor_check
+  before update of total_floors on public.towers
+  for each row execute function public.check_tower_floors();
 
 -- ---------------------------------------------------------------------------
 -- bookings
@@ -254,7 +276,10 @@ begin
   select * into u from public.units where id = p_unit_id for update;
   if not found then raise exception 'unit_not_found'; end if;
   if u.listing_type <> 'stay' or u.nightly_rate_php is null then raise exception 'not_bookable'; end if;
-  if n <= 0 then raise exception 'invalid_dates'; end if;
+  -- the same limits as app/api/bookings: this function can also be called without the site
+  if n is null or n not between 1 and 30 or p_check_in < (now() at time zone 'Asia/Manila')::date then
+    raise exception 'invalid_dates';
+  end if;
   if p_guests > u.max_guests then raise exception 'too_many_guests'; end if;
   if exists (
     select 1 from public.blocked_dates d
@@ -334,9 +359,22 @@ revoke all on function public.add_tower(text, text, text, text, double precision
 -- decides which ROWS each role can see or change.
 -- ---------------------------------------------------------------------------
 grant usage on schema public to anon, authenticated, service_role;
-grant select on public.towers, public.units, public.blocked_dates to anon, authenticated;
+grant select on public.towers, public.blocked_dates to anon, authenticated;
 grant insert, update, delete on public.units, public.blocked_dates to authenticated;
-grant select, insert on public.bookings to authenticated;
+-- units: everyone may read them except the host's private Airbnb address and its sync errors.
+-- A host reads those through my_units(). A new public column must be added to this list
+-- and to UNIT_COLUMNS in lib/repo/supabase.ts.
+revoke select on public.units from anon, authenticated;
+grant select (id, tower_id, host_id, title, listing_type, floor_number, view_orientation, bedrooms, floor_area_sqm,
+  nightly_rate_php, cleaning_fee_php, monthly_rent_php, sale_price_php, max_guests, amenities, photos,
+  last_synced_at, sync_status, created_at) on public.units to anon, authenticated;
+-- bookings: made only by create_booking() and changed only by update_booking_status(), so nobody can write
+-- their own price or status. access_token is left out: with it a host could act as the guest.
+revoke all on public.bookings from anon, authenticated;
+grant select (id, unit_id, guest_id, guest_name, guest_email, guest_phone, guests, check_in, check_out, nights,
+  nightly_rate_php, cleaning_fee_php, platform_fee_php, total_php, payment_status, guest_id_doc_url,
+  pmo_pass_generated, paid_at, checked_in_at, payout_released_at, disputed_at, dispute_reason, created_at)
+  on public.bookings to authenticated;
 grant select on public.profiles to authenticated;
 grant insert on public.inquiries to anon, authenticated;
 grant select on public.inquiries to authenticated;
@@ -395,7 +433,7 @@ create policy units_host_delete on public.units
   for delete using (auth.uid() = host_id);
 
 -- bookings: guests see their own; hosts see bookings for their units.
--- Inserts go through create_booking() (security definer) or the service role.
+-- Nobody inserts directly: only create_booking() (security definer) or the service role.
 drop policy if exists bookings_guest_read on public.bookings;
 create policy bookings_guest_read on public.bookings
   for select using (auth.uid() = guest_id);
@@ -404,9 +442,7 @@ create policy bookings_host_read on public.bookings
   for select using (
     exists (select 1 from public.units u where u.id = unit_id and u.host_id = auth.uid())
   );
-drop policy if exists bookings_guest_insert on public.bookings;
-create policy bookings_guest_insert on public.bookings
-  for insert with check (auth.uid() = guest_id);
+drop policy if exists bookings_guest_insert on public.bookings; -- from older versions of this file
 
 -- blocked_dates: availability is public (dates only); hosts manage blocks on their units.
 drop policy if exists blocked_public_read on public.blocked_dates;
@@ -424,9 +460,9 @@ create policy blocked_host_write on public.blocked_dates
 -- ---------------------------------------------------------------------------
 -- Storage: private bucket for guest ID documents (PMO lobby authorization)
 -- ---------------------------------------------------------------------------
-insert into storage.buckets (id, name, public)
-values ('guest-ids', 'guest-ids', false)
-on conflict (id) do nothing;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('guest-ids', 'guest-ids', false, 5242880, array['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 -- Photos of the listings: anyone can see them; a host adds and removes only files in the folder named
 -- after their own account.
@@ -527,6 +563,23 @@ returns setof public.bookings
 language sql stable security definer set search_path = public as $$
   select * from public.bookings where access_token = any (p_tokens) order by check_in;
 $$;
+
+-- A signed-in guest's own bookings, on any device (with their access tokens, which the table itself hides).
+create or replace function public.my_bookings()
+returns setof public.bookings
+language sql stable security definer set search_path = public as $$
+  select * from public.bookings where guest_id = auth.uid() order by check_in;
+$$;
+
+-- A host's own units with the private columns.
+create or replace function public.my_units()
+returns setof public.units
+language sql stable security definer set search_path = public as $$
+  select * from public.units where host_id = auth.uid() order by created_at;
+$$;
+
+revoke all on function public.my_bookings(), public.my_units() from public, anon;
+grant execute on function public.my_bookings(), public.my_units() to authenticated;
 
 -- Guest-triggered transitions. Payout release is NOT allowed here (cron/service role only).
 -- 'paid_held_in_escrow' should come from the payment provider webhook in production.

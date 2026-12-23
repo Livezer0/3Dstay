@@ -9,11 +9,7 @@ export function useTrips() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const tokens = readTokens();
-    if (tokens.length === 0) {
-      setTrips([]);
-      return;
-    }
+    const tokens = readTokens(); // may be empty: a signed-in guest's bookings come with their account
     try {
       const res = await fetch(`/api/bookings?tokens=${encodeURIComponent(tokens.join(","))}`, { cache: "no-store" });
       const body = (await res.json()) as { trips?: BookingWithUnit[]; error?: string };

@@ -70,7 +70,7 @@ export async function POST(request: Request) {
   }
 }
 
-/** GET ?tokens=a,b — a signed-out guest's trips, authorised by per-booking access tokens. */
+/** GET ?tokens=a,b — this device's bookings (by their access tokens) and, when signed in, the guest's own. */
 export async function GET(request: Request) {
   const tokens = (new URL(request.url).searchParams.get("tokens") ?? "")
     .split(",")
@@ -79,7 +79,8 @@ export async function GET(request: Request) {
     .slice(0, 50);
   try {
     const repo = getRepo();
-    const bookings = await repo.getBookingsByTokens(tokens);
+    const [byToken, mine] = await Promise.all([repo.getBookingsByTokens(tokens), repo.listMyBookings()]);
+    const bookings = [...new Map([...byToken, ...mine].map((b) => [b.id, b])).values()];
     const [units, towers] = await Promise.all([repo.listUnits(), repo.listTowers()]);
     const trips: BookingWithUnit[] = [];
     for (const booking of bookings) {

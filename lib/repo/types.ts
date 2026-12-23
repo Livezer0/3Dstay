@@ -8,6 +8,7 @@ import type { Area, Inquiry, ListingType, SyncStatus, Tower, Unit } from "@/lib/
 export type RepoErrorCode =
   | "not_found"
   | "not_bookable"
+  | "invalid_dates"
   | "dates_unavailable"
   | "too_many_guests"
   | "invalid_transition"
@@ -86,6 +87,7 @@ export interface Repo {
   readonly mode: "mock" | "supabase";
   listTowers(): Promise<Tower[]>;
   getTower(id: string): Promise<Tower | null>;
+  /** Units as every visitor may see them: airbnb_ical_url and sync_error are always null. */
   listUnits(): Promise<Unit[]>;
   getUnit(id: string): Promise<Unit | null>;
   listBlocks(unitIds?: string[]): Promise<BlockedDate[]>;
@@ -93,6 +95,8 @@ export interface Repo {
   uploadIdDocument(file: File): Promise<string>;
   createBooking(input: NewBookingInput): Promise<Booking>;
   getBookingsByTokens(tokens: string[]): Promise<Booking[]>;
+  /** The signed-in guest's own bookings, from any device; none when signed out. */
+  listMyBookings(): Promise<Booking[]>;
   /** Guest-initiated transition (pay / check_in / dispute), authorised by access token. */
   applyGuestAction(bookingId: string, token: string, action: Exclude<BookingAction, "release">, reason?: string): Promise<Booking>;
   /** Trusted job: release every payout whose 24h hold has elapsed. */
@@ -103,7 +107,10 @@ export interface Repo {
   listInquiries(unitIds: string[]): Promise<Inquiry[]>;
 
   currentHostId(): Promise<string | null>;
+  /** The signed-in host's own units, with the private fields. */
   listUnitsByHost(hostId: string): Promise<Unit[]>;
+  /** Trusted job: every staycation with an Airbnb calendar. */
+  listUnitsToSync(): Promise<Unit[]>;
   /** Adds a building when it is not there yet; returns the row either way. */
   addTower(input: NewTowerInput): Promise<Tower>;
   createUnit(input: NewUnitInput): Promise<Unit>;

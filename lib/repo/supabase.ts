@@ -2,7 +2,7 @@ import "server-only";
 import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { rangesOverlap } from "@/lib/dates";
 import { supabaseUrlProblem } from "@/lib/env";
-import { getAdminSupabase, getServerSupabase } from "@/lib/supabase/server";
+import { getAdminSupabase, getPublicSupabase, getServerSupabase } from "@/lib/supabase/server";
 import type { BlockedDate, Booking, Inquiry, Tower, Unit } from "@/lib/types";
 import { RepoError, type IcalSyncSummary, type Repo } from "./types";
 
@@ -12,12 +12,17 @@ const GUEST_ACTION_STATUS = {
   dispute: "disputed",
 } as const;
 
+/** The columns of units everyone may read (see the grants in supabase/schema.sql). */
+const UNIT_COLUMNS =
+  "id,tower_id,host_id,title,listing_type,floor_number,view_orientation,bedrooms,floor_area_sqm,nightly_rate_php,cleaning_fee_php,monthly_rent_php,sale_price_php,max_guests,amenities,photos,last_synced_at,sync_status";
+
 function fail(error: PostgrestError | null, fallback = "Database error"): never {
   if (error?.code === "23P01" || error?.message.includes("dates_unavailable")) {
     throw new RepoError("dates_unavailable", "Those dates were just booked or blocked");
   }
   if (error?.message.includes("not_bookable")) throw new RepoError("not_bookable", "This unit can't be booked online; send an inquiry instead");
   if (error?.message.includes("too_many_guests")) throw new RepoError("too_many_guests", "Too many guests");
+  if (error?.message.includes("invalid_dates")) throw new RepoError("invalid_dates", "Pick 1 to 30 nights, from today on");
   if (error?.message.includes("not_found")) throw new RepoError("not_found", "Not found");
   if (error?.code === "42501") throw new RepoError("forbidden", "Not allowed");
   if (error?.code === "P0001") throw new RepoError("invalid_transition", error.message);
@@ -26,6 +31,9 @@ function fail(error: PostgrestError | null, fallback = "Database error"): never 
       "db_error",
       "Supabase rejected the request URL. Set NEXT_PUBLIC_SUPABASE_URL to the bare Project URL (https://<ref>.supabase.co) and restart `npm run dev`.",
     );
+  }
+  if (error?.code === "PGRST202") {
+    throw new RepoError("db_error", "The database is out of date. Run supabase/schema.sql again in the Supabase SQL Editor.");
   }
   if (error?.code === "PGRST205" || error?.code === "42P01") {
     throw new RepoError("db_error", "Supabase tables are missing. Run supabase/schema.sql in the Supabase SQL Editor.");
@@ -44,9 +52,9 @@ function photoPath(url: string): string | null {
 }
 
 async function setPhotos(client: SupabaseClient, unitId: string, photos: string[]): Promise<Unit> {
-  const { data, error } = await client.from("units").update({ photos }).eq("id", unitId).select("*").single();
+  const { data, error } = await client.from("units").update({ photos }).eq("id", unitId).select(UNIT_COLUMNS).single();
   if (error) fail(error);
-  return row<Unit>(data);
+  return publicUnit(data);
 }
 
 /** Rows come back untyped (no generated Database types); narrow to our domain types here only. */
@@ -58,6 +66,11 @@ function row<T>(data: unknown): T {
   return data as T;
 }
 
+/** A unit as everyone may see it: the private columns are not readable, so they are always null here. */
+function publicUnit(data: unknown): Unit {
+  return { ...row<Omit<Unit, "airbnb_ical_url" | "sync_error">>(data), airbnb_ical_url: null, sync_error: null };
+}
+
 async function db(): Promise<SupabaseClient> {
   return getServerSupabase();
 }
@@ -66,27 +79,28 @@ export const supabaseRepo: Repo = {
   mode: "supabase",
 
   async listTowers() {
-    const { data, error } = await (await db()).from("towers").select("id,name,area,district,city,lat,lng,total_floors,nearby_pois").order("name");
+    const { data, error } = await getPublicSupabase().from("towers").select("id,name,area,district,city,lat,lng,total_floors,nearby_pois").order("name");
     if (error) fail(error);
     return rows<Tower>(data);
   },
   async getTower(id) {
-    const { data, error } = await (await db()).from("towers").select("id,name,area,district,city,lat,lng,total_floors,nearby_pois").eq("id", id).maybeSingle();
+    const { data, error } = await getPublicSupabase().from("towers").select("id,name,area,district,city,lat,lng,total_floors,nearby_pois").eq("id", id).maybeSingle();
     if (error) fail(error);
     return (data as Tower | null) ?? null;
   },
   async listUnits() {
-    const { data, error } = await (await db()).from("units").select("*").order("nightly_rate_php");
+    const { data, error } = await getPublicSupabase().from("units").select(UNIT_COLUMNS).order("nightly_rate_php");
     if (error) fail(error);
-    return rows<Unit>(data);
+    return rows<unknown>(data).map(publicUnit);
   },
   async getUnit(id) {
-    const { data, error } = await (await db()).from("units").select("*").eq("id", id).maybeSingle();
+    const { data, error } = await getPublicSupabase().from("units").select(UNIT_COLUMNS).eq("id", id).maybeSingle();
+    if (error?.code === "22P02") return null; // not a uuid, e.g. a demo unit's old link
     if (error) fail(error);
-    return (data as Unit | null) ?? null;
+    return data ? publicUnit(data) : null;
   },
   async listBlocks(unitIds) {
-    let q = (await db()).from("blocked_dates").select("*");
+    let q = getPublicSupabase().from("blocked_dates").select("*");
     if (unitIds) q = q.in("unit_id", unitIds);
     const { data, error } = await q;
     if (error) fail(error);
@@ -120,6 +134,15 @@ export const supabaseRepo: Repo = {
   async getBookingsByTokens(tokens) {
     if (tokens.length === 0) return [];
     const { data, error } = await (await db()).rpc("get_bookings_by_tokens", { p_tokens: tokens });
+    if (error) fail(error);
+    return rows<Booking>(data);
+  },
+
+  async listMyBookings() {
+    const client = await db();
+    const { data: auth } = await client.auth.getUser();
+    if (!auth.user) return [];
+    const { data, error } = await client.rpc("my_bookings");
     if (error) fail(error);
     return rows<Booking>(data);
   },
@@ -173,7 +196,14 @@ export const supabaseRepo: Repo = {
     return data.user?.id ?? null;
   },
   async listUnitsByHost(hostId) {
-    const { data, error } = await (await db()).from("units").select("*").eq("host_id", hostId).order("created_at");
+    const { data, error } = await (await db()).rpc("my_units");
+    if (error) fail(error);
+    return rows<Unit>(data).filter((u) => u.host_id === hostId);
+  },
+  async listUnitsToSync() {
+    const admin = getAdminSupabase();
+    if (!admin) throw new RepoError("forbidden", "SUPABASE_SERVICE_ROLE_KEY is required for the scheduled sync");
+    const { data, error } = await admin.from("units").select("*").eq("listing_type", "stay").not("airbnb_ical_url", "is", null);
     if (error) fail(error);
     return rows<Unit>(data);
   },
@@ -188,7 +218,6 @@ export const supabaseRepo: Repo = {
       p_lng: input.lng,
       p_total_floors: input.totalFloors,
     });
-    if (error?.code === "PGRST202") throw new RepoError("db_error", "The database is out of date. Run supabase/schema.sql again in the Supabase SQL Editor.");
     if (error?.message.includes("too_many_buildings")) throw new RepoError("forbidden", "You have added the most buildings one account can add");
     if (error) fail(error);
     const { data, error: readErr } = await client.from("towers").select("*").eq("id", input.id).single();
@@ -216,10 +245,10 @@ export const supabaseRepo: Repo = {
         photos: [],
         airbnb_ical_url: input.airbnbIcalUrl,
       })
-      .select("*")
+      .select(UNIT_COLUMNS)
       .single();
     if (error) fail(error);
-    return row<Unit>(data);
+    return publicUnit(data);
   },
 
   async deleteUnit(unit) {
@@ -323,8 +352,8 @@ export const supabaseRepo: Repo = {
     const client = getAdminSupabase() ?? (await db());
     const patch: Record<string, string | null> = { sync_status: status, sync_error: error };
     if (status === "ok") patch.last_synced_at = new Date().toISOString();
-    const { data, error: dbErr } = await client.from("units").update(patch).eq("id", unitId).select("*").single();
+    const { data, error: dbErr } = await client.from("units").update(patch).eq("id", unitId).select(UNIT_COLUMNS).single();
     if (dbErr) fail(dbErr);
-    return row<Unit>(data);
+    return publicUnit(data);
   },
 };
