@@ -263,6 +263,7 @@ export default function CityStudio(props: CityStudioProps) {
   const modelUrl = district && area !== "All" ? `/models/${DISTRICT_SLUG[area]}.glb${modelTry ? `?try=${modelTry}` : ""}` : null;
   const [readyUrl, setReadyUrl] = useState<string | null>(null);
   const modelReady = modelUrl !== null && readyUrl === modelUrl;
+  const waiting = look !== "real" && area !== "All" && modelUrl !== null && !modelReady;
   const own = !modelReady && district && standIn?.area === area ? standIn : null;
   const around = useMemo(() => lite.filter((d) => d.area !== area), [lite, area]);
 
@@ -408,6 +409,7 @@ export default function CityStudio(props: CityStudioProps) {
   // Screen-space labels (projected from 3D each frame by <LabelProjector/>).
   const [hover, setHover] = useState<Hover | null>(null);
   const labelEls = useRef(new Map<string, HTMLDivElement>());
+  const messageEl = useRef<HTMLSpanElement>(null);
   const labels: Label[] = [];
   if (area === "All") {
     for (const d of lite) {
@@ -501,7 +503,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -541,7 +543,7 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="text-xs text-neutral-400" />
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
-      <div className={`pointer-events-none absolute ${area === "All" && !showHeights ? "bottom-[21rem] left-3 md:left-auto" : "right-3 bottom-[23.75rem]"} z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem]`}>
+      <div className={`pointer-events-none absolute ${waiting ? "max-md:hidden" : ""} ${area === "All" && !showHeights ? "bottom-[21rem] left-3 md:left-auto" : "right-3 bottom-[23.75rem]"} z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem]`}>
         {showHeights && <HeightLegend />}
         {area === "All" ? (
           <>
@@ -599,7 +601,7 @@ export default function CityStudio(props: CityStudioProps) {
           <span className="max-w-xl rounded-2xl bg-neutral-900/85 px-4 py-2 text-center text-sm text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-xl">Realistic buildings unavailable ({tilesError}). Check that Map Tiles API is enabled for your Google key. Showing the model city.</span>
         </div>
       )}
-      {look !== "real" && area !== "All" && modelUrl && !modelReady && <ModelStatus key={modelUrl} url={modelUrl} area={area} onRetry={() => setModelTry((n) => n + 1)} />}
+      {waiting && <ModelStatus key={modelUrl} pill={messageEl} url={modelUrl} area={area} onRetry={() => setModelTry((n) => n + 1)} />}
       {look !== "real" && area !== "All" && load.status === "loading" && !district && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
           <span className="rounded-full bg-neutral-900/85 px-4 py-2 text-sm text-neutral-200 ring-1 ring-white/10 backdrop-blur-xl">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
@@ -682,6 +684,8 @@ interface SceneProps extends CityStudioProps {
   onHover: (h: Hover | null) => void;
   labels: Label[];
   labelEls: RefObject<Map<string, HTMLDivElement>>;
+  /** The loading message, which the labels keep clear of. */
+  messageEl: RefObject<HTMLSpanElement | null>;
   onBuildingHover: BuildingHover;
   focus: Focus | null;
   onFocus: BuildingPick;
@@ -772,13 +776,14 @@ const LABEL_GAP = 4;
 /** Middle of the highest name (px): below the search bar, the filters and the demo notice. */
 const LABEL_TOP = 212;
 
-/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up or down. */
-function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; apart: boolean }) {
+/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up or down. While the loading message shows, labels under it move to just below it. */
+function LabelProjector({ labels, labelEls, messageEl, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; messageEl: RefObject<HTMLSpanElement | null>; apart: boolean }) {
   const camera = useThree((st) => st.camera);
   const size = useThree((st) => st.size);
   const v = useMemo(() => new THREE.Vector3(), []);
   const sizes = useRef(new WeakMap<HTMLElement, { screen: number; w: number; h: number }>());
-  useFrame(() => {
+  useFrame(({ gl }) => {
+    const message = messageEl.current;
     const spots: { el: HTMLDivElement; x: number; y: number; anchor: number; w: number; h: number; shown: boolean }[] = [];
     for (const l of labels) {
       const el = labelEls.current.get(l.key);
@@ -789,6 +794,7 @@ function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls
         box = { screen: size.width, w: el.offsetWidth, h: el.offsetHeight };
         sizes.current.set(el, box);
       }
+      if (message) box = { screen: -1, w: el.offsetWidth, h: el.offsetHeight }; // measured afresh: texts may change
       const y = ((1 - v.y) / 2) * size.height;
       spots.push({ el, x: ((v.x + 1) / 2) * size.width, y, anchor: y, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
     }
@@ -812,6 +818,20 @@ function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls
           if (Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP && s.y < o.y + need && s.y > o.y - need) s.y = o.y + need;
         }
       });
+    }
+    if (message) {
+      const view = gl.domElement.getBoundingClientRect(), m = message.getBoundingClientRect();
+      const left = m.left - view.left, right = m.right - view.left, top = m.top - view.top, bottom = m.bottom - view.top;
+      const seen = spots.filter((s) => s.shown).sort((a, b) => a.y - b.y);
+      for (const s of seen) {
+        if (s.x + s.w / 2 <= left || s.x - s.w / 2 >= right || s.y + s.h / 2 <= top || s.y - s.h / 2 >= bottom) continue;
+        s.y = bottom + s.h / 2 + LABEL_GAP;
+        // and below any label that is there already
+        for (const o of seen.filter((l) => l !== s).sort((a, b) => a.y - b.y)) {
+          const need = (s.h + o.h) / 2 + LABEL_GAP;
+          if (Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP && Math.abs(s.y - o.y) < need) s.y = o.y + need;
+        }
+      }
     }
     for (const { el, x, y, shown } of spots) {
       // write to the DOM only when a label moves, so a still camera costs no style recalculation
@@ -849,7 +869,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -1154,7 +1174,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
 
       <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${clean ? "c" : "d"}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
       <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} heights={heightsOn} />
-      <LabelProjector labels={labels} labelEls={labelEls} apart={isAll} />
+      <LabelProjector labels={labels} labelEls={labelEls} messageEl={messageEl} apart={isAll} />
       <Clock />
       <OverGround at={terrain.at} />
       <CameraControls ref={controls} makeDefault minDistance={isAll ? 900 : 40} maxDistance={isAll ? 60000 : Math.max(radius * 4, 9000)} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
