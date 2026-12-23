@@ -117,9 +117,23 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 | `steps` | setbacks as `[scale, share of the height]`, e.g. `[[0.86, 0.8], [0.7, 0.9]]` |
 | `mast` | length of a mast (m) |
 | `cap_glass`, `cap_h`, `cap_color` | another glass for the last floors and how deep; a painted band round the last floor |
-| `ends`, `end_color` | `blank`: the short sides have no windows |
+| `ends`, `end_color`, `end_gap` | walls without windows: `blank` for the short sides, or compass sides such as `n` or `w,n`; `end_gap` is the share left to a strip of windows |
+| `h` | the main roof's height measured in a photo (m); replaces the map's height |
+| `floors` | the number of floors, with `h`, where the map's count is wrong |
+| `roof`, `podium_roof`, `plant_color` | paint on the main roof, on the podium's roof, and on the rooftop plant room |
+| `helipad`, `tanks` | a helipad on the roof; big round water tanks |
+| `podium_h` | the podium's height (m) |
+| `parts` | another look or `h` for single `building:part` shapes, by id |
 | `tower`, `podium_floors` | how much of the outline the tower fills (1 = all) and how many floors its podium has |
 | `seen` | what the photos show: `full`, `front`, `sister`, `base` or `none` |
+
+**Aerial photos.** One drone or rooftop photo covers dozens of buildings, roofs included. `photo_camera.py` works out
+where the camera was, draws the building outlines over the photo so each tower can be matched to its lot, and measures
+roof heights (its help text has the steps). Against 8 Makati towers whose height was already right it was within about
+1 m. Never commit the photo itself.
+
+**Buildings the map does not have yet.** `extra-buildings.json` adds shapes read from a photo, by district, and
+`replaces` drops outdated ones. Remove an entry once OpenStreetMap has the building.
 
 **Which designs are confirmed.** `seen` goes into `<slug>.buildings.json`; the site shows it when you point at a tall
 building. `python3 scripts/blender/unsure.py` lists every building that still needs a photo in

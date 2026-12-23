@@ -402,6 +402,7 @@ function clayFor(name: string, p: CleanPalette): THREE.MeshStandardMaterial {
     n.startsWith("facade_condo") || n.startsWith("facade_office") || n.startsWith("crown") ||
     n === "roof_concrete" ||
     n.startsWith("roof_coat") ||
+    n.startsWith("roof_paint") ||
     n === "roof_parapet" ||
     n === "concrete" ||
     n === "bridge_parapet"

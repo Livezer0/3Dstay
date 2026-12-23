@@ -1,0 +1,189 @@
+{
+ "makati": [
+  {
+   "id": 9000000001,
+   "tags": {
+    "building": "apartments",
+    "name": "The Grand Midori Makati",
+    "height": "22"
+   },
+   "ring": [
+    [
+     14.5568027,
+     121.0166086
+    ],
+    [
+     14.5576935,
+     121.0166133
+    ],
+    [
+     14.5576889,
+     121.0162792
+    ],
+    [
+     14.5567981,
+     121.0163163
+    ]
+   ],
+   "note": "Base of the twin towers. The map has only Tower 1 (way/750332274), which stands on it."
+  },
+  {
+   "id": 9000000002,
+   "tags": {
+    "building:part": "yes",
+    "name": "The Grand Midori Tower 2",
+    "height": "119"
+   },
+   "ring": [
+    [
+     14.5569537,
+     121.0165344
+    ],
+    [
+     14.5568189,
+     121.0165344
+    ],
+    [
+     14.5568198,
+     121.0163627
+    ],
+    [
+     14.5570866,
+     121.0163627
+    ],
+    [
+     14.5570866,
+     121.016436
+    ],
+    [
+     14.5572006,
+     121.0164388
+    ],
+    [
+     14.5571961,
+     121.0166086
+    ],
+    [
+     14.5569519,
+     121.0166012
+    ]
+   ],
+   "note": "The southern twin, placed from the aerial photo to about 5 m."
+  },
+  {
+   "id": 9000000003,
+   "tags": {
+    "building": "apartments",
+    "name": "Parkford Suites Legazpi",
+    "building:levels": "35",
+    "height": "112"
+   },
+   "ring": [
+    [
+     14.5533434,
+     121.0162912
+    ],
+    [
+     14.5532883,
+     121.0165279
+    ],
+    [
+     14.5536057,
+     121.0166077
+    ],
+    [
+     14.5536654,
+     121.0163358
+    ],
+    [
+     14.5537197,
+     121.0160908
+    ],
+    [
+     14.553594,
+     121.016062
+    ],
+    [
+     14.5534574,
+     121.0160564
+    ],
+    [
+     14.553404,
+     121.0160685
+    ]
+   ],
+   "replaces": [
+    "way/35585519",
+    "way/35585520"
+   ],
+   "note": "Finished tower on the corner of Gamboa and Salcedo Streets, on the lots the map still shows as the ARCC Building and a construction site."
+  },
+  {
+   "id": 9000000006,
+   "tags": {
+    "building:part": "yes",
+    "height": "108"
+   },
+   "ring": [
+    [
+     14.5556405,
+     121.0142188
+    ],
+    [
+     14.5560746,
+     121.0141353
+    ],
+    [
+     14.5560475,
+     121.0139682
+    ],
+    [
+     14.5558938,
+     121.0138847
+    ],
+    [
+     14.5556903,
+     121.0138568
+    ],
+    [
+     14.5557672,
+     121.0140239
+    ],
+    [
+     14.5556044,
+     121.0140517
+    ]
+   ],
+   "replaces": [
+    "way/1068373261"
+   ],
+   "note": "Red Residences: the aerial photo shows the tower on the eastern part of the outline only."
+  },
+  {
+   "id": 9000000005,
+   "tags": {
+    "building:part": "yes",
+    "height": "101"
+   },
+   "ring": [
+    [
+     14.5560547,
+     121.0137668
+    ],
+    [
+     14.5560991,
+     121.0139441
+    ],
+    [
+     14.5562121,
+     121.0139227
+    ],
+    [
+     14.5561741,
+     121.0137445
+    ]
+   ],
+   "note": "The dark recessed wing that joins the two towers of Paseo de Roces."
+  }
+ ]
+}

@@ -14,8 +14,10 @@
   "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
   "crown_h": "height of the top in metres, crown_color: its colour, crown_dir: the compass side a slanted roof falls towards, steps: [scale, share of the height] of each setback, mast: length of a mast (all optional)",
   "cap_glass": "another glass for the last floors, cap_h metres deep; cap_color: a painted band round the last floor (optional)",
-  "ends": "blank = the short sides have no windows, end_color: their colour (optional)",
+  "ends": "blank = the short sides have no windows, or the compass sides that have none (\"n\", \"n,w\"); end_color: their colour; end_gap: share of that wall left to a strip of windows (optional)",
   "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
+  "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
+  "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
   "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
  },
  "buildings": {
@@ -126,9 +128,20 @@
   "way/35992834": {
    "name": "Greenbelt Parkplace",
    "facade": "concrete",
-   "wall": "#ece6d8",
-   "pattern": "balcony",
-   "seen": "front"
+   "wall": "#e9dfcf",
+   "pattern": "punched",
+   "seen": "full",
+   "glass": "#33363a",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "setback",
+   "steps": [
+    [
+     0.72,
+     0.86
+    ]
+   ],
+   "plant_color": "#e6dcc2",
+   "h": 122
   },
   "way/36980159": {
    "name": "Burgundy Corporate Tower",
@@ -167,9 +180,16 @@
   "way/36730842": {
    "name": "Senta",
    "facade": "concrete",
-   "wall": "#ecebe7",
-   "pattern": "ribbon",
-   "seen": "front"
+   "wall": "#e8e5e0",
+   "pattern": "balcony",
+   "seen": "full",
+   "glass": "#3f454b",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#474b50",
+   "accent_as": "slot",
+   "crown": "plant",
+   "plant_color": "#e2ded6",
+   "h": 128
   },
   "way/36980160": {
    "name": "West of Ayala",
@@ -276,10 +296,15 @@
   "way/36705063": {
    "name": "Greenbelt Radissons Condotel",
    "facade": "concrete",
-   "wall": "#ecebe7",
-   "pattern": "ribbon",
+   "wall": "#e9dfc6",
+   "pattern": "punched",
    "podium": "#3b3e44",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#393c3e",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "plant",
+   "plant_color": "#e6dabd",
+   "h": 100
   },
   "way/98572693": {
    "name": "Berjaya",
@@ -346,9 +371,14 @@
   "way/36776835": {
    "name": "Keyland Centre",
    "facade": "concrete",
-   "wall": "#e6e4df",
+   "wall": "#c9cccb",
    "pattern": "ribbon",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#4a5055",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#e3e8e8",
+   "h": 23.5,
+   "floors": 8
   },
   "way/35396478": {
    "name": "Citiland Herrera Tower",
@@ -362,10 +392,16 @@
   "way/80482888": {
    "name": "The Frabella I",
    "facade": "concrete",
-   "wall": "#dfe0dd",
+   "wall": "#dcd8d2",
    "pattern": "punched",
    "podium": "#c27a4f",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#2f3338",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "pergola",
+   "crown_h": 5,
+   "crown_color": "#cfc9bd",
+   "h": 94.7
   },
   "way/35982725": {
    "name": "Prince Plaza II",
@@ -465,10 +501,13 @@
    "name": "The Asia Tower",
    "facade": "concrete",
    "pattern": "punched",
-   "wall": "#cfcac0",
-   "glass": "#4fa39a",
+   "wall": "#cbc3b6",
+   "glass": "#454a4d",
    "photo": "metro_manila/makati/125_the-asia-tower.jpg",
-   "seen": "front"
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "plant",
+   "h": 79
   },
   "way/844522094": {
    "name": "Makati City Hall",
@@ -503,10 +542,17 @@
   "way/260727179": {
    "name": "Eton Parkview Greenbelt",
    "facade": "concrete",
-   "wall": "#e3e4e2",
-   "pattern": "balcony",
-   "podium": "#4b4f55",
-   "seen": "front"
+   "wall": "#cfd6df",
+   "pattern": "punched",
+   "podium": "#dcdddb",
+   "seen": "full",
+   "glass": "#4a6280",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "podium_floors": 8,
+   "crown": "plant",
+   "plant_color": "#4b4f57",
+   "cap_color": "#565b64",
+   "h": 105
   },
   "way/34236382": {
    "name": "Citiland Condominium 10 Tower 2",
@@ -550,10 +596,20 @@
   "way/36702554": {
    "name": "KL Tower",
    "facade": "concrete",
-   "pattern": "punched",
-   "wall": "#bfa493",
+   "pattern": "balcony",
+   "wall": "#7d6156",
    "photo": "metro_manila/makati/149_kl-tower.jpg",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#33302f",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "podium": "#6d5a4e",
+   "podium_floors": 9,
+   "ends": "w,n",
+   "end_color": "#e6e9ec",
+   "end_gap": 0.1,
+   "crown": "plant",
+   "plant_color": "#eceeef",
+   "h": 100
   },
   "way/38795411": {
    "name": "Calcan Building",
@@ -576,7 +632,15 @@
    "facade": "concrete",
    "wall": "#ecebe6",
    "pattern": "punched",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#33383e",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "n",
+   "end_color": "#f0f1f2",
+   "end_gap": 0.1,
+   "crown": "plant",
+   "plant_color": "#eceeef",
+   "h": 42
   },
   "way/29086646": {
    "name": "Parc Regent",
@@ -613,17 +677,27 @@
   "way/36784672": {
    "name": "Centro Escolar University",
    "facade": "concrete",
-   "wall": "#a8716b",
-   "glass": "#2f3438",
-   "pattern": "ribbon",
-   "seen": "front"
+   "wall": "#8f6467",
+   "glass": "#2c2e33",
+   "pattern": "punched",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "n",
+   "end_color": "#875c61",
+   "helipad": 1,
+   "plant_color": "#7d555a",
+   "h": 50
   },
   "way/1068373262": {
    "name": "The Flats at Amorsolo",
    "facade": "concrete",
-   "wall": "#c9c7c1",
-   "pattern": "balcony",
-   "seen": "front"
+   "wall": "#9b9fa4",
+   "pattern": "fins",
+   "seen": "full",
+   "glass": "#2f343a",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "flat",
+   "h": 50.7
   },
   "way/35893550": {
    "name": "Robinsons Summit Center",
@@ -906,14 +980,17 @@
   "way/35992848": {
    "name": "Legaspi Parkview",
    "facade": "concrete",
-   "pattern": "ribbon",
-   "wall": "#bf8a5a",
-   "glass": "#40383a",
-   "podium": "#e0d6c2",
-   "accent": "#e6dcc8",
-   "accent_as": "pier",
+   "pattern": "punched",
+   "wall": "#e7e8ec",
+   "glass": "#3b424b",
+   "podium": "#bf8a5a",
    "photo": "metro_manila/makati/264_legaspi-parkview.jpg",
-   "seen": "front"
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "podium_floors": 4,
+   "crown": "plant",
+   "plant_color": "#8e8b88",
+   "h": 100
   },
   "way/36785753": {
    "name": "Feliza Building",
@@ -976,9 +1053,34 @@
   "way/1068373263": {
    "name": "Paseo de Roces",
    "facade": "concrete",
-   "wall": "#ecd9d3",
-   "pattern": "ribbon",
-   "seen": "front"
+   "wall": "#dbddd8",
+   "pattern": "punched",
+   "seen": "full",
+   "glass": "#3c4145",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#e5bfae",
+   "accent_as": "pier",
+   "crown": "plant",
+   "plant_color": "#e0b3a4",
+   "podium_h": 27,
+   "podium_roof": "#5d7358",
+   "parts": {
+    "538480591": {
+     "h": 106
+    },
+    "538480590": {
+     "h": 94.5
+    },
+    "9000000005": {
+     "h": 101,
+     "wall": "#8e9094",
+     "glass": "#1c1e22",
+     "pattern": "ribbon",
+     "accent": "",
+     "crown": "flat",
+     "roof": "#6f8f74"
+    }
+   }
   },
   "way/36776827": {
    "name": "Maxicare Tower",
@@ -1058,9 +1160,13 @@
   "way/36782192": {
    "name": "First Life Center",
    "facade": "concrete",
-   "wall": "#a3a29d",
+   "wall": "#d5d8d6",
    "pattern": "ribbon",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#2d6699",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#2f5349",
+   "h": 26
   },
   "way/144850882": {
    "name": "Sagittarius Building",
@@ -1144,9 +1250,13 @@
   "way/35972602": {
    "name": "Kalayaan Building",
    "facade": "concrete",
-   "wall": "#5a5d60",
+   "wall": "#474b53",
    "pattern": "punched",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#1f2329",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#1f80b6",
+   "h": 25
   },
   "way/36776825": {
    "name": "Erechem",
@@ -1159,9 +1269,13 @@
   "way/36782189": {
    "name": "Golden Rock Building",
    "facade": "concrete",
-   "wall": "#6d7073",
+   "wall": "#a8a59d",
    "pattern": "punched",
-   "seen": "front"
+   "seen": "full",
+   "glass": "#35393c",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#5f9b90",
+   "h": 26
   },
   "way/36982143": {
    "name": "Victoria de Makati",
@@ -1184,10 +1298,17 @@
   "way/36776399": {
    "name": "Medical Plaza",
    "facade": "concrete",
-   "wall": "#ecebe6",
+   "wall": "#e6dfd0",
    "pattern": "punched",
-   "glass": "#b85a3a",
-   "seen": "front"
+   "glass": "#3a3d41",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#2c4a6b",
+   "accent_as": "corners",
+   "crown": "plant",
+   "plant_color": "#dcd4c3",
+   "podium_h": 18,
+   "h": 69.7
   },
   "way/28595003": {
    "name": "Salcedo Park Twin Towers",
@@ -1334,9 +1455,13 @@
   "way/36782811": {
    "name": "Windsor Tower",
    "facade": "concrete",
-   "wall": "#c9c4ba",
-   "pattern": "ribbon",
-   "seen": "front"
+   "wall": "#d8cebc",
+   "pattern": "fins",
+   "seen": "full",
+   "glass": "#43433f",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#3d5a4b",
+   "h": 25
   },
   "way/36782813": {
    "name": "GSIS",
@@ -1757,10 +1882,16 @@
    "name": "King's Court",
    "facade": "glass",
    "pattern": "curtain",
-   "wall": "#8a8e90",
-   "glass": "#3c4548",
+   "wall": "#2a2d31",
+   "glass": "#16181c",
    "photo": "metro_manila/makati/234_king-s-court.jpg",
-   "seen": "front"
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "cap_color": "#e2ded6",
+   "crown": "plant",
+   "plant_color": "#e8e2d2",
+   "roof": "#56606e",
+   "h": 35.7
   },
   "way/36785365": {
    "name": "Sterling Centre",
@@ -1816,10 +1947,362 @@
    "name": "BenLife",
    "facade": "concrete",
    "photo": "metro_manila/makati/320_benlife.jpg",
+   "pattern": "punched",
+   "wall": "#a39f98",
+   "glass": "#34373b",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#8d4a4d",
+   "h": 23.8
+  },
+  "way/9000000001": {
+   "name": "The Grand Midori Makati",
+   "facade": "concrete",
+   "wall": "#eceae4",
+   "glass": "#56604f",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#f4f3ef",
+   "accent_as": "pier",
+   "crown": "plant",
+   "plant_color": "#e9e9e5",
+   "podium_h": 22,
+   "h": 112,
+   "podium_roof": "#6f8f7a"
+  },
+  "way/9000000003": {
+   "name": "Parkford Suites Legazpi",
+   "facade": "concrete",
+   "wall": "#e6ebe8",
+   "glass": "#5c7871",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#f1f4f2",
+   "accent_as": "pier",
+   "crown": "plant",
+   "plant_color": "#eef0ee",
+   "h": 112,
+   "tower": 1
+  },
+  "way/36521609": {
+   "name": "One Legaspi Park",
+   "facade": "concrete",
+   "wall": "#e9edec",
+   "glass": "#5e7a77",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "canopy",
+   "crown_h": 3.5,
+   "crown_color": "#b3cdc6",
+   "h": 140
+  },
+  "way/36524224": {
+   "name": "Greenbelt Chancellor",
+   "facade": "concrete",
+   "wall": "#cdc8c0",
+   "glass": "#4a4d52",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "setback",
+   "steps": [
+    [
+     0.74,
+     0.86
+    ]
+   ],
+   "accent": "#e4e1da",
+   "accent_as": "pier",
+   "h": 111.7
+  },
+  "way/35585521": {
+   "name": "Luz Building",
+   "facade": "glass",
+   "photo": "metro_manila/makati/188_luz-building.jpg",
+   "wall": "#aab4bf",
+   "glass": "#33506b",
+   "pattern": "curtain",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "podium": "#6b7480",
+   "podium_floors": 5,
+   "crown": "plant",
+   "plant_color": "#8aa0b4",
+   "h": 65
+  },
+  "way/36702434": {
+   "name": "Island Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/129_island-tower.jpg",
+   "wall": "#a5abb2",
+   "glass": "#6d747c",
+   "pattern": "fins",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "flat",
+   "h": 75.7
+  },
+  "way/36782815": {
+   "name": "MAN Tower",
+   "facade": "concrete",
+   "wall": "#858b94",
+   "glass": "#2b2f35",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "n",
+   "end_color": "#7f868f",
+   "crown": "plant",
+   "plant_color": "#7b8088",
+   "h": 91
+  },
+  "way/36782817": {
+   "name": "Greenbelt Hamilton",
+   "facade": "concrete",
+   "wall": "#e8eaed",
+   "glass": "#3a4047",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "n",
+   "end_color": "#e9ecf0",
+   "end_gap": 0.16,
+   "crown": "frame",
+   "crown_h": 4,
+   "crown_color": "#eef0f1"
+  },
+  "way/36782193": {
+   "name": "Greenbelt Madison",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/073_greenbelt-madison.jpg",
+   "wall": "#e4e6e8",
+   "glass": "#3b424c",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "n",
+   "end_color": "#e3e7ec",
+   "end_gap": 0.2,
+   "crown": "frame",
+   "crown_h": 6,
+   "crown_color": "#e9ecee",
+   "roof": "#a7c2d8",
+   "h": 90.7
+  },
+  "way/531941280": {
+   "name": "The Beacon",
+   "facade": "concrete",
+   "wall": "#eceef0",
+   "glass": "#5b6672",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "frame",
+   "crown_h": 6,
+   "crown_color": "#e8eaec",
+   "podium_h": 24,
+   "parts": {
+    "531941279": {
+     "h": 138.7
+    },
+    "538480593": {
+     "h": 141
+    }
+   }
+  },
+  "way/36969697": {
+   "name": "Oriental Place Condo",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/309_oriental-place-condo.jpg",
+   "wall": "#ead9c5",
+   "glass": "#2e2f33",
+   "pattern": "punched",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#8f4f47",
+   "accent_as": "pier",
+   "podium_h": 16,
+   "podium_roof": "#9b5c53",
+   "crown": "plant",
+   "plant_color": "#c9b29e",
+   "h": 102.4
+  },
+  "way/1156190040": {
+   "name": "Oriental Garden Makati",
+   "facade": "concrete",
+   "wall": "#c58f8b",
+   "glass": "#35604f",
+   "pattern": "balcony",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#cf9c97",
+   "accent_as": "strips",
+   "crown": "plant",
+   "plant_color": "#d6a49d",
+   "cap_color": "#cf9d98",
+   "h": 101
+  },
+  "way/36981845": {
+   "name": "",
+   "facade": "glass",
+   "wall": "#5a6068",
+   "glass": "#22262b",
+   "pattern": "curtain",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "n",
+   "end_color": "#7a818a",
+   "crown": "plant",
+   "h": 39.6
+  },
+  "way/1068373260": {
+   "name": "Red Residences",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/329_red-residences.jpg",
+   "wall": "#e2dcd2",
+   "glass": "#4a4745",
+   "pattern": "punched",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#d9b3a6",
+   "accent_as": "pier",
+   "cap_color": "#7a3b38",
+   "crown": "plant",
+   "plant_color": "#d9d2c6",
+   "podium_h": 20,
+   "podium": "#8a4440",
+   "h": 108,
+   "floors": 33
+  },
+  "way/36776400": {
+   "name": "Ram Plaza",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/238_ram-plaza.jpg",
+   "wall": "#8590a0",
+   "glass": "#2f3a49",
    "pattern": "ribbon",
-   "wall": "#a9aeb0",
-   "glass": "#3e4448",
-   "seen": "front"
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "accent": "#1f2329",
+   "accent_as": "slot",
+   "crown": "plant",
+   "plant_color": "#e6e9ea",
+   "tanks": 4,
+   "podium_h": 16,
+   "h": 100.6
+  },
+  "way/36969051": {
+   "name": "Kings Court 2",
+   "facade": "glass",
+   "wall": "#2a2d31",
+   "glass": "#16181c",
+   "pattern": "curtain",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "podium": "#b7ab96",
+   "podium_floors": 4,
+   "cap_color": "#e4e1da",
+   "crown": "plant",
+   "plant_color": "#9a9a96",
+   "roof": "#56606e",
+   "h": 25
+  },
+  "way/36981836": {
+   "name": "One Oculus Center",
+   "facade": "glass",
+   "photo": "metro_manila/makati/153_one-oculus-center.jpg",
+   "wall": "#4b4f56",
+   "glass": "#23262b",
+   "pattern": "ribbon",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "ends": "w",
+   "end_color": "#b4b8bc",
+   "end_gap": 0.0,
+   "accent": "#aab0b6",
+   "accent_as": "pier",
+   "crown": "flat",
+   "roof": "#dfe7ea",
+   "h": 58
+  },
+  "way/25783485": {
+   "name": "Makati Medical Center",
+   "facade": "concrete",
+   "wall": "#b2b5b5",
+   "glass": "#3a4348",
+   "pattern": "ribbon",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "podium_h": 20,
+   "podium_roof": "#9fc9d6",
+   "crown": "plant",
+   "parts": {
+    "538421728": {
+     "h": 32.5,
+     "wall": "#747b83",
+     "glass": "#353c43",
+     "pattern": "ribbon",
+     "crown": "pyramid",
+     "crown_h": 2.5,
+     "crown_color": "#1f7fc4",
+     "cap_color": ""
+    },
+    "538421729": {
+     "h": 33,
+     "wall": "#7d848c",
+     "glass": "#2c4239",
+     "pattern": "fins",
+     "roof": "#5f8dc4",
+     "crown": "flat",
+     "plant_color": "#6f8fc0"
+    },
+    "538421730": {
+     "h": 40,
+     "facade": "glass",
+     "wall": "#8b9497",
+     "glass": "#5d8c7f",
+     "pattern": "curtain",
+     "roof": "#dbd8cc",
+     "helipad": 1
+    }
+   }
+  },
+  "way/36783479": {
+   "name": "Filipino Building",
+   "facade": "concrete",
+   "wall": "#b5afa5",
+   "glass": "#3b3f42",
+   "pattern": "ribbon",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "crown": "plant",
+   "plant_color": "#7e3033",
+   "h": 24
+  },
+  "way/368147015": {
+   "name": "I-Care",
+   "facade": "concrete",
+   "wall": "#e4e6e5",
+   "glass": "#33383d",
+   "pattern": "ribbon",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#c88f86",
+   "h": 23.9
+  },
+  "way/36782812": {
+   "name": "VMC",
+   "facade": "concrete",
+   "wall": "#98a0aa",
+   "glass": "#4b525b",
+   "pattern": "blank",
+   "seen": "full",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "roof": "#e7ecec",
+   "h": 25.8
   }
  }
 }
