@@ -839,12 +839,13 @@ end $$;
 
 -- Puts the payment of a cancelled or decided booking down for a refund.
 create or replace function public.queue_booking_refund(p_id uuid)
-returns void language sql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public as $$
+begin -- plpgsql: an sql function can't name a status that this same run adds
   insert into public.refunds (provider, payment_reference, booking_id, amount_centavos, reason)
   select payment_provider, payment_reference, id, total_php * 100, 'booking' from public.bookings
   where id = p_id and payment_status = 'refund_pending' and payment_reference is not null
   on conflict do nothing;
-$$;
+end $$;
 
 -- The door number, for guests who paid and whose stay is still on.
 create or replace function public.guest_unit_numbers(p_tokens uuid[])
