@@ -520,20 +520,19 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="text-xs text-neutral-400" />
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
-      <div className={`pointer-events-none absolute ${waiting ? "max-md:hidden" : ""} ${area === "All" && !showHeights ? "bottom-[21rem] left-3 md:left-auto" : "right-3 bottom-[23.75rem]"} z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem]`}>
-        {showHeights && <HeightLegend />}
-        {area === "All" ? (
-          <>
-            {!showHeights && <span className="md:hidden">⛰️ m above sea</span>}
+      {showHeights && (
+        <div className={`pointer-events-none absolute right-3 bottom-[23.75rem] z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem] ${waiting ? "max-md:hidden" : ""}`}>
+          <HeightLegend />
+          {area === "All" ? (
             <span className="hidden md:inline">⛰️ Metres next to each name: ground above sea level</span>
-          </>
-        ) : (
-          <>
-            ⛰️ {area}: ground about <span className="font-semibold text-white">{AREA_HEIGHT[area].typical} m above sea level</span>
-            <span className="hidden md:inline"> · mostly {AREA_HEIGHT[area].low}–{AREA_HEIGHT[area].high} m</span>
-          </>
-        )}
-      </div>
+          ) : (
+            <>
+              ⛰️ {area}: ground about <span className="font-semibold text-white">{AREA_HEIGHT[area].typical} m above sea level</span>
+              <span className="hidden md:inline"> · mostly {AREA_HEIGHT[area].low}–{AREA_HEIGHT[area].high} m</span>
+            </>
+          )}
+        </div>
+      )}
       {focus && !chosen && (
         <div className="pointer-events-none absolute inset-x-0 bottom-44 z-10 flex justify-center md:bottom-24">
           <span className="pointer-events-auto flex items-center gap-2 rounded-full bg-neutral-900/90 py-1.5 pr-1.5 pl-4 text-sm text-white shadow-xl ring-1 ring-orange-400/50 backdrop-blur">
