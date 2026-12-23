@@ -61,3 +61,11 @@ export function serviceRoleKey(): string | null {
 export function cronSecret(): string | null {
   return process.env.CRON_SECRET || null;
 }
+
+/**
+ * Server-only. Whether to say on the home page that the listings are demo data: only when whoever runs the
+ * site has asked for it (SHOW_DEMO_NOTICE=1), never to visitors by default. The demo listings show either way.
+ */
+export function isDemoNoticeOn(): boolean {
+  return process.env.SHOW_DEMO_NOTICE === "1" && !isSupabaseConfigured();
+}

@@ -34,13 +34,13 @@ const CityStudio = dynamic(() => import("@/components/studio/CityStudio"), {
   loading: () => <div className="absolute inset-0 animate-pulse bg-neutral-900" />,
 });
 
-/** Dark glass UI (matches the studio's Clean look; orange is the one accent). */
+/** Dark glass UI (orange is the one accent). */
 export const GLASS = "rounded-2xl bg-neutral-900/80 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl";
 const PILL = "rounded-full bg-neutral-900/80 shadow-lg ring-1 ring-white/10 backdrop-blur-xl";
 const ACTIVE = "bg-orange-500 text-white";
 const INACTIVE = "text-neutral-300 hover:bg-white/10";
 
-export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data: DiscoveryData; googleMapsKey: string | null; mapboxToken: string | null; dataMode: "mock" | "supabase" }) {
+export function Explorer({ data, googleMapsKey, mapboxToken, showDemoNotice }: { data: DiscoveryData; googleMapsKey: string | null; mapboxToken: string | null; showDemoNotice: boolean }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [selectedTowerId, setSelectedTowerId] = useState<string | null>(null);
   /** A building of the 3D city without listings, clicked or searched for. Never together with a tower. */
@@ -170,7 +170,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           </nav>
         </div>
         <FilterBar filters={filters} onChange={onFilters} resultCount={results.length} />
-        {dataMode === "mock" && (
+        {showDemoNotice && (
           <span className="pointer-events-auto rounded-full bg-amber-400/15 px-3 py-1 text-xs font-medium text-amber-300 ring-1 ring-amber-300/20 backdrop-blur">
             Demo data · add Supabase keys to go live
           </span>

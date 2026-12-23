@@ -74,29 +74,7 @@ const LIFT_M = 9; // gap opened above the selected floor (cutaway)
 /** Bare ground of the procedural city per time of day. */
 const GROUND: Record<LightPreset, string> = { day: "#9aa093", dusk: "#7d7a72", night: "#1d2126" };
 
-/** "Clean" look: an architect's model. Cream clay towers on a dark ground, one orange accent. */
-export interface CleanPalette {
-  bg: string;
-  ground: string;
-  grid: string;
-  road: string;
-  green: string;
-  water: string;
-  low: string;
-  clay: string;
-  sun: [number, number, number];
-  sunColor: string;
-  sunI: number;
-  hemi: number;
-}
 export const ACCENT = "#f97316";
-const TALL_M = 24; // buildings from this height up are drawn in clay; lower ones fade into the ground
-const CLEAN: Record<LightPreset, CleanPalette> = {
-  day: { bg: "#2a2b2f", ground: "#303135", grid: "#393b40", road: "#3b3c41", green: "#34403a", water: "#24303c", low: "#4a4c52", clay: "#f1ede6", sun: [-700, 520, 420], sunColor: "#fffaf2", sunI: 1.7, hemi: 1.0 },
-  dusk: { bg: "#2c2623", ground: "#342e2a", grid: "#3e3732", road: "#3f3833", green: "#373b30", water: "#262c35", low: "#4f4843", clay: "#f0dcc4", sun: [-1200, 300, 300], sunColor: "#ffb37a", sunI: 2.6, hemi: 0.6 },
-  night: { bg: "#131417", ground: "#1a1b1e", grid: "#232428", road: "#222327", green: "#1d2420", water: "#141b24", low: "#2c2d31", clay: "#9a9284", sun: [500, 900, -700], sunColor: "#9fb4ff", sunI: 0.7, hemi: 0.35 },
-};
-
 /**
  * Most pixels the studio renders per frame (about 2560 × 1640). Sharp at up to 2x on ordinary screens,
  * but a large high-density window does not get frame buffers so big (with 4x MSAA and the effects)
@@ -154,11 +132,11 @@ export default function CityStudio(props: CityStudioProps) {
     }, 1200);
     return () => clearTimeout(t);
   }, [gpuLost, gpuResets]);
-  const [lookPref, setLookPref] = useState<Look>("clean");
+  const [realistic, setRealistic] = useState(false);
   const [heights, setHeights] = useState(false);
   const [tilesError, setTilesError] = useState<string | null>(null);
   const [googleAttribution, setGoogleAttribution] = useState("");
-  const look: Look = lookPref === "real" && (!googleMapsKey || tilesError) ? "clean" : lookPref;
+  const look: Look = realistic && googleMapsKey && !tilesError ? "real" : "model";
   const [loaded, setLoaded] = useState<{ area: Area | "All"; load: Load } | null>(null);
   const showHeights = heights && look !== "real";
   const load: Load = loaded?.area === area ? loaded.load : { status: "loading" };
@@ -181,7 +159,6 @@ export default function CityStudio(props: CityStudioProps) {
   // The cutaway gap only works on our own tower models; scanned or Blender-built buildings cannot be split,
   // so there the listed floors are drawn as glowing bands around the real building.
   const lift = look === "model" && !district ? LIFT_M : 0;
-  const clean = look === "clean" ? CLEAN[presetAt(props.hour)] : null;
 
   // The plain city from OpenStreetMap is only for areas without a built model: its servers are slow and often busy.
   const needsCity = districtState?.area === area && districtState.meta === null;
@@ -487,7 +464,7 @@ export default function CityStudio(props: CityStudioProps) {
   }
 
   return (
-    <div className="absolute inset-0" style={{ background: clean?.bg ?? light.fog }}>
+    <div className="absolute inset-0" style={{ background: light.fog }}>
       <Canvas
         key={gpuResets}
         shadows
@@ -503,7 +480,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -580,21 +557,18 @@ export default function CityStudio(props: CityStudioProps) {
             Heights
           </button>
         )}
-        <div className="flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur" role="radiogroup" aria-label="Building look">
-          {(googleMapsKey ? (["real", "clean", "model"] as const) : (["clean", "model"] as const)).map((l) => (
-            <button
-              key={l}
-              type="button"
-              role="radio"
-              aria-checked={look === l}
-              disabled={l === "real" && tilesError !== null}
-              onClick={() => setLookPref(l)}
-              className={`px-3 py-2 text-sm font-medium disabled:opacity-40 ${look === l ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"}`}
-            >
-              {LOOK_LABEL[l]}
-            </button>
-          ))}
-        </div>
+        {googleMapsKey && (
+          <button
+            type="button"
+            aria-pressed={look === "real"}
+            disabled={tilesError !== null}
+            onClick={() => setRealistic((on) => !on)}
+            title="Google's 3D imagery"
+            className={`rounded-full px-3 py-2 text-sm font-medium shadow-lg ring-1 ring-white/10 backdrop-blur disabled:opacity-40 ${look === "real" ? "bg-orange-500 text-white" : "bg-neutral-900/85 text-neutral-300 hover:bg-neutral-800"}`}
+          >
+            Realistic
+          </button>
+        )}
       </div>
       {tilesError && (
         <div className="pointer-events-none absolute inset-x-0 top-64 flex justify-center">
@@ -619,8 +593,8 @@ export default function CityStudio(props: CityStudioProps) {
   );
 }
 
-type Look = "real" | "clean" | "model";
-const LOOK_LABEL: Record<Look, string> = { real: "Realistic", clean: "Clean", model: "Detailed" };
+/** The site's own detailed city, or Google's 3D imagery (only offered with a key). */
+type Look = "real" | "model";
 
 /** Shows (or hides, with null) the building-name tooltip at a pointer position. */
 export type BuildingHover = (info: HoverInfo | null, clientX: number, clientY: number) => void;
@@ -677,7 +651,6 @@ interface SceneProps extends CityStudioProps {
   center: { lat: number; lng: number };
   radius: number;
   district: DistrictMeta | null;
-  clean: CleanPalette | null;
   towers: PlacedTower[];
   skip: Set<number>;
   hover: Hover | null;
@@ -869,7 +842,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -913,21 +886,6 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
     greenGeo?.dispose();
     waterGeo?.dispose();
   }, [greenGeo, waterGeo]);
-
-  // Clean look: tall buildings in clay, low ones as dark context.
-  const isClean = clean !== null;
-  const cleanGeo = useMemo(() => {
-    if (!city || !isClean) return null;
-    const keep = city.buildings.filter((b) => !skip.has(b.id));
-    return { tall: withBoundsTree(buildCity(keep.filter((b) => b.h >= TALL_M))), low: withBoundsTree(buildCity(keep.filter((b) => b.h < TALL_M))) };
-  }, [city, skip, isClean]);
-  useEffect(() => () => {
-    if (!cleanGeo) return;
-    for (const g of [cleanGeo.tall, cleanGeo.low]) {
-      g.roofs.dispose();
-      g.walls.dispose();
-    }
-  }, [cleanGeo]);
 
   // Hover: name the OpenStreetMap building under the mouse.
   const cityIndex = useMemo(() => (city ? new FootprintIndex(city.buildings.filter((b) => !skip.has(b.id))) : null), [city, skip]);
@@ -1038,78 +996,30 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
     </>
   );
 
-  const cleanCity = clean && (
-    <>
-      <mesh rotation-x={-Math.PI / 2} receiveShadow visible={!hasGround}>
-        <planeGeometry args={[radius * 8, radius * 8]} />
-        <meshStandardMaterial color={clean.ground} roughness={1} />
-      </mesh>
-      <gridHelper args={[radius * 8, 160, clean.grid, clean.grid]} position={[0, 0.05, 0]} visible={!hasGround} />
-      {greenGeo && (
-        <mesh geometry={greenGeo} receiveShadow>
-          <meshStandardMaterial color={clean.green} roughness={1} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
-        </mesh>
-      )}
-      {waterGeo && (
-        <mesh geometry={waterGeo} receiveShadow>
-          <meshStandardMaterial color={clean.water} roughness={0.3} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
-        </mesh>
-      )}
-      {roadGeo && (
-        <mesh geometry={roadGeo} receiveShadow>
-          <meshStandardMaterial color={clean.road} roughness={1} polygonOffset polygonOffsetFactor={-4} polygonOffsetUnits={-4} />
-        </mesh>
-      )}
-      {cleanGeo && (
-        <group onPointerMove={hoverCity} onPointerOut={leaveCity} onClick={pickCity}>
-          <mesh geometry={cleanGeo.low.walls} castShadow receiveShadow>
-            <meshStandardMaterial color={clean.low} roughness={0.95} />
-          </mesh>
-          <mesh geometry={cleanGeo.low.roofs} receiveShadow>
-            <meshStandardMaterial color={clean.low} roughness={0.95} />
-          </mesh>
-          <mesh geometry={cleanGeo.tall.walls} castShadow receiveShadow>
-            <meshStandardMaterial color={clean.clay} roughness={0.85} />
-          </mesh>
-          <mesh geometry={cleanGeo.tall.roofs} castShadow receiveShadow>
-            <meshStandardMaterial color={clean.clay} roughness={0.85} />
-          </mesh>
-        </group>
-      )}
-    </>
-  );
-
-  const sun = clean ? { pos: clean.sun, color: clean.sunColor, i: clean.sunI, hemi: clean.hemi } : { pos: light.sun, color: light.sunColor, i: light.sunI, hemi: light.hemi };
-
   return (
     <>
-      {clean ? (
-        <>
-          {hasGround ? <fogExp2 attach="fog" args={[clean.bg, 0.00009]} /> : <fog attach="fog" args={[clean.bg, radius * 1.6, radius * 5]} />}
-          <color attach="background" args={[clean.bg]} />
-        </>
-      ) : hasGround ? (
+      {hasGround ? (
         // Manila haze: the city stays crisp, the bay and the mountains fade into the sky
         <fogExp2 attach="fog" args={[light.fog, isAll ? light.haze * 0.42 : light.haze]} />
       ) : (
         <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
       )}
-      {isAll && hasGround && <HighHaze density={clean ? 0.000022 : light.haze * 0.42} />}
-      {!clean && <SkyDome radius={60000} />}
-      {!clean && light.stars > 0.05 && <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />}
+      {isAll && hasGround && <HighHaze density={light.haze * 0.42} />}
+      <SkyDome radius={60000} />
+      {light.stars > 0.05 && <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />}
       {/* heights above the sea, lowered to the scene's own zero */}
       <group position-y={-terrain.datum}>
-        {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} clean={clean} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
-        {showSurroundings && ground && lite.length > 0 && <LiteDistricts districts={lite} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={inMain} />}
-        {showSurroundings && ground && standIn && <LiteDistricts key={standIn.slug} districts={[standIn]} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={null} />}
-        {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} clean={clean} />}
+        {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
+        {showSurroundings && ground && lite.length > 0 && <LiteDistricts districts={lite} ground={ground} center={center} preset={lightPreset} windows={light.windows} hidden={inMain} />}
+        {showSurroundings && ground && standIn && <LiteDistricts key={standIn.slug} districts={[standIn]} ground={ground} center={center} preset={lightPreset} windows={light.windows} hidden={null} />}
+        {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} />}
       </group>
-      <hemisphereLight args={[clean ? "#dfe8ff" : "#c4d6ff", "#4a4540", sun.hemi]} />
+      <hemisphereLight args={["#c4d6ff", "#4a4540", light.hemi]} />
       <directionalLight
         key={radius}
-        position={isAll ? [sun.pos[0] * 8, sun.pos[1] * 8, sun.pos[2] * 8] : sun.pos}
-        color={sun.color}
-        intensity={sun.i}
+        position={isAll ? [light.sun[0] * 8, light.sun[1] * 8, light.sun[2] * 8] : light.sun}
+        color={light.sunColor}
+        intensity={light.sunI}
         castShadow
         shadow-mapSize={[4096, 4096]}
         shadow-bias={isAll ? -0.0008 : -0.0004}
@@ -1121,7 +1031,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
       />
       {/* Reflections for the glass towers: the same sky (and a soft city glow), rendered locally, no downloads.
           Re-rendered each quarter hour as the time changes. */}
-      <Environment key={Math.round(hour * 2)} resolution={128} frames={1} environmentIntensity={clean ? 0.12 : light.sky ? 0.42 : 0.5}>
+      <Environment key={Math.round(hour * 2)} resolution={128} frames={1} environmentIntensity={light.sky ? 0.42 : 0.5}>
         <SkyDome radius={450} follow={false} />
         <Lightformer intensity={light.sky ? 0.6 : 0.25} position={[0, -20, -60]} scale={[300, 30, 1]} color={light.fog} />
         <Lightformer intensity={light.sky ? 0.5 : 0.15} rotation-x={Math.PI / 2} position={[0, 80, 0]} scale={[300, 300, 1]} color={light.sky ? "#9fb7d6" : "#2a3350"} />
@@ -1130,23 +1040,23 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
       {look === "real" && googleMapsKey ? (
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} groundAt={terrain.at} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
       ) : isAll ? null : district && modelUrl ? (
-        <ModelBoundary key={modelUrl} url={modelUrl} fallback={cleanCity ?? procedural}>
-          <Suspense fallback={cleanCity ?? procedural}>
+        <ModelBoundary key={modelUrl} url={modelUrl} fallback={procedural}>
+          <Suspense fallback={procedural}>
             {ground && (
               <group position-y={-terrain.datum}>
-                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
               </group>
             )}
             {extras && ground && (
               <group position={districtAt}>
-                <Trees trees={extras.trees} ground={ground} clean={clean?.green ?? null} />
-                {!clean && <Traffic roads={extras.roads} ground={ground} />}
+                <Trees trees={extras.trees} ground={ground} />
+                <Traffic roads={extras.roads} ground={ground} />
               </group>
             )}
           </Suspense>
         </ModelBoundary>
       ) : (
-        cleanCity ?? procedural
+        procedural
       )}
 
       {towers.map((t) => (
@@ -1157,7 +1067,6 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
           selectedFloor={t.result.tower.id === selectedTowerId ? selectedFloor : null}
           night={lightPreset === "night"}
           overlay={look !== "model" || t.onReal}
-          clean={clean ? { clay: clean.clay, body: look === "clean" && !t.onReal } : null}
           lift={lift}
           hover={hover?.towerId === t.result.tower.id ? hover.floor : null}
           onHover={(floor) => onHover(floor === null ? null : { towerId: t.result.tower.id, floor })}
@@ -1172,8 +1081,8 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
         </lineSegments>
       )}
 
-      <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${clean ? "c" : "d"}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
-      <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} heights={heightsOn} />
+      <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
+      <Effects windows={light.windows} saturation={light.saturation} lowGpu={lowGpu} heights={heightsOn} />
       <LabelProjector labels={labels} labelEls={labelEls} messageEl={messageEl} apart={isAll} />
       <Clock />
       <OverGround at={terrain.at} />
@@ -1201,24 +1110,6 @@ function outlineGeometry(pts: Pt[], h: number): THREE.BufferGeometry {
     }
   }
   for (const [x, z] of pts) pos.push(x, 0.3, z, x, h, z);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  return g;
-}
-
-/** Wireframe "representation" of a tower: one outline per floor plus the vertical corners. */
-function floorRings(pts: Pt[], floors: number, fh: number): THREE.BufferGeometry {
-  const pos: number[] = [];
-  const top = floors * fh;
-  for (let f = 0; f <= floors; f++) {
-    const y = f * fh + 0.05;
-    for (let i = 0; i < pts.length; i++) {
-      const [ax, az] = pts[i];
-      const [bx, bz] = pts[(i + 1) % pts.length];
-      pos.push(ax, y, az, bx, y, bz);
-    }
-  }
-  for (const [x, z] of pts) pos.push(x, 0, z, x, top, z);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   return g;
@@ -1261,7 +1152,6 @@ function TowerModel({
   selectedFloor,
   night,
   overlay,
-  clean,
   lift,
   hover,
   onHover,
@@ -1274,8 +1164,6 @@ function TowerModel({
   night: boolean;
   /** Realistic look: draw see-through floor bands around the real building instead of a model. */
   overlay: boolean;
-  /** Clean look: a clay body (unless the building already exists in a Blender district) and orange floor rings when selected. */
-  clean: { clay: string; body: boolean } | null;
   lift: number;
   hover: number | null;
   onHover: (floor: number | null) => void;
@@ -1290,12 +1178,9 @@ function TowerModel({
       slab: extrudeFootprint(footprint, SLAB_M),
       core: extrudeFootprint(scaleAbout(footprint, pos, 0.6), height),
       band: extrudeFootprint(scaleAbout(footprint, pos, 1.07), fh * 0.8),
-      body: extrudeFootprint(footprint, height),
     }),
     [footprint, pos, height, fh],
   );
-  const rings = useMemo(() => (clean && selected ? floorRings(scaleAbout(footprint, pos, 1.04), floors, fh) : null), [clean, selected, footprint, pos, floors, fh]);
-  useEffect(() => () => rings?.dispose(), [rings]);
   useEffect(() => () => Object.values(geos).forEach((g) => g.dispose()), [geos]);
 
   const vacancy = useMemo(() => new Map<number, FloorVacancy>(vacantFloors(result.listings).map((v) => [v.floor, v])), [result.listings]);
@@ -1320,16 +1205,6 @@ function TowerModel({
 
   return (
     <group position-y={base}>
-      {clean?.body && (
-        <mesh geometry={geos.body} castShadow={!selected} receiveShadow>
-          <meshStandardMaterial color={clean.clay} roughness={0.85} transparent={selected} opacity={selected ? 0.16 : 1} depthWrite={!selected} />
-        </mesh>
-      )}
-      {rings && (
-        <lineSegments geometry={rings}>
-          <lineBasicMaterial color={ACCENT} transparent opacity={0.9} />
-        </lineSegments>
-      )}
       {!overlay && (
         <mesh geometry={geos.core}>
           <meshStandardMaterial color={night ? "#20242b" : "#3b4350"} roughness={0.8} />

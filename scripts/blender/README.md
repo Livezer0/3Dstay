@@ -52,7 +52,7 @@ only the colours were taken, no photo is stored in the model or the repo.
 - windows light up at dusk and night.
 
 The script saves `public/models/<district>.glb` plus a `.json` file. When those exist, the website's
-3D Studio shows them automatically (the **Clean** and **Detailed** looks), and each listed tower's
+3D Studio shows them automatically, and each listed tower's
 vacant floors glow on top of the building.
 
 Two more files go with it. `<district>.scene.json` lists the trees and the road lanes: the website draws the
@@ -192,8 +192,7 @@ later. A district that has not been built yet still opens on the site, with the 
 
 ## Step 3: look at it
 
-Run `npm run dev`. In the site, open **3D Studio** and choose the district (e.g. **Makati**). Try
-**Clean** and **Detailed** (bottom right).
+Run `npm run dev`. In the site, open **3D Studio** and choose the district (e.g. **Makati**).
 
 **Done when** you see the styled city, and hovering a tower shows its name. Buildings without a name in
 OpenStreetMap show their type instead (for example "Condominium · ~24 floors"). Use the sun and moon buttons to check that windows light up at

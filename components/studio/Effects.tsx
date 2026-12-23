@@ -43,7 +43,7 @@ function Heights({ ground, center, datum }: HeightsOn) {
  * the props stay fixed. Bloom only runs while windows are lit; the AO uses its fastest preset at half
  * resolution and ignores transparency.
  */
-export default function Effects({ windows, saturation, clean, lowGpu = false, heights = null }: { windows: number; saturation: number; clean: boolean; lowGpu?: boolean; heights?: HeightsOn | null }) {
+export default function Effects({ windows, saturation, lowGpu = false, heights = null }: { windows: number; saturation: number; lowGpu?: boolean; heights?: HeightsOn | null }) {
   const bloom = useRef<BloomEffect>(null);
   const grade = useRef<HueSaturationEffect>(null);
   const glow = windows > 0.05;
@@ -53,18 +53,18 @@ export default function Effects({ windows, saturation, clean, lowGpu = false, he
   }, [windows, glow]);
 
   useEffect(() => {
-    if (grade.current) grade.current.saturation = clean ? 0 : saturation;
-  }, [saturation, clean]);
+    if (grade.current) grade.current.saturation = saturation;
+  }, [saturation]);
 
   return (
     <EffectComposer multisampling={lowGpu ? 2 : 4}>
-      <N8AO ref={opaqueOnly} aoRadius={clean ? 18 : 24} distanceFalloff={0.6} intensity={clean ? 2.2 : 3} halfRes quality="performance" />
+      <N8AO ref={opaqueOnly} aoRadius={24} distanceFalloff={0.6} intensity={3} halfRes quality="performance" />
       {glow ? <Bloom ref={bloom} intensity={0.5} luminanceThreshold={0.55} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
       <HueSaturation ref={grade} saturation={0} />
-      <BrightnessContrast contrast={clean ? 0.04 : 0.1} />
+      <BrightnessContrast contrast={0.1} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       {heights ? <Heights {...heights} /> : <></>}
-      <Vignette offset={0.32} darkness={clean ? 0.3 : 0.38} />
+      <Vignette offset={0.32} darkness={0.38} />
     </EffectComposer>
   );
 }

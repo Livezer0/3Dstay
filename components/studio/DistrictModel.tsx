@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { centroid, toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
 import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
-import type { BuildingHover, CleanPalette } from "./CityStudio";
+import type { BuildingHover } from "./CityStudio";
 import type { Ground } from "./ground";
 import { reportProgress } from "./modelProgress";
 import { lanesOf, makeWater, wear } from "./surfaces";
@@ -67,8 +67,6 @@ interface DistrictProps {
   ground: Ground;
   center: { lat: number; lng: number };
   windows: number;
-  /** Clean look: swap the textured materials for the clay palette (originals are kept and restored). */
-  clean: CleanPalette | null;
   /** Building outlines from <slug>.buildings.json, in the model's own coordinates (null while loading). */
   buildings: NamedFootprint[] | null;
   names: FootprintIndex | null;
@@ -115,9 +113,7 @@ function keepFew(url: string, scene: THREE.Object3D) {
     old.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       o.geometry.dispose();
-      // the model's own materials: those of the Clean look are shared by all districts
-      const own = (o.userData as { original?: THREE.Material | THREE.Material[] }).original ?? o.material;
-      for (const m of (Array.isArray(own) ? own : [own]) as THREE.MeshStandardMaterial[]) {
+      for (const m of materialsOf(o)) {
         m.map?.dispose();
         m.emissiveMap?.dispose();
         m.dispose();
@@ -208,7 +204,6 @@ function LaidModel({
   meta,
   center,
   windows,
-  clean,
   names,
   onBuildingHover,
   onBuildingPick,
@@ -247,21 +242,6 @@ function LaidModel({
     });
   }, [scene]);
 
-  // Clean look: clay towers, dark low buildings and ground. Detailed: the original textures.
-  useEffect(() => {
-    scene.traverse((o) => {
-      if (!(o instanceof THREE.Mesh)) return;
-      const data = o.userData as { original?: THREE.Material | THREE.Material[] };
-      const original = data.original ?? o.material;
-      data.original = original;
-      if (!clean) {
-        o.material = original;
-        return;
-      }
-      o.material = Array.isArray(original) ? original.map((m) => clayFor(m.name, clean)) : clayFor(original.name, clean);
-    });
-  }, [scene, clean]);
-
   // Lit windows (materials with an emissive map) follow the light preset.
   useEffect(() => {
     scene.traverse((o) => {
@@ -272,7 +252,7 @@ function LaidModel({
         m.emissiveIntensity = windows;
       }
     });
-  }, [scene, windows, clean]);
+  }, [scene, windows]);
 
   const hoverBuilding = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
@@ -427,36 +407,4 @@ function isBuildingMesh(o: THREE.Object3D): boolean {
 function materialsOf(mesh: THREE.Mesh): THREE.MeshStandardMaterial[] {
   const list: THREE.Material[] = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
   return list.filter((m): m is THREE.MeshStandardMaterial => m instanceof THREE.MeshStandardMaterial);
-}
-
-const clayCache = new Map<string, THREE.MeshStandardMaterial>();
-/** The clean-look material for one of the Blender script's material names. */
-function clayFor(name: string, p: CleanPalette): THREE.MeshStandardMaterial {
-  const n = name.toLowerCase();
-  const color =
-    n.startsWith("facade_condo") || n.startsWith("facade_office") || n.startsWith("crown") ||
-    n === "roof_concrete" ||
-    n.startsWith("roof_coat") ||
-    n.startsWith("roof_paint") ||
-    n === "roof_parapet" ||
-    n === "concrete" ||
-    n === "bridge_parapet"
-      ? p.clay
-      : n.startsWith("road") || n === "ground_asphalt"
-        ? p.road
-        : n === "ground"
-          ? p.ground
-          : n === "park" || n === "ground_grass" || n.startsWith("tree") || n.startsWith("grass")
-            ? p.green
-            : n.startsWith("water")
-              ? p.water
-              : p.low;
-  const offset = n.startsWith("road") || n.startsWith("water") ? -2 : n === "park" || n.startsWith("ground_") ? -1 : 0;
-  const key = `${color}:${offset}`;
-  let m = clayCache.get(key);
-  if (!m) {
-    m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, polygonOffset: offset !== 0, polygonOffsetFactor: offset, polygonOffsetUnits: offset });
-    clayCache.set(key, m);
-  }
-  return m;
 }

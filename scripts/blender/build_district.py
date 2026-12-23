@@ -1136,7 +1136,7 @@ class Materials:
         return color
 
     def facade_for(self, style):
-        """Material for a photo-derived style; named facade_office_s*/facade_condo_s* so the Clean look still turns it to clay."""
+        """Material for a photo-derived style; named facade_office_s*/facade_condo_s*."""
         glass = style.get("facade") == "glass"
         pattern = style.get("pattern") or ("curtain" if glass else "punched")
         glass_c = style.get("glass") or (style.get("wall") if glass else None) or "#3a4650"
@@ -1154,7 +1154,7 @@ class Materials:
         return self.styled[key]
 
     def relief_mat(self, kind, color):
-        """Slab edges (named facade_condo_slab*) and mullions (facade_office_fin*): the Clean look turns them to clay."""
+        """Slab edges (named facade_condo_slab*) and mullions (facade_office_fin*)."""
         color = self.shared("wall" if kind == "slab" else "fin", color, 3.5)
         key = (kind, color)
         if key not in self.relief:

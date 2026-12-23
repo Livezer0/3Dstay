@@ -1,7 +1,6 @@
 # Metro Manila surroundings
 
-`bake_surroundings.py` writes `public/geo/metro-manila.json`, which the 3D Studio draws around every area
-(Clean and Detailed looks):
+`bake_surroundings.py` writes `public/geo/metro-manila.json`, which the 3D Studio draws around every area:
 
 - Manila Bay and Laguna de Bay, with moving ripples that mirror the sky;
 - the Pasig, Marikina and San Juan rivers, creeks and canals, and large ponds;

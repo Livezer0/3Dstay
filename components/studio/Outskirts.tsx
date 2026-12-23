@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
-import type { CleanPalette } from "./CityStudio";
 import type { Ground } from "./ground";
 import { zoneShape, type Zone } from "./Surroundings";
 import type { Poly, SurroundingsData } from "./surroundingsGeometry";
@@ -19,7 +18,7 @@ const PICTURE_HALF = 18000;
  * the satellite picture and kept off water, open ground and the other districts, so the detailed model
  * does not end in a bare edge. They stand in for the real houses there and carry no names.
  */
-export default function Outskirts({ data, ground, center, main, others, clean }: { data: SurroundingsData; ground: Ground; center: { lat: number; lng: number }; main: Zone; others: Zone[]; clean: CleanPalette | null }) {
+export default function Outskirts({ data, ground, center, main, others }: { data: SurroundingsData; ground: Ground; center: { lat: number; lng: number }; main: Zone; others: Zone[] }) {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -64,15 +63,13 @@ export default function Outskirts({ data, ground, center, main, others, clean }:
     },
     [mesh],
   );
-  const clay = useMemo(() => (clean ? new THREE.MeshStandardMaterial({ color: clean.low, roughness: 0.95 }) : null), [clean]);
-  useEffect(() => () => clay?.dispose(), [clay]);
   const plainMat = useMemo(() => mesh?.material, [mesh]);
 
   if (!mesh || !filler || !plainMat) return null;
   return (
     <group position={[offset[0], 0, offset[1]]}>
-      <primitive object={mesh} material={clay ?? plainMat} />
-      <Trees trees={filler.trees} ground={ground} clean={clean?.green ?? null} detailed={false} />
+      <primitive object={mesh} material={plainMat} />
+      <Trees trees={filler.trees} ground={ground} detailed={false} />
     </group>
   );
 }

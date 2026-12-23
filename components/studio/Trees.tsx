@@ -19,15 +19,11 @@ const TILE_M = 900;
  * moves), and the shader leaves those out of the far mesh.
  * `trees` is the flat list from <slug>.scene.json: x, z, kind, crown radius, height, in decimetres.
  */
-export default function Trees({ trees, ground, clean, detailed = true }: { trees: number[]; ground: Ground; clean: string | null; detailed?: boolean }) {
+export default function Trees({ trees, ground, detailed = true }: { trees: number[]; ground: Ground; detailed?: boolean }) {
   const own = useMemo(
-    () => ({ uNearAt: { value: new THREE.Vector4(0, 0, 0, -1) }, uClean: { value: new THREE.Vector4(1, 1, 1, 0) } }),
+    () => ({ uNearAt: { value: new THREE.Vector4(0, 0, 0, -1) } }),
     [],
   );
-  useEffect(() => {
-    const c = new THREE.Color(clean ?? "#ffffff");
-    own.uClean.value.set(c.r, c.g, c.b, clean ? 1 : 0);
-  }, [clean, own]);
 
   const set = useMemo(() => {
     const byKind: number[][] = TREE_KINDS.map(() => []);
@@ -165,8 +161,7 @@ function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE
       )
       .replace("#include <project_vertex>", `#include <project_vertex>\nvWPos = ( modelMatrix * instanceMatrix * vec4( transformed, 1.0 ) ).xyz;${near ? "" : HIDE_NEAR}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nuniform vec4 uClean;\nuniform vec3 uSunDir;\nuniform vec3 uSunCol;\nuniform float uNight;")
-      .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix( diffuseColor.rgb, uClean.rgb * ( 0.75 + diffuseColor.g * 1.6 ), uClean.a );")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nuniform vec3 uSunDir;\nuniform vec3 uSunCol;\nuniform float uNight;")
       // both sides of a leaf card are lit as the outside of the crown
       .replace("#include <normal_fragment_begin>", THREE.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0"))
       // sunlight shining through the leaves, strongest when looking towards the sun
@@ -174,8 +169,8 @@ function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
         float through = pow( max( dot( normalize( vWPos - cameraPosition ), uSunDir ), 0.0 ), 3.0 );
-        totalEmissiveRadiance += diffuseColor.rgb * uSunCol * ( 0.12 + 0.5 * through ) * ( 1.0 - uNight ) * ( 1.0 - uClean.a );
-        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.76, 0.48 ) * 0.14 * uNight * ( 1.0 - uClean.a ); // street light from below`,
+        totalEmissiveRadiance += diffuseColor.rgb * uSunCol * ( 0.12 + 0.5 * through ) * ( 1.0 - uNight );
+        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.76, 0.48 ) * 0.14 * uNight; // street light from below`,
       );
   };
   m.customProgramCacheKey = () => (near ? "leaf-near" : "leaf-far");

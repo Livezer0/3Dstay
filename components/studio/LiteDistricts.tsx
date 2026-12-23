@@ -8,7 +8,6 @@ import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
 import { atmosphere } from "./atmosphere";
 import { windowTexture } from "./cityGeometry";
-import type { CleanPalette } from "./CityStudio";
 import type { Ground } from "./ground";
 import { METRO_ORIGIN } from "./metro";
 import { CITY_LIGHTS_GLSL } from "./Surroundings";
@@ -80,12 +79,11 @@ function usePlan(slug: string, sharp: boolean): THREE.Texture | null {
   return plan;
 }
 
-export default function LiteDistricts({ districts, ground, center, preset, clean, windows, hidden }: {
+export default function LiteDistricts({ districts, ground, center, preset, windows, hidden }: {
   districts: LiteDistrict[];
   ground: Ground;
   center: { lat: number; lng: number };
   preset: LightPreset;
-  clean: CleanPalette | null;
   windows: number;
   /** Leaves out buildings of a light district that stand inside the open one (their edges overlap). */
   hidden: ((x: number, z: number) => boolean) | null;
@@ -101,16 +99,12 @@ export default function LiteDistricts({ districts, ground, center, preset, clean
   );
   const glow = Math.round(windows * 4) / 4.5;
   const mats = useMemo(() => {
-    if (clean) {
-      const clay = new THREE.MeshStandardMaterial({ color: clean.clay, roughness: 0.85 });
-      return { wall: clay, glass: clay };
-    }
     const base = { vertexColors: true, map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: glow };
     return {
       wall: litUnevenly(new THREE.MeshStandardMaterial({ ...base, roughness: 0.75 })),
       glass: litUnevenly(new THREE.MeshStandardMaterial({ ...base, roughness: 0.22, metalness: 0.35 })),
     };
-  }, [clean, tex, glow]);
+  }, [tex, glow]);
   useEffect(
     () => () => {
       mats.wall.dispose();
@@ -129,7 +123,7 @@ export default function LiteDistricts({ districts, ground, center, preset, clean
   return (
     <group position={[offset[0], 0, offset[1]]}>
       {districts.map((d, i) => (
-        <One key={d.slug} d={d} land={ground} order={i} mats={mats} preset={preset} clean={clean} hidden={taken[i]} />
+        <One key={d.slug} d={d} land={ground} order={i} mats={mats} preset={preset} hidden={taken[i]} />
       ))}
     </group>
   );
@@ -151,7 +145,7 @@ function boxOf(b: LiteDistrict["bounds"]): Box {
 
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
 
-function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict; land: Ground; order: number; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; clean: CleanPalette | null; hidden: ((x: number, z: number) => boolean) | null }) {
+function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: Ground; order: number; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; hidden: ((x: number, z: number) => boolean) | null }) {
   const box = useMemo(() => boxOf(d.bounds), [d.bounds]);
 
   const [sharp, setSharp] = useState(false);
@@ -183,10 +177,10 @@ function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict;
   const pic = useMemo(() => {
     const make = (house: boolean) => {
       const tint = preset === "night" ? "#59616f" : preset === "dusk" ? "#f3dfd0" : "#ffffff";
-      const m = new THREE.MeshStandardMaterial({ color: clean ? (house ? clean.low : clean.ground) : plan ? tint : "#8e8d86", roughness: 0.95 });
+      const m = new THREE.MeshStandardMaterial({ color: plan ? tint : "#8e8d86", roughness: 0.95 });
       // grounds of overlapping districts lie on top of each other: the first one wins, without flicker
       if (!house) Object.assign(m, { polygonOffset: true, polygonOffsetFactor: order, polygonOffsetUnits: order * 4 });
-      if (clean || !plan) return m;
+      if (!plan) return m;
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, { uPlan: { value: plan }, uBox: { value: new THREE.Vector4(box.x0, box.x1, box.z0, box.z1) }, uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
         sh.vertexShader = sh.vertexShader
@@ -221,7 +215,7 @@ function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict;
       return m;
     };
     return { ground: make(false), house: make(true) };
-  }, [plan, box, clean, preset, order]);
+  }, [plan, box, preset, order]);
   useEffect(
     () => () => {
       pic.ground.dispose();
@@ -289,7 +283,7 @@ function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict;
       <mesh geometry={ground} material={pic.ground} receiveShadow raycast={() => null} />
       {towers.wall && <mesh geometry={towers.wall} material={mats.wall} castShadow receiveShadow raycast={() => null} />}
       {towers.glass && <mesh geometry={towers.glass} material={mats.glass} castShadow receiveShadow raycast={() => null} />}
-      {towers.roof && <mesh geometry={towers.roof} material={clean ? mats.wall : pic.ground} castShadow receiveShadow raycast={() => null} />}
+      {towers.roof && <mesh geometry={towers.roof} material={pic.ground} castShadow receiveShadow raycast={() => null} />}
       <instancedMesh ref={houses} args={[geo, undefined, Math.max(1, count)]} material={pic.house} receiveShadow raycast={() => null} />
     </group>
   );

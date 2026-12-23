@@ -6,7 +6,6 @@ import type { LightPreset } from "@/components/map/camera";
 import { toLocal } from "@/lib/city";
 import { atmosphere } from "./atmosphere";
 import { windowTexture } from "./cityGeometry";
-import type { CleanPalette } from "./CityStudio";
 import type { Ground } from "./ground";
 import {
   BED,
@@ -30,7 +29,6 @@ interface Props {
   ground: Ground;
   center: { lat: number; lng: number };
   preset: LightPreset;
-  clean: CleanPalette | null;
   /** The district (or OSM city) that is open: plain ground there, and nothing of the surroundings on it. */
   main: Zone | null;
   /** Light districts around it: they bring their own ground and buildings. */
@@ -62,7 +60,7 @@ const insideOnly = (shader: string) =>
  * mountains on the horizon, the skyline between the districts, and the land itself in a satellite picture. Data:
  * public/geo/metro-manila.json and .webp, baked by the scripts in scripts/surroundings.
  */
-export default function Surroundings({ ground, center, preset, clean, main, others, windows, onReady }: Props) {
+export default function Surroundings({ ground, center, preset, main, others, windows, onReady }: Props) {
   const [data, setData] = useState<SurroundingsData | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -170,12 +168,9 @@ export default function Surroundings({ ground, center, preset, clean, main, othe
   // Terrain: the satellite picture, sharpened near by with roofs and streets where the land is urban;
   // land-cover colours beyond the picture's edge. At night the streets light up.
   const terrainMat = useMemo(() => {
-    const m = clean
-      ? new THREE.MeshStandardMaterial({ color: clean.ground, roughness: 1 })
-      : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, map: tex.carpet, color: TINT[preset] });
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, map: tex.carpet, color: TINT[preset] });
     // Inside the zone the model or the OSM city draws the real streets and buildings: plain ground there.
-    const zoneColor = new THREE.Color(clean ? clean.ground : "#8e8d86");
-    if (!clean) zoneColor.multiply(new THREE.Color(TINT[preset]));
+    const zoneColor = new THREE.Color("#8e8d86").multiply(new THREE.Color(TINT[preset]));
     const zone = zones?.main ?? null;
     const uniforms = {
       uZoneKind: { value: zone?.kind ?? -1 },
@@ -231,33 +226,31 @@ export default function Surroundings({ ground, center, preset, clean, main, othe
     };
     m.customProgramCacheKey = () => "terrain-picture";
     return m;
-  }, [clean, preset, tex.carpet, zones, picture]);
+  }, [preset, tex.carpet, zones, picture]);
   useEffect(() => () => terrainMat.dispose(), [terrainMat]);
 
   // One material per kind of water, shared by its meshes.
   const waterMats = useMemo(() => {
     const make = (kind: WaterKind, units: number) => {
-      const m = new THREE.MeshStandardMaterial({ color: clean?.water ?? "#ffffff", roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: units });
-      if (!clean) makeWater(m, kind);
+      const m = new THREE.MeshStandardMaterial({ roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: units });
+      makeWater(m, kind);
       return m;
     };
     return { sea: make("sea", -6), lake: make("lake", -6), river: make("river", -8) };
-  }, [clean]);
+  }, []);
   useEffect(() => () => Object.values(waterMats).forEach((m) => m.dispose()), [waterMats]);
 
-  // far towers: windowed walls (lit at dusk and night) and flat roofs, or clay in the Clean look.
+  // far towers: windowed walls (lit at dusk and night) and flat roofs.
   // Their windows glow a little less than the district's own, in steps, so playing the time slider
   // rebuilds these materials only a few times.
   const farWindows = Math.round(windows * 4) / 10;
   const towerMats = useMemo(
     () =>
-      clean
-        ? [new THREE.MeshStandardMaterial({ color: clean.clay, roughness: 0.85 }), new THREE.MeshStandardMaterial({ color: clean.clay, roughness: 0.85 })]
-        : [
-            new THREE.MeshStandardMaterial({ map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: farWindows, roughness: 0.55, metalness: 0.15 }),
-            new THREE.MeshStandardMaterial({ color: preset === "night" ? "#3b3f46" : "#a9a8a3", roughness: 0.9 }),
-          ],
-    [clean, preset, farWindows, tex.wall, tex.lit],
+      [
+        new THREE.MeshStandardMaterial({ map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: farWindows, roughness: 0.55, metalness: 0.15 }),
+        new THREE.MeshStandardMaterial({ color: preset === "night" ? "#3b3f46" : "#a9a8a3", roughness: 0.9 }),
+      ],
+    [preset, farWindows, tex.wall, tex.lit],
   );
   useEffect(() => () => towerMats.forEach((m) => m.dispose()), [towerMats]);
 

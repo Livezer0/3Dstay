@@ -13,7 +13,7 @@ export interface DayLight {
   hemi: number;
   /** Fog / haze colour, also the background when the sky is hidden. */
   fog: string;
-  /** Exponential haze density (Detailed look). */
+  /** Exponential haze density. */
   haze: number;
   /** Lit-window strength (0 in daylight). */
   windows: number;
