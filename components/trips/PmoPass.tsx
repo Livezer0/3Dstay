@@ -52,7 +52,7 @@ export function PmoPass({ bookingId }: { bookingId: string }) {
           {row("Unit", `Floor ${unit.floor_number} (~${floorHeightMeters(unit.floor_number)} m) · ${unit.title}`)}
           {row("Check-in", `${formatDate(booking.check_in, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} · from 2:00 PM`)}
           {row("Check-out", `${formatDate(booking.check_out, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} · by 11:00 AM`)}
-          {row("Valid government ID", booking.guest_id_doc_url ? "On file with host (verified at booking)" : "Not provided")}
+          {row("Valid government ID", booking.guest_id_doc_url ? "Uploaded by the guest, not checked. Compare with the original ID" : "Not provided")}
           {row("Payment", STATUS_LABELS[booking.payment_status])}
         </dl>
         <p className="mt-5 text-sm text-neutral-700">

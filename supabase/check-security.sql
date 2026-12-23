@@ -8,14 +8,14 @@
 drop table if exists pg_temp.check_results;
 create temp table check_results (nr integer, result text, what text, got text);
 
--- Runs one statement as a visitor (null) or a signed-in user, through the same rules as the site's public key.
+-- Runs one statement as a visitor (null), a signed-in user, or the site's own server (the all-zero id).
 create or replace function pg_temp.attempt(p_user uuid, p_sql text) returns text language plpgsql as $$
 declare n bigint; r text;
 begin
   begin
     perform set_config('request.jwt.claims', coalesce(json_build_object('sub', p_user, 'role', 'authenticated')::text, '{}'), true);
     perform set_config('request.jwt.claim.sub', coalesce(p_user::text, ''), true);
-    perform set_config('role', case when p_user is null then 'anon' else 'authenticated' end, true);
+    perform set_config('role', case when p_user is null then 'anon' when p_user = '00000000-0000-0000-0000-000000000000' then 'service_role' else 'authenticated' end, true);
     execute p_sql;
     get diagnostics n = row_count;
     r := n || ' rows';
@@ -32,6 +32,9 @@ declare
   host_b  uuid := gen_random_uuid();
   guest_a uuid := gen_random_uuid();
   guest_b uuid := gen_random_uuid();
+  boss    uuid := gen_random_uuid();
+  server  uuid := '00000000-0000-0000-0000-000000000000';
+  unit_r  uuid := gen_random_uuid();
   unit_a  uuid := gen_random_uuid();
   day     date := (now() at time zone 'Asia/Manila')::date + 60;
   book    text;
@@ -42,12 +45,15 @@ begin
   begin
     insert into auth.users (id, email) values
       (host_a, host_a || '@check.invalid'), (host_b, host_b || '@check.invalid'),
-      (guest_a, guest_a || '@check.invalid'), (guest_b, guest_b || '@check.invalid');
-    insert into public.profiles (id) values (host_a), (host_b), (guest_a), (guest_b) on conflict (id) do nothing;
+      (guest_a, guest_a || '@check.invalid'), (guest_b, guest_b || '@check.invalid'), (boss, boss || '@check.invalid');
+    insert into public.profiles (id) values (host_a), (host_b), (guest_a), (guest_b), (boss) on conflict (id) do nothing;
+    update public.profiles set role = 'admin' where id = boss;
     insert into public.towers (id, name, area, district, city, lat, lng, total_floors)
       values ('check-tower', 'Check Tower', 'Makati', 'Makati', 'Makati', 14.55, 121.02, 10);
     insert into public.units (id, tower_id, host_id, title, floor_number, view_orientation, nightly_rate_php, max_guests, airbnb_ical_url)
       values (unit_a, 'check-tower', host_a, 'Check unit', 5, 'N', 1000, 2, 'https://calendar.invalid/private.ics');
+    insert into public.units (id, tower_id, host_id, title, listing_type, floor_number, view_orientation, monthly_rent_php, max_guests)
+      values (unit_r, 'check-tower', host_a, 'Check rental', 'rent', 6, 'N', 20000, 2);
     book := format('select public.create_booking(%L, ''Check Guest'', ''g@check.invalid'', ''09170000000'', 1, ', unit_a) || '%L, %L, null)';
 
     for c in
@@ -95,7 +101,38 @@ begin
         (32, 'A visitor sees no bookings', null, 'select id from public.bookings', 'refused: permission denied%'),
         (33, 'The host sees the bookings of their unit', host_a, 'select id from public.bookings', '2 rows'),
         (34, 'Another host sees none', host_b, 'select id from public.bookings', '0 rows'),
-        (35, 'The host can''t take a guest''s access token', host_a, 'select access_token from public.bookings', 'refused: permission denied%')
+        (35, 'The host can''t take a guest''s access token', host_a, 'select access_token from public.bookings', 'refused: permission denied%'),
+        -- paying, cancelling, running out
+        (40, 'A guest can''t mark their booking as paid', guest_a,
+             'select public.update_booking_status(id, access_token, ''paid_held_in_escrow'') from public.my_bookings()', 'refused: status paid_held_in_escrow cannot be set%'),
+        (41, 'Nor confirm a payment', guest_a, 'select public.confirm_payment(id, ''x'', ''x'', total_php) from public.my_bookings()', 'refused: permission denied%'),
+        (42, 'A payment of the wrong amount is refused', server, format('select public.confirm_payment(id, ''check'', ''r0'', 1) from public.bookings where guest_id = %L', guest_a), 'refused: wrong_amount'),
+        (43, 'The server can confirm the right amount', server, format('select public.confirm_payment(id, ''check'', ''r1'', total_php) from public.bookings where guest_id = %L', guest_a), '1 rows'),
+        (44, 'A guest can cancel an unpaid booking', guest_b, 'select public.update_booking_status(id, access_token, ''cancelled'') from public.my_bookings()', '1 rows'),
+        (45, 'Its dates are free again', guest_b, format(book, day + 3, day + 4), '1 rows'),
+        (46, 'An unpaid booking runs out', server, format('update public.bookings set expires_at = now() - interval ''1 minute'' where guest_id = %L and payment_status = ''pending_payment''', guest_b), '1 rows'),
+        (47, 'and someone else can take its dates', guest_a, format(book, day + 3, day + 4), '1 rows'),
+        (48, 'The paid booking still holds its dates', guest_b, format(book, day, day + 1), 'refused: dates_unavailable'),
+        (49, 'A paid guest can cancel in time for a refund', guest_a, format('select public.update_booking_status(id, access_token, ''refund_pending'') from public.my_bookings() where check_in = %L', day), '1 rows'),
+        (50, 'and those dates are free again', guest_b, format(book, day, day + 1), '1 rows'),
+        -- too late to cancel, no-shows, disputes (moved to the past by the server)
+        (51, '(set up: a paid stay that began two days ago)', server, format('update public.bookings set check_in = %L, check_out = %L, payment_status = ''paid_held_in_escrow'' where guest_id = %L and payment_status = ''pending_payment''', day - 62, day - 59, guest_b), '1 rows'),
+        (52, 'A paid booking can''t be cancelled too late', guest_b, format('select public.update_booking_status(id, access_token, ''refund_pending'') from public.my_bookings() where check_in = %L', day - 62), 'refused: free cancellation ends%'),
+        (53, 'Another host can''t report a no-show', host_b, 'select public.report_no_show(id) from (select null::uuid as id) x', 'refused: booking_not_found'),
+        (54, 'The host can report a no-show', host_a, format('select public.report_no_show(id) from public.bookings where check_in = %L', day - 62), '1 rows'),
+        (55, 'It is not paid out before 24 hours', server, format('update public.bookings set payment_status = ''payout_released'' where check_in = %L and guest_id = %L', day - 62, guest_b), 'refused: payout can only be released 24 hours%'),
+        (56, 'The guest can object', guest_b, format('select public.update_booking_status(id, access_token, ''disputed'', ''I was there'') from public.my_bookings() where check_in = %L', day - 62), '1 rows'),
+        (57, 'A host can''t decide a dispute', host_a, format('select public.admin_settle(id, ''payout_released'') from public.bookings where check_in = %L', day - 62), 'refused: admins only'),
+        (58, 'Hosts can''t see the admin list', host_a, 'select * from public.admin_cases()', 'refused: admins only'),
+        (59, 'An admin can decide on a refund', boss, format('select public.admin_settle(id, ''refund_pending'', ''ok'') from public.admin_cases() where check_in = %L', day - 62), '1 rows'),
+        (60, 'and note that it was sent', boss, format('select public.admin_settle(id, ''refunded'') from public.admin_cases() where check_in = %L', day - 62), '1 rows'),
+        (61, 'A finished booking can''t change any more', server, format('update public.bookings set payment_status = ''payout_released'' where check_in = %L and guest_id = %L', day - 62, guest_b), 'refused: invalid payment_status%'),
+        (62, 'Nobody can make themselves admin', guest_a, format('update public.profiles set role = ''admin'' where id = %L', guest_a), 'refused: permission denied%'),
+        -- buildings and inquiries
+        (70, 'A user can''t add an invented building', host_a, format('select public.add_tower(%L, ''osm-way-1'', ''Fake'', ''Makati'', ''Makati'', 14.55, 121.02, 10)', host_a), 'refused: permission denied%'),
+        (71, 'Five inquiries from one address are fine', null, format('insert into public.inquiries (unit_id, name, email, phone) select %L, ''x'', ''a@check.invalid'', ''0917000000'' from generate_series(1, 5)', unit_r), '5 rows'),
+        (72, 'The sixth is refused', null, format('insert into public.inquiries (unit_id, name, email, phone) values (%L, ''x'', ''A@check.invalid'', ''0917000000'')', unit_r), 'refused: too_many_inquiries'),
+        (73, 'So are 60 from different addresses', null, format('insert into public.inquiries (unit_id, name, email, phone) select %L, ''x'', n || ''@check.invalid'', ''0917000000'' from generate_series(1, 60) n', unit_r), 'refused: too_many_inquiries')
       ) as t (nr, what, who, stmt, want) order by nr
     loop
       got := pg_temp.attempt(c.who::uuid, c.stmt);

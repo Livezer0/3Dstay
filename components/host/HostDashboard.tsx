@@ -10,7 +10,8 @@ import { addDays, formatDate, manilaToday } from "@/lib/dates";
 import { formatPhp } from "@/lib/pricing";
 import { AMENITIES, LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, MAX_PHOTOS, unitPriceLabel } from "@/lib/listing";
 import { UnitPhotos, uploadPhotos } from "./UnitPhotos";
-import { LISTING_TYPES, type BlockedDate, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
+import { allowedActions, STATUS_LABELS } from "@/lib/payout";
+import { LISTING_TYPES, type BlockedDate, type HostBooking, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
 
 interface HostData {
   mode: "mock" | "supabase";
@@ -18,6 +19,7 @@ interface HostData {
   units: Unit[];
   blocks: BlockedDate[];
   inquiries: Inquiry[];
+  bookings: HostBooking[];
 }
 
 type LoadState = { kind: "loading" } | { kind: "signed_out" } | { kind: "error"; message: string } | { kind: "ready"; data: HostData };
@@ -105,6 +107,7 @@ export function HostDashboard() {
                 tower={data.towers.find((t) => t.id === u.tower_id)}
                 blocks={data.blocks.filter((b) => b.unit_id === u.id)}
                 inquiries={data.inquiries.filter((q) => q.unit_id === u.id)}
+                bookings={data.bookings.filter((b) => b.unit_id === u.id)}
                 now={now}
                 onChanged={load}
               />
@@ -123,9 +126,9 @@ const SOURCE_STYLE: Record<BlockedDate["source"], { label: string; cls: string }
   airbnb_ical: { label: "Airbnb (imported)", cls: "bg-rose-100 text-rose-900" },
 };
 
-function UnitRow({ unit, tower, blocks, inquiries, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; now: number; onChanged: () => Promise<void> }) {
+function UnitRow({ unit, tower, blocks, inquiries, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
   if (unit.listing_type !== "stay") return <InquiryUnitRow unit={unit} tower={tower} inquiries={inquiries} onChanged={onChanged} />;
-  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} now={now} onChanged={onChanged} />;
+  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} bookings={bookings} now={now} onChanged={onChanged} />;
 }
 
 function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tower?: Tower; inquiries: Inquiry[]; onChanged: () => Promise<void> }) {
@@ -158,7 +161,45 @@ function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tow
   );
 }
 
-function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; now: number; onChanged: () => Promise<void> }) {
+/** Who booked this unit. Only its own host gets these from the server. */
+function UnitBookings({ bookings, now, onChanged }: { bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
+  const [error, setError] = useState<string | null>(null);
+  const shown = bookings.filter((b) => b.payment_status !== "expired" && b.payment_status !== "cancelled").sort((a, b) => b.check_in.localeCompare(a.check_in));
+
+  async function noShow(b: HostBooking) {
+    if (!window.confirm(`Report that ${b.guest_name} never came? They have 24 hours to object before you are paid.`)) return;
+    setError(null);
+    const res = await fetch("/api/host/bookings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bookingId: b.id, action: "no_show" }) });
+    if (!res.ok) setError(await errorMessage(res));
+    await onChanged();
+  }
+
+  return (
+    <div className="mt-4">
+      <p className="mb-2 text-sm font-semibold">Guests ({shown.length})</p>
+      {shown.length === 0 ? (
+        <p className="text-sm text-neutral-500">No bookings yet.</p>
+      ) : (
+        <ul className="divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
+          {shown.map((b) => (
+            <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+              <div>
+                <p className="font-medium">{b.guest_name} · {b.guests} guest{b.guests > 1 ? "s" : ""}</p>
+                <p className="text-neutral-600">{formatDate(b.check_in)} → {formatDate(b.check_out)} · {formatPhp(b.total_php)} · {STATUS_LABELS[b.payment_status]}</p>
+              </div>
+              {now > 0 && allowedActions(b).includes("no_show") && manilaToday() > b.check_in && (
+                <button type="button" onClick={() => noShow(b)} className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium hover:bg-neutral-100">Guest never came</button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {error && <p role="alert" className="mt-2 text-sm text-rose-600">{error}</p>}
+    </div>
+  );
+}
+
+function StayUnitRow({ unit, tower, blocks, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
   const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -188,6 +229,14 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
     }
     await onChanged();
     setSyncing(false);
+  }
+
+  // The box is empty while a date is cleared or half typed
+  const dayAfter = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? addDays(d, 1) : null);
+  function pickStart(start: string) {
+    setBlockStart(start);
+    const next = dayAfter(start);
+    if (next && blockEnd <= start) setBlockEnd(next);
   }
 
   async function addBlock(e: FormEvent) {
@@ -249,6 +298,8 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
         </div>
       </div>
 
+      <UnitBookings bookings={bookings} now={now} onChanged={onChanged} />
+
       <div className="mt-4">
         <p className="mb-2 text-sm font-semibold">Upcoming blocked dates</p>
         {upcoming.length === 0 ? (
@@ -267,10 +318,10 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
         )}
         <form onSubmit={addBlock} className="mt-3 flex flex-wrap items-end gap-2 text-sm">
           <label className="flex flex-col text-xs text-neutral-600">From
-            <input type="date" min={today} value={blockStart} onChange={(e) => { setBlockStart(e.target.value); if (blockEnd <= e.target.value) setBlockEnd(addDays(e.target.value, 1)); }} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
+            <input type="date" required min={today} max="2100-12-31" value={blockStart} onChange={(e) => pickStart(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
           </label>
           <label className="flex flex-col text-xs text-neutral-600">Until (checkout morning)
-            <input type="date" min={addDays(blockStart, 1)} value={blockEnd} onChange={(e) => setBlockEnd(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
+            <input type="date" required min={dayAfter(blockStart) ?? today} max="2100-12-31" value={blockEnd} onChange={(e) => setBlockEnd(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
           </label>
           <button type="submit" className="rounded-full border border-neutral-300 px-4 py-1.5 font-medium hover:bg-neutral-100">Block dates</button>
         </form>
@@ -349,13 +400,17 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
       setSaving(false);
       return setError(await errorMessage(res));
     }
-    const { unit } = (await res.json()) as { unit: Unit };
+    const { unit, syncError } = (await res.json()) as { unit: Unit; syncError: string | null };
     const problem = await uploadPhotos(unit.id, fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0));
     setSaving(false);
     form.reset();
     setChoice(null);
     // the unit is saved either way; photos can be added again from its card
-    setError(problem ? `The unit is listed, but a photo was not added: ${problem}` : null);
+    const notes = [
+      syncError && `The unit is listed, but its Airbnb calendar was not read completely, so dates booked there may still be open here: ${syncError}`,
+      problem && `The unit is listed, but a photo was not added: ${problem}`,
+    ].filter(Boolean);
+    setError(notes.length > 0 ? notes.join(" · ") : null);
     await onCreated();
   }
 

@@ -12,6 +12,8 @@ const STATUS: Record<RepoErrorCode, number> = {
   forbidden: 403,
   unauthenticated: 401,
   storage_failed: 502,
+  rate_limited: 429,
+  payments_unavailable: 503,
   db_error: 500,
 };
 

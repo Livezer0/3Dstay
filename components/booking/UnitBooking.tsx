@@ -142,7 +142,7 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
             <label className="block text-sm">
               Valid government ID
               <input name="idDocument" type="file" required accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" className="mt-1 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-white" />
-              <span className="mt-1 block text-xs text-neutral-500">Required by building PMOs for lobby authorization. JPG, PNG, HEIC or PDF up to 5 MB. Shared only with the host/PMO.</span>
+              <span className="mt-1 block text-xs text-neutral-500">Required by building PMOs for lobby authorization. JPG, PNG, HEIC or PDF up to 5 MB. Stored privately.</span>
               {fieldErrors.idDocument && <span className="text-xs text-rose-600">{fieldErrors.idDocument}</span>}
             </label>
           </fieldset>

@@ -1,9 +1,14 @@
 import type { Booking, BlockedDate } from "@/lib/types";
 import type { IcalEvent } from "@/lib/ical";
 import type { BookingAction } from "@/lib/payout";
-import type { Area, Inquiry, ListingType, SyncStatus, Tower, Unit } from "@/lib/types";
+import type { Area, HostBooking, Inquiry, ListingType, SyncStatus, Tower, Unit } from "@/lib/types";
 
 
+
+export const GUEST_ACTIONS = ["pay", "check_in", "dispute", "cancel"] as const satisfies BookingAction[];
+export type GuestAction = (typeof GUEST_ACTIONS)[number];
+export const ADMIN_ACTIONS = ["release", "refund", "refund_sent"] as const satisfies BookingAction[];
+export type AdminAction = (typeof ADMIN_ACTIONS)[number];
 
 export type RepoErrorCode =
   | "not_found"
@@ -15,6 +20,8 @@ export type RepoErrorCode =
   | "forbidden"
   | "unauthenticated"
   | "storage_failed"
+  | "rate_limited"
+  | "payments_unavailable"
   | "db_error";
 
 export class RepoError extends Error {
@@ -58,6 +65,8 @@ export interface NewUnitInput {
 
 /** A building of the map that gets its first listing. */
 export interface NewTowerInput {
+  /** Who lists there first. */
+  hostId: string;
   id: string;
   name: string;
   area: Area;
@@ -97,9 +106,16 @@ export interface Repo {
   getBookingsByTokens(tokens: string[]): Promise<Booking[]>;
   /** The signed-in guest's own bookings, from any device; none when signed out. */
   listMyBookings(): Promise<Booking[]>;
-  /** Guest-initiated transition (pay / check_in / dispute), authorised by access token. */
-  applyGuestAction(bookingId: string, token: string, action: Exclude<BookingAction, "release">, reason?: string): Promise<Booking>;
-  /** Trusted job: release every payout whose 24h hold has elapsed. */
+  /** Guest-initiated transition, authorised by access token. "pay" is a simulation that only demo mode has. */
+  applyGuestAction(bookingId: string, token: string, action: GuestAction, reason?: string): Promise<Booking>;
+  /** Bookings of these units, for their host. */
+  listHostBookings(unitIds: string[]): Promise<HostBooking[]>;
+  /** The unit's host reports that a paid guest never came. */
+  reportNoShow(bookingId: string): Promise<void>;
+  /** Disputes and refunds; admins only. */
+  adminCases(): Promise<Booking[]>;
+  adminSettle(bookingId: string, action: AdminAction, note?: string): Promise<Booking>;
+  /** Trusted job: files overdue no-shows and releases every payout whose 24h hold has elapsed. */
   releaseDuePayouts(now: Date): Promise<Booking[]>;
 
   /** Rent/sale inquiries. Insert-only for the public; hosts read their own. */
@@ -120,7 +136,7 @@ export interface Repo {
   removeUnitPhoto(unit: Unit, url: string): Promise<Unit>;
   addManualBlock(unitId: string, start: string, end: string, note: string | null): Promise<BlockedDate>;
   deleteManualBlock(unitId: string, blockId: string): Promise<void>;
-  /** Upsert imported events strictly by UID and remove UIDs no longer in the feed. */
-  replaceIcalBlocks(unitId: string, events: IcalEvent[]): Promise<IcalSyncSummary>;
+  /** Upsert imported events strictly by UID and, if the whole feed was readable, remove UIDs no longer in it. */
+  replaceIcalBlocks(unitId: string, events: IcalEvent[], removeMissing: boolean): Promise<IcalSyncSummary>;
   setUnitSync(unitId: string, status: SyncStatus, error: string | null): Promise<Unit>;
 }

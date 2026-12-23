@@ -3,7 +3,7 @@ import { findBuilding } from "@/lib/building-index";
 import { floorsOf, towerIdFor } from "@/lib/buildings";
 import { requireHost, requireOwnedUnit } from "@/lib/host";
 import { getRepo } from "@/lib/repo";
-import { resolveFeedUrl } from "@/lib/sync";
+import { resolveFeedUrl, syncUnit } from "@/lib/sync";
 
 /** The signed-in host's units with all their blocks (any source). */
 export async function GET() {
@@ -12,8 +12,8 @@ export async function GET() {
     const hostId = await requireHost(repo);
     const [towers, units] = await Promise.all([repo.listTowers(), repo.listUnitsByHost(hostId)]);
     const ids = units.map((u) => u.id);
-    const [blocks, inquiries] = ids.length ? await Promise.all([repo.listBlocks(ids), repo.listInquiries(ids)]) : [[], []];
-    return Response.json({ mode: repo.mode, towers, units, blocks, inquiries });
+    const [blocks, inquiries, bookings] = ids.length ? await Promise.all([repo.listBlocks(ids), repo.listInquiries(ids), repo.listHostBookings(ids)]) : [[], [], []];
+    return Response.json({ mode: repo.mode, towers, units, blocks, inquiries, bookings });
   } catch (err) {
     return handleError(err);
   }
@@ -79,14 +79,16 @@ export async function POST(request: Request) {
     }
 
     const tower = listed ?? (building && newFloors
-      ? await repo.addTower({ id: towerIdFor(building), name: building.name, area: building.area, city: building.city, lat: building.lat, lng: building.lng, totalFloors: newFloors })
+      ? await repo.addTower({ hostId, id: towerIdFor(building), name: building.name, area: building.area, city: building.city, lat: building.lat, lng: building.lng, totalFloors: newFloors })
       : null);
     if (!tower) return jsonError("Pick a building", 422);
     const unit = await repo.createUnit({
       towerId: tower.id, hostId, title, listingType, floorNumber, viewOrientation, bedrooms, floorAreaSqm,
       nightlyRatePhp, cleaningFeePhp, monthlyRentPhp, salePricePhp, maxGuests, amenities, airbnbIcalUrl: icalRaw || null,
     });
-    return Response.json({ unit }, { status: 201 });
+    // block what is already booked on Airbnb before anyone can book it here
+    const synced = icalRaw ? await syncUnit(repo, { ...unit, airbnb_ical_url: icalRaw }, new URL(request.url).origin) : null;
+    return Response.json({ unit, syncError: synced && !synced.ok ? synced.error : null }, { status: 201 });
   } catch (err) {
     return handleError(err);
   }

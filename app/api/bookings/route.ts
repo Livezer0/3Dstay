@@ -1,5 +1,6 @@
 import { handleError, int, jsonError, str } from "@/lib/api";
 import { isIsoDate, isRangeFree, manilaToday, nightsBetween } from "@/lib/dates";
+import { genuineFile } from "@/lib/files";
 import { getRepo } from "@/lib/repo";
 import type { BookingWithUnit } from "@/lib/types";
 
@@ -43,7 +44,9 @@ export async function POST(request: Request) {
   if (!(idDoc instanceof File) || idDoc.size === 0) errors.idDocument = "Upload a valid government ID";
   else if (idDoc.size > MAX_ID_BYTES) errors.idDocument = "ID file must be 5 MB or smaller";
   else if (!ID_TYPES.has(idDoc.type)) errors.idDocument = "ID must be a JPG, PNG, WEBP, HEIC or PDF";
-  if (Object.keys(errors).length > 0 || !unitId || !isIsoDate(checkIn) || !isIsoDate(checkOut) || !guests || !guestName || !guestEmail || !guestPhone || !(idDoc instanceof File)) {
+  const idFile = idDoc instanceof File && !errors.idDocument ? await genuineFile(idDoc, ID_TYPES) : null;
+  if (!idFile && !errors.idDocument) errors.idDocument = "This file is not a readable photo or PDF. Take a new photo of your ID";
+  if (Object.keys(errors).length > 0 || !unitId || !isIsoDate(checkIn) || !isIsoDate(checkOut) || !guests || !guestName || !guestEmail || !guestPhone || !idFile) {
     return jsonError("Please fix the highlighted fields", 422, { fields: errors });
   }
 
@@ -60,7 +63,7 @@ export async function POST(request: Request) {
       return jsonError("Those dates are no longer available", 409, { code: "dates_unavailable" });
     }
 
-    const idDocumentPath = await repo.uploadIdDocument(idDoc);
+    const idDocumentPath = await repo.uploadIdDocument(idFile);
     const booking = await repo.createBooking({
       unitId, checkIn, checkOut, guests, guestName, guestEmail, guestPhone, idDocumentPath,
     });
@@ -89,7 +92,8 @@ export async function GET(request: Request) {
       if (unit && tower) trips.push({ booking, unit, tower });
     }
     trips.sort((a, b) => a.booking.check_in.localeCompare(b.booking.check_in));
-    return Response.json({ trips });
+    // only the demo has a pay button: real bookings are paid through the payment provider
+    return Response.json({ trips, demoPay: repo.mode === "mock" });
   } catch (err) {
     return handleError(err);
   }

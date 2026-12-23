@@ -18,6 +18,13 @@ do $$ begin
   );
 exception when duplicate_object then null; end $$;
 
+-- Later states. (Values added here can't be used by plain statements in this same run, only inside functions.)
+alter type payment_status add value if not exists 'cancelled';      -- by the guest, before paying
+alter type payment_status add value if not exists 'expired';        -- never paid in time
+alter type payment_status add value if not exists 'no_show';        -- paid, but the guest never came
+alter type payment_status add value if not exists 'refund_pending'; -- the money must go back to the guest
+alter type payment_status add value if not exists 'refunded';       -- the money went back
+
 do $$ begin
   create type block_source as enum ('native', 'airbnb_ical', 'manual');
 exception when duplicate_object then null; end $$;
@@ -203,27 +210,63 @@ create table if not exists public.bookings (
     daterange(check_in, check_out, '[)') with &&
   )
 );
+-- Upgrade path (safe to re-run).
+alter table public.bookings add column if not exists expires_at timestamptz;         -- an unpaid booking holds its dates until then
+alter table public.bookings add column if not exists dates_released_at timestamptz;  -- set when the dates are free again
+alter table public.bookings add column if not exists cancelled_at timestamptz;
+alter table public.bookings add column if not exists no_show_at timestamptz;
+alter table public.bookings add column if not exists resolved_at timestamptz;        -- a dispute was decided
+alter table public.bookings add column if not exists resolution_note text;
+alter table public.bookings add column if not exists refunded_at timestamptz;
+alter table public.bookings add column if not exists payment_provider text;
+alter table public.bookings add column if not exists payment_reference text;
+create unique index if not exists bookings_payment_reference_idx on public.bookings (payment_provider, payment_reference);
+update public.bookings set expires_at = now() + interval '30 minutes' where payment_status = 'pending_payment' and expires_at is null;
+alter table public.bookings drop constraint if exists bookings_no_overlap;
+alter table public.bookings add constraint bookings_no_overlap exclude using gist (
+  unit_id with =,
+  daterange(check_in, check_out, '[)') with &&
+) where (dates_released_at is null);
+
 create index if not exists bookings_unit_idx on public.bookings (unit_id);
 create index if not exists bookings_guest_idx on public.bookings (guest_id);
 create unique index if not exists bookings_access_token_idx on public.bookings (access_token);
 
 -- Payout state machine enforced in the database as well as in lib/payout.ts.
 create or replace function public.enforce_payment_transition()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  was text := old.payment_status::text;
+  next text := new.payment_status::text;
 begin
-  if new.payment_status = old.payment_status then
+  if next = was then
     return new;
   end if;
   if not (
-       (old.payment_status = 'pending_payment'     and new.payment_status = 'paid_held_in_escrow')
-    or (old.payment_status = 'paid_held_in_escrow' and new.payment_status in ('checked_in', 'disputed'))
-    or (old.payment_status = 'checked_in'          and new.payment_status in ('payout_released', 'disputed'))
+       (was = 'pending_payment'     and next in ('paid_held_in_escrow', 'cancelled', 'expired'))
+    or (was = 'paid_held_in_escrow' and next in ('checked_in', 'no_show', 'disputed', 'refund_pending'))
+    or (was = 'checked_in'          and next in ('payout_released', 'disputed'))
+    or (was = 'no_show'             and next in ('payout_released', 'disputed'))
+    or (was = 'disputed'            and next in ('payout_released', 'refund_pending'))
+    or (was = 'refund_pending'      and next = 'refunded')
   ) then
-    raise exception 'invalid payment_status transition % -> %', old.payment_status, new.payment_status;
+    raise exception 'invalid payment_status transition % -> %', was, next;
   end if;
-  if new.payment_status = 'payout_released'
+  if next = 'payout_released' and was = 'checked_in'
      and (old.checked_in_at is null or now() < old.checked_in_at + interval '24 hours') then
     raise exception 'payout can only be released 24 hours after check-in';
+  end if;
+  if next = 'payout_released' and was = 'no_show'
+     and (old.no_show_at is null or now() < old.no_show_at + interval '24 hours') then
+    raise exception 'payout can only be released 24 hours after a no-show is reported';
+  end if;
+  -- The dates open again when the stay is off; a refund during or after the stay leaves the calendar alone.
+  if next in ('cancelled', 'expired')
+     or (next = 'refund_pending' and (now() at time zone 'Asia/Manila')::date < old.check_in) then
+    new.dates_released_at := now();
+    delete from public.blocked_dates where booking_id = old.id;
+  elsif next = 'paid_held_in_escrow' then
+    update public.blocked_dates set hold_expires_at = null where booking_id = old.id;
   end if;
   return new;
 end $$;
@@ -260,6 +303,35 @@ create table if not exists public.blocked_dates (
   ) where (source <> 'airbnb_ical')
 );
 create index if not exists blocked_dates_unit_idx on public.blocked_dates (unit_id, start_date);
+-- Set while the booking behind it is unpaid; after that moment the dates count as free.
+alter table public.blocked_dates add column if not exists hold_expires_at timestamptz;
+update public.blocked_dates d set hold_expires_at = b.expires_at
+  from public.bookings b where b.id = d.booking_id and b.payment_status = 'pending_payment' and d.hold_expires_at is null;
+
+-- Closes unpaid bookings whose time is up. Runs every minute (pg_cron, below) and right before dates are taken.
+create or replace function public.expire_unpaid_bookings(p_unit_id uuid default null)
+returns integer language plpgsql security definer set search_path = public as $$
+declare n integer;
+begin
+  update public.bookings set payment_status = 'expired'
+    where payment_status = 'pending_payment' and expires_at <= now() and (p_unit_id is null or unit_id = p_unit_id);
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- A host's manual block may take the place of an unpaid booking that ran out.
+create or replace function public.clear_expired_holds()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.source = 'manual' then
+    perform public.expire_unpaid_bookings(new.unit_id);
+  end if;
+  return new;
+end $$;
+drop trigger if exists blocked_dates_clear_holds on public.blocked_dates;
+create trigger blocked_dates_clear_holds
+  before insert on public.blocked_dates
+  for each row execute function public.clear_expired_holds();
 
 -- Atomic availability check + booking + native block in one transaction.
 -- guest_id is always taken from the caller's session (null for signed-out guests).
@@ -281,6 +353,7 @@ begin
     raise exception 'invalid_dates';
   end if;
   if p_guests > u.max_guests then raise exception 'too_many_guests'; end if;
+  perform public.expire_unpaid_bookings(p_unit_id);
   if exists (
     select 1 from public.blocked_dates d
     where d.unit_id = p_unit_id
@@ -291,14 +364,15 @@ begin
 
   insert into public.bookings (
     unit_id, guest_id, guest_name, guest_email, guest_phone, guests, check_in, check_out,
-    nightly_rate_php, cleaning_fee_php, platform_fee_php, total_php, guest_id_doc_url
+    nightly_rate_php, cleaning_fee_php, platform_fee_php, total_php, guest_id_doc_url, expires_at
   ) values (
     p_unit_id, auth.uid(), p_guest_name, p_guest_email, p_guest_phone, p_guests, p_check_in, p_check_out,
-    u.nightly_rate_php, u.cleaning_fee_php, 0, u.nightly_rate_php * n + u.cleaning_fee_php, p_guest_id_doc_url
+    u.nightly_rate_php, u.cleaning_fee_php, 0, u.nightly_rate_php * n + u.cleaning_fee_php, p_guest_id_doc_url,
+    now() + interval '30 minutes' -- the same as UNPAID_HOLD_MS in lib/payout.ts
   ) returning * into b;
 
-  insert into public.blocked_dates (unit_id, external_uid, start_date, end_date, source, booking_id, note)
-  values (p_unit_id, b.id::text, p_check_in, p_check_out, 'native', b.id, 'Manila3D Stays booking');
+  insert into public.blocked_dates (unit_id, external_uid, start_date, end_date, source, booking_id, note, hold_expires_at)
+  values (p_unit_id, b.id::text, p_check_in, p_check_out, 'native', b.id, 'Manila3D Stays booking', b.expires_at);
 
   return b;
 end $$;
@@ -317,18 +391,38 @@ create table if not exists public.inquiries (
   created_at              timestamptz not null default now()
 );
 create index if not exists inquiries_unit_idx on public.inquiries (unit_id, created_at desc);
+create index if not exists inquiries_email_idx on public.inquiries (lower(email), created_at desc);
+
+-- Spam limit: 10 an hour per unit and 5 a day per email address, also when the site is bypassed.
+create or replace function public.limit_inquiries()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  new.created_at := now(); -- never the sender's own clock
+  -- one at a time per unit and per address, or many sent at once would all see a free place
+  perform pg_advisory_xact_lock(1, hashtext(new.unit_id::text));
+  perform pg_advisory_xact_lock(2, hashtext(lower(new.email)));
+  if (select count(*) from public.inquiries where unit_id = new.unit_id and created_at > now() - interval '1 hour') >= 10
+     or (select count(*) from public.inquiries where lower(email) = lower(new.email) and created_at > now() - interval '1 day') >= 5 then
+    raise exception 'too_many_inquiries';
+  end if;
+  return new;
+end $$;
+drop trigger if exists inquiries_limit on public.inquiries;
+create trigger inquiries_limit before insert on public.inquiries
+  for each row execute function public.limit_inquiries();
 
 -- ---------------------------------------------------------------------------
 -- add_tower: a signed-in host lists a unit in a building that has no row yet. The site takes the building's
--- name and place from the map (public/geo/buildings.json), never from the host. Hosts cannot write to
--- towers in any other way, and a building that is already there is left as it is.
+-- name and place from the map (public/geo/buildings.json), never from the host. Only the site's server
+-- (service role key) may call it: the database can't tell a real building's name from an invented one.
 -- ---------------------------------------------------------------------------
+drop function if exists public.add_tower(text, text, text, text, double precision, double precision, integer); -- hosts could call it
 create or replace function public.add_tower(
-  p_id text, p_name text, p_area text, p_city text, p_lat double precision, p_lng double precision, p_total_floors integer
+  p_host uuid, p_id text, p_name text, p_area text, p_city text, p_lat double precision, p_lng double precision, p_total_floors integer
 ) returns text language plpgsql security definer set search_path = public as $$
 begin
-  if auth.uid() is null then
-    raise exception 'Sign in to add a building' using errcode = '42501';
+  if p_host is null then
+    raise exception 'a building is added for a host' using errcode = '42501';
   end if;
   if p_id is null or p_id !~ '^osm-(way|relation)-[0-9]{1,15}$'
      or p_name is null or length(btrim(p_name)) not between 1 and 200
@@ -341,16 +435,16 @@ begin
   if exists (select 1 from towers where id = p_id) then
     return p_id;
   end if;
-  if (select count(*) from towers where added_by = auth.uid()) >= 50 then
+  if (select count(*) from towers where added_by = p_host) >= 50 then
     raise exception 'too_many_buildings';
   end if;
-  insert into profiles (id) values (auth.uid()) on conflict (id) do nothing;
+  insert into profiles (id) values (p_host) on conflict (id) do nothing;
   insert into towers (id, name, area, district, city, lat, lng, total_floors, added_by)
-  values (p_id, btrim(p_name), p_area, p_area, p_city, p_lat, p_lng, p_total_floors, auth.uid())
+  values (p_id, btrim(p_name), p_area, p_area, p_city, p_lat, p_lng, p_total_floors, p_host)
   on conflict (id) do nothing;
   return p_id;
 end $$;
-revoke all on function public.add_tower(text, text, text, text, double precision, double precision, integer) from public, anon;
+revoke all on function public.add_tower(uuid, text, text, text, text, double precision, double precision, integer) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Table privileges
@@ -373,14 +467,15 @@ grant select (id, tower_id, host_id, title, listing_type, floor_number, view_ori
 revoke all on public.bookings from anon, authenticated;
 grant select (id, unit_id, guest_id, guest_name, guest_email, guest_phone, guests, check_in, check_out, nights,
   nightly_rate_php, cleaning_fee_php, platform_fee_php, total_php, payment_status, guest_id_doc_url,
-  pmo_pass_generated, paid_at, checked_in_at, payout_released_at, disputed_at, dispute_reason, created_at)
+  pmo_pass_generated, paid_at, checked_in_at, payout_released_at, disputed_at, dispute_reason, created_at,
+  expires_at, dates_released_at, cancelled_at, no_show_at, resolved_at, resolution_note, refunded_at)
   on public.bookings to authenticated;
 grant select on public.profiles to authenticated;
 grant insert on public.inquiries to anon, authenticated;
 grant select on public.inquiries to authenticated;
 grant all on all tables in schema public to service_role;
 grant execute on function public.create_booking(uuid, text, text, text, integer, date, date, text) to anon, authenticated, service_role;
-grant execute on function public.add_tower(text, text, text, text, double precision, double precision, integer) to authenticated;
+grant execute on function public.add_tower(uuid, text, text, text, text, double precision, double precision, integer) to service_role;
 
 -- ---------------------------------------------------------------------------
 -- Row Level Security
@@ -581,32 +676,122 @@ $$;
 revoke all on function public.my_bookings(), public.my_units() from public, anon;
 grant execute on function public.my_bookings(), public.my_units() to authenticated;
 
--- Guest-triggered transitions. Payout release is NOT allowed here (cron/service role only).
--- 'paid_held_in_escrow' should come from the payment provider webhook in production.
+-- What a guest may do with their own booking: cancel, check in, report a problem. Never pay or release:
+-- 'paid_held_in_escrow' comes only from confirm_payment().
 create or replace function public.update_booking_status(
   p_id uuid, p_token uuid, p_status payment_status, p_dispute_reason text default null
 ) returns public.bookings
 language plpgsql security definer set search_path = public as $$
-declare b public.bookings;
+declare
+  b public.bookings;
+  wanted text := p_status::text;
 begin
-  if p_status not in ('paid_held_in_escrow', 'checked_in', 'disputed') then
-    raise exception 'status % cannot be set by guests', p_status;
+  if wanted not in ('checked_in', 'disputed', 'cancelled', 'refund_pending') then
+    raise exception 'status % cannot be set by guests', wanted;
   end if;
   select * into b from public.bookings where id = p_id and access_token = p_token for update;
   if not found then raise exception 'booking_not_found'; end if;
-  if p_status = 'checked_in' and (now() at time zone 'Asia/Manila')::date < b.check_in then
+  if b.payment_status = p_status then raise exception 'already %', wanted; end if;
+  if wanted = 'checked_in' and (now() at time zone 'Asia/Manila')::date < b.check_in then
     raise exception 'check-in opens on the check-in date';
   end if;
+  if wanted = 'refund_pending' and (b.payment_status <> 'paid_held_in_escrow'
+     or now() > (b.check_in::timestamp at time zone 'Asia/Manila') - interval '48 hours') then
+    raise exception 'free cancellation ends 48 hours before the check-in day';
+  end if;
   update public.bookings set
-    payment_status     = p_status,
-    paid_at            = case when p_status = 'paid_held_in_escrow' then now() else paid_at end,
-    pmo_pass_generated = pmo_pass_generated or p_status = 'paid_held_in_escrow',
-    checked_in_at      = case when p_status = 'checked_in' then now() else checked_in_at end,
-    disputed_at        = case when p_status = 'disputed' then now() else disputed_at end,
-    dispute_reason     = case when p_status = 'disputed' then left(coalesce(p_dispute_reason, 'No reason given'), 1000) else dispute_reason end
+    payment_status = p_status,
+    checked_in_at  = case when wanted = 'checked_in' then now() else checked_in_at end,
+    cancelled_at   = case when wanted in ('cancelled', 'refund_pending') then now() else cancelled_at end,
+    disputed_at    = case when wanted = 'disputed' then now() else disputed_at end,
+    dispute_reason = case when wanted = 'disputed' then left(coalesce(p_dispute_reason, 'No reason given'), 1000) else dispute_reason end
   where id = p_id
   returning * into b;
   return b;
+end $$;
+
+-- The only way a booking becomes paid: called by the site's server after the payment provider confirmed the money.
+create or replace function public.confirm_payment(p_id uuid, p_provider text, p_reference text, p_amount_php integer)
+returns public.bookings language plpgsql security definer set search_path = public as $$
+declare b public.bookings;
+begin
+  if coalesce(p_provider, '') = '' or coalesce(p_reference, '') = '' then raise exception 'payment_reference_missing'; end if;
+  select * into b from public.bookings where id = p_id for update;
+  if not found then raise exception 'booking_not_found'; end if;
+  if b.payment_provider = p_provider and b.payment_reference = p_reference then return b; end if; -- told twice
+  if p_amount_php is distinct from b.total_php then raise exception 'wrong_amount'; end if;
+  update public.bookings set payment_status = 'paid_held_in_escrow', paid_at = now(), pmo_pass_generated = true,
+    expires_at = null, payment_provider = p_provider, payment_reference = p_reference
+  where id = p_id returning * into b;
+  return b;
+end $$;
+
+-- The host of the unit reports that a paid guest never came, from the day after check-in. The guest then has
+-- 24 hours to object before the payout is released.
+create or replace function public.report_no_show(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare b public.bookings;
+begin
+  select k.* into b from public.bookings k join public.units u on u.id = k.unit_id
+    where k.id = p_id and u.host_id = auth.uid() for update of k;
+  if not found then raise exception 'booking_not_found'; end if;
+  if (now() at time zone 'Asia/Manila')::date <= b.check_in then
+    raise exception 'a no-show can be reported from the day after check-in';
+  end if;
+  if b.payment_status::text = 'no_show' then return; end if;
+  update public.bookings set payment_status = 'no_show', no_show_at = now() where id = p_id;
+end $$;
+
+-- Site admins (profiles.role = 'admin', set in the SQL editor) decide disputes and note refunds that were sent.
+create or replace function public.require_admin()
+returns void language plpgsql stable security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.profiles where id = auth.uid() and role = 'admin') then
+    raise exception 'admins only' using errcode = '42501';
+  end if;
+end $$;
+
+create or replace function public.admin_cases()
+returns setof public.bookings language plpgsql stable security definer set search_path = public as $$
+begin
+  perform public.require_admin();
+  return query select * from public.bookings where payment_status::text in ('disputed', 'refund_pending') order by created_at;
+end $$;
+
+create or replace function public.admin_settle(p_id uuid, p_status payment_status, p_note text default null)
+returns public.bookings language plpgsql security definer set search_path = public as $$
+declare
+  b public.bookings;
+  wanted text := p_status::text;
+begin
+  perform public.require_admin();
+  select * into b from public.bookings where id = p_id for update;
+  if not found then raise exception 'booking_not_found'; end if;
+  if not ((b.payment_status::text = 'disputed' and wanted in ('payout_released', 'refund_pending'))
+       or (b.payment_status::text = 'refund_pending' and wanted = 'refunded')) then
+    raise exception 'a booking that is % can''t become %', b.payment_status, wanted;
+  end if;
+  update public.bookings set
+    payment_status     = p_status,
+    resolved_at        = case when wanted = 'refunded' then resolved_at else now() end,
+    resolution_note    = coalesce(left(p_note, 1000), resolution_note),
+    payout_released_at = case when wanted = 'payout_released' then now() else payout_released_at end,
+    refunded_at        = case when wanted = 'refunded' then now() else refunded_at end
+  where id = p_id returning * into b;
+  return b;
+end $$;
+
+revoke all on function public.expire_unpaid_bookings(uuid), public.confirm_payment(uuid, text, text, integer), public.require_admin() from public, anon, authenticated;
+grant execute on function public.expire_unpaid_bookings(uuid), public.confirm_payment(uuid, text, text, integer) to service_role;
+revoke all on function public.report_no_show(uuid), public.admin_cases(), public.admin_settle(uuid, payment_status, text) from public, anon;
+grant execute on function public.report_no_show(uuid), public.admin_cases(), public.admin_settle(uuid, payment_status, text) to authenticated;
+
+-- Every minute, in the database itself, so it also works while the site is off.
+do $$ begin
+  create extension if not exists pg_cron;
+  perform cron.schedule('expire-unpaid-bookings', '* * * * *', 'select public.expire_unpaid_bookings()');
+exception when others then
+  raise notice 'pg_cron is not available (%). Unpaid bookings still give way when someone books or looks at the dates.', sqlerrm;
 end $$;
 
 grant execute on function public.get_bookings_by_tokens(uuid[]) to anon, authenticated, service_role;

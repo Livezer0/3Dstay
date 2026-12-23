@@ -80,7 +80,12 @@ export type PaymentStatus =
   | "paid_held_in_escrow"
   | "checked_in"
   | "payout_released"
-  | "disputed";
+  | "disputed"
+  | "cancelled"
+  | "expired"
+  | "no_show"
+  | "refund_pending"
+  | "refunded";
 
 export interface Booking {
   id: string;
@@ -107,6 +112,24 @@ export interface Booking {
   disputed_at: string | null;
   dispute_reason: string | null;
   created_at: string;
+  /** An unpaid booking holds its dates until then. */
+  expires_at: string | null;
+  cancelled_at: string | null;
+  no_show_at: string | null;
+  /** When and why an admin decided a dispute. */
+  resolved_at: string | null;
+  resolution_note: string | null;
+  refunded_at: string | null;
+}
+
+/** What a host may see of a booking of their unit. */
+export type HostBooking = Pick<Booking, "id" | "unit_id" | "guest_name" | "guests" | "check_in" | "check_out" | "nights" | "total_php" | "payment_status" | "checked_in_at" | "no_show_at" | "expires_at">;
+
+/** A dispute or refund for an admin to handle. */
+export interface AdminCase {
+  booking: Omit<Booking, "access_token">;
+  unitTitle: string;
+  towerName: string;
 }
 
 /** A unit as shown in discovery: unit + its tower + public availability. */

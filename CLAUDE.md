@@ -36,8 +36,15 @@
 ## iCal sync invariants
 - Parse `VEVENT` blocks strictly by `UID` (never match/dedupe by date range).
 - `DTEND` is exclusive: it is the checkout morning, not a blocked night.
+- An incomplete feed changes nothing; with any unreadable event, blocks are added but never removed and the unit shows a sync error (`problems` in `lib/ical.ts`).
+- `lib/schedule.ts` (started by `instrumentation.ts`) syncs every 30 minutes; a new unit is synced when it is listed.
 - Export ONLY native platform bookings and manual host blocks. Never re-export `airbnb_ical` imported events.
 
 ## Payout state machine
 - `pending_payment` -> `paid_held_in_escrow` -> `checked_in` -> `payout_released` (24h after check-in) or `disputed`.
+- Unpaid: `pending_payment` -> `cancelled` or `expired` (30 minutes; pg_cron `expire_unpaid_bookings`), which open the dates again.
+- `paid_held_in_escrow` -> `refund_pending` (guest cancels 48h or more before the check-in day) or `no_show` (host reports it, or 24h after checkout without check-in) -> `payout_released` after 24h, or `disputed`.
+- `disputed` -> `payout_released` or `refund_pending` -> `refunded`: decided on `/admin` by a profile with role `admin`.
+- A booking becomes paid only through the database function `confirm_payment()` (service role), to be called by the payment provider's webhook. No provider is chosen yet; the "Pay now" button exists in demo mode only.
+- The same steps are enforced by `enforce_payment_transition` in `schema.sql`: change both together.
 - All transitions go through `lib/payout.ts`; never set `payment_status` directly elsewhere.

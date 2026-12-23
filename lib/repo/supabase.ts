@@ -3,18 +3,16 @@ import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { rangesOverlap } from "@/lib/dates";
 import { supabaseUrlProblem } from "@/lib/env";
 import { getAdminSupabase, getPublicSupabase, getServerSupabase } from "@/lib/supabase/server";
-import type { BlockedDate, Booking, Inquiry, Tower, Unit } from "@/lib/types";
+import { noShowIsOverdue, transition, type BookingAction } from "@/lib/payout";
+import type { BlockedDate, Booking, HostBooking, Inquiry, Tower, Unit } from "@/lib/types";
 import { RepoError, type IcalSyncSummary, type Repo } from "./types";
-
-const GUEST_ACTION_STATUS = {
-  pay: "paid_held_in_escrow",
-  check_in: "checked_in",
-  dispute: "disputed",
-} as const;
 
 /** The columns of units everyone may read (see the grants in supabase/schema.sql). */
 const UNIT_COLUMNS =
   "id,tower_id,host_id,title,listing_type,floor_number,view_orientation,bedrooms,floor_area_sqm,nightly_rate_php,cleaning_fee_php,monthly_rent_php,sale_price_php,max_guests,amenities,photos,last_synced_at,sync_status";
+
+/** What a host needs to know about who is coming; the rest of the booking stays with the guest. */
+const HOST_BOOKING_COLUMNS = "id,unit_id,guest_name,guests,check_in,check_out,nights,total_php,payment_status,checked_in_at,no_show_at,expires_at";
 
 function fail(error: PostgrestError | null, fallback = "Database error"): never {
   if (error?.code === "23P01" || error?.message.includes("dates_unavailable")) {
@@ -23,6 +21,8 @@ function fail(error: PostgrestError | null, fallback = "Database error"): never 
   if (error?.message.includes("not_bookable")) throw new RepoError("not_bookable", "This unit can't be booked online; send an inquiry instead");
   if (error?.message.includes("too_many_guests")) throw new RepoError("too_many_guests", "Too many guests");
   if (error?.message.includes("invalid_dates")) throw new RepoError("invalid_dates", "Pick 1 to 30 nights, from today on");
+  if (error?.message.includes("too_many_inquiries")) throw new RepoError("rate_limited", "Too many inquiries were sent just now. Please try again later");
+  if (error?.message.includes("admins only")) throw new RepoError("forbidden", "Only a site admin can open this page");
   if (error?.message.includes("not_found")) throw new RepoError("not_found", "Not found");
   if (error?.code === "42501") throw new RepoError("forbidden", "Not allowed");
   if (error?.code === "P0001") throw new RepoError("invalid_transition", error.message);
@@ -66,6 +66,13 @@ function row<T>(data: unknown): T {
   return data as T;
 }
 
+/** The changes lib/payout.ts allows for this step, or its reason why not. */
+function step(booking: Parameters<typeof transition>[0], action: BookingAction, now = new Date(), note?: string) {
+  const result = transition(booking, action, now, note);
+  if (!result.ok) throw new RepoError("invalid_transition", result.error);
+  return result.patch;
+}
+
 /** A unit as everyone may see it: the private columns are not readable, so they are always null here. */
 function publicUnit(data: unknown): Unit {
   return { ...row<Omit<Unit, "airbnb_ical_url" | "sync_error">>(data), airbnb_ical_url: null, sync_error: null };
@@ -100,7 +107,8 @@ export const supabaseRepo: Repo = {
     return data ? publicUnit(data) : null;
   },
   async listBlocks(unitIds) {
-    let q = getPublicSupabase().from("blocked_dates").select("*");
+    // an unpaid booking whose time is up no longer counts, even before the database has closed it
+    let q = getPublicSupabase().from("blocked_dates").select("*").or(`hold_expires_at.is.null,hold_expires_at.gt.${new Date().toISOString()}`);
     if (unitIds) q = q.in("unit_id", unitIds);
     const { data, error } = await q;
     if (error) fail(error);
@@ -148,11 +156,47 @@ export const supabaseRepo: Repo = {
   },
 
   async applyGuestAction(bookingId, token, action, reason) {
+    if (action === "pay") {
+      throw new RepoError("payments_unavailable", "Online payment is not open yet. No money was taken");
+    }
+    const booking = (await this.getBookingsByTokens([token])).find((b) => b.id === bookingId);
+    if (!booking) throw new RepoError("not_found", "Booking not found");
     const { data, error } = await (await db()).rpc("update_booking_status", {
       p_id: bookingId,
       p_token: token,
-      p_status: GUEST_ACTION_STATUS[action],
+      p_status: step(booking, action).payment_status,
       p_dispute_reason: reason ?? null,
+    });
+    if (error) fail(error);
+    return row<Booking>(data);
+  },
+
+  async listHostBookings(unitIds) {
+    if (unitIds.length === 0) return [];
+    const { data, error } = await (await db()).from("bookings").select(HOST_BOOKING_COLUMNS).in("unit_id", unitIds).order("check_in");
+    if (error) fail(error);
+    return rows<HostBooking>(data);
+  },
+  async reportNoShow(bookingId) {
+    const client = await db();
+    const { data, error: readErr } = await client.from("bookings").select(HOST_BOOKING_COLUMNS).eq("id", bookingId).maybeSingle();
+    if (readErr) fail(readErr);
+    step(row<HostBooking>(data), "no_show");
+    const { error } = await client.rpc("report_no_show", { p_id: bookingId });
+    if (error) fail(error);
+  },
+  async adminCases() {
+    const { data, error } = await (await db()).rpc("admin_cases");
+    if (error) fail(error);
+    return rows<Booking>(data);
+  },
+  async adminSettle(bookingId, action, note) {
+    const booking = (await this.adminCases()).find((b) => b.id === bookingId);
+    if (!booking) throw new RepoError("not_found", "Case not found");
+    const { data, error } = await (await db()).rpc("admin_settle", {
+      p_id: bookingId,
+      p_status: step(booking, action, new Date(), note).payment_status,
+      p_note: note ?? null,
     });
     if (error) fail(error);
     return row<Booking>(data);
@@ -161,15 +205,19 @@ export const supabaseRepo: Repo = {
   async releaseDuePayouts(now) {
     const admin = getAdminSupabase();
     if (!admin) throw new RepoError("forbidden", "SUPABASE_SERVICE_ROLE_KEY is required to release payouts");
-    const cutoff = new Date(now.getTime() - 24 * 3_600_000).toISOString();
-    const { data, error } = await admin
-      .from("bookings")
-      .update({ payment_status: "payout_released", payout_released_at: now.toISOString() })
-      .eq("payment_status", "checked_in")
-      .lte("checked_in_at", cutoff)
-      .select("*");
+    const { data, error } = await admin.from("bookings").select("*").in("payment_status", ["paid_held_in_escrow", "checked_in", "no_show"]);
     if (error) fail(error);
-    return rows<Booking>(data);
+    const released: Booking[] = [];
+    for (const b of rows<Booking>(data)) {
+      const action = noShowIsOverdue(b, now) ? "no_show" : "release"; // a no-show is released 24h later, by a next run
+      const result = transition(b, action, now);
+      if (!result.ok) continue;
+      // only if it is still in the state we judged: a guest may just have reported a problem
+      const { data: done, error: writeErr } = await admin.from("bookings").update(result.patch).eq("id", b.id).eq("payment_status", b.payment_status).select("*");
+      if (writeErr) fail(writeErr);
+      if (action === "release") released.push(...rows<Booking>(done));
+    }
+    return released;
   },
 
   async createInquiry(input) {
@@ -208,8 +256,12 @@ export const supabaseRepo: Repo = {
     return rows<Unit>(data);
   },
   async addTower(input) {
-    const client = await db();
+    const client = getAdminSupabase();
+    if (!client) {
+      throw new RepoError("db_error", "This building has no listings yet, and adding it needs SUPABASE_SERVICE_ROLE_KEY in the server's settings (.env.local)");
+    }
     const { error } = await client.rpc("add_tower", {
+      p_host: input.hostId,
       p_id: input.id,
       p_name: input.name,
       p_area: input.area,
@@ -301,7 +353,7 @@ export const supabaseRepo: Repo = {
     if (rows<{ id: string }>(data).length === 0) throw new RepoError("not_found", "Manual block not found");
   },
 
-  async replaceIcalBlocks(unitId, events) {
+  async replaceIcalBlocks(unitId, events, removeMissing) {
     // Host session when called from the dashboard; service role when called by cron.
     const client = getAdminSupabase() ?? (await db());
     const { data: existingData, error: readErr } = await client
@@ -338,6 +390,7 @@ export const supabaseRepo: Repo = {
       if (error) fail(error);
     }
 
+    if (!removeMissing) return summary;
     const keep = new Set(events.map((e) => e.uid));
     const stale = [...imported.values()].filter((b) => !keep.has(b.external_uid)).map((b) => b.id);
     if (stale.length > 0) {
