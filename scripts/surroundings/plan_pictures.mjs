@@ -4,7 +4,8 @@
  *   node scripts/surroundings/plan_pictures.mjs makati     # one
  *
  * Reads public/models/<slug>.glb, .json and .scene.json, writes public/geo/plan/<slug>.webp (1280 x 1280,
- * the district's bounds stretched to a square, north up). Needs Playwright with Chromium (`npx playwright
+ * the district's bounds stretched to a square, north up) and small/<slug>.webp (512 x 512, for districts
+ * seen from afar). Needs Playwright with Chromium (`npx playwright
  * install chromium`), which is not a dependency of the site: `npm i --no-save playwright` first.
  * Only worth running again when streets or roofs have changed visibly; the site works with older pictures.
  */
@@ -17,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const models = path.join(root, "public/models");
-const SIZE = 1280;
+const SIZE = 1280, SMALL = 512;
 
 const page = `<!DOCTYPE html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
@@ -51,12 +52,16 @@ cam.lookAt((x0 + x1) / 2, 0, (z0 + z1) / 2);
 const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 gl.setSize(${SIZE} * 2, ${SIZE} * 2);
 gl.render(scene, cam);
-const small = document.createElement("canvas");
-small.width = small.height = ${SIZE};
-const ctx = small.getContext("2d");
-ctx.imageSmoothingQuality = "high";
-ctx.drawImage(gl.domElement, 0, 0, ${SIZE}, ${SIZE});
-window.picture = small.toDataURL("image/webp", 0.78);
+const shrink = (from, size) => {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(from, 0, 0, size, size);
+  return c;
+};
+const full = shrink(gl.domElement, ${SIZE});
+window.pictures = [full, shrink(full, ${SMALL})].map((c) => c.toDataURL("image/webp", 0.78));
 </script>`;
 
 const types = { ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".glb": "model/gltf-binary" };
@@ -73,15 +78,16 @@ const names = process.argv.slice(2);
 const slugs = names.length ? names : fs.readdirSync(models).filter((f) => f.endsWith(".scene.json")).map((f) => f.replace(".scene.json", ""));
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const out = path.join(root, "public/geo/plan");
-fs.mkdirSync(out, { recursive: true });
+fs.mkdirSync(path.join(out, "small"), { recursive: true });
 for (const slug of slugs) {
   const tab = await browser.newPage();
   tab.on("pageerror", (e) => console.error(slug, e.message));
   await tab.goto(`http://127.0.0.1:${server.address().port}/?m=${slug}`);
-  await tab.waitForFunction(() => window.picture, null, { timeout: 120000 });
-  const data = await tab.evaluate(() => window.picture);
+  await tab.waitForFunction(() => window.pictures, null, { timeout: 120000 });
+  const [data, small] = await tab.evaluate(() => window.pictures);
   fs.writeFileSync(path.join(out, `${slug}.webp`), Buffer.from(data.split(",")[1], "base64"));
-  console.log(`${slug}: ${(data.length * 0.75 / 1000).toFixed(0)} kB`);
+  fs.writeFileSync(path.join(out, "small", `${slug}.webp`), Buffer.from(small.split(",")[1], "base64"));
+  console.log(`${slug}: ${(data.length * 0.75 / 1000).toFixed(0)} kB, small ${(small.length * 0.75 / 1000).toFixed(0)} kB`);
   await tab.close();
 }
 await browser.close();

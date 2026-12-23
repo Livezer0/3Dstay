@@ -21,7 +21,8 @@ export interface ResponsiveSheetProps {
 
 /**
  * Desktop (md+): collapsible right-hand drawer.
- * Mobile: draggable bottom sheet with peek / half / full snap points.
+ * Mobile: draggable bottom sheet with peek / half / full snap points. It is only ever as tall as the part
+ * that shows (from `top` to the bottom of the screen), so its list scrolls to the end at every snap point.
  */
 export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }: ResponsiveSheetProps) {
   const desktop = useMediaQuery("(min-width: 768px)", true);
@@ -93,7 +94,7 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
   return (
     <div
       ref={sheetRef}
-      className={`pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex h-[88dvh] flex-col rounded-t-3xl bg-neutral-950/95 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur-xl ${dragY === null ? "transition-[top] duration-300 ease-out" : ""}`}
+      className={`pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex flex-col rounded-t-3xl bg-neutral-950/95 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur-xl ${dragY === null ? "transition-[top] duration-300 ease-out" : ""}`}
       style={{ top: dragY !== null ? `${dragY}px` : `calc(100dvh - ${SNAP_VISIBLE[snap]})` }}
       aria-label="Tower details"
     >
@@ -113,7 +114,7 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
         <span className="h-1.5 w-12 rounded-full bg-white/25" />
       </div>
       <SheetHeader title={title} subtitle={subtitle} onBack={onBack} />
-      <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-10">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">{children}</div>
     </div>
   );
 }

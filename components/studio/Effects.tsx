@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { type BloomEffect, type HueSaturationEffect, ToneMappingMode } from "postprocessing";
+import type { Ground } from "./ground";
+import { HeightColours } from "./heightColours";
 
 /**
  * N8AO notices transparent materials (clouds, stars, sea) and then renders the whole scene twice more
@@ -11,6 +14,21 @@ import { type BloomEffect, type HueSaturationEffect, ToneMappingMode } from "pos
 function opaqueOnly(pass: unknown) {
   const p = pass as { configuration?: { transparencyAware: boolean } } | null;
   if (p?.configuration) p.configuration.transparencyAware = false;
+}
+
+/** What the height colours need to know about the scene. */
+export interface HeightsOn {
+  ground: Ground;
+  center: { lat: number; lng: number };
+  datum: number;
+}
+
+/** Colours the ground by its height above the sea (see heightColours.ts). */
+function Heights({ ground, center, datum }: HeightsOn) {
+  const camera = useThree((st) => st.camera);
+  const effect = useMemo(() => new HeightColours(camera, ground, center, datum), [camera, ground, center, datum]);
+  useEffect(() => () => effect.dispose(), [effect]);
+  return <primitive object={effect} dispose={null} />;
 }
 
 /**
@@ -25,7 +43,7 @@ function opaqueOnly(pass: unknown) {
  * the props stay fixed. Bloom only runs while windows are lit; the AO uses its fastest preset at half
  * resolution and ignores transparency.
  */
-export default function Effects({ windows, saturation, clean, lowGpu = false }: { windows: number; saturation: number; clean: boolean; lowGpu?: boolean }) {
+export default function Effects({ windows, saturation, clean, lowGpu = false, heights = null }: { windows: number; saturation: number; clean: boolean; lowGpu?: boolean; heights?: HeightsOn | null }) {
   const bloom = useRef<BloomEffect>(null);
   const grade = useRef<HueSaturationEffect>(null);
   const glow = windows > 0.05;
@@ -45,6 +63,7 @@ export default function Effects({ windows, saturation, clean, lowGpu = false }: 
       <HueSaturation ref={grade} saturation={0} />
       <BrightnessContrast contrast={clean ? 0.04 : 0.1} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      {heights ? <Heights {...heights} /> : <></>}
       <Vignette offset={0.32} darkness={clean ? 0.3 : 0.38} />
     </EffectComposer>
   );

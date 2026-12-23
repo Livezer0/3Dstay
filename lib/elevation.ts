@@ -1,3 +1,6 @@
+import areaHeights from "./area-elevation.json";
+import type { Area } from "./types";
+
 /**
  * The height of Metro Manila's ground above mean sea level: public/geo/elevation.bin, baked from the
  * Copernicus DEM (30 m) by scripts/surroundings/bake_elevation.py, where the file format is described.
@@ -76,3 +79,13 @@ export function elevationAt(g: Grid, lat: number, lng: number): number | null {
   if (x < g.x0 || z < g.z0 || x > g.x0 + (g.nx - 1) * g.step || z > g.z0 + (g.ny - 1) * g.step) return null;
   return gridHeight(g, x, z);
 }
+
+/** Ground height of a whole area in metres above mean sea level: the median, and all but the lowest and highest 5 %. */
+export interface AreaHeight {
+  typical: number;
+  low: number;
+  high: number;
+}
+
+/** Measured from the same grid by scripts/surroundings/area_elevation.py. */
+export const AREA_HEIGHT: Record<Area, AreaHeight> = areaHeights;

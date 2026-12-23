@@ -10,17 +10,20 @@ import { loadBuildings } from "@/components/ui/BuildingSearch";
 import { towerIdFor, type Building } from "@/lib/buildings";
 import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
+import { AREA_HEIGHT } from "@/lib/elevation";
 import { AREAS, type Area, type Tower } from "@/lib/types";
 import { atmosphere, setAtmosphere } from "./atmosphere";
 import { clearSide, describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
 import DistrictModel, { DISTRICT_SLUG, isDistrictMeta, type DistrictMeta } from "./DistrictModel";
 import Effects from "./Effects";
+import HeightLegend from "./HeightLegend";
 import GoogleTiles from "./GoogleTiles";
 import { loadGround, type Ground } from "./ground";
 import { frameMetro } from "./metroView";
 import LiteDistricts, { parseLite, type LiteDistrict } from "./LiteDistricts";
 import { METRO_ORIGIN } from "./metro";
+import ModelStatus from "./ModelStatus";
 import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
 import Surroundings, { type Zone } from "./Surroundings";
@@ -152,10 +155,12 @@ export default function CityStudio(props: CityStudioProps) {
     return () => clearTimeout(t);
   }, [gpuLost, gpuResets]);
   const [lookPref, setLookPref] = useState<Look>("clean");
+  const [heights, setHeights] = useState(false);
   const [tilesError, setTilesError] = useState<string | null>(null);
   const [googleAttribution, setGoogleAttribution] = useState("");
   const look: Look = lookPref === "real" && (!googleMapsKey || tilesError) ? "clean" : lookPref;
   const [loaded, setLoaded] = useState<{ area: Area | "All"; load: Load } | null>(null);
+  const showHeights = heights && look !== "real";
   const load: Load = loaded?.area === area ? loaded.load : { status: "loading" };
 
   // A Blender-built district (public/models/<slug>.glb), when one has been generated.
@@ -241,6 +246,25 @@ export default function CityStudio(props: CityStudioProps) {
       cancelled = true;
     };
   }, [wantLite]);
+  // The open district's own light version stands in for the detailed model until that has arrived.
+  const [standIn, setStandIn] = useState<LiteDistrict | null>(null);
+  useEffect(() => {
+    if (area === "All") return;
+    let cancelled = false;
+    fetch(`/models/${DISTRICT_SLUG[area]}.lite.json`)
+      .then(async (res) => (res.ok ? parseLite((await res.json()) as unknown, area, DISTRICT_SLUG[area]) : null))
+      .then((d) => !cancelled && setStandIn(d))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [area]);
+  const [modelTry, setModelTry] = useState(0);
+  const modelUrl = district && area !== "All" ? `/models/${DISTRICT_SLUG[area]}.glb${modelTry ? `?try=${modelTry}` : ""}` : null;
+  const [readyUrl, setReadyUrl] = useState<string | null>(null);
+  const modelReady = modelUrl !== null && readyUrl === modelUrl;
+  const waiting = look !== "real" && area !== "All" && modelUrl !== null && !modelReady;
+  const own = !modelReady && district && standIn?.area === area ? standIn : null;
   const around = useMemo(() => lite.filter((d) => d.area !== area), [lite, area]);
 
   // Trees and traffic lanes of the open district (<slug>.scene.json).
@@ -385,6 +409,7 @@ export default function CityStudio(props: CityStudioProps) {
   // Screen-space labels (projected from 3D each frame by <LabelProjector/>).
   const [hover, setHover] = useState<Hover | null>(null);
   const labelEls = useRef(new Map<string, HTMLDivElement>());
+  const messageEl = useRef<HTMLSpanElement>(null);
   const labels: Label[] = [];
   if (area === "All") {
     for (const d of lite) {
@@ -401,7 +426,10 @@ export default function CityStudio(props: CityStudioProps) {
             className="flex items-baseline gap-1.5 rounded-lg bg-neutral-900/85 px-2 py-0.5 whitespace-nowrap md:px-2.5 md:py-1 text-white shadow-lg ring-1 ring-white/15 backdrop-blur hover:bg-orange-500 focus-visible:bg-orange-500"
           >
             <span className="text-xs font-semibold md:text-sm">{d.area}</span>
-            {n > 0 && <span className="text-[11px] text-white/75" title={`${n} tower${n === 1 ? "" : "s"} with listings`}>{n}</span>}
+            <span className="text-[11px] text-white/80" title={`Ground height above sea level: about ${AREA_HEIGHT[d.area].typical} m, mostly ${AREA_HEIGHT[d.area].low} to ${AREA_HEIGHT[d.area].high} m`}>
+              {AREA_HEIGHT[d.area].typical} m
+            </span>
+            {n > 0 && <span className="rounded-full bg-white/20 px-1.5 text-[10px] font-semibold" title={`${n} tower${n === 1 ? "" : "s"} with listings`}>{n}</span>}
           </button>
         ),
       });
@@ -475,7 +503,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -515,6 +543,20 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="text-xs text-neutral-400" />
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
+      <div className={`pointer-events-none absolute ${waiting ? "max-md:hidden" : ""} ${area === "All" && !showHeights ? "bottom-[21rem] left-3 md:left-auto" : "right-3 bottom-[23.75rem]"} z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem]`}>
+        {showHeights && <HeightLegend />}
+        {area === "All" ? (
+          <>
+            {!showHeights && <span className="md:hidden">⛰️ m above sea</span>}
+            <span className="hidden md:inline">⛰️ Metres next to each name: ground above sea level</span>
+          </>
+        ) : (
+          <>
+            ⛰️ {area}: ground about <span className="font-semibold text-white">{AREA_HEIGHT[area].typical} m above sea level</span>
+            <span className="hidden md:inline"> · mostly {AREA_HEIGHT[area].low}–{AREA_HEIGHT[area].high} m</span>
+          </>
+        )}
+      </div>
       {focus && !chosen && (
         <div className="pointer-events-none absolute inset-x-0 bottom-44 z-10 flex justify-center md:bottom-24">
           <span className="pointer-events-auto flex items-center gap-2 rounded-full bg-neutral-900/90 py-1.5 pr-1.5 pl-4 text-sm text-white shadow-xl ring-1 ring-orange-400/50 backdrop-blur">
@@ -526,26 +568,40 @@ export default function CityStudio(props: CityStudioProps) {
           </span>
         </div>
       )}
-      <div className="absolute right-3 bottom-[20.5rem] z-10 flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[12rem]" role="radiogroup" aria-label="Building look">
-        {(googleMapsKey ? (["real", "clean", "model"] as const) : (["clean", "model"] as const)).map((l) => (
+      <div className="absolute right-3 bottom-[20.5rem] z-10 flex gap-2 transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[12rem]">
+        {look !== "real" && (
           <button
-            key={l}
             type="button"
-            role="radio"
-            aria-checked={look === l}
-            disabled={l === "real" && tilesError !== null}
-            onClick={() => setLookPref(l)}
-            className={`px-3 py-2 text-sm font-medium disabled:opacity-40 ${look === l ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"}`}
+            aria-pressed={heights}
+            onClick={() => setHeights((on) => !on)}
+            title="Colour the ground by its height above the sea"
+            className={`rounded-full px-3 py-2 text-sm font-medium shadow-lg ring-1 ring-white/10 backdrop-blur ${heights ? "bg-orange-500 text-white" : "bg-neutral-900/85 text-neutral-300 hover:bg-neutral-800"}`}
           >
-            {LOOK_LABEL[l]}
+            Heights
           </button>
-        ))}
+        )}
+        <div className="flex overflow-hidden rounded-full bg-neutral-900/85 shadow-lg ring-1 ring-white/10 backdrop-blur" role="radiogroup" aria-label="Building look">
+          {(googleMapsKey ? (["real", "clean", "model"] as const) : (["clean", "model"] as const)).map((l) => (
+            <button
+              key={l}
+              type="button"
+              role="radio"
+              aria-checked={look === l}
+              disabled={l === "real" && tilesError !== null}
+              onClick={() => setLookPref(l)}
+              className={`px-3 py-2 text-sm font-medium disabled:opacity-40 ${look === l ? "bg-orange-500 text-white" : "text-neutral-300 hover:bg-white/10"}`}
+            >
+              {LOOK_LABEL[l]}
+            </button>
+          ))}
+        </div>
       </div>
       {tilesError && (
         <div className="pointer-events-none absolute inset-x-0 top-64 flex justify-center">
           <span className="max-w-xl rounded-2xl bg-neutral-900/85 px-4 py-2 text-center text-sm text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-xl">Realistic buildings unavailable ({tilesError}). Check that Map Tiles API is enabled for your Google key. Showing the model city.</span>
         </div>
       )}
+      {waiting && <ModelStatus key={modelUrl} pill={messageEl} url={modelUrl} area={area} onRetry={() => setModelTry((n) => n + 1)} />}
       {look !== "real" && area !== "All" && load.status === "loading" && !district && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
           <span className="rounded-full bg-neutral-900/85 px-4 py-2 text-sm text-neutral-200 ring-1 ring-white/10 backdrop-blur-xl">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
@@ -612,6 +668,10 @@ interface SceneProps extends CityStudioProps {
   terrain: Terrain;
   /** Light versions of the districts that are not open. */
   lite: LiteDistrict[];
+  /** The open district's light version, while its detailed model is on its way. */
+  standIn: LiteDistrict | null;
+  modelUrl: string | null;
+  onModelReady: (url: string) => void;
   extras: SceneExtras | null;
   city: CityData | null;
   center: { lat: number; lng: number };
@@ -624,6 +684,8 @@ interface SceneProps extends CityStudioProps {
   onHover: (h: Hover | null) => void;
   labels: Label[];
   labelEls: RefObject<Map<string, HTMLDivElement>>;
+  /** The loading message, which the labels keep clear of. */
+  messageEl: RefObject<HTMLSpanElement | null>;
   onBuildingHover: BuildingHover;
   focus: Focus | null;
   onFocus: BuildingPick;
@@ -633,6 +695,8 @@ interface SceneProps extends CityStudioProps {
   /** Footprints of the open district in studio coordinates. */
   buildings: NamedFootprint[] | null;
   look: Look;
+  /** Colour the ground by its height above the sea. */
+  heights: boolean;
   lift: number;
   onTilesError: (message: string) => void;
   onGoogleAttribution: (text: string) => void;
@@ -709,15 +773,18 @@ function OverGround({ at }: { at: Terrain["at"] }) {
 
 /** Space kept between area names, in pixels. */
 const LABEL_GAP = 4;
+/** Middle of the highest name (px): below the search bar, the filters and the demo notice. */
+const LABEL_TOP = 212;
 
-/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up. */
-function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; apart: boolean }) {
+/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up or down. While the loading message shows, labels under it move to just below it. */
+function LabelProjector({ labels, labelEls, messageEl, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; messageEl: RefObject<HTMLSpanElement | null>; apart: boolean }) {
   const camera = useThree((st) => st.camera);
   const size = useThree((st) => st.size);
   const v = useMemo(() => new THREE.Vector3(), []);
   const sizes = useRef(new WeakMap<HTMLElement, { screen: number; w: number; h: number }>());
-  useFrame(() => {
-    const spots: { el: HTMLDivElement; x: number; y: number; w: number; h: number; shown: boolean }[] = [];
+  useFrame(({ gl }) => {
+    const message = messageEl.current;
+    const spots: { el: HTMLDivElement; x: number; y: number; anchor: number; w: number; h: number; shown: boolean }[] = [];
     for (const l of labels) {
       const el = labelEls.current.get(l.key);
       if (!el) continue;
@@ -727,18 +794,42 @@ function LabelProjector({ labels, labelEls, apart }: { labels: Label[]; labelEls
         box = { screen: size.width, w: el.offsetWidth, h: el.offsetHeight };
         sizes.current.set(el, box);
       }
-      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
+      if (message) box = { screen: -1, w: el.offsetWidth, h: el.offsetHeight }; // measured afresh: texts may change
+      const y = ((1 - v.y) / 2) * size.height;
+      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y, anchor: y, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
     }
     if (apart) {
-      // nearest (lowest) first; each next name goes above the ones it would cover
-      spots.sort((a, b) => b.y - a.y);
-      for (let i = 1; i < spots.length; i++) {
-        const s = spots[i];
-        for (let k = 0; k < i; k++) {
-          const o = spots[k];
-          if (!o.shown || Math.abs(s.x - o.x) >= (s.w + o.w) / 2 + LABEL_GAP || Math.abs(s.y - o.y) >= (s.h + o.h) / 2 + LABEL_GAP - 0.01) continue;
-          s.y = o.y - (s.h + o.h) / 2 - LABEL_GAP;
-          k = -1; // moved: look at the earlier ones again
+      // from the middle outwards; each next name takes the free place nearest to its own, above or below
+      const seen = spots.filter((s) => s.shown);
+      const mid = seen.reduce((sum, s) => sum + s.y, 0) / Math.max(1, seen.length);
+      seen.sort((a, b) => Math.abs(a.y - mid) - Math.abs(b.y - mid));
+      seen.forEach((s, i) => {
+        const near = seen.slice(0, i).filter((o) => Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP);
+        const free = (y: number) => near.every((o) => Math.abs(y - o.y) >= (s.h + o.h) / 2 + LABEL_GAP - 0.01);
+        const places = [s.y, ...near.flatMap((o) => [o.y - (s.h + o.h) / 2 - LABEL_GAP, o.y + (s.h + o.h) / 2 + LABEL_GAP])];
+        s.y = places.filter(free).reduce((best, y) => (Math.abs(y - s.y) < Math.abs(best - s.y) ? y : best), Infinity);
+      });
+      // names of places in view that ended up under the bars at the top come out from there and push the ones below on
+      seen.sort((a, b) => a.y - b.y);
+      seen.forEach((s, i) => {
+        if (s.anchor > 0 && s.y < LABEL_TOP) s.y = LABEL_TOP;
+        for (const o of seen.slice(0, i)) {
+          const need = (s.h + o.h) / 2 + LABEL_GAP;
+          if (Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP && s.y < o.y + need && s.y > o.y - need) s.y = o.y + need;
+        }
+      });
+    }
+    if (message) {
+      const view = gl.domElement.getBoundingClientRect(), m = message.getBoundingClientRect();
+      const left = m.left - view.left, right = m.right - view.left, top = m.top - view.top, bottom = m.bottom - view.top;
+      const seen = spots.filter((s) => s.shown).sort((a, b) => a.y - b.y);
+      for (const s of seen) {
+        if (s.x + s.w / 2 <= left || s.x - s.w / 2 >= right || s.y + s.h / 2 <= top || s.y - s.h / 2 >= bottom) continue;
+        s.y = bottom + s.h / 2 + LABEL_GAP;
+        // and below any label that is there already
+        for (const o of seen.filter((l) => l !== s).sort((a, b) => a.y - b.y)) {
+          const need = (s.h + o.h) / 2 + LABEL_GAP;
+          if (Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP && Math.abs(s.y - o.y) < need) s.y = o.y + need;
         }
       }
     }
@@ -778,7 +869,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -807,6 +898,7 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
     return [x, -terrain.datum, z];
   }, [center, terrain.datum]);
   const { ground } = terrain;
+  const heightsOn = useMemo(() => (heights && ground ? { ground, center, datum: terrain.datum } : null), [heights, ground, center, terrain.datum]);
 
   const cityGeo = useMemo(() => (city ? withBoundsTree(buildCity(city.buildings.filter((b) => !skip.has(b.id)))) : null), [city, skip]);
   const roadGeo = useMemo(() => (city ? buildRoads(city.roads, 0.8) : null), [city]);
@@ -942,7 +1034,7 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
           </mesh>
         </group>
       )}
-      {!city && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
+      {!city && !hasGround && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
     </>
   );
 
@@ -1009,6 +1101,7 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
       <group position-y={-terrain.datum}>
         {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} clean={clean} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
         {showSurroundings && ground && lite.length > 0 && <LiteDistricts districts={lite} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={inMain} />}
+        {showSurroundings && ground && standIn && <LiteDistricts key={standIn.slug} districts={[standIn]} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={null} />}
         {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} clean={clean} />}
       </group>
       <hemisphereLight args={[clean ? "#dfe8ff" : "#c4d6ff", "#4a4540", sun.hemi]} />
@@ -1036,12 +1129,12 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
 
       {look === "real" && googleMapsKey ? (
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} groundAt={terrain.at} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
-      ) : isAll ? null : district ? (
-        <ModelBoundary url={`/models/${DISTRICT_SLUG[area]}.glb`} fallback={cleanCity ?? procedural}>
+      ) : isAll ? null : district && modelUrl ? (
+        <ModelBoundary key={modelUrl} url={modelUrl} fallback={cleanCity ?? procedural}>
           <Suspense fallback={cleanCity ?? procedural}>
             {ground && (
               <group position-y={-terrain.datum}>
-                <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
               </group>
             )}
             {extras && ground && (
@@ -1080,8 +1173,8 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
       )}
 
       <StaticShadows version={`${light.sun.map((c) => Math.round(c)).join()}|${look}|${clean ? "c" : "d"}|${selectedTowerId ?? ""}|${selectedFloor ?? ""}`} />
-      <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} />
-      <LabelProjector labels={labels} labelEls={labelEls} apart={isAll} />
+      <Effects windows={light.windows} saturation={light.saturation} clean={clean !== null} lowGpu={lowGpu} heights={heightsOn} />
+      <LabelProjector labels={labels} labelEls={labelEls} messageEl={messageEl} apart={isAll} />
       <Clock />
       <OverGround at={terrain.at} />
       <CameraControls ref={controls} makeDefault minDistance={isAll ? 900 : 40} maxDistance={isAll ? 60000 : Math.max(radius * 4, 9000)} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />

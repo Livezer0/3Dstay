@@ -16,7 +16,9 @@ import { CITY_LIGHTS_GLSL } from "./Surroundings";
 /**
  * A light version of a built district, for when another one (or All) is open: its real buildings as plain
  * blocks in their own wall colours, standing on a picture of the district from above.
- * Data: public/models/<slug>.lite.json (scripts/blender/lite.py) and public/geo/plan/<slug>.webp.
+ * Data: public/models/<slug>.lite.json (scripts/blender/lite.py) and public/geo/plan/small/<slug>.webp. The
+ * sharp picture (plan/<slug>.webp) and the low houses (<slug>.houses.json) are only fetched for districts the
+ * camera is near enough to, which keeps the first load small.
  */
 export interface LiteDistrict {
   area: Area;
@@ -26,8 +28,6 @@ export interface LiteDistrict {
   colors: string[];
   /** [height, colour, glass, x, z, dx, dz, ...] in decimetres. */
   towers: number[][];
-  /** x, z, length, width, angle (0.01 rad), height, ... in decimetres. */
-  houses: number[];
 }
 
 const isNums = (v: unknown): v is number[] => Array.isArray(v) && (v.length === 0 || typeof v[0] === "number");
@@ -35,7 +35,7 @@ const isNums = (v: unknown): v is number[] => Array.isArray(v) && (v.length === 
 export function parseLite(v: unknown, area: Area, slug: string): LiteDistrict | null {
   if (typeof v !== "object" || v === null) return null;
   const o = v as Record<string, unknown>;
-  if (!isNums(o.bounds) || o.bounds.length !== 4 || !isNums(o.houses) || !Array.isArray(o.towers) || !Array.isArray(o.colors)) return null;
+  if (!isNums(o.bounds) || o.bounds.length !== 4 || !Array.isArray(o.towers) || !Array.isArray(o.colors)) return null;
   const [south, west, north, east] = o.bounds;
   return {
     area,
@@ -43,11 +43,42 @@ export function parseLite(v: unknown, area: Area, slug: string): LiteDistrict | 
     bounds: { south, west, north, east },
     colors: o.colors.filter((c): c is string => typeof c === "string"),
     towers: o.towers.filter(isNums),
-    houses: o.houses,
   };
 }
 
 const HOUSES_M = 4200; // low houses are only drawn when the camera is this near to the district
+const HOUSES_FETCH_M = 7000; // and fetched some way before that
+const SMALL_PX = 512; // width of the small picture
+
+/** The low houses of a district: x, z, length, width, angle (0.01 rad), height, ... in decimetres. */
+async function fetchHouses(slug: string): Promise<number[]> {
+  const res = await fetch(`/models/${slug}.houses.json`);
+  const v = res.ok ? ((await res.json()) as unknown) : null;
+  return isNums(v) ? v : [];
+}
+
+/** The picture of a district from above: the small one, and once `sharp` the full one in its place. */
+function usePlan(slug: string, sharp: boolean): THREE.Texture | null {
+  const [plan, setPlan] = useState<THREE.Texture | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    new THREE.TextureLoader()
+      .loadAsync(`/geo/plan/${sharp ? "" : "small/"}${slug}.webp`)
+      .then((t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        if (cancelled) t.dispose();
+        else setPlan(t);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, sharp]);
+  // the small picture stays until the sharp one takes over
+  useEffect(() => () => plan?.dispose(), [plan]);
+  return plan;
+}
 
 export default function LiteDistricts({ districts, ground, center, preset, clean, windows, hidden }: {
   districts: LiteDistrict[];
@@ -123,25 +154,20 @@ const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 &
 function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict; land: Ground; order: number; mats: { wall: THREE.Material; glass: THREE.Material }; preset: LightPreset; clean: CleanPalette | null; hidden: ((x: number, z: number) => boolean) | null }) {
   const box = useMemo(() => boxOf(d.bounds), [d.bounds]);
 
-  const [plan, setPlan] = useState<THREE.Texture | null>(null);
+  const [sharp, setSharp] = useState(false);
+  const plan = usePlan(d.slug, sharp);
+  const [wantHouses, setWantHouses] = useState(false);
+  const [low, setLow] = useState<number[]>([]);
   useEffect(() => {
+    if (!wantHouses) return;
     let cancelled = false;
-    let loaded: THREE.Texture | null = null;
-    new THREE.TextureLoader()
-      .loadAsync(`/geo/plan/${d.slug}.webp`)
-      .then((t) => {
-        t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = 8;
-        loaded = t;
-        if (cancelled) t.dispose();
-        else setPlan(t);
-      })
+    fetchHouses(d.slug)
+      .then((h) => !cancelled && setLow(h))
       .catch(() => undefined);
     return () => {
       cancelled = true;
-      loaded?.dispose();
     };
-  }, [d.slug]);
+  }, [d.slug, wantHouses]);
 
   const towers = useMemo(() => towerGeometry(d, land, hidden), [d, land, hidden]);
   useEffect(
@@ -226,30 +252,36 @@ function One({ d, land, order, mats, preset, clean, hidden }: { d: LiteDistrict;
     return g;
   }, []);
   useEffect(() => () => geo.dispose(), [geo]);
-  const count = d.houses.length / 6;
+  const count = low.length / 6;
   useEffect(() => {
     const mesh = houses.current;
     if (!mesh) return;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     let n = 0;
-    for (let i = 0; i + 5 < d.houses.length; i += 6) {
-      const x = d.houses[i] / 10, z = d.houses[i + 1] / 10;
+    for (let i = 0; i + 5 < low.length; i += 6) {
+      const x = low[i] / 10, z = low[i + 1] / 10;
       if (hidden?.(x, z)) continue;
-      q.setFromAxisAngle(up, -d.houses[i + 4] / 100);
-      mesh.setMatrixAt(n++, m.compose(p.set(x, land.height(x, z) - 1, z), q, s.set(d.houses[i + 2] / 10, d.houses[i + 5] / 10 + 1, d.houses[i + 3] / 10)));
+      q.setFromAxisAngle(up, -low[i + 4] / 100);
+      mesh.setMatrixAt(n++, m.compose(p.set(x, land.height(x, z) - 1, z), q, s.set(low[i + 2] / 10, low[i + 5] / 10 + 1, low[i + 3] / 10)));
     }
     mesh.count = n;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [d.houses, hidden, land]);
+  }, [low, hidden, land]);
 
   const root = useRef<THREE.Group>(null);
   const at = useMemo(() => new THREE.Vector3(), []);
-  useFrame(({ camera }) => {
+  useFrame(({ camera, gl }) => {
     if (!houses.current || !root.current) return;
     root.current.worldToLocal(at.copy(camera.position));
     const away = Math.hypot(Math.max(box.x0 - at.x, at.x - box.x1, 0), Math.max(box.z0 - at.z, at.z - box.z1, 0), at.y);
     houses.current.visible = away < HOUSES_M;
+    if (!wantHouses && away < HOUSES_FETCH_M) setWantHouses(true);
+    // the sharp picture as soon as the small one would be stretched on this screen
+    if (!sharp && camera instanceof THREE.PerspectiveCamera) {
+      const across = (Math.max(box.x1 - box.x0, box.z1 - box.z0) * camera.projectionMatrix.elements[5] * gl.domElement.height) / (2 * Math.max(1, away));
+      if (across > SMALL_PX) setSharp(true);
+    }
   });
 
   return (

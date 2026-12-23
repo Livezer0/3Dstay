@@ -57,7 +57,8 @@ vacant floors glow on top of the building.
 
 Two more files go with it. `<district>.scene.json` lists the trees and the road lanes: the website draws the
 trees (leafy ones near the camera) and the moving traffic itself, so they are not in the `.glb`.
-`<district>.lite.json` is a light version shown when another district, or **All**, is open
+`<district>.lite.json` is a light version shown when another district, or **All**, is open; its low houses are
+in `<district>.houses.json`, fetched only when the camera is near
 (`python3 scripts/blender/lite.py` writes it again without Blender, e.g. after a change to `styles/`).
 
 `building_index.py` collects the names of all districts into `public/geo/buildings.json` for the site's search

@@ -43,6 +43,7 @@ pip install numpy scipy rasterio shapely osmium requests
 
 ```bash
 python3 scripts/surroundings/bake_elevation.py --osm metro-manila.osm.pbf
+python3 scripts/surroundings/area_elevation.py   # height of each area, shown on the site
 ```
 
 The satellite picture (about half a minute, no key needed; change `SCENES` to use newer passes):

@@ -3,14 +3,15 @@
     python3 scripts/blender/lite.py            # every district in public/models
     python3 scripts/blender/lite.py makati     # one
 
-Reads public/models/<slug>.json, <slug>.buildings.json and styles/<slug>.json, writes public/models/<slug>.lite.json.
+Reads public/models/<slug>.json, <slug>.buildings.json and styles/<slug>.json, writes public/models/<slug>.lite.json
+and <slug>.houses.json, which the site only fetches once the camera is near.
 build_district.py does this by itself at the end of a build. Plain Python, no Blender needed.
 
 Format (all lengths in decimetres, x east, z south, from the metro origin):
   bounds   [south, west, north, east] in degrees
   colors   wall colours
   towers   for each building of 9 m and up: [height, colour index, 1 if glass, x, z, dx, dz, dx, dz, ...]
-  houses   the lower ones as boxes, flat list of (x, z, length, width, angle in 0.01 rad, height)
+<slug>.houses.json holds the lower buildings as boxes: a flat list of (x, z, length, width, angle in 0.01 rad, height)
 """
 
 import json
@@ -83,7 +84,9 @@ def write_lite(slug, models=MODELS):
         towers.append(row)
     out = os.path.join(models, f"{slug}.lite.json")
     with open(out, "w") as f:
-        json.dump({"bounds": bounds, "colors": colors, "towers": towers, "houses": houses}, f, separators=(",", ":"))
+        json.dump({"bounds": bounds, "colors": colors, "towers": towers}, f, separators=(",", ":"))
+    with open(os.path.join(models, f"{slug}.houses.json"), "w") as f:
+        json.dump(houses, f, separators=(",", ":"))
     return len(towers), len(houses) // 6, os.path.getsize(out)
 
 
