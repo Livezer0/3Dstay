@@ -7,57 +7,56 @@ Heights come from OpenStreetMap's `height` tag, from its floor count, from publi
 known landmarks, or are estimates (marked `estimate`, floors marked `~`). Missing or wrong names can
 be fixed on openstreetmap.org and will show up after the next rebuild.
 
-## Skyscrapers (150 m and taller): 45
+## Skyscrapers (150 m and taller): 44
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | The Stratford Residences | construction | 312 | 74 | OSM height | [way/301875277](https://www.openstreetmap.org/way/301875277) |
-| 2 | The Estate Makati | construction | 277 | 54 | published | [way/703806510](https://www.openstreetmap.org/way/703806510) |
-| 3 | North Tower | construction | 276 | 69 | OSM height | [way/914506295](https://www.openstreetmap.org/way/914506295) |
-| 4 | PBCom Tower |  | 259 | 7 | published | [way/27323722](https://www.openstreetmap.org/way/27323722) |
-| 5 | Trump Tower at Century City | apartments | 251 | 57 | published | [way/368314130](https://www.openstreetmap.org/way/368314130) |
-| 6 | Shang Salcedo Place | residential | 250 | 6 | published | [way/35799044](https://www.openstreetmap.org/way/35799044) |
-| 7 | Century Spire Residence | residential | 245 | 60 | published | [way/1331269502](https://www.openstreetmap.org/way/1331269502) |
-| 8 | The Gramercy Residences | residential | 244 | 73 | published | [way/119300655](https://www.openstreetmap.org/way/119300655) |
-| 9 | Discovery Primea | hotel | 239 | 2 | published | [way/235925439](https://www.openstreetmap.org/way/235925439) |
-| 10 | BPI Headquarters | construction | 224 | 5 | OSM height | [way/1071461656](https://www.openstreetmap.org/way/1071461656) |
-| 11 | GT Tower International | office | 217 | 11 | published | [way/1061369099](https://www.openstreetmap.org/way/1061369099) |
-| 12 | South Tower | construction | 217 | 57 | OSM height | [way/914506294](https://www.openstreetmap.org/way/914506294) |
+| 1 | The Estate Makati | construction | 277 | 54 | published | [way/703806510](https://www.openstreetmap.org/way/703806510) |
+| 2 | North Tower | construction | 276 | 69 | OSM height | [way/914506295](https://www.openstreetmap.org/way/914506295) |
+| 3 | PBCom Tower |  | 259 | 7 | published | [way/27323722](https://www.openstreetmap.org/way/27323722) |
+| 4 | Trump Tower at Century City | apartments | 250 | 57 | measured in an aerial photo | [way/368314130](https://www.openstreetmap.org/way/368314130) |
+| 5 | Shang Salcedo Place | residential | 250 | 6 | published | [way/35799044](https://www.openstreetmap.org/way/35799044) |
+| 6 | The Gramercy Residences | residential | 244 | 73 | published | [way/119300655](https://www.openstreetmap.org/way/119300655) |
+| 7 | Discovery Primea | hotel | 239 | 2 | published | [way/235925439](https://www.openstreetmap.org/way/235925439) |
+| 8 | BPI Headquarters | construction | 224 | 5 | OSM height | [way/1071461656](https://www.openstreetmap.org/way/1071461656) |
+| 9 | GT Tower International | office | 217 | 11 | published | [way/1061369099](https://www.openstreetmap.org/way/1061369099) |
+| 10 | South Tower | construction | 217 | 57 | OSM height | [way/914506294](https://www.openstreetmap.org/way/914506294) |
+| 11 | Milano Residences | residential | 216 | 53 | measured in an aerial photo | [way/532010558](https://www.openstreetmap.org/way/532010558) |
+| 12 | Century Spire Residence | residential | 216 | 60 | measured in an aerial photo | [way/1331269502](https://www.openstreetmap.org/way/1331269502) |
 | 13 | Petron Megaplaza |  | 210 | 5 | OSM height | [way/28044361](https://www.openstreetmap.org/way/28044361) |
-| 14 | Knightsbridge Residences | residential | 210 | 60 | OSM height | [way/253778125](https://www.openstreetmap.org/way/253778125) |
+| 14 | Knightsbridge Residences | residential | 209 | 60 | measured in an aerial photo | [way/253778125](https://www.openstreetmap.org/way/253778125) |
 | 15 | Philamlife Tower | commercial | 200 | 47 | OSM height | [way/22788808](https://www.openstreetmap.org/way/22788808) |
 | 16 | Two Central | apartments | 200 | 4 | OSM floors | [way/35893539](https://www.openstreetmap.org/way/35893539) |
-| 17 | Milano Residences | residential | 196 | 53 | OSM height | [way/532010558](https://www.openstreetmap.org/way/532010558) |
-| 18 | One Central | office | 195 | 5 | OSM height | [way/1061369079](https://www.openstreetmap.org/way/1061369079) |
-| 19 | Ayala Triangle Gardens Tower 2 | office | 195 | 40 | OSM height | [way/914505605](https://www.openstreetmap.org/way/914505605) |
-| 20 | Alveo Financial Tower | office | 188 | 10 | OSM height | [way/1071895623](https://www.openstreetmap.org/way/1071895623) |
-| 21 | LKG Tower |  | 180 | 39 | OSM height | [way/35893545](https://www.openstreetmap.org/way/35893545) |
-| 22 | Tower 6789 | office | 180 | 33 | OSM height | [way/35893548](https://www.openstreetmap.org/way/35893548) |
-| 23 | The Shang Grand Tower | residential | 180 | 46 | OSM height | [way/35982644](https://www.openstreetmap.org/way/35982644) |
-| 24 | One Roxas Triangle | apartments | 174 | 51 | OSM height | [way/532115278](https://www.openstreetmap.org/way/532115278) |
-| 25 | Two Roxas Triangle | construction | 174 | 51 | OSM height | [way/538489721](https://www.openstreetmap.org/way/538489721) |
-| 26 | Robinsons Summit Center | office | 174 | 10 | OSM height | [way/35893550](https://www.openstreetmap.org/way/35893550) |
-| 27 | Enterprise Center | office | 172 | 2 | OSM height | [way/27649876](https://www.openstreetmap.org/way/27649876) |
-| 28 | Eton Westend Square | residential | 172 | 5 | OSM height | [way/658568359](https://www.openstreetmap.org/way/658568359) |
-| 29 | Makati Commerce Tower | office | 170 | 36 | OSM height | [way/1061945408](https://www.openstreetmap.org/way/1061945408) |
-| 30 | Salcedo Park Twin Towers | residential | 168 | 8 | OSM floors | [way/28595003](https://www.openstreetmap.org/way/28595003) |
-| 31 | Altaire Tower | commercial | 168 | 12 | OSM floors | [way/425758258](https://www.openstreetmap.org/way/425758258) |
-| 32 | Rufino Pacific Tower | commercial | 162 | 5 | OSM height | [way/35776021](https://www.openstreetmap.org/way/35776021) |
-| 33 | Tower One & Exchange Plaza |  | 160 | 35 | OSM height | [way/29018268](https://www.openstreetmap.org/way/29018268) |
-| 34 | Kroma Tower | residential | 157 | 5 | OSM height | [way/35893537](https://www.openstreetmap.org/way/35893537) |
-| 35 | I’M Hotel | hotel | 156 | 40 | OSM height | [way/115951431](https://www.openstreetmap.org/way/115951431) |
-| 36 | Zuellig Building | office | 155 | 31 | OSM height | [way/368385871](https://www.openstreetmap.org/way/368385871) |
-| 37 | Exportbank Plaza | commercial | 155 | 9 | OSM floors | [way/658568356](https://www.openstreetmap.org/way/658568356) |
-| 38 | Jazz Mall | residential | 153 | 6 | OSM floors | [way/262795000](https://www.openstreetmap.org/way/262795000) |
-| 39 | Eton Tower Makati | office | 153 | 6 | OSM height | [way/35776022](https://www.openstreetmap.org/way/35776022) |
-| 40 | BSA Tower | office | 153 | 6 | OSM height | [way/35982715](https://www.openstreetmap.org/way/35982715) |
-| 41 | The World Centre |  | 152 | 4 | OSM floors | [way/35913698](https://www.openstreetmap.org/way/35913698) |
+| 17 | One Central | office | 195 | 5 | OSM height | [way/1061369079](https://www.openstreetmap.org/way/1061369079) |
+| 18 | Alveo Financial Tower | office | 188 | 10 | OSM height | [way/1071895623](https://www.openstreetmap.org/way/1071895623) |
+| 19 | LKG Tower |  | 180 | 39 | OSM height | [way/35893545](https://www.openstreetmap.org/way/35893545) |
+| 20 | Tower 6789 | office | 180 | 33 | OSM height | [way/35893548](https://www.openstreetmap.org/way/35893548) |
+| 21 | The Shang Grand Tower | residential | 180 | 46 | OSM height | [way/35982644](https://www.openstreetmap.org/way/35982644) |
+| 22 | Ayala Triangle Gardens Tower 2 | office | 175 | 40 | measured in an aerial photo | [way/914505605](https://www.openstreetmap.org/way/914505605) |
+| 23 | One Roxas Triangle | apartments | 174 | 51 | OSM height | [way/532115278](https://www.openstreetmap.org/way/532115278) |
+| 24 | Two Roxas Triangle | construction | 174 | 51 | OSM height | [way/538489721](https://www.openstreetmap.org/way/538489721) |
+| 25 | Robinsons Summit Center | office | 174 | 10 | OSM height | [way/35893550](https://www.openstreetmap.org/way/35893550) |
+| 26 | Enterprise Center | office | 172 | 2 | OSM height | [way/27649876](https://www.openstreetmap.org/way/27649876) |
+| 27 | Eton Westend Square | residential | 172 | 5 | OSM height | [way/658568359](https://www.openstreetmap.org/way/658568359) |
+| 28 | Makati Commerce Tower | office | 170 | 36 | OSM height | [way/1061945408](https://www.openstreetmap.org/way/1061945408) |
+| 29 | Salcedo Park Twin Towers | residential | 168 | 8 | OSM floors | [way/28595003](https://www.openstreetmap.org/way/28595003) |
+| 30 | Altaire Tower | commercial | 168 | 12 | OSM floors | [way/425758258](https://www.openstreetmap.org/way/425758258) |
+| 31 | Rufino Pacific Tower | commercial | 162 | 5 | OSM height | [way/35776021](https://www.openstreetmap.org/way/35776021) |
+| 32 | Tower One & Exchange Plaza |  | 160 | 35 | OSM height | [way/29018268](https://www.openstreetmap.org/way/29018268) |
+| 33 | Kroma Tower | residential | 157 | 5 | OSM height | [way/35893537](https://www.openstreetmap.org/way/35893537) |
+| 34 | I’M Hotel | hotel | 157 | 40 | measured in an aerial photo | [way/115951431](https://www.openstreetmap.org/way/115951431) |
+| 35 | Zuellig Building | office | 155 | 31 | OSM height | [way/368385871](https://www.openstreetmap.org/way/368385871) |
+| 36 | Exportbank Plaza | commercial | 155 | 9 | OSM floors | [way/658568356](https://www.openstreetmap.org/way/658568356) |
+| 37 | Jazz Mall | residential | 153 | 6 | OSM floors | [way/262795000](https://www.openstreetmap.org/way/262795000) |
+| 38 | Eton Tower Makati | office | 153 | 6 | OSM height | [way/35776022](https://www.openstreetmap.org/way/35776022) |
+| 39 | BSA Tower | office | 153 | 6 | OSM height | [way/35982715](https://www.openstreetmap.org/way/35982715) |
+| 40 | The World Centre |  | 152 | 4 | OSM floors | [way/35913698](https://www.openstreetmap.org/way/35913698) |
+| 41 | Century Diamond Tower |  | 151 | 41 | measured in an aerial photo | [way/925194483](https://www.openstreetmap.org/way/925194483) |
 | 42 | Forbes Tower | hotel | 150 | 31 | OSM height | [way/29005089](https://www.openstreetmap.org/way/29005089) |
 | 43 | Four Seasons | hotel | 150 | 12 | OSM floors | [way/32946219](https://www.openstreetmap.org/way/32946219) |
 | 44 | Pacific Plaza Condominium | residential | 150 | 52 | OSM height | [way/36987506](https://www.openstreetmap.org/way/36987506) |
-| 45 | Century Diamond Tower |  | 150 | 41 | OSM height | [way/925194483](https://www.openstreetmap.org/way/925194483) |
 
-## High-rises (60 to 150 m): 149
+## High-rises (60 to 150 m): 150
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -72,124 +71,124 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 9 | The Beacon | residential | 141 | 6 | OSM height | [way/531941280](https://www.openstreetmap.org/way/531941280) |
 | 10 | Citadines Salcedo Makati |  | 140 | ~45 | estimate | [way/35423073](https://www.openstreetmap.org/way/35423073) |
 | 11 | One Legaspi Park | apartments | 140 | ~45 | measured in an aerial photo | [way/36521609](https://www.openstreetmap.org/way/36521609) |
-| 12 | Serenity Suites | hotel | 138 | 6 | OSM height | [way/925196221](https://www.openstreetmap.org/way/925196221) |
-| 13 | The Peak | office | 138 | 38 | OSM height | [way/35912247](https://www.openstreetmap.org/way/35912247) |
-| 14 | Smart Tower |  | 135 | 6 | OSM floors | [way/26405899](https://www.openstreetmap.org/way/26405899) |
-| 15 | Escala Salcedo | residential | 135 | 6 | OSM floors | [way/32948150](https://www.openstreetmap.org/way/32948150) |
-| 16 | Somerset Dowell Tower Residences | residential | 134 | 35 | OSM height | [way/35064595](https://www.openstreetmap.org/way/35064595) |
+| 12 | The Peak | office | 138 | 38 | OSM height | [way/35912247](https://www.openstreetmap.org/way/35912247) |
+| 13 | Smart Tower |  | 135 | 6 | OSM floors | [way/26405899](https://www.openstreetmap.org/way/26405899) |
+| 14 | Escala Salcedo | residential | 135 | 6 | OSM floors | [way/32948150](https://www.openstreetmap.org/way/32948150) |
+| 15 | Somerset Dowell Tower Residences | residential | 134 | 35 | OSM height | [way/35064595](https://www.openstreetmap.org/way/35064595) |
+| 16 | Oxford Suites Makati |  | 131 | 30 | measured in an aerial photo | [way/96691309](https://www.openstreetmap.org/way/96691309) |
 | 17 | Regency at Salcedo |  | 131 | 4 | OSM floors | [way/27575290](https://www.openstreetmap.org/way/27575290) |
 | 18 | The Stratosphere | residential | 131 | 5 | OSM floors | [way/32947982](https://www.openstreetmap.org/way/32947982) |
 | 19 | Makati Executive Tower II | residential | 131 | 35 | OSM height | [way/36992594](https://www.openstreetmap.org/way/36992594) |
 | 20 | 100 West Makati | residential | 131 | 8 | OSM floors | [way/1061945403](https://www.openstreetmap.org/way/1061945403) |
-| 21 | Oxford Suites Makati |  | 130 | 30 | OSM height | [way/96691309](https://www.openstreetmap.org/way/96691309) |
-| 22 | Senta |  | 128 | 41 | measured in an aerial photo | [way/36730842](https://www.openstreetmap.org/way/36730842) |
-| 23 | Elizabeth Place | residential | 127 | 6 | OSM floors | [way/35799045](https://www.openstreetmap.org/way/35799045) |
-| 24 | West of Ayala | office | 127 | 34 | OSM height | [way/36980160](https://www.openstreetmap.org/way/36980160) |
-| 25 | St Giles Hotel | hotel | 127 | 34 | OSM height | [way/97048327](https://www.openstreetmap.org/way/97048327) |
-| 26 | Antel Spa Suites | hotel | 127 | 32 | OSM height | [way/115951433](https://www.openstreetmap.org/way/115951433) |
-| 27 | Victoria de Makati | residential | 126 | 8 | OSM height | [way/36982143](https://www.openstreetmap.org/way/36982143) |
-| 28 | Palm Towers | apartments | 125 | 40 | OSM floors | [way/154422832](https://www.openstreetmap.org/way/154422832) |
-| 29 | One Pacific Place | residential | 125 | 5 | OSM floors | [way/157161354](https://www.openstreetmap.org/way/157161354) |
-| 30 | NEX Tower | commercial | 124 | 2 | OSM height | [way/35893535](https://www.openstreetmap.org/way/35893535) |
+| 21 | Senta |  | 128 | 41 | measured in an aerial photo | [way/36730842](https://www.openstreetmap.org/way/36730842) |
+| 22 | Elizabeth Place | residential | 127 | 6 | OSM floors | [way/35799045](https://www.openstreetmap.org/way/35799045) |
+| 23 | West of Ayala | office | 127 | 34 | OSM height | [way/36980160](https://www.openstreetmap.org/way/36980160) |
+| 24 | St Giles Hotel | hotel | 127 | 34 | OSM height | [way/97048327](https://www.openstreetmap.org/way/97048327) |
+| 25 | Antel Spa Suites | hotel | 127 | 32 | OSM height | [way/115951433](https://www.openstreetmap.org/way/115951433) |
+| 26 | Victoria de Makati | residential | 126 | 8 | OSM height | [way/36982143](https://www.openstreetmap.org/way/36982143) |
+| 27 | Palm Towers | apartments | 125 | 40 | OSM floors | [way/154422832](https://www.openstreetmap.org/way/154422832) |
+| 28 | One Pacific Place | residential | 125 | 5 | OSM floors | [way/157161354](https://www.openstreetmap.org/way/157161354) |
+| 29 | NEX Tower | commercial | 124 | 2 | OSM height | [way/35893535](https://www.openstreetmap.org/way/35893535) |
+| 30 | Serenity Suites | hotel | 124 | ~40 | measured in an aerial photo | [way/925196221](https://www.openstreetmap.org/way/925196221) |
 | 31 | BPI-Philam Life Makati | commercial | 123 | 33 | OSM height | [way/35893546](https://www.openstreetmap.org/way/35893546) |
-| 32 | Greenbelt Parkplace | residential | 122 | 39 | measured in an aerial photo | [way/35992834](https://www.openstreetmap.org/way/35992834) |
-| 33 | City Garden Grand Hotel | hotel | 120 | ~39 | OSM height | [way/363501341](https://www.openstreetmap.org/way/363501341) |
+| 32 | City Garden Grand Hotel | hotel | 123 | ~40 | measured in an aerial photo | [way/363501341](https://www.openstreetmap.org/way/363501341) |
+| 33 | Greenbelt Parkplace | residential | 122 | 39 | measured in an aerial photo | [way/35992834](https://www.openstreetmap.org/way/35992834) |
 | 34 | Somerset | residential | 120 | 6 | OSM floors | [way/35914404](https://www.openstreetmap.org/way/35914404) |
 | 35 | Salcedo SkySuites | residential | 120 | 8 | OSM floors | [way/35938030](https://www.openstreetmap.org/way/35938030) |
 | 36 | BDO Towers Valero | office | 119 | 33 | OSM height | [way/35394225](https://www.openstreetmap.org/way/35394225) |
-| 37 | Centuria Medical Center | hospital | 118 | 31 | OSM height | [way/532013383](https://www.openstreetmap.org/way/532013383) |
+| 37 | Greenbelt Excelsior | residential | 116 | ~37 | measured in an aerial photo | [way/533200151](https://www.openstreetmap.org/way/533200151) |
 | 38 | Tiffany Place | residential | 116 | 31 | OSM height | [way/35116733](https://www.openstreetmap.org/way/35116733) |
 | 39 | Valero Grand Suites | hotel | 116 | 31 | OSM height | [way/35423080](https://www.openstreetmap.org/way/35423080) |
 | 40 | Greenbelt Hamilton | residential | 116 | 5 | OSM height | [way/36782817](https://www.openstreetmap.org/way/36782817) |
 | 41 | Avida Towers Asten | residential | 116 | 6 | OSM height | [way/262829345](https://www.openstreetmap.org/way/262829345) |
-| 42 | Greenbelt Excelsior | residential | 115 | 6 | OSM height | [way/533200151](https://www.openstreetmap.org/way/533200151) |
-| 43 | Tower 1 | apartments | 113 | 36 | OSM floors | [way/291739370](https://www.openstreetmap.org/way/291739370) |
-| 44 | Tower 2 | apartments | 113 | 36 | OSM floors | [way/291739371](https://www.openstreetmap.org/way/291739371) |
-| 45 | BDO-Equitable Tower | office | 112 | 3 | OSM floors | [way/35608150](https://www.openstreetmap.org/way/35608150) |
-| 46 | Easton Place | residential | 112 | 30 | OSM height | [way/35909194](https://www.openstreetmap.org/way/35909194) |
-| 47 | The Ellis |  | 112 | 30 | OSM height | [way/35912243](https://www.openstreetmap.org/way/35912243) |
-| 48 | Makati Executive Tower I | parking | 112 | 5 | OSM height | [way/36992593](https://www.openstreetmap.org/way/36992593) |
-| 49 | PSBank Center | office | 112 | 30 | OSM height | [way/27787306](https://www.openstreetmap.org/way/27787306) |
-| 50 | 139 Corporate Center | commercial | 112 | 30 | OSM height | [way/35775471](https://www.openstreetmap.org/way/35775471) |
-| 51 | BSA Suites | residential | 112 | 8 | OSM height | [way/35992838](https://www.openstreetmap.org/way/35992838) |
-| 52 | The Grand Midori Makati | apartments | 112 | ~36 | measured in an aerial photo | [way/9000000001](https://www.openstreetmap.org/way/9000000001) |
-| 53 | Parkford Suites Legazpi | apartments | 112 | 35 | measured in an aerial photo | [way/9000000003](https://www.openstreetmap.org/way/9000000003) |
-| 54 | Greenbelt Chancellor | residential | 112 | ~36 | measured in an aerial photo | [way/36524224](https://www.openstreetmap.org/way/36524224) |
+| 42 | Tower 1 | apartments | 113 | 36 | OSM floors | [way/291739370](https://www.openstreetmap.org/way/291739370) |
+| 43 | Tower 2 | apartments | 113 | 36 | OSM floors | [way/291739371](https://www.openstreetmap.org/way/291739371) |
+| 44 | BDO-Equitable Tower | office | 112 | 3 | OSM floors | [way/35608150](https://www.openstreetmap.org/way/35608150) |
+| 45 | Easton Place | residential | 112 | 30 | OSM height | [way/35909194](https://www.openstreetmap.org/way/35909194) |
+| 46 | The Ellis |  | 112 | 30 | OSM height | [way/35912243](https://www.openstreetmap.org/way/35912243) |
+| 47 | Makati Executive Tower I | parking | 112 | 5 | OSM height | [way/36992593](https://www.openstreetmap.org/way/36992593) |
+| 48 | PSBank Center | office | 112 | 30 | OSM height | [way/27787306](https://www.openstreetmap.org/way/27787306) |
+| 49 | 139 Corporate Center | commercial | 112 | 30 | OSM height | [way/35775471](https://www.openstreetmap.org/way/35775471) |
+| 50 | BSA Suites | residential | 112 | 8 | OSM height | [way/35992838](https://www.openstreetmap.org/way/35992838) |
+| 51 | The Grand Midori Makati | apartments | 112 | ~36 | measured in an aerial photo | [way/9000000001](https://www.openstreetmap.org/way/9000000001) |
+| 52 | Parkford Suites Legazpi | apartments | 112 | 35 | measured in an aerial photo | [way/9000000003](https://www.openstreetmap.org/way/9000000003) |
+| 53 | Greenbelt Chancellor | residential | 112 | ~36 | measured in an aerial photo | [way/36524224](https://www.openstreetmap.org/way/36524224) |
+| 54 | Centuria Medical Center | hospital | 111 | 31 | measured in an aerial photo | [way/532013383](https://www.openstreetmap.org/way/532013383) |
 | 55 | Red Residences | residential | 108 | 33 | measured in an aerial photo | [way/1068373260](https://www.openstreetmap.org/way/1068373260) |
 | 56 | Makati Diamond Residences | apartments | 107 | 28 | OSM height | [way/35982679](https://www.openstreetmap.org/way/35982679) |
 | 57 | Paseo Parkview Suites |  | 106 | 8 | OSM floors | [way/32947216](https://www.openstreetmap.org/way/32947216) |
 | 58 | The Palisades |  | 106 | 34 | OSM floors | [way/35982666](https://www.openstreetmap.org/way/35982666) |
-| 59 | Paseo de Roces | residential | 106 | 7 | OSM height | [way/1068373263](https://www.openstreetmap.org/way/1068373263) |
-| 60 | Eton Parkview Greenbelt | residential | 105 | 24 | measured in an aerial photo | [way/260727179](https://www.openstreetmap.org/way/260727179) |
-| 61 | Paseo Heights | condominium | 105 | 7 | OSM floors | [way/35344928](https://www.openstreetmap.org/way/35344928) |
-| 62 | Citadel Inn | hotel | 105 | 32 | OSM height | [way/221690467](https://www.openstreetmap.org/way/221690467) |
-| 63 | Makati Prime Tower | residential | 105 | 34 | OSM height | [way/221967864](https://www.openstreetmap.org/way/221967864) |
+| 59 | Bank of the Philippine Islands | office | 106 | ~34 | measured in an aerial photo | [way/35939365](https://www.openstreetmap.org/way/35939365) |
+| 60 | Paseo de Roces | residential | 106 | 7 | OSM height | [way/1068373263](https://www.openstreetmap.org/way/1068373263) |
+| 61 | Eton Parkview Greenbelt | residential | 105 | 24 | measured in an aerial photo | [way/260727179](https://www.openstreetmap.org/way/260727179) |
+| 62 | Paseo Heights | condominium | 105 | 7 | OSM floors | [way/35344928](https://www.openstreetmap.org/way/35344928) |
+| 63 | Citadel Inn | hotel | 105 | 32 | OSM height | [way/221690467](https://www.openstreetmap.org/way/221690467) |
 | 64 | The Manhattan Square | residential | 105 | 28 | OSM height | [way/29005176](https://www.openstreetmap.org/way/29005176) |
 | 65 | Chatham House | office | 105 | 28 | OSM height | [way/35893543](https://www.openstreetmap.org/way/35893543) |
-| 66 | Bank of the Philippine Islands | office | 105 | 3 | OSM floors | [way/35939365](https://www.openstreetmap.org/way/35939365) |
-| 67 | Asian Mansion II |  | 105 | 5 | OSM height | [way/35963019](https://www.openstreetmap.org/way/35963019) |
-| 68 | A.Venue Hotel Suites | hotel | 105 | ~34 | estimate | [way/113539122](https://www.openstreetmap.org/way/113539122) |
-| 69 | Makati Executive Tower IV | apartments | 105 | ~34 | estimate | [way/212269708](https://www.openstreetmap.org/way/212269708) |
-| 70 | Infinity Tower Suites | residential | 105 | ~34 | estimate | [way/368213667](https://www.openstreetmap.org/way/368213667) |
-| 71 | Salcedo Square | residential | 103 | 32 | OSM height | [way/1061369088](https://www.openstreetmap.org/way/1061369088) |
-| 72 | Oriental Place Condo | residential | 102 | ~33 | measured in an aerial photo | [way/36969697](https://www.openstreetmap.org/way/36969697) |
-| 73 | Citrine Residences | residential | 102 | 27 | OSM height | [way/35894616](https://www.openstreetmap.org/way/35894616) |
-| 74 | TechZone | commercial | 102 | 27 | OSM height | [way/36993528](https://www.openstreetmap.org/way/36993528) |
-| 75 | Trafalgar Plaza | office | 101 | 27 | OSM height | [way/29005188](https://www.openstreetmap.org/way/29005188) |
-| 76 | Oriental Garden Makati | residential | 101 | ~33 | measured in an aerial photo | [way/1156190040](https://www.openstreetmap.org/way/1156190040) |
-| 77 | Ram Plaza |  | 101 | ~32 | measured in an aerial photo | [way/36776400](https://www.openstreetmap.org/way/36776400) |
-| 78 | Makati Sky Plaza | office | 100 | 2 | OSM height | [way/35893536](https://www.openstreetmap.org/way/35893536) |
-| 79 | Pacific Star Building | office | 100 | 8 | OSM floors | [way/27649869](https://www.openstreetmap.org/way/27649869) |
-| 80 | One Lafayette Square | residential | 100 | 30 | OSM height | [way/32948076](https://www.openstreetmap.org/way/32948076) |
-| 81 | Two Lafayette Square | residential | 100 | 5 | OSM floors | [way/35914410](https://www.openstreetmap.org/way/35914410) |
-| 82 | Legaspi Parkview | residential | 100 | ~32 | measured in an aerial photo | [way/35992848](https://www.openstreetmap.org/way/35992848) |
-| 83 | KL Tower | residential | 100 | 20 | measured in an aerial photo | [way/36702554](https://www.openstreetmap.org/way/36702554) |
-| 84 | Greenbelt Radissons Condotel |  | 100 | 32 | measured in an aerial photo | [way/36705063](https://www.openstreetmap.org/way/36705063) |
-| 85 | Berjaya | hotel | 100 | ~32 | OSM height | [way/98572693](https://www.openstreetmap.org/way/98572693) |
-| 86 | The Frabella I | residential | 100 | 25 | measured in an aerial photo | [way/80482888](https://www.openstreetmap.org/way/80482888) |
-| 87 | Grand Tower | residential | 97 | 26 | OSM height | [way/35344930](https://www.openstreetmap.org/way/35344930) |
-| 88 | Antel Platinum Tower | residential | 97 | 26 | OSM height | [way/35423083](https://www.openstreetmap.org/way/35423083) |
-| 89 | Island Plaza | residential | 97 | 26 | OSM height | [way/35799030](https://www.openstreetmap.org/way/35799030) |
-| 90 | Ritz Tower 2 | residential | 97 | 26 | OSM height | [way/162249369](https://www.openstreetmap.org/way/162249369) |
-| 91 | Ritz Tower 1 | residential | 97 | 26 | OSM height | [way/162249485](https://www.openstreetmap.org/way/162249485) |
-| 92 | Greenbelt Madison | residential | 97 | 31 | measured in an aerial photo | [way/36782193](https://www.openstreetmap.org/way/36782193) |
-| 93 | The Makati Tuscany | residential | 95 | 25 | OSM height | [way/27663639](https://www.openstreetmap.org/way/27663639) |
-| 94 | Skyland Plaza | residential | 94 | 2 | OSM height | [way/28595439](https://www.openstreetmap.org/way/28595439) |
-| 95 | Philippine AXA Life Tower | office | 94 | 5 | OSM floors | [way/32867972](https://www.openstreetmap.org/way/32867972) |
-| 96 | Citiland Herrera Tower | residential | 94 | 25 | OSM height | [way/35396478](https://www.openstreetmap.org/way/35396478) |
-| 97 | Rada Regency | residential | 94 | 25 | OSM height | [way/36524246](https://www.openstreetmap.org/way/36524246) |
-| 98 | MAN Tower | residential | 91 | ~29 | measured in an aerial photo | [way/36782815](https://www.openstreetmap.org/way/36782815) |
-| 99 | 6750 Ayala Avenue | office | 90 | 24 | OSM height | [way/27661350](https://www.openstreetmap.org/way/27661350) |
-| 100 | Three Salcedo Place | residential | 90 | 4 | OSM floors | [way/29018338](https://www.openstreetmap.org/way/29018338) |
-| 101 | Alpha Salcedo | residential | 90 | 5 | OSM floors | [way/35914403](https://www.openstreetmap.org/way/35914403) |
-| 102 | Prince Plaza II | hotel | 90 | 24 | OSM height | [way/35982725](https://www.openstreetmap.org/way/35982725) |
-| 103 | Solaris One | office | 90 | 24 | OSM height | [way/36785527](https://www.openstreetmap.org/way/36785527) |
-| 104 | Sunette Tower | hotel | 90 | 24 | OSM height | [way/115878673](https://www.openstreetmap.org/way/115878673) |
-| 105 | The Linear | residential | 90 | 3 | OSM height | [way/157812292](https://www.openstreetmap.org/way/157812292) |
-| 106 | Twin Towers I | residential | 90 | 24 | OSM height | [way/162248652](https://www.openstreetmap.org/way/162248652) |
-| 107 | Kingswood Tower A | apartments | 88 | ~28 | OSM height | [way/130860377](https://www.openstreetmap.org/way/130860377) |
-| 108 | Kingswood Tower B | apartments | 88 | ~28 | OSM height | [way/213015946](https://www.openstreetmap.org/way/213015946) |
-| 109 | Antel Corporate Center | office | 87 | 20 | OSM height | [way/35396479](https://www.openstreetmap.org/way/35396479) |
-| 110 | The Gentry Corporate Plaza | construction | 86 | 23 | OSM height | [way/1061369090](https://www.openstreetmap.org/way/1061369090) |
-| 111 | Crown Tower | residential | 86 | 23 | OSM height | [way/29086485](https://www.openstreetmap.org/way/29086485) |
-| 112 | Nobel Plaza | office | 86 | 23 | OSM height | [way/35894617](https://www.openstreetmap.org/way/35894617) |
-| 113 | Mandarin Oriental Hotel | hotel | 86 | 23 | OSM height | [way/925600227](https://www.openstreetmap.org/way/925600227) |
-| 114 | Multinational Bancorporation Centre | commercial | 82 | 22 | OSM height | [way/27880652](https://www.openstreetmap.org/way/27880652) |
-| 115 | 88 Corporate Center | office | 82 | 22 | OSM height | [way/35775473](https://www.openstreetmap.org/way/35775473) |
-| 116 | Ponte Salcedo | residential | 82 | 22 | OSM height | [way/35909195](https://www.openstreetmap.org/way/35909195) |
-| 117 | LPL Manor |  | 82 | 22 | OSM height | [way/35915676](https://www.openstreetmap.org/way/35915676) |
-| 118 | City Garden Hotel | hotel | 82 | 22 | OSM height | [way/97048329](https://www.openstreetmap.org/way/97048329) |
-| 119 | Le Domaine |  | 82 | 4 | OSM floors | [way/157161351](https://www.openstreetmap.org/way/157161351) |
-| 120 | 1898 Hotel | hotel | 82 | 22 | OSM height | [way/469744380](https://www.openstreetmap.org/way/469744380) |
-| 121 | The Asia Tower |  | 79 | 25 | measured in an aerial photo | [way/35769190](https://www.openstreetmap.org/way/35769190) |
-| 122 | Citi Center | office | 79 | 2 | OSM floors | [way/19683325](https://www.openstreetmap.org/way/19683325) |
-| 123 | BDO North Tower | office | 78 | 21 | OSM height | [way/29005223](https://www.openstreetmap.org/way/29005223) |
-| 124 | Pearl Bank Centre | office | 78 | 21 | OSM height | [way/32947219](https://www.openstreetmap.org/way/32947219) |
-| 125 | Splendido Gardens | residential | 78 | 21 | OSM height | [way/34236366](https://www.openstreetmap.org/way/34236366) |
-| 126 | Westgate Plaza |  | 78 | 25 | OSM floors | [way/35914406](https://www.openstreetmap.org/way/35914406) |
-| 127 | Perla Compaña de Seguros Mansion |  | 78 | 2 | OSM height | [way/35992845](https://www.openstreetmap.org/way/35992845) |
-| 128 | Millenium Plaza Condominium |  | 78 | 25 | OSM floors | [way/98572698](https://www.openstreetmap.org/way/98572698) |
-| 129 | Y2 Residence Hotel |  | 78 | 21 | OSM height | [way/309392248](https://www.openstreetmap.org/way/309392248) |
+| 66 | Asian Mansion II |  | 105 | 5 | OSM height | [way/35963019](https://www.openstreetmap.org/way/35963019) |
+| 67 | A.Venue Hotel Suites | hotel | 105 | ~34 | estimate | [way/113539122](https://www.openstreetmap.org/way/113539122) |
+| 68 | Makati Executive Tower IV | apartments | 105 | ~34 | estimate | [way/212269708](https://www.openstreetmap.org/way/212269708) |
+| 69 | Infinity Tower Suites | residential | 105 | ~34 | estimate | [way/368213667](https://www.openstreetmap.org/way/368213667) |
+| 70 | Makati Prime Tower | residential | 104 | 34 | measured in an aerial photo | [way/221967864](https://www.openstreetmap.org/way/221967864) |
+| 71 | Sunette Tower | hotel | 103 | 24 | measured in an aerial photo | [way/115878673](https://www.openstreetmap.org/way/115878673) |
+| 72 | Salcedo Square | residential | 103 | 32 | OSM height | [way/1061369088](https://www.openstreetmap.org/way/1061369088) |
+| 73 | Oriental Place Condo | residential | 102 | ~33 | measured in an aerial photo | [way/36969697](https://www.openstreetmap.org/way/36969697) |
+| 74 | Citrine Residences | residential | 102 | 27 | OSM height | [way/35894616](https://www.openstreetmap.org/way/35894616) |
+| 75 | TechZone | commercial | 102 | 27 | OSM height | [way/36993528](https://www.openstreetmap.org/way/36993528) |
+| 76 | Trafalgar Plaza | office | 101 | 27 | OSM height | [way/29005188](https://www.openstreetmap.org/way/29005188) |
+| 77 | Oriental Garden Makati | residential | 101 | ~33 | measured in an aerial photo | [way/1156190040](https://www.openstreetmap.org/way/1156190040) |
+| 78 | Ram Plaza |  | 101 | ~32 | measured in an aerial photo | [way/36776400](https://www.openstreetmap.org/way/36776400) |
+| 79 | Makati Sky Plaza | office | 100 | 2 | OSM height | [way/35893536](https://www.openstreetmap.org/way/35893536) |
+| 80 | Pacific Star Building | office | 100 | ~32 | measured in an aerial photo | [way/27649869](https://www.openstreetmap.org/way/27649869) |
+| 81 | One Lafayette Square | residential | 100 | 30 | OSM height | [way/32948076](https://www.openstreetmap.org/way/32948076) |
+| 82 | Two Lafayette Square | residential | 100 | 5 | OSM floors | [way/35914410](https://www.openstreetmap.org/way/35914410) |
+| 83 | Legaspi Parkview | residential | 100 | ~32 | measured in an aerial photo | [way/35992848](https://www.openstreetmap.org/way/35992848) |
+| 84 | KL Tower | residential | 100 | 20 | measured in an aerial photo | [way/36702554](https://www.openstreetmap.org/way/36702554) |
+| 85 | Greenbelt Radissons Condotel |  | 100 | 32 | measured in an aerial photo | [way/36705063](https://www.openstreetmap.org/way/36705063) |
+| 86 | Berjaya | hotel | 100 | ~32 | measured in an aerial photo | [way/98572693](https://www.openstreetmap.org/way/98572693) |
+| 87 | The Stratford Residences | construction | 100 | 74 | measured in an aerial photo | [way/301875277](https://www.openstreetmap.org/way/301875277) |
+| 88 | The Frabella I | residential | 100 | 25 | measured in an aerial photo | [way/80482888](https://www.openstreetmap.org/way/80482888) |
+| 89 | Grand Tower | residential | 97 | 26 | OSM height | [way/35344930](https://www.openstreetmap.org/way/35344930) |
+| 90 | Antel Platinum Tower | residential | 97 | 26 | OSM height | [way/35423083](https://www.openstreetmap.org/way/35423083) |
+| 91 | Island Plaza | residential | 97 | 26 | OSM height | [way/35799030](https://www.openstreetmap.org/way/35799030) |
+| 92 | Ritz Tower 2 | residential | 97 | 26 | OSM height | [way/162249369](https://www.openstreetmap.org/way/162249369) |
+| 93 | Ritz Tower 1 | residential | 97 | 26 | OSM height | [way/162249485](https://www.openstreetmap.org/way/162249485) |
+| 94 | Greenbelt Madison | residential | 97 | 31 | measured in an aerial photo | [way/36782193](https://www.openstreetmap.org/way/36782193) |
+| 95 | The Makati Tuscany | residential | 95 | 25 | OSM height | [way/27663639](https://www.openstreetmap.org/way/27663639) |
+| 96 | Skyland Plaza | residential | 94 | 2 | OSM height | [way/28595439](https://www.openstreetmap.org/way/28595439) |
+| 97 | Philippine AXA Life Tower | office | 94 | 5 | OSM floors | [way/32867972](https://www.openstreetmap.org/way/32867972) |
+| 98 | Citiland Herrera Tower | residential | 94 | 25 | OSM height | [way/35396478](https://www.openstreetmap.org/way/35396478) |
+| 99 | Rada Regency | residential | 94 | 25 | OSM height | [way/36524246](https://www.openstreetmap.org/way/36524246) |
+| 100 | MAN Tower | residential | 91 | ~29 | measured in an aerial photo | [way/36782815](https://www.openstreetmap.org/way/36782815) |
+| 101 | 6750 Ayala Avenue | office | 90 | 24 | OSM height | [way/27661350](https://www.openstreetmap.org/way/27661350) |
+| 102 | Three Salcedo Place | residential | 90 | 4 | OSM floors | [way/29018338](https://www.openstreetmap.org/way/29018338) |
+| 103 | Alpha Salcedo | residential | 90 | 5 | OSM floors | [way/35914403](https://www.openstreetmap.org/way/35914403) |
+| 104 | Prince Plaza II | hotel | 90 | 24 | OSM height | [way/35982725](https://www.openstreetmap.org/way/35982725) |
+| 105 | Solaris One | office | 90 | 24 | OSM height | [way/36785527](https://www.openstreetmap.org/way/36785527) |
+| 106 | The Linear | residential | 90 | 3 | OSM height | [way/157812292](https://www.openstreetmap.org/way/157812292) |
+| 107 | Twin Towers I | residential | 90 | 24 | OSM height | [way/162248652](https://www.openstreetmap.org/way/162248652) |
+| 108 | Kingswood Tower A | apartments | 88 | ~28 | OSM height | [way/130860377](https://www.openstreetmap.org/way/130860377) |
+| 109 | Kingswood Tower B | apartments | 88 | ~28 | OSM height | [way/213015946](https://www.openstreetmap.org/way/213015946) |
+| 110 | Antel Corporate Center | office | 87 | 20 | OSM height | [way/35396479](https://www.openstreetmap.org/way/35396479) |
+| 111 | 1898 Hotel | hotel | 87 | 22 | measured in an aerial photo | [way/469744380](https://www.openstreetmap.org/way/469744380) |
+| 112 | The Gentry Corporate Plaza | construction | 86 | 23 | OSM height | [way/1061369090](https://www.openstreetmap.org/way/1061369090) |
+| 113 | Crown Tower | residential | 86 | 23 | OSM height | [way/29086485](https://www.openstreetmap.org/way/29086485) |
+| 114 | Nobel Plaza | office | 86 | 23 | OSM height | [way/35894617](https://www.openstreetmap.org/way/35894617) |
+| 115 | Mandarin Oriental Hotel | hotel | 86 | 23 | OSM height | [way/925600227](https://www.openstreetmap.org/way/925600227) |
+| 116 | Multinational Bancorporation Centre | commercial | 82 | 22 | OSM height | [way/27880652](https://www.openstreetmap.org/way/27880652) |
+| 117 | 88 Corporate Center | office | 82 | 22 | OSM height | [way/35775473](https://www.openstreetmap.org/way/35775473) |
+| 118 | Ponte Salcedo | residential | 82 | 22 | OSM height | [way/35909195](https://www.openstreetmap.org/way/35909195) |
+| 119 | LPL Manor |  | 82 | 22 | OSM height | [way/35915676](https://www.openstreetmap.org/way/35915676) |
+| 120 | City Garden Hotel | hotel | 82 | 22 | OSM height | [way/97048329](https://www.openstreetmap.org/way/97048329) |
+| 121 | Le Domaine |  | 82 | 4 | OSM floors | [way/157161351](https://www.openstreetmap.org/way/157161351) |
+| 122 | The Asia Tower |  | 79 | 25 | measured in an aerial photo | [way/35769190](https://www.openstreetmap.org/way/35769190) |
+| 123 | Citi Center | office | 79 | 2 | OSM floors | [way/19683325](https://www.openstreetmap.org/way/19683325) |
+| 124 | BDO North Tower | office | 78 | 21 | OSM height | [way/29005223](https://www.openstreetmap.org/way/29005223) |
+| 125 | Pearl Bank Centre | office | 78 | 21 | OSM height | [way/32947219](https://www.openstreetmap.org/way/32947219) |
+| 126 | Splendido Gardens | residential | 78 | 21 | OSM height | [way/34236366](https://www.openstreetmap.org/way/34236366) |
+| 127 | Westgate Plaza |  | 78 | 25 | OSM floors | [way/35914406](https://www.openstreetmap.org/way/35914406) |
+| 128 | Perla Compaña de Seguros Mansion |  | 78 | 2 | OSM height | [way/35992845](https://www.openstreetmap.org/way/35992845) |
+| 129 | Millenium Plaza Condominium |  | 78 | 25 | OSM floors | [way/98572698](https://www.openstreetmap.org/way/98572698) |
 | 130 | Makati City Hall |  | 78 | 22 | OSM height | [way/844522094](https://www.openstreetmap.org/way/844522094) |
 | 131 | Island Tower |  | 76 | 24 | measured in an aerial photo | [way/36702434](https://www.openstreetmap.org/way/36702434) |
 | 132 | LPL Center | residential | 75 | 24 | OSM floors | [way/28955054](https://www.openstreetmap.org/way/28955054) |
@@ -201,15 +200,16 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 138 | BDO Plaza | office | 75 | 24 | OSM height | [way/35166203](https://www.openstreetmap.org/way/35166203) |
 | 139 | B. A . Lepanto | office | 75 | 20 | OSM height | [way/35608151](https://www.openstreetmap.org/way/35608151) |
 | 140 | The Avignon Tower |  | 75 | 20 | OSM height | [way/368220393](https://www.openstreetmap.org/way/368220393) |
-| 141 | Medical Plaza | residential | 70 | ~22 | measured in an aerial photo | [way/36776399](https://www.openstreetmap.org/way/36776399) |
-| 142 | Liberty Center | office | 67 | 5 | OSM floors | [way/34901887](https://www.openstreetmap.org/way/34901887) |
-| 143 | SEC Headquarters | office | 67 | 18 | OSM height | [way/35117819](https://www.openstreetmap.org/way/35117819) |
-| 144 | Luz Building | commercial | 65 | 16 | measured in an aerial photo | [way/35585521](https://www.openstreetmap.org/way/35585521) |
-| 145 | PMI Tower | commercial | 65 | ~21 | OSM height | [way/942792029](https://www.openstreetmap.org/way/942792029) |
-| 146 | Le Tromphe |  | 64 | 3 | OSM floors | [way/35912251](https://www.openstreetmap.org/way/35912251) |
-| 147 | MRJ Corporate Center | office | 64 | 17 | OSM height | [way/929036702](https://www.openstreetmap.org/way/929036702) |
+| 141 | Y2 Residence Hotel |  | 70 | 21 | measured in an aerial photo | [way/309392248](https://www.openstreetmap.org/way/309392248) |
+| 142 | Medical Plaza | residential | 70 | ~22 | measured in an aerial photo | [way/36776399](https://www.openstreetmap.org/way/36776399) |
+| 143 | Liberty Center | office | 67 | 5 | OSM floors | [way/34901887](https://www.openstreetmap.org/way/34901887) |
+| 144 | SEC Headquarters | office | 67 | 18 | OSM height | [way/35117819](https://www.openstreetmap.org/way/35117819) |
+| 145 | Luz Building | commercial | 65 | 16 | measured in an aerial photo | [way/35585521](https://www.openstreetmap.org/way/35585521) |
+| 146 | PMI Tower | commercial | 65 | ~21 | OSM height | [way/942792029](https://www.openstreetmap.org/way/942792029) |
+| 147 | Le Tromphe |  | 64 | 3 | OSM floors | [way/35912251](https://www.openstreetmap.org/way/35912251) |
 | 148 | Classica Tower |  | 63 | 20 | OSM floors | [way/35914408](https://www.openstreetmap.org/way/35914408) |
 | 149 | Calcan Building |  | 63 | 20 | OSM floors | [way/38795411](https://www.openstreetmap.org/way/38795411) |
+| 150 | MRJ Corporate Center | office | 62 | 17 | measured in an aerial photo | [way/929036702](https://www.openstreetmap.org/way/929036702) |
 
 ## Mid-rises (24 to 60 m): 174
 
@@ -219,18 +219,18 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 2 | Frabelle Corporate Plaza | office | 60 | 16 | OSM height | [way/32945966](https://www.openstreetmap.org/way/32945966) |
 | 3 | Cosmopolitan Tower | residential | 60 | 16 | OSM height | [way/32947981](https://www.openstreetmap.org/way/32947981) |
 | 4 | Le Metropole | apartments | 60 | 3 | OSM height | [way/35912249](https://www.openstreetmap.org/way/35912249) |
-| 5 | Destiny Hotel | hotel | 60 | 16 | OSM height | [way/913948003](https://www.openstreetmap.org/way/913948003) |
-| 6 | Virra | residential | 60 | 16 | OSM height | [way/1063192664](https://www.openstreetmap.org/way/1063192664) |
-| 7 | One Oculus Center | commercial | 58 | 16 | measured in an aerial photo | [way/36981836](https://www.openstreetmap.org/way/36981836) |
-| 8 | Ramon Cojuangco Building | office | 56 | 15 | OSM height | [way/27787251](https://www.openstreetmap.org/way/27787251) |
-| 9 | Parc Regent | residential | 56 | 15 | OSM height | [way/29086646](https://www.openstreetmap.org/way/29086646) |
-| 10 | Liberty Plaza | commercial | 56 | 6 | OSM height | [way/35024628](https://www.openstreetmap.org/way/35024628) |
-| 11 | China Bank Building | office | 56 | 2 | OSM floors | [way/35608152](https://www.openstreetmap.org/way/35608152) |
-| 12 | LPL Plaza | residential | 56 | 15 | OSM height | [way/35915681](https://www.openstreetmap.org/way/35915681) |
-| 13 | M1 Tower | office | 56 | 15 | OSM height | [way/35938025](https://www.openstreetmap.org/way/35938025) |
-| 14 | ACT Tower |  | 56 | 15 | OSM height | [way/35938027](https://www.openstreetmap.org/way/35938027) |
-| 15 | Citiland Dela Rosa Condominium | apartments | 56 | 15 | OSM height | [way/36982145](https://www.openstreetmap.org/way/36982145) |
-| 16 | iAcademy |  | 56 | 15 | OSM height | [way/262829343](https://www.openstreetmap.org/way/262829343) |
+| 5 | Virra | residential | 60 | 16 | OSM height | [way/1063192664](https://www.openstreetmap.org/way/1063192664) |
+| 6 | One Oculus Center | commercial | 58 | 16 | measured in an aerial photo | [way/36981836](https://www.openstreetmap.org/way/36981836) |
+| 7 | Ramon Cojuangco Building | office | 56 | 15 | OSM height | [way/27787251](https://www.openstreetmap.org/way/27787251) |
+| 8 | Parc Regent | residential | 56 | 15 | OSM height | [way/29086646](https://www.openstreetmap.org/way/29086646) |
+| 9 | Liberty Plaza | commercial | 56 | 6 | OSM height | [way/35024628](https://www.openstreetmap.org/way/35024628) |
+| 10 | China Bank Building | office | 56 | 2 | OSM floors | [way/35608152](https://www.openstreetmap.org/way/35608152) |
+| 11 | LPL Plaza | residential | 56 | 15 | OSM height | [way/35915681](https://www.openstreetmap.org/way/35915681) |
+| 12 | M1 Tower | office | 56 | 15 | OSM height | [way/35938025](https://www.openstreetmap.org/way/35938025) |
+| 13 | ACT Tower |  | 56 | 15 | OSM height | [way/35938027](https://www.openstreetmap.org/way/35938027) |
+| 14 | Citiland Dela Rosa Condominium | apartments | 56 | 15 | OSM height | [way/36982145](https://www.openstreetmap.org/way/36982145) |
+| 15 | iAcademy |  | 56 | 15 | OSM height | [way/262829343](https://www.openstreetmap.org/way/262829343) |
+| 16 | Destiny Hotel | hotel | 56 | 16 | measured in an aerial photo | [way/913948003](https://www.openstreetmap.org/way/913948003) |
 | 17 | Pryce Center |  | 54 | 17 | OSM floors | [way/38317829](https://www.openstreetmap.org/way/38317829) |
 | 18 | Allied Bank Center | office | 52 | 14 | OSM height | [way/29018300](https://www.openstreetmap.org/way/29018300) |
 | 19 | Cordova | residential | 52 | 14 | OSM height | [way/32947939](https://www.openstreetmap.org/way/32947939) |
@@ -259,7 +259,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 42 | MCC Center | office | 49 | 13 | OSM height | [way/34205568](https://www.openstreetmap.org/way/34205568) |
 | 43 | Citiland VIII | residential | 49 | 13 | OSM height | [way/36982147](https://www.openstreetmap.org/way/36982147) |
 | 44 | Tiara Oriental | hotel | 49 | 13 | OSM height | [way/233816951](https://www.openstreetmap.org/way/233816951) |
-| 45 | Lub d Manila | hotel | 49 | 13 | OSM height | [way/309392249](https://www.openstreetmap.org/way/309392249) |
+| 45 | Lub d Manila | hotel | 48 | 13 | measured in an aerial photo | [way/309392249](https://www.openstreetmap.org/way/309392249) |
 | 46 | Classica 1 |  | 48 | 15 | OSM floors | [way/35914409](https://www.openstreetmap.org/way/35914409) |
 | 47 | Insular Life Building | office | 45 | 12 | OSM height | [way/22788814](https://www.openstreetmap.org/way/22788814) |
 | 48 | STI Holdings Center | office | 45 | 12 | OSM height | [way/27787196](https://www.openstreetmap.org/way/27787196) |
@@ -282,72 +282,72 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 65 | Royal Bellagio Hotel | hotel | 45 | 12 | OSM height | [way/115878676](https://www.openstreetmap.org/way/115878676) |
 | 66 | Makati City Building II |  | 45 | 12 | OSM height | [way/291200710](https://www.openstreetmap.org/way/291200710) |
 | 67 | Ferros Bel-Air Tower | residential | 45 | 12 | OSM height | [way/309396394](https://www.openstreetmap.org/way/309396394) |
-| 68 | One Valero Suites | apartments | 45 | 12 | OSM height | [way/309399098](https://www.openstreetmap.org/way/309399098) |
-| 69 | The Atrium of Makati |  | 44 | 14 | OSM floors | [way/22927862](https://www.openstreetmap.org/way/22927862) |
-| 70 | AIM Conference Center |  | 44 | 14 | OSM floors | [way/35769191](https://www.openstreetmap.org/way/35769191) |
-| 71 | Dolmar Gold Tower |  | 44 | 14 | OSM floors | [way/35992841](https://www.openstreetmap.org/way/35992841) |
-| 72 | Victor Hotel Makati | hotel | 42 | 14 | measured in an aerial photo | [way/262819565](https://www.openstreetmap.org/way/262819565) |
-| 73 | The Parklane |  | 41 | 13 | OSM floors | [way/35799058](https://www.openstreetmap.org/way/35799058) |
-| 74 | The Peninsula Manila | hotel | 41 | 11 | OSM height | [way/22648530](https://www.openstreetmap.org/way/22648530) |
-| 75 | Heart Tower |  | 41 | 11 | OSM height | [way/35894618](https://www.openstreetmap.org/way/35894618) |
-| 76 | Philam Life | office | 41 | 11 | OSM height | [way/35915682](https://www.openstreetmap.org/way/35915682) |
-| 77 | La Maison Rada | residential | 41 | 11 | OSM height | [way/36521630](https://www.openstreetmap.org/way/36521630) |
-| 78 | Sterling Centre | office | 41 | 11 | OSM height | [way/36785365](https://www.openstreetmap.org/way/36785365) |
-| 79 | Blue Cross Building | office | 41 | 11 | OSM height | [way/98572691](https://www.openstreetmap.org/way/98572691) |
-| 80 | Chang An Building | commercial | 41 | 12 | OSM height | [way/98572700](https://www.openstreetmap.org/way/98572700) |
-| 81 | Leez Inn | hotel | 41 | 11 | OSM height | [way/291339534](https://www.openstreetmap.org/way/291339534) |
-| 82 | Makati Medical Center | hospital | 40 | 2 | OSM floors | [way/25783485](https://www.openstreetmap.org/way/25783485) |
-| 83 | Rufino Plaza | commercial | 40 | 10 | OSM height | [way/27732304](https://www.openstreetmap.org/way/27732304) |
-| 84 | Vicente Madrigal Building | office | 40 | 10 | OSM height | [way/35893547](https://www.openstreetmap.org/way/35893547) |
-| 85 | The KPMG Center | office | 40 | 12 | OSM height | [way/35893549](https://www.openstreetmap.org/way/35893549) |
-| 86 | Security Bank Savings Center | office | 38 | 9 | OSM height | [way/35893542](https://www.openstreetmap.org/way/35893542) |
-| 87 | 142 Amorsolo Building |  | 38 | 12 | OSM floors | [way/35569371](https://www.openstreetmap.org/way/35569371) |
-| 88 | Le Grand Condominium |  | 38 | 12 | OSM floors | [way/35909193](https://www.openstreetmap.org/way/35909193) |
-| 89 | Cattleya Gardens |  | 38 | 12 | OSM floors | [way/35992843](https://www.openstreetmap.org/way/35992843) |
-| 90 | Hotel Sogo | hotel | 38 | 12 | OSM floors | [way/469746542](https://www.openstreetmap.org/way/469746542) |
-| 91 | L'Ermitage Apartments | residential | 37 | 10 | OSM height | [way/35125809](https://www.openstreetmap.org/way/35125809) |
-| 92 | Philcom Building | office | 37 | 10 | OSM height | [way/35608148](https://www.openstreetmap.org/way/35608148) |
-| 93 | Salustiana D. Ty Tower | office | 37 | 10 | OSM height | [way/35677014](https://www.openstreetmap.org/way/35677014) |
-| 94 | Legaspi Towers 200 | office | 37 | 10 | OSM height | [way/35907738](https://www.openstreetmap.org/way/35907738) |
-| 95 | Salcedo Mansions |  | 37 | 1 | OSM floors | [way/35914411](https://www.openstreetmap.org/way/35914411) |
-| 96 | The Colonnade Residences | residential | 37 | 10 | OSM height | [way/35992833](https://www.openstreetmap.org/way/35992833) |
-| 97 | Glass Tower | office | 37 | 10 | OSM height | [way/35992844](https://www.openstreetmap.org/way/35992844) |
-| 98 | Feliza Building | office | 37 | 10 | OSM height | [way/36785753](https://www.openstreetmap.org/way/36785753) |
-| 99 | Red Planet Amorsolo | hotel | 37 | 10 | OSM height | [way/36980692](https://www.openstreetmap.org/way/36980692) |
-| 100 | Grepalife | office | 37 | 10 | OSM height | [way/36993530](https://www.openstreetmap.org/way/36993530) |
-| 101 | Grepalife Building | office | 37 | 10 | OSM height | [way/36993531](https://www.openstreetmap.org/way/36993531) |
-| 102 | eWestPod | commercial | 37 | 10 | OSM height | [way/38317826](https://www.openstreetmap.org/way/38317826) |
-| 103 | Red Planet Makati | hotel | 37 | 10 | OSM height | [way/187141515](https://www.openstreetmap.org/way/187141515) |
-| 104 | Hop Inn | hotel | 37 | 10 | OSM height | [way/208167741](https://www.openstreetmap.org/way/208167741) |
+| 68 | The Atrium of Makati |  | 44 | 14 | OSM floors | [way/22927862](https://www.openstreetmap.org/way/22927862) |
+| 69 | AIM Conference Center |  | 44 | 14 | OSM floors | [way/35769191](https://www.openstreetmap.org/way/35769191) |
+| 70 | Dolmar Gold Tower |  | 44 | 14 | OSM floors | [way/35992841](https://www.openstreetmap.org/way/35992841) |
+| 71 | Blue Cross Building | office | 44 | 11 | measured in an aerial photo | [way/98572691](https://www.openstreetmap.org/way/98572691) |
+| 72 | One Valero Suites | apartments | 43 | 12 | measured in an aerial photo | [way/309399098](https://www.openstreetmap.org/way/309399098) |
+| 73 | Victor Hotel Makati | hotel | 42 | 14 | measured in an aerial photo | [way/262819565](https://www.openstreetmap.org/way/262819565) |
+| 74 | The Parklane |  | 41 | 13 | OSM floors | [way/35799058](https://www.openstreetmap.org/way/35799058) |
+| 75 | The Peninsula Manila | hotel | 41 | 11 | OSM height | [way/22648530](https://www.openstreetmap.org/way/22648530) |
+| 76 | Heart Tower |  | 41 | 11 | OSM height | [way/35894618](https://www.openstreetmap.org/way/35894618) |
+| 77 | Philam Life | office | 41 | 11 | OSM height | [way/35915682](https://www.openstreetmap.org/way/35915682) |
+| 78 | La Maison Rada | residential | 41 | 11 | OSM height | [way/36521630](https://www.openstreetmap.org/way/36521630) |
+| 79 | Sterling Centre | office | 41 | 11 | OSM height | [way/36785365](https://www.openstreetmap.org/way/36785365) |
+| 80 | Leez Inn | hotel | 41 | 11 | OSM height | [way/291339534](https://www.openstreetmap.org/way/291339534) |
+| 81 | Chang An Building | commercial | 41 | 12 | measured in an aerial photo | [way/98572700](https://www.openstreetmap.org/way/98572700) |
+| 82 | U Hotels Makati | hotel | 41 | 9 | measured in an aerial photo | [way/309400671](https://www.openstreetmap.org/way/309400671) |
+| 83 | Makati Medical Center | hospital | 40 | 2 | OSM floors | [way/25783485](https://www.openstreetmap.org/way/25783485) |
+| 84 | Rufino Plaza | commercial | 40 | 10 | OSM height | [way/27732304](https://www.openstreetmap.org/way/27732304) |
+| 85 | Vicente Madrigal Building | office | 40 | 10 | OSM height | [way/35893547](https://www.openstreetmap.org/way/35893547) |
+| 86 | The KPMG Center | office | 40 | 12 | OSM height | [way/35893549](https://www.openstreetmap.org/way/35893549) |
+| 87 | Security Bank Savings Center | office | 38 | 9 | OSM height | [way/35893542](https://www.openstreetmap.org/way/35893542) |
+| 88 | 142 Amorsolo Building |  | 38 | 12 | OSM floors | [way/35569371](https://www.openstreetmap.org/way/35569371) |
+| 89 | Le Grand Condominium |  | 38 | 12 | OSM floors | [way/35909193](https://www.openstreetmap.org/way/35909193) |
+| 90 | Cattleya Gardens |  | 38 | 12 | OSM floors | [way/35992843](https://www.openstreetmap.org/way/35992843) |
+| 91 | Hotel Sogo | hotel | 38 | 12 | OSM floors | [way/469746542](https://www.openstreetmap.org/way/469746542) |
+| 92 | Hop Inn | hotel | 38 | 10 | measured in an aerial photo | [way/208167741](https://www.openstreetmap.org/way/208167741) |
+| 93 | L'Ermitage Apartments | residential | 37 | 10 | OSM height | [way/35125809](https://www.openstreetmap.org/way/35125809) |
+| 94 | Philcom Building | office | 37 | 10 | OSM height | [way/35608148](https://www.openstreetmap.org/way/35608148) |
+| 95 | Salustiana D. Ty Tower | office | 37 | 10 | OSM height | [way/35677014](https://www.openstreetmap.org/way/35677014) |
+| 96 | Legaspi Towers 200 | office | 37 | 10 | OSM height | [way/35907738](https://www.openstreetmap.org/way/35907738) |
+| 97 | Salcedo Mansions |  | 37 | 1 | OSM floors | [way/35914411](https://www.openstreetmap.org/way/35914411) |
+| 98 | The Colonnade Residences | residential | 37 | 10 | OSM height | [way/35992833](https://www.openstreetmap.org/way/35992833) |
+| 99 | Glass Tower | office | 37 | 10 | OSM height | [way/35992844](https://www.openstreetmap.org/way/35992844) |
+| 100 | Feliza Building | office | 37 | 10 | OSM height | [way/36785753](https://www.openstreetmap.org/way/36785753) |
+| 101 | Red Planet Amorsolo | hotel | 37 | 10 | OSM height | [way/36980692](https://www.openstreetmap.org/way/36980692) |
+| 102 | Grepalife | office | 37 | 10 | OSM height | [way/36993530](https://www.openstreetmap.org/way/36993530) |
+| 103 | Grepalife Building | office | 37 | 10 | OSM height | [way/36993531](https://www.openstreetmap.org/way/36993531) |
+| 104 | eWestPod | commercial | 37 | 10 | OSM height | [way/38317826](https://www.openstreetmap.org/way/38317826) |
 | 105 | The Grid | residential | 37 | 10 | OSM height | [way/262894973](https://www.openstreetmap.org/way/262894973) |
 | 106 | T Tower Condominium | residential | 37 | 10 | OSM height | [way/1063192663](https://www.openstreetmap.org/way/1063192663) |
-| 107 | Maxx Hotel Makati | hotel | 36 | 10 | OSM height | [way/929035707](https://www.openstreetmap.org/way/929035707) |
-| 108 | King's Court | commercial | 36 | 11 | measured in an aerial photo | [way/36969052](https://www.openstreetmap.org/way/36969052) |
-| 109 | Casa Grato |  | 35 | 11 | OSM floors | [way/37376462](https://www.openstreetmap.org/way/37376462) |
-| 110 | Marvin Plaza | commercial | 35 | 10 | OSM height | [way/34943303](https://www.openstreetmap.org/way/34943303) |
-| 111 | Maxicare Tower |  | 34 | 8 | OSM height | [way/36776827](https://www.openstreetmap.org/way/36776827) |
-| 112 | Fedman Suites |  | 34 | 8 | OSM height | [way/36776828](https://www.openstreetmap.org/way/36776828) |
-| 113 | Adamson Centre | residential | 34 | 9 | OSM height | [way/35064600](https://www.openstreetmap.org/way/35064600) |
-| 114 | The Picasso | residential | 34 | 9 | OSM height | [way/35125808](https://www.openstreetmap.org/way/35125808) |
-| 115 | Y Tower II | residential | 34 | 9 | OSM height | [way/35912254](https://www.openstreetmap.org/way/35912254) |
-| 116 | Glorietta 5 | retail | 34 | ~11 | estimate | [relation/11959938](https://www.openstreetmap.org/relation/11959938) |
-| 117 | Finman Centre | commercial | 32 | 10 | OSM floors | [way/32946216](https://www.openstreetmap.org/way/32946216) |
-| 118 | NDC Building | office | 32 | 10 | OSM floors | [way/35462243](https://www.openstreetmap.org/way/35462243) |
-| 119 | Orient Mansion |  | 32 | 10 | OSM floors | [way/35462244](https://www.openstreetmap.org/way/35462244) |
-| 120 | PCCI Corporate Center |  | 32 | 10 | OSM floors | [way/35915677](https://www.openstreetmap.org/way/35915677) |
-| 121 | The Plaza Royale |  | 32 | 10 | OSM floors | [way/35915679](https://www.openstreetmap.org/way/35915679) |
-| 122 | Salamin |  | 32 | 8 | OSM height | [way/36776829](https://www.openstreetmap.org/way/36776829) |
-| 123 | Casmer Building | commercial | 32 | 8 | OSM height | [way/36776830](https://www.openstreetmap.org/way/36776830) |
-| 124 | Dao 1 |  | 32 | 8 | OSM height | [way/36776834](https://www.openstreetmap.org/way/36776834) |
-| 125 | One Santillan Place | residential | 32 | 8 | OSM height | [way/262823342](https://www.openstreetmap.org/way/262823342) |
-| 126 | Herald Suites | residential | 31 | 8 | OSM height | [way/36969700](https://www.openstreetmap.org/way/36969700) |
-| 127 | Century City Mall | retail | 30 | 5 | OSM height | [way/301875276](https://www.openstreetmap.org/way/301875276) |
-| 128 | Convergys One | commercial | 30 | 8 | OSM height | [way/28955225](https://www.openstreetmap.org/way/28955225) |
-| 129 | Cocolife | commercial | 30 | 8 | OSM height | [way/34236578](https://www.openstreetmap.org/way/34236578) |
-| 130 | Peninsula Court | office | 30 | 8 | OSM height | [way/35117809](https://www.openstreetmap.org/way/35117809) |
-| 131 | Don Chua Lamko Building |  | 29 | 9 | OSM floors | [way/35912242](https://www.openstreetmap.org/way/35912242) |
-| 132 | Queensway |  | 29 | 9 | OSM floors | [way/36776393](https://www.openstreetmap.org/way/36776393) |
-| 133 | U Hotels Makati | hotel | 29 | 9 | OSM floors | [way/309400671](https://www.openstreetmap.org/way/309400671) |
+| 107 | Red Planet Makati | hotel | 37 | 10 | measured in an aerial photo | [way/187141515](https://www.openstreetmap.org/way/187141515) |
+| 108 | Maxx Hotel Makati | hotel | 36 | 10 | measured in an aerial photo | [way/929035707](https://www.openstreetmap.org/way/929035707) |
+| 109 | King's Court | commercial | 36 | 11 | measured in an aerial photo | [way/36969052](https://www.openstreetmap.org/way/36969052) |
+| 110 | Casa Grato |  | 35 | 11 | OSM floors | [way/37376462](https://www.openstreetmap.org/way/37376462) |
+| 111 | Marvin Plaza | commercial | 35 | 10 | OSM height | [way/34943303](https://www.openstreetmap.org/way/34943303) |
+| 112 | Maxicare Tower |  | 35 | 8 | measured in an aerial photo | [way/36776827](https://www.openstreetmap.org/way/36776827) |
+| 113 | Fedman Suites |  | 34 | 8 | OSM height | [way/36776828](https://www.openstreetmap.org/way/36776828) |
+| 114 | Adamson Centre | residential | 34 | 9 | OSM height | [way/35064600](https://www.openstreetmap.org/way/35064600) |
+| 115 | The Picasso | residential | 34 | 9 | OSM height | [way/35125808](https://www.openstreetmap.org/way/35125808) |
+| 116 | Y Tower II | residential | 34 | 9 | OSM height | [way/35912254](https://www.openstreetmap.org/way/35912254) |
+| 117 | Glorietta 5 | retail | 34 | ~11 | estimate | [relation/11959938](https://www.openstreetmap.org/relation/11959938) |
+| 118 | Finman Centre | commercial | 32 | 10 | OSM floors | [way/32946216](https://www.openstreetmap.org/way/32946216) |
+| 119 | NDC Building | office | 32 | 10 | OSM floors | [way/35462243](https://www.openstreetmap.org/way/35462243) |
+| 120 | Orient Mansion |  | 32 | 10 | OSM floors | [way/35462244](https://www.openstreetmap.org/way/35462244) |
+| 121 | PCCI Corporate Center |  | 32 | 10 | OSM floors | [way/35915677](https://www.openstreetmap.org/way/35915677) |
+| 122 | The Plaza Royale |  | 32 | 10 | OSM floors | [way/35915679](https://www.openstreetmap.org/way/35915679) |
+| 123 | Salamin |  | 32 | 8 | OSM height | [way/36776829](https://www.openstreetmap.org/way/36776829) |
+| 124 | Casmer Building | commercial | 32 | 8 | OSM height | [way/36776830](https://www.openstreetmap.org/way/36776830) |
+| 125 | Dao 1 |  | 32 | 8 | OSM height | [way/36776834](https://www.openstreetmap.org/way/36776834) |
+| 126 | One Santillan Place | residential | 32 | 8 | measured in an aerial photo | [way/262823342](https://www.openstreetmap.org/way/262823342) |
+| 127 | Herald Suites | residential | 31 | 8 | OSM height | [way/36969700](https://www.openstreetmap.org/way/36969700) |
+| 128 | Century City Mall | retail | 30 | 5 | OSM height | [way/301875276](https://www.openstreetmap.org/way/301875276) |
+| 129 | Convergys One | commercial | 30 | 8 | OSM height | [way/28955225](https://www.openstreetmap.org/way/28955225) |
+| 130 | Cocolife | commercial | 30 | 8 | OSM height | [way/34236578](https://www.openstreetmap.org/way/34236578) |
+| 131 | Peninsula Court | office | 30 | 8 | OSM height | [way/35117809](https://www.openstreetmap.org/way/35117809) |
+| 132 | Don Chua Lamko Building |  | 29 | 9 | OSM floors | [way/35912242](https://www.openstreetmap.org/way/35912242) |
+| 133 | Queensway |  | 29 | 9 | OSM floors | [way/36776393](https://www.openstreetmap.org/way/36776393) |
 | 134 | Erechem | commercial | 28 | 7 | OSM height | [way/36776825](https://www.openstreetmap.org/way/36776825) |
 | 135 | Zeta Building |  | 28 | 7 | OSM height | [way/36776833](https://www.openstreetmap.org/way/36776833) |
 | 136 | Golden Rock Building | office | 26 | 7 | measured in an aerial photo | [way/36782189](https://www.openstreetmap.org/way/36782189) |

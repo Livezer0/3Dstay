@@ -8,7 +8,7 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
     "note": "how a style was read when its own photo does not show it (optional)",
     "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
     "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
     "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
     "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+    "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+    "band": "[colour, height it starts at, its height]: one band all round",
+    "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+    "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
   },
   "buildings": {
     "way/469474072": {
@@ -55,29 +59,47 @@
     "way/370826540": {
       "name": "AvantGarde Residences",
       "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#5a6264",
-      "glass": "#3c4c50",
+      "pattern": "ribbon",
+      "wall": "#5f6a75",
+      "glass": "#2f3a46",
       "photo": "metro_manila/pasig/008_avantgarde-residences.jpg",
-      "seen": "front"
+      "seen": "front",
+      "wide": [
+        "Pasig_018",
+        "QuezonCity_039"
+      ]
     },
     "way/103600689": {
       "name": "Tower A",
       "facade": "concrete",
       "pattern": "balcony",
-      "wall": "#b9b7b0",
-      "glass": "#5c6266",
+      "wall": "#c5c3be",
+      "glass": "#4a4a4c",
       "photo": "metro_manila/mandaluyong/010_tower-a.jpg",
-      "seen": "front"
+      "seen": "front",
+      "crown": "frame",
+      "h": 160.0,
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Pasig_018"
+      ]
     },
     "way/60126163": {
       "name": "The Exchange Square",
-      "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#8d949c",
-      "glass": "#4a5560",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#8f9a9c",
+      "glass": "#2a3f48",
       "photo": "metro_manila/pasig/009_the-exchange-square.jpg",
-      "seen": "front"
+      "seen": "front",
+      "h": 188.0,
+      "crown": "flat",
+      "tower": 1,
+      "wide": [
+        "Mandaluyong_002",
+        "Pasig_018"
+      ]
     },
     "way/32836116": {
       "name": "The Exchange Regency",
@@ -91,30 +113,52 @@
     "way/153732161": {
       "name": "Lancaster Suites Tower 1",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#ddd6ca",
-      "glass": "#6a6c6c",
+      "pattern": "balcony",
+      "wall": "#d6d6d2",
+      "glass": "#4a4d52",
       "photo": "metro_manila/mandaluyong/014_lancaster-suites-tower-1.jpg",
-      "seen": "front"
+      "seen": "full",
+      "crown": "pergola",
+      "crown_color": "#5a5550",
+      "wide": [
+        "Mandaluyong_002"
+      ]
     },
     "relation/13726688": {
       "name": "Sheridan Towers, North Tower",
       "facade": "concrete",
       "pattern": "balcony",
-      "wall": "#b5aca4",
-      "glass": "#5f6268",
+      "wall": "#d9d0c2",
+      "glass": "#4a4744",
       "photo": "metro_manila/pasig/011_sheridan-towers-north-tower.jpg",
-      "crown": "flat",
-      "seen": "full"
+      "crown": "plant",
+      "seen": "full",
+      "accent": "#6a5548",
+      "accent_as": "slot",
+      "roof": "#d5cfc6",
+      "h": 146.0,
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Taguig_005"
+      ]
     },
     "way/453255640": {
       "name": "Sheridan Towers, South Tower",
       "facade": "concrete",
       "pattern": "balcony",
-      "wall": "#b5aca4",
-      "glass": "#5f6268",
+      "wall": "#d9d0c2",
+      "glass": "#4a4744",
       "photo": "metro_manila/pasig/012_sheridan-towers-south-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "accent": "#6a5548",
+      "accent_as": "slot",
+      "crown": "plant",
+      "roof": "#d5cfc6",
+      "wide": [
+        "Pasig_019",
+        "Makati_016"
+      ]
     },
     "way/30176802": {
       "name": "One San Miguel Avenue",
@@ -139,20 +183,36 @@
       "name": "GA Tower 1",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#b9b1a2",
-      "glass": "#6a7470",
+      "wall": "#a9a29a",
+      "glass": "#4a4a4c",
       "photo": "metro_manila/mandaluyong/022_ga-tower-1.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 143.0,
+      "crown": "barrel",
+      "crown_h": 10,
+      "crown_color": "#a9a29a",
+      "wide": [
+        "Mandaluyong_004",
+        "QuezonCity_086"
+      ]
     },
     "way/60198084": {
       "name": "GA Tower 2",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#b9b1a2",
-      "glass": "#6a7470",
+      "wall": "#a9a29a",
+      "glass": "#4a4a4c",
       "photo": "metro_manila/mandaluyong/023_ga-tower-2.jpg",
       "note": "its own photo shows only its edge; twin of GA Tower 1",
-      "seen": "front"
+      "seen": "front",
+      "h": 143.0,
+      "crown": "barrel",
+      "crown_h": 10,
+      "crown_color": "#a9a29a",
+      "wide": [
+        "QuezonCity_086",
+        "Mandaluyong_002"
+      ]
     },
     "way/153739791": {
       "name": "Urban Deca Tower 8990",
@@ -185,12 +245,18 @@
       "name": "AMA Towers Residences",
       "facade": "concrete",
       "pattern": "balcony",
-      "wall": "#cfc8bd",
-      "glass": "#5c5450",
-      "accent": "#9c2f38",
-      "accent_as": "pier",
+      "wall": "#e0e0dd",
+      "glass": "#5f5c58",
       "photo": "metro_manila/mandaluyong/032_ama-towers-residences.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 124.0,
+      "podium": "#c9c4be",
+      "crown": "frame",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_039",
+        "QuezonCity_086"
+      ]
     },
     "way/60194372": {
       "name": "iSquare",
@@ -276,7 +342,13 @@
       "wall": "#d3d6d4",
       "glass": "#4f5a60",
       "photo": "metro_manila/pasig/033_citadines-millennium-ortigas-manila.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 108.0,
+      "crown": "plant",
+      "wide": [
+        "QuezonCity_086",
+        "Pasig_018"
+      ]
     },
     "way/130017647": {
       "name": "One Gateway Place",
@@ -300,21 +372,34 @@
     },
     "way/30177235": {
       "name": "Crowne Plaza Manila Galleria",
-      "facade": "glass",
-      "pattern": "ribbon",
-      "wall": "#c2c8c8",
-      "glass": "#5f7e8c",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#7f98a2",
+      "glass": "#45565f",
       "photo": "metro_manila/quezon-city/059_crowne-plaza-manila-galleria.jpg",
-      "seen": "front"
+      "seen": "front",
+      "wide": [
+        "QuezonCity_086",
+        "QuezonCity_039"
+      ]
     },
     "way/32804333": {
       "name": "AIC Empire Tower",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#cfe0d8",
-      "glass": "#6fb5a4",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#dcdee0",
+      "glass": "#3f4a5a",
       "photo": "metro_manila/pasig/036_aic-empire-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 120.0,
+      "podium": "#5a5c60",
+      "podium_h": 12,
+      "crown": "plant",
+      "tower": 0.94,
+      "wide": [
+        "QuezonCity_039",
+        "Mandaluyong_005"
+      ]
     },
     "way/60238670": {
       "name": "The Malayan Plaza",
@@ -337,14 +422,19 @@
     "way/266114830": {
       "name": "Pines Peak Tower 1",
       "facade": "concrete",
-      "pattern": "balcony",
-      "wall": "#d9b98c",
-      "glass": "#5c5048",
-      "accent": "#7d5a48",
-      "accent_as": "pier",
+      "pattern": "punched",
+      "wall": "#d9d0bc",
+      "glass": "#5a5048",
+      "accent": "#6f5f50",
+      "accent_as": "checker",
       "photo": "metro_manila/mandaluyong/055_pines-peak-tower-1.jpg",
       "note": "its own photo shows the bank in front; twin of Pines Peak Tower 2",
-      "seen": "base"
+      "seen": "full",
+      "h": 97.0,
+      "crown": "flat",
+      "wide": [
+        "Pasig_019"
+      ]
     },
     "way/674434574": {
       "name": "Pines Peak Tower 2",
@@ -360,21 +450,38 @@
     "way/30679620": {
       "name": "Galleria Corporate Center",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#8f8f90",
-      "glass": "#3f464c",
+      "pattern": "ribbon",
+      "wall": "#3f3f42",
+      "glass": "#232428",
       "photo": "metro_manila/quezon-city/073_galleria-corporate-center.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 93.0,
+      "accent": "#b5b3ad",
+      "accent_as": "strips",
+      "crown": "plant",
+      "plant_color": "#3a3b3e",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_039"
+      ]
     },
     "way/32804337": {
       "name": "AIC Gold Tower",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#dedcd8",
-      "glass": "#55606a",
-      "podium": "#6e5c52",
+      "wall": "#e2e4e6",
+      "glass": "#4a5058",
+      "podium": "#3f4246",
       "photo": "metro_manila/pasig/043_aic-gold-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 112.0,
+      "podium_h": 20,
+      "crown": "plant",
+      "tower": 0.94,
+      "wide": [
+        "Pasig_018",
+        "QuezonCity_039"
+      ]
     },
     "way/34155078": {
       "name": "East Tower",
@@ -387,12 +494,20 @@
     },
     "way/117034304": {
       "name": "Renaissance 3000 Tower",
-      "facade": "glass",
-      "pattern": "ribbon",
-      "wall": "#c9dbe6",
-      "glass": "#5f93b8",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b3a48f",
+      "glass": "#4a5552",
       "photo": "metro_manila/pasig/050_renaissance-3000-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 98.0,
+      "crown": "pyramid",
+      "crown_h": 8,
+      "crown_color": "#4a5f55",
+      "wide": [
+        "Pasig_018",
+        "Pasig_019"
+      ]
     },
     "way/34154758": {
       "name": "West Tower",
@@ -407,11 +522,19 @@
       "name": "Pioneer Heights 1",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#b3a8a4",
-      "glass": "#5c5a5e",
-      "podium": "#b89c8c",
+      "wall": "#ddd6ca",
+      "glass": "#5a5652",
       "photo": "metro_manila/mandaluyong/057_pioneer-heights-1.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 96.0,
+      "accent": "#5a5652",
+      "accent_as": "slot",
+      "crown": "plant",
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Pasig_018"
+      ]
     },
     "way/30176990": {
       "name": "Astoria Plaza",
@@ -443,12 +566,17 @@
     "way/279522116": {
       "name": "Sun Plaza Building",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#e9e6dc",
-      "glass": "#6b7078",
+      "pattern": "ribbon",
+      "wall": "#959ba2",
+      "glass": "#444a52",
       "photo": "metro_manila/mandaluyong/060_sun-plaza-building.jpg",
-      "crown": "flat",
-      "seen": "full"
+      "crown": "plant",
+      "seen": "front",
+      "h": 88.0,
+      "wide": [
+        "Mandaluyong_002",
+        "Mandaluyong_004"
+      ]
     },
     "way/60011962": {
       "name": "Hanston Square",
@@ -742,10 +870,16 @@
       "name": "Robinsons Cybergate Plaza",
       "facade": "concrete",
       "pattern": "ribbon",
-      "wall": "#e0e2e6",
-      "glass": "#4a5258",
+      "wall": "#8d9293",
+      "glass": "#5f7a76",
       "photo": "metro_manila/mandaluyong/103_robinsons-cybergate-plaza.jpg",
-      "seen": "front"
+      "seen": "full",
+      "roof": "#dfe2e2",
+      "crown": "flat",
+      "wide": [
+        "Makati_011",
+        "Makati_016"
+      ]
     },
     "way/126782556": {
       "name": "SM Megamall Building C",
@@ -761,10 +895,15 @@
       "name": "Wack Wack Apartments",
       "facade": "concrete",
       "pattern": "balcony",
-      "wall": "#d8d2c4",
-      "glass": "#5a5a54",
+      "wall": "#dcd9d2",
+      "glass": "#5a5752",
       "photo": "metro_manila/mandaluyong/108_wack-wack-apartments.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 73.0,
+      "crown": "flat",
+      "wide": [
+        "Mandaluyong_002"
+      ]
     },
     "way/460117685": {
       "name": "Tower 1",
@@ -851,7 +990,14 @@
       "wall": "#8f8a80",
       "glass": "#4a4e50",
       "photo": "metro_manila/quezon-city/233_robinsons-galleria.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 30.0,
+      "roof": "#dfe2e2",
+      "crown": "flat",
+      "wide": [
+        "QuezonCity_037",
+        "QuezonCity_038"
+      ]
     },
     "relation/3464802": {
       "name": "SM Megamall Building D",
@@ -894,30 +1040,49 @@
     },
     "way/676174777": {
       "name": "UnionBank Plaza",
-      "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#b5988a",
-      "glass": "#4f86b0",
+      "facade": "glass",
+      "pattern": "ribbon",
+      "wall": "#5a607c",
+      "glass": "#2a3048",
       "photo": "metro_manila/pasig/105_unionbank-plaza.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 160.0,
+      "cap_color": "#d9603a",
+      "crown": "frame",
+      "crown_h": 20,
+      "wide": [
+        "Pasig_018",
+        "QuezonCity_039"
+      ]
     },
     "way/532141574": {
       "name": "Fame Residences",
       "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#d9bfa8",
-      "glass": "#5a5450",
+      "pattern": "balcony",
+      "wall": "#b7b6b2",
+      "glass": "#4a4c4e",
       "photo": "metro_manila/mandaluyong/142_fame-residences.jpg",
-      "seen": "base"
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002",
+        "QuezonCity_039"
+      ]
     },
     "way/30328209": {
       "name": "Soho Central Private Residences",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#9a8f86",
-      "glass": "#5f6a66",
+      "wall": "#c9c9c4",
+      "glass": "#4f555a",
       "photo": "metro_manila/mandaluyong/148_soho-central-private-residences.jpg",
-      "seen": "front"
+      "seen": "front",
+      "h": 177.0,
+      "crown": "setback",
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Manila_165"
+      ]
     },
     "way/60120702": {
       "name": "OAC Building",
@@ -936,7 +1101,13 @@
       "wall": "#c9ccd0",
       "glass": "#5a6c7c",
       "photo": "metro_manila/pasig/114_ortigas-technopointe-one.jpg",
-      "seen": "front"
+      "seen": "full",
+      "roof": "#e2e5e8",
+      "crown": "flat",
+      "wide": [
+        "Pasig_018",
+        "QuezonCity_086"
+      ]
     },
     "way/27190233": {
       "name": "Blas F. Ople Building",
@@ -945,25 +1116,47 @@
       "wall": "#d8d4c8",
       "glass": "#6a6a66",
       "photo": "metro_manila/mandaluyong/149_blas-f-ople-building.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 24.0,
+      "accent": "#2f4f9a",
+      "accent_as": "edges",
+      "roof": "#dcdfe0",
+      "crown": "flat",
+      "wide": [
+        "QuezonCity_086",
+        "QuezonCity_039"
+      ]
     },
     "way/1066848814": {
       "name": "Westin Manila Sonata Place",
       "facade": "concrete",
-      "pattern": "balcony",
-      "wall": "#c9c8c6",
+      "pattern": "ribbon",
+      "wall": "#d9d9d6",
       "glass": "#4f5458",
       "photo": "metro_manila/mandaluyong/152_westin-manila-sonata-place.jpg",
-      "seen": "front"
+      "seen": "front",
+      "h": 180.0,
+      "crown": "plant",
+      "plant_color": "#e6e6e2",
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Mandaluyong_005"
+      ]
     },
     "way/532029135": {
       "name": "Sonata Private Residences",
-      "facade": "glass",
+      "facade": "concrete",
       "photo": "metro_manila/mandaluyong/047_sonata-private-residences.jpg",
       "pattern": "ribbon",
-      "wall": "#8d8d88",
-      "glass": "#4a4e50",
-      "seen": "front"
+      "wall": "#c5c8cc",
+      "glass": "#3f4652",
+      "seen": "front",
+      "h": 96.0,
+      "wide": [
+        "QuezonCity_039",
+        "Mandaluyong_005"
+      ]
     },
     "way/30643745": {
       "name": "Belvedere Tower",
@@ -1002,6 +1195,509 @@
       "podium": "#8b918f",
       "seen": "front",
       "note": "Commons: Category:Cityland Shaw Tower"
+    },
+    "way/30756147": {
+      "name": "Gateway Garden Ridge",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/040_gateway-garden-ridge.jpg",
+      "h": 125.0,
+      "wall": "#cfcac2",
+      "glass": "#6a5f54",
+      "pattern": "punched",
+      "accent": "#8f7a62",
+      "accent_as": "strips",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Makati_013",
+        "Makati_011"
+      ]
+    },
+    "way/453255655": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#e2e4e4",
+      "glass": "#5a6268",
+      "pattern": "balcony",
+      "seen": "front",
+      "ends": "blank",
+      "end_color": "#7fb487",
+      "wide": [
+        "Pasig_019",
+        "Taguig_005"
+      ]
+    },
+    "way/78142025": {
+      "name": "",
+      "facade": "concrete",
+      "h": 124.0,
+      "wall": "#dcdfe2",
+      "glass": "#5f676f",
+      "pattern": "punched",
+      "accent": "#b9c0c6",
+      "accent_as": "strips",
+      "crown": "frame",
+      "seen": "full",
+      "wide": [
+        "Pasig_019",
+        "Pasig_018"
+      ]
+    },
+    "way/103488652": {
+      "name": "Pioneer Pointe",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/143_pioneer-pointe.jpg",
+      "wall": "#e6e5e0",
+      "glass": "#8f8d88",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Pasig_019",
+        "Pasig_018"
+      ]
+    },
+    "way/1063979365": {
+      "name": "",
+      "facade": "concrete",
+      "h": 205.0,
+      "wall": "#cfd2d6",
+      "glass": "#6a7078",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Mandaluyong_004"
+      ]
+    },
+    "way/103600685": {
+      "name": "Tower B",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/011_tower-b.jpg",
+      "wall": "#c5c3be",
+      "glass": "#4a4a4c",
+      "pattern": "balcony",
+      "crown": "frame",
+      "seen": "front",
+      "h": 160.0,
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "Mandaluyong_002"
+      ]
+    },
+    "way/279262219": {
+      "name": "Greenfield Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/045_greenfield-tower.jpg",
+      "h": 125.0,
+      "wall": "#dcdcd8",
+      "glass": "#1f2833",
+      "pattern": "ribbon",
+      "accent": "#1f3560",
+      "accent_as": "strips",
+      "cap_color": "#1f3560",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Pasig_019",
+        "QuezonCity_086"
+      ]
+    },
+    "relation/6788177": {
+      "name": "One Shangri-La Place",
+      "facade": "concrete",
+      "h": 217.0,
+      "wall": "#98938e",
+      "glass": "#3a3c3e",
+      "pattern": "balcony",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Pasig_019",
+        "Pasig_018"
+      ]
+    },
+    "way/538459357": {
+      "name": "Shine Residences",
+      "facade": "concrete",
+      "photo": "metro_manila/pasig/073_shine-residences.jpg",
+      "h": 74.0,
+      "wall": "#e4e6ea",
+      "glass": "#6f757c",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Pasig_018",
+        "Pasig_019"
+      ]
+    },
+    "way/538197337": {
+      "name": "The Mega Tower",
+      "facade": "glass",
+      "photo": "metro_manila/mandaluyong/001_the-mega-tower.jpg",
+      "h": 212.0,
+      "wall": "#4a5a5a",
+      "glass": "#2f3f42",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002",
+        "QuezonCity_039"
+      ]
+    },
+    "way/30178940": {
+      "name": "One Corporate Centre",
+      "facade": "glass",
+      "photo": "metro_manila/pasig/016_one-corporate-centre.jpg",
+      "h": 150.0,
+      "wall": "#4a6a88",
+      "glass": "#2f5575",
+      "pattern": "curtain",
+      "accent": "#dfe6ec",
+      "accent_as": "strips",
+      "crown": "frame",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Pasig_018",
+        "QuezonCity_039"
+      ]
+    },
+    "way/27261431": {
+      "name": "BSA Twin Towers",
+      "facade": "concrete",
+      "h": 172.0,
+      "wall": "#dcd5c0",
+      "glass": "#3a3c40",
+      "pattern": "punched",
+      "accent": "#3a3c40",
+      "accent_as": "strips",
+      "podium": "#dcd8cc",
+      "podium_h": 30,
+      "crown": "spire",
+      "crown_h": 22,
+      "crown_color": "#7f8894",
+      "seen": "front",
+      "towers": [
+        2,
+        0.84
+      ],
+      "wide": [
+        "Mandaluyong_002",
+        "Mandaluyong_005"
+      ]
+    },
+    "way/61957029": {
+      "name": "BDO Corporate Center",
+      "facade": "glass",
+      "h": 211.0,
+      "wall": "#3a4c52",
+      "glass": "#23343a",
+      "pattern": "curtain",
+      "crown": "plant",
+      "crown_h": 5,
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Mandaluyong_002",
+        "QuezonCity_086"
+      ]
+    },
+    "way/359945653": {
+      "name": "",
+      "facade": "concrete",
+      "h": 157.0,
+      "wall": "#b9b4ac",
+      "glass": "#4a4038",
+      "pattern": "punched",
+      "accent": "#d9d6d0",
+      "accent_as": "edges",
+      "crown": "canopy",
+      "crown_h": 8,
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Pasig_018",
+        "QuezonCity_086"
+      ]
+    },
+    "way/410987043": {
+      "name": "Holiday Inn Manila Galleria",
+      "facade": "concrete",
+      "photo": "metro_manila/pasig/053_holiday-inn-manila-galleria.jpg",
+      "h": 104.0,
+      "wall": "#3f3f42",
+      "glass": "#26272b",
+      "pattern": "ribbon",
+      "accent": "#b5b3ad",
+      "accent_as": "strips",
+      "crown": "plant",
+      "plant_color": "#3a3b3e",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_039",
+        "QuezonCity_086"
+      ]
+    },
+    "way/905219786": {
+      "name": "One Filinvest",
+      "facade": "glass",
+      "photo": "metro_manila/pasig/034_one-filinvest.jpg",
+      "h": 145.0,
+      "wall": "#b5bab8",
+      "glass": "#26363f",
+      "pattern": "curtain",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_086",
+        "Pasig_018"
+      ]
+    },
+    "way/40006001": {
+      "name": "Transcom Building",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/136_transcom-building.jpg",
+      "wall": "#b9bcb5",
+      "glass": "#5f6a6c",
+      "pattern": "punched",
+      "accent": "#2f559a",
+      "accent_as": "edge",
+      "roof": "#9aa3aa",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Makati_011",
+        "Mandaluyong_004"
+      ]
+    },
+    "way/137055698": {
+      "name": "SM Megamall Building A",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/130_sm-megamall-building-a.jpg",
+      "h": 30.0,
+      "wall": "#9aa0a0",
+      "glass": "#5a6062",
+      "pattern": "blank",
+      "roof": "#c9ccc9",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Mandaluyong_002",
+        "QuezonCity_039"
+      ]
+    },
+    "relation/6454916": {
+      "name": "",
+      "facade": "concrete",
+      "h": 34.0,
+      "wall": "#a8a094",
+      "glass": "#4a4844",
+      "pattern": "ribbon",
+      "roof": "#8f8f8c",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Mandaluyong_002",
+        "QuezonCity_086"
+      ]
+    },
+    "way/128835108": {
+      "name": "State Center II",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/113_state-center-ii.jpg",
+      "h": 38.0,
+      "wall": "#cdbda4",
+      "glass": "#3a3632",
+      "pattern": "fins",
+      "roof": "#55534f",
+      "crown": "plant",
+      "plant_color": "#cdbda4",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_039",
+        "Mandaluyong_005"
+      ]
+    },
+    "way/531912926": {
+      "name": "Tower 1",
+      "facade": "glass",
+      "photo": "metro_manila/mandaluyong/002_tower-1.jpg",
+      "wall": "#a9bab8",
+      "glass": "#3f5a5c",
+      "pattern": "fins",
+      "crown": "frame",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002",
+        "Mandaluyong_004"
+      ]
+    },
+    "way/531912925": {
+      "name": "Tower 2",
+      "facade": "glass",
+      "photo": "metro_manila/mandaluyong/003_tower-2.jpg",
+      "wall": "#a9bab8",
+      "glass": "#3f5a5c",
+      "pattern": "fins",
+      "crown": "frame",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002",
+        "Manila_165"
+      ]
+    },
+    "way/153739792": {
+      "name": "Citynet Central",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/059_citynet-central.jpg",
+      "h": 80.0,
+      "wall": "#c9c4c0",
+      "glass": "#3f3a3a",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Mandaluyong_002",
+        "Manila_165"
+      ]
+    },
+    "way/103381273": {
+      "name": "Axis Residences Tower A",
+      "facade": "concrete",
+      "photo": "metro_manila/mandaluyong/016_axis-residences-tower-a.jpg",
+      "h": 135.0,
+      "wall": "#dfe0de",
+      "glass": "#55606a",
+      "pattern": "balcony",
+      "seen": "front",
+      "wide": [
+        "Makati_016",
+        "Mandaluyong_004"
+      ]
+    },
+    "way/67302670": {
+      "name": "Jollibee Tower",
+      "facade": "glass",
+      "photo": "metro_manila/pasig/014_jollibee-tower.jpg",
+      "h": 172.0,
+      "wall": "#2f3a46",
+      "glass": "#1f2a38",
+      "pattern": "curtain",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_039",
+        "QuezonCity_086"
+      ]
+    },
+    "way/129813200": {
+      "name": "Cyber Omega",
+      "facade": "concrete",
+      "photo": "metro_manila/pasig/045_cyber-omega.jpg",
+      "h": 114.0,
+      "wall": "#b5bac2",
+      "glass": "#3a4254",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Pasig_018",
+        "Mandaluyong_005"
+      ]
+    },
+    "way/60063100": {
+      "name": "The IBP Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/pasig/057_the-ibp-tower.jpg",
+      "h": 92.0,
+      "wall": "#c4b3a8",
+      "glass": "#55504e",
+      "pattern": "punched",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Pasig_018"
+      ]
+    },
+    "way/43885478": {
+      "name": "Parc Chateau",
+      "facade": "concrete",
+      "photo": "metro_manila/pasig/077_parc-chateau.jpg",
+      "h": 54.0,
+      "wall": "#a89c92",
+      "glass": "#4a4644",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Pasig_018"
+      ]
+    },
+    "way/24806840": {
+      "name": "",
+      "facade": "concrete",
+      "h": 148.0,
+      "wall": "#a9aaa8",
+      "glass": "#44484c",
+      "pattern": "balcony",
+      "crown": "frame",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Mandaluyong_004",
+        "Pasig_019"
+      ]
+    },
+    "way/187625047": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#b7b6b2",
+      "glass": "#4a4c4e",
+      "pattern": "balcony",
+      "seen": "front",
+      "wide": [
+        "Pasig_019",
+        "Mandaluyong_004"
+      ]
+    },
+    "way/532105175": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#e0e0dc",
+      "glass": "#3f4348",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Pasig_019"
+      ]
+    },
+    "way/30176798": {
+      "name": "San Miguel Properties Center",
+      "facade": "concrete",
+      "h": 88.0,
+      "wall": "#7f858c",
+      "glass": "#33383f",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Mandaluyong_005",
+        "QuezonCity_039"
+      ]
     }
   }
 }

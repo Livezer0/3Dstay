@@ -996,6 +996,16 @@ def material(name, color=None, image=None, emit=None, rough=0.8, metal=0.0, alph
     return m
 
 
+def colour_lab(color):
+    """#rrggbb as CIELAB (D65), or None for anything else."""
+    if not isinstance(color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+        return None
+    r, g, b = (((c + 0.055) / 1.055) ** 2.4 if c > 0.04045 else c / 12.92 for c in (int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    x, y, z = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505, 0.2126 * r + 0.7152 * g + 0.0722 * b, (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089
+    f = [v ** (1 / 3) if v > 0.008856 else 7.787 * v + 16 / 116 for v in (x, y, z)]
+    return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
+
+
 class Materials:
     """Palette tuned to an aerial reference photo of Makati: neutral white/grey towers, muted roofs."""
     def __init__(self):
@@ -1058,6 +1068,7 @@ class Materials:
         self.lamp = material("lamp_post", color="#3f6b55", rough=0.5, metal=0.4)
         self.styled = {}
         self.relief = {}
+        self.palette = {}  # colours in use, by group: see shared()
         self.crown_gold = material("crown_gold", color="#b8955a", rough=0.35, metal=0.8)
         self.crown_metal = material("crown_metal", color="#8d949a", rough=0.4, metal=0.6)
         self.roof_flat = material("roof_concrete", image=make_image("roof_concrete", tex_roof("#a9a8a3", 31)), rough=0.95)
@@ -1109,6 +1120,21 @@ class Materials:
             self.roads[key] = material(name, image=img, rough=0.9)
         return self.roads[key]
 
+    def shared(self, group, color, limit):
+        """A colour already in use that the eye cannot tell from this one (CIELAB distance under `limit`), else the
+        colour itself. Every material is a draw call and every facade a texture, so near-twins share one."""
+        lab = colour_lab(color)
+        if lab is None:
+            return color
+        used = self.palette.setdefault(group, {})
+        if color in used:
+            return color
+        best = min(used, key=lambda c: math.dist(used[c], lab), default=None)
+        if best is not None and math.dist(used[best], lab) < limit:
+            return best
+        used[color] = lab
+        return color
+
     def facade_for(self, style):
         """Material for a photo-derived style; named facade_office_s*/facade_condo_s* so the Clean look still turns it to clay."""
         glass = style.get("facade") == "glass"
@@ -1116,6 +1142,8 @@ class Materials:
         glass_c = style.get("glass") or (style.get("wall") if glass else None) or "#3a4650"
         wall = style.get("wall") or ("#b9c0c7" if glass else "#e6e4de")
         band = style.get("accent") if style.get("accent_as") == "bands" else None
+        glass_c = self.shared("glass", glass_c, 6 if glass else 9)
+        wall = self.shared("wall", wall, 3.5)
         key = (glass, wall, glass_c, pattern, band)
         if key not in self.styled:
             i = len(self.styled)
@@ -1127,6 +1155,7 @@ class Materials:
 
     def relief_mat(self, kind, color):
         """Slab edges (named facade_condo_slab*) and mullions (facade_office_fin*): the Clean look turns them to clay."""
+        color = self.shared("wall" if kind == "slab" else "fin", color, 3.5)
         key = (kind, color)
         if key not in self.relief:
             i = len(self.relief)
@@ -1138,6 +1167,7 @@ class Materials:
 
     def roof_paint(self, color):
         """A flat roof painted or covered in a colour seen in an aerial photo."""
+        color = self.shared("roof", color, 6)
         if color not in self.painted:
             i = len(self.painted)
             self.painted[color] = material(f"roof_paint_{i}", image=make_image(f"roof_paint_{i}", tex_roof(color, 60 + i)), rough=0.8)
@@ -1339,6 +1369,21 @@ RELIEF = {
 }
 
 
+MEASURED = {}  # OSM id -> wall colour measured in photos (measured-walls.json), for buildings without a style of their own
+
+
+def measured_look(key, h, oid):
+    """A plain look in the wall colour measured in photos. The windows stay a guess, so the building still
+    counts as unconfirmed."""
+    wall = MEASURED.get(key)
+    if not wall or h < 20:
+        return None
+    if max(int(wall[i:i + 2], 16) for i in (1, 3, 5)) < 128:  # a tower that reads dark from afar is a glass one
+        return {"facade": "glass", "wall": wall, "glass": "#33404c", "pattern": "ribbon"}
+    pattern = "punched" if h < 40 else ("balcony", "punched", "ribbon")[oid % 3]
+    return {"facade": "concrete", "wall": wall, "glass": "#4a5158", "pattern": pattern}
+
+
 def tower_look(t, rng, h, style, mats):
     """Facade material, texture tile, relief pattern and frame colour of a tower. The frame is a pair of
     colours when the photo shows bands that alternate from floor to floor."""
@@ -1407,14 +1452,19 @@ def relief(mb, mats, ring, z0, z1, pattern, frame):
 def accent_panels(mb, mats, ring, z0, z1, style):
     """The coloured feature a photo shows on a facade: a painted pier up the middle of each long side
     ("pier"), several thinner strips ("strips"), a dark recess ("slot"), a block of coloured windows at one
-    end of it ("block") or coloured glass bays at both ends ("corners")."""
+    end of it ("block"), coloured glass bays at both ends ("corners"), a painted end ("edge") or both ends
+    ("edges"), or blocks of the second colour that change place every five floors ("checker")."""
+    painted_bands(mb, mats, ring, z0, z1, style)
     kind = style.get("accent_as") if style and style.get("accent") else None
-    if kind not in ("pier", "block", "strips", "slot", "corners") or z1 - z0 < 3 * FLOOR_M:
+    if kind not in ("pier", "block", "strips", "slot", "corners", "edge", "edges", "checker") or z1 - z0 < 3 * FLOOR_M:
         return
     body = simplify_ring(ring, 0.6)
     n = len(body)
     sides = [math.hypot(body[(i + 1) % n][0] - body[i][0], body[(i + 1) % n][1] - body[i][1]) for i in range(n)]
     longest = max(sides)
+    if kind == "checker":
+        checker_panels(mb, mats, body, sides, z0, z1, style)
+        return
     if kind == "block":
         mat = mats.facade_for({"facade": "concrete", "wall": style["accent"], "glass": style.get("glass"), "pattern": "punched"})
         floors = int((z1 - z0) / FLOOR_M)
@@ -1434,7 +1484,9 @@ def accent_panels(mb, mats, ring, z0, z1, style):
         ux, uy = (x2 - x1) / L, (y2 - y1) / L
         nx, ny = uy, -ux
         w = min(2.2, L * 0.06)
-        spans = {"block": [(L * 0.62, L - 0.4)], "pier": [(L / 2 - w, L / 2 + w)], "slot": [(L / 2 - w * 0.7, L / 2 + w * 0.7)],
+        e = max(2.4, min(5.0, L * 0.14))
+        spans = {"edges": [(0.0, e), (L - e, L)], "edge": [(0.0, e) if ux + uy * 0.01 > 0 else (L - e, L)],
+                 "block": [(L * 0.62, L - 0.4)], "pier": [(L / 2 - w, L / 2 + w)], "slot": [(L / 2 - w * 0.7, L / 2 + w * 0.7)],
                  "strips": [(L * f - w * 0.45, L * f + w * 0.45) for f in (0.2, 0.4, 0.6, 0.8)],
                  "corners": [(0.2, min(6.0, L * 0.2)), (L - min(6.0, L * 0.2), L - 0.2)]}[kind]
         side = mats.relief_mat("slab", style.get("wall") or style["accent"]) if kind == "corners" else mats.relief_mat("slab", style["accent"])
@@ -1448,6 +1500,67 @@ def accent_panels(mb, mats, ring, z0, z1, style):
             mb.quad((*B, z0), (*b, z0), (*b, z1), (*B, z1), side)
             mb.quad((*a, z1), (*A, z1), (*B, z1), (*b, z1), side)
             mb.quad((*a, z0), (*b, z0), (*B, z0), (*A, z0), side)
+
+
+def painted_bands(mb, mats, ring, z0, z1, style):
+    """Horizontal paint all round a tower: "stripes": [colour, metres from one to the next, height of each] and
+    "band": [colour, height it starts at, its height] for a single one, such as a glass sky lobby."""
+    if not style or not (style.get("stripes") or style.get("band")):
+        return
+    body = offset_ring(simplify_ring(ring, 0.6), 1.1 if style.get("pattern") == "balcony" else 0.45)
+    if style.get("band"):
+        color, at, high = style["band"]
+        mat = mats.facade_for({"facade": "glass", "wall": color, "glass": color, "pattern": "curtain"})
+        if z0 < at < z1:
+            mb.prism(body, at, min(z1, at + high), mat, mats.roof_flat, tile=(8.0, 2 * FLOOR_M), bottom=True)
+    if style.get("stripes"):
+        color, every, high = style["stripes"]
+        mat = mats.relief_mat("slab", color)
+        z = z1 - high
+        while z > z0 + 1:
+            mb.prism(body, z, z + high, mat, mat, bottom=True)
+            z -= every
+
+
+def checker_panels(mb, mats, body, sides, z0, z1, style):
+    """Blocks of a second wall colour that change place every five floors, with their windows."""
+    mat = mats.facade_for({"facade": "concrete", "wall": style["accent"], "glass": style.get("glass"), "pattern": style.get("pattern")})
+    side = mats.relief_mat("slab", style["accent"])
+    n, tall, th = len(body), 5 * FLOOR_M, 2 * FLOOR_M
+    rows = max(1, round((z1 - z0) / tall))
+    tall = (z1 - z0) / rows
+    for i in range(n):
+        L = sides[i]
+        if L < 6:
+            continue
+        (x1, y1), (x2, y2) = body[i], body[(i + 1) % n]
+        ux, uy = (x2 - x1) / L, (y2 - y1) / L
+        nx, ny = uy * 1.1, -ux * 1.1
+        cols = 3 if L < 40 else 5
+        for row in range(rows):
+            a0, a1 = z0 + row * tall, z0 + (row + 1) * tall
+            for col in range(row % 2, cols, 2):
+                s0, s1 = L * col / cols, L * (col + 1) / cols
+                a, b = (x1 + ux * s0, y1 + uy * s0), (x1 + ux * s1, y1 + uy * s1)
+                A, B, w = (a[0] + nx, a[1] + ny), (b[0] + nx, b[1] + ny), (s1 - s0) / 8.0
+                mb.quad((*A, a0), (*B, a0), (*B, a1), (*A, a1), mat, ((0, a0 / th), (w, a0 / th), (w, a1 / th), (0, a1 / th)))
+                mb.quad((*a, a0), (*A, a0), (*A, a1), (*a, a1), side)
+                mb.quad((*B, a0), (*b, a0), (*b, a1), (*B, a1), side)
+                mb.quad((*a, a1), (*A, a1), (*B, a1), (*b, a1), side)
+                mb.quad((*a, a0), (*b, a0), (*B, a0), (*A, a0), side)
+
+
+def split_towers(ring, count, fill):
+    """The outlines of several like towers in a row that the map draws as one shape: `count` boxes along its
+    longest direction, each filling `fill` of its share."""
+    cx, cy, hl, hs, ang, _ = min_rect(ring)
+    ux, uy = math.cos(ang), math.sin(ang)
+    out = []
+    for k in range(count):
+        m = -hl + (2 * k + 1) * hl / count
+        w, d = hl / count * fill, hs * 0.94
+        out.append([(cx + (m + a * w) * ux - b * d * uy, cy + (m + a * w) * uy + b * d * ux) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    return out
 
 
 def tower_section(mb, mats, ring, z0, z1, facade, tile, uoff, pattern, frame, roof=True, bottom=False):
@@ -1491,6 +1604,8 @@ def shaped_roof(mb, roofs, mats, ring, z0, h, shape, t, facade, tile, uoff, down
     if shape not in ("skillion", "pyramidal", "dome", "onion"):
         return None
     rise = roof_rise(t, h, shape)
+    col = osm_colour(t.get("roof:colour"))  # a mapped roof colour, such as a gold crown
+    skin = mats.relief_mat("slab", col) if col else mats.crown_metal
     cx, cy = centroid(ring)
     if shape == "skillion":
         d = roof_direction(t) or down
@@ -1515,13 +1630,13 @@ def shaped_roof(mb, roofs, mats, ring, z0, h, shape, t, facade, tile, uoff, down
             mb.quad((x1, y1, z0), (x2, y2, z0), (x2, y2, z1b), (x1, y1, z1a), facade,
                     ((u0, z0 / th), (u1, z0 / th), (u1, z1b / th), (u0, z1a / th)))
             run += seg
-        roofs.face([(x, y, z) for (x, y), z in zip(ring, tops)], [(x / 10, y / 10) for x, y in ring], mats.crown_metal)
+        roofs.face([(x, y, z) for (x, y), z in zip(ring, tops)], [(x / 10, y / 10) for x, y in ring], skin)
         return h - rise
     if shape == "pyramidal":
         mb.prism(ring, z0, h - rise, facade, None, tile=tile, u_off=uoff)
         for i in range(len(ring)):
             (x1, y1), (x2, y2) = ring[i], ring[(i + 1) % len(ring)]
-            roofs.face([(x1, y1, h - rise), (x2, y2, h - rise), (cx, cy, h)], [(0, 0), (1, 0), (0.5, 1)], mats.crown_metal)
+            roofs.face([(x1, y1, h - rise), (x2, y2, h - rise), (cx, cy, h)], [(0, 0), (1, 0), (0.5, 1)], skin)
         return h - rise
     # dome / onion: rings closing in on the centre along a quarter circle (an onion bulges first)
     r = math.sqrt(abs(ring_area(ring)) / math.pi)
@@ -1539,7 +1654,7 @@ def shaped_roof(mb, roofs, mats, ring, z0, h, shape, t, facade, tile, uoff, down
         for i in range(len(ring)):
             p1, p2 = prev[i], prev[(i + 1) % len(ring)]
             q1, q2 = cur[i], cur[(i + 1) % len(ring)]
-            roofs.quad((*p1, zp), (*p2, zp), (*q2, z), (*q1, z), mats.crown_metal)
+            roofs.quad((*p1, zp), (*p2, zp), (*q2, z), (*q1, z), skin)
         prev = cur
     return base
 
@@ -1892,6 +2007,19 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
         podium_mat = mats.podium_for(style["podium"]) if style and style.get("podium") else None
         tower = float((style or {}).get("tower") or 0)  # how much of the outline the tower fills, when a photo shows it
         floors = int((style or {}).get("podium_floors") or 0)
+        if style and style.get("podium_h"):  # measured in a photo
+            floors = max(1, round(float(style["podium_h"]) / FLOOR_M))
+        twins = (style or {}).get("towers")
+        if twins and len(ring) >= 4:  # one outline on the map, several towers in the photo
+            podium = (floors or 4) * FLOOR_M
+            mb.prism(ring, minh, podium, podium_mat or mats.facade_for(style), mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff)
+            roof_details(roofs, mats, ring, podium, rng, items=False)
+            for body in split_towers(ring, int(twins[0]), float(twins[1])):
+                top = tower_with_top(mb, roofs, mats, body, podium, h, style, facade, tile, uoff, pattern, frame, rng)
+                accent_panels(mb, mats, body, podium, top, style)
+                if style.get("ends"):
+                    end_walls(mb, mats, body, podium, top, style)
+            return None
         if tower != 1 and (tower or (area > 1500 and h > 60)):
             podium = (floors or min(5, int(h / FLOOR_M / 4))) * FLOOR_M
             mb.prism(ring, minh, podium, podium_mat or (mats.facade_for(style) if style else rng.choice(mats.condo)), mats.roof_flat,
@@ -3032,6 +3160,10 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     style = styles.get(f"{otype}/{oid}")
                     if style:
                         counts["styled"] = counts.get("styled", 0) + 1
+                    else:
+                        style = measured_look(f"{otype}/{oid}", max(h, max(p["h"] or 0 for p in mine)), oid)
+                        if style:
+                            counts["measured_walls"] = counts.get("measured_walls", 0) + 1
                     total = build_parts(mine, t, ring, h, oid, otype, style)
                     known = landmark_height(t)
                     if known and total >= 24 and abs(known - total) < 40:
@@ -3060,6 +3192,10 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                         style = osm_tag_style(t, h)
                         if style:
                             counts["osm_coloured"] = counts.get("osm_coloured", 0) + 1
+                        else:
+                            style = measured_look(f"{otype}/{oid}", h, oid)
+                            if style:
+                                counts["measured_walls"] = counts.get("measured_walls", 0) + 1
                     spot = add_building(b_mb, r_mb, mats, ring, h, max(0.0, minh), t, oid, style)
                     if spot:
                         house_spots.append(spot)
@@ -3537,6 +3673,9 @@ def main():
         log(f"facade styles from street photos: {len(styles)} buildings ({styles_path})")
     elif opts["styles"]:
         raise SystemExit(f"Styles file not found: {styles_path}")
+
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measured-walls.json")) as f:
+        MEASURED.update(json.load(f)["walls"])
 
     STREETS.clear()
     STREETS.update(DISTRICT_STREETS.get(opts["name"], {"roads": "asphalt"}))

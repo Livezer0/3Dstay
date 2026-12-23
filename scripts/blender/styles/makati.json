@@ -8,7 +8,7 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
   "note": "how a style was read when its own photo does not show it (optional)",
   "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
   "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
   "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
   "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+  "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+  "band": "[colour, height it starts at, its height]: one band all round",
+  "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+  "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
  },
  "buildings": {
   "way/27323722": {
@@ -36,9 +40,15 @@
    "name": "Trump Tower at Century City",
    "facade": "glass",
    "pattern": "curtain",
-   "glass": "#9fb6c4",
-   "podium": "#eeeeea",
-   "seen": "front"
+   "glass": "#4f6078",
+   "seen": "front",
+   "h": 250.0,
+   "wall": "#6a7890",
+   "crown": "flat",
+   "wide": [
+    "Makati_007",
+    "Makati_014"
+   ]
   },
   "way/35893545": {
    "name": "LKG Tower",
@@ -100,17 +110,39 @@
   },
   "way/115951431": {
    "name": "I’M Hotel",
-   "facade": "concrete",
-   "wall": "#b8bcbf",
-   "pattern": "punched",
-   "seen": "front"
+   "facade": "glass",
+   "wall": "#2a2f36",
+   "pattern": "curtain",
+   "seen": "full",
+   "h": 150.0,
+   "glass": "#191d22",
+   "crown": "frame",
+   "crown_h": 7,
+   "crown_color": "#3a3f46",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
   },
   "way/925194483": {
    "name": "Century Diamond Tower",
-   "facade": "glass",
-   "pattern": "curtain",
-   "glass": "#8fa1aa",
-   "seen": "front"
+   "facade": "concrete",
+   "pattern": "fins",
+   "glass": "#2f343a",
+   "seen": "full",
+   "h": 151.0,
+   "wall": "#f0efec",
+   "band": [
+    "#3f6a72",
+    82,
+    18
+   ],
+   "crown": "flat",
+   "tower": 1,
+   "wide": [
+    "Makati_009",
+    "Makati_004"
+   ]
   },
   "way/368385871": {
    "name": "Zuellig Building",
@@ -233,10 +265,20 @@
   },
   "way/532013383": {
    "name": "Centuria Medical Center",
-   "facade": "glass",
-   "pattern": "curtain",
-   "glass": "#7f9890",
-   "seen": "front"
+   "facade": "concrete",
+   "pattern": "ribbon",
+   "glass": "#6f9a98",
+   "seen": "full",
+   "h": 111.0,
+   "wall": "#dcdfdc",
+   "podium": "#b9bdbd",
+   "podium_h": 16,
+   "crown": "flat",
+   "tower": 0.94,
+   "wide": [
+    "Makati_009",
+    "Makati_014"
+   ]
   },
   "way/29005089": {
    "name": "Forbes Tower",
@@ -309,9 +351,18 @@
   "way/98572693": {
    "name": "Berjaya",
    "facade": "concrete",
-   "wall": "#d9d4ca",
-   "pattern": "balcony",
-   "seen": "front"
+   "wall": "#dfe3e8",
+   "pattern": "punched",
+   "seen": "full",
+   "h": 100.0,
+   "glass": "#5f7f9a",
+   "accent": "#3f74b0",
+   "accent_as": "edges",
+   "crown": "flat",
+   "wide": [
+    "Makati_009",
+    "Makati_002"
+   ]
   },
   "way/35344930": {
    "name": "Grand Tower",
@@ -419,12 +470,16 @@
   },
   "way/115878673": {
    "name": "Sunette Tower",
-   "facade": "glass",
-   "pattern": "curtain",
-   "glass": "#7a96a8",
-   "podium": "#b59877",
+   "facade": "concrete",
+   "pattern": "balcony",
+   "glass": "#4f4a48",
    "photo": "metro_manila/makati/099_sunette-tower.jpg",
-   "seen": "base"
+   "seen": "front",
+   "h": 103.0,
+   "wall": "#c9bfb2",
+   "wide": [
+    "Makati_007"
+   ]
   },
   "way/213015946": {
    "name": "Kingswood Tower B",
@@ -1029,7 +1084,16 @@
    "wall": "#ecebe7",
    "pattern": "punched",
    "glass": "#2f7fc4",
-   "seen": "front"
+   "seen": "full",
+   "h": 38.0,
+   "accent": "#2f7fc4",
+   "accent_as": "edges",
+   "roof": "#a09a90",
+   "crown": "flat",
+   "wide": [
+    "Makati_009",
+    "Makati_004"
+   ]
   },
   "way/1063192663": {
    "name": "T Tower Condominium",
@@ -1043,12 +1107,16 @@
   "way/929035707": {
    "name": "Maxx Hotel Makati",
    "facade": "concrete",
-   "pattern": "punched",
-   "wall": "#e1e1dd",
-   "glass": "#3f5f94",
-   "podium": "#2f6fae",
+   "pattern": "blank",
+   "wall": "#232427",
+   "glass": "#3a3c40",
    "photo": "metro_manila/makati/274_maxx-hotel-makati.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 36.0,
+   "crown": "flat",
+   "wide": [
+    "Makati_009"
+   ]
   },
   "way/1068373263": {
    "name": "Paseo de Roces",
@@ -1086,11 +1154,17 @@
    "name": "Maxicare Tower",
    "facade": "concrete",
    "pattern": "ribbon",
-   "wall": "#b8403c",
-   "accent": "#e0b64a",
+   "wall": "#9a3a36",
+   "accent": "#d9b27a",
    "accent_as": "bands",
    "photo": "metro_manila/makati/281_maxicare-tower.jpg",
-   "seen": "none"
+   "seen": "full",
+   "h": 35.0,
+   "roof": "#7a2f30",
+   "crown": "flat",
+   "wide": [
+    "Makati_008"
+   ]
   },
   "way/36776828": {
    "name": "Fedman Suites",
@@ -1218,10 +1292,18 @@
   "way/925196221": {
    "name": "Serenity Suites",
    "facade": "concrete",
-   "wall": "#d9d9d5",
+   "wall": "#e2e3e3",
    "pattern": "punched",
-   "podium": "#3a3d42",
-   "seen": "front"
+   "podium": "#6a6c70",
+   "seen": "full",
+   "h": 124.0,
+   "glass": "#4f6a80",
+   "podium_h": 12,
+   "crown": "frame",
+   "wide": [
+    "Makati_009",
+    "Makati_014"
+   ]
   },
   "way/32946212": {
    "name": "Mareic Building",
@@ -1420,7 +1502,12 @@
    "pattern": "ribbon",
    "glass": "#3c4448",
    "podium": "#9f9b93",
-   "seen": "front"
+   "seen": "full",
+   "roof": "#3f7a66",
+   "crown": "flat",
+   "wide": [
+    "Makati_008"
+   ]
   },
   "way/36782818": {
    "name": "Cristina Condominium",
@@ -1546,18 +1633,21 @@
   "way/119300655": {
    "name": "The Gramercy Residences",
    "facade": "concrete",
-   "wall": "#9ea4ae",
-   "glass": "#3f4a5c",
+   "wall": "#8b8784",
+   "glass": "#3a3c42",
    "pattern": "fins",
    "seen": "full",
-   "crown": "canopy",
-   "crown_h": 8,
-   "crown_color": "#a9c4b4",
+   "crown": "flat",
    "steps": [
     [
-     0.74,
-     0.88
+     0.8,
+     0.8
     ]
+   ],
+   "cap_color": "#5f8f84",
+   "wide": [
+    "Makati_009",
+    "Makati_014"
    ]
   },
   "way/1061369099": {
@@ -1711,35 +1801,66 @@
    "wall": "#eceae6",
    "glass": "#2a2f38",
    "photo": "metro_manila/makati/363_pacific-star-building.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 100.0,
+   "crown": "plant",
+   "tower": 1,
+   "wide": [
+    "Makati_009",
+    "Makati_011"
+   ]
   },
   "way/301875277": {
    "name": "The Stratford Residences",
    "facade": "concrete",
    "pattern": "punched",
-   "wall": "#b9bcc2",
-   "glass": "#4f5662",
+   "wall": "#b9b8b4",
+   "glass": "#55585c",
    "photo": "metro_manila/makati/001_the-stratford-residences.jpg",
-   "seen": "front"
+   "seen": "none",
+   "h": 100.0,
+   "crown": "flat",
+   "note": "The map gives the planned 312 m. A photo of January 2026 shows nothing that tall here; the building was left half built, so its height is a guess.",
+   "tower": 1,
+   "wide": [
+    "Makati_009",
+    "Makati_014"
+   ]
   },
   "way/1331269502": {
    "name": "Century Spire Residence",
-   "facade": "concrete",
-   "pattern": "balcony",
-   "wall": "#c6cac8",
-   "glass": "#5c6a70",
-   "podium": "#b9bfbc",
+   "facade": "glass",
+   "pattern": "curtain",
+   "wall": "#3f4f56",
+   "glass": "#26343c",
    "photo": "metro_manila/makati/005_century-spire-residence.jpg",
-   "seen": "base"
+   "seen": "front",
+   "h": 202.0,
+   "crown": "frame",
+   "crown_h": 14,
+   "crown_color": "#4a5a60",
+   "tower": 1,
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
   },
   "way/253778125": {
    "name": "Knightsbridge Residences",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#8d8f98",
-   "glass": "#4c4f5c",
+   "wall": "#c9c5bd",
+   "glass": "#2f3238",
    "photo": "metro_manila/makati/009_knightsbridge-residences.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 209.0,
+   "accent": "#454952",
+   "accent_as": "strips",
+   "crown": "cornice",
+   "wide": [
+    "Makati_009",
+    "Makati_004"
+   ]
   },
   "way/36987506": {
    "name": "Pacific Plaza Condominium",
@@ -1763,12 +1884,17 @@
   "way/363501341": {
    "name": "City Garden Grand Hotel",
    "facade": "concrete",
-   "pattern": "ribbon",
-   "wall": "#e2ddd8",
-   "glass": "#8a7674",
-   "podium": "#7a8894",
+   "pattern": "punched",
+   "wall": "#a9b5ae",
+   "glass": "#4a5550",
    "photo": "metro_manila/makati/055_city-garden-grand-hotel.jpg",
-   "seen": "base"
+   "seen": "front",
+   "h": 117.0,
+   "crown": "frame",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
   },
   "way/35775471": {
    "name": "139 Corporate Center",
@@ -1935,13 +2061,18 @@
   },
   "way/929036702": {
    "name": "MRJ Corporate Center",
-   "facade": "glass",
+   "facade": "concrete",
    "photo": "metro_manila/makati/146_mrj-corporate-center.jpg",
    "pattern": "ribbon",
-   "wall": "#6e5a5c",
-   "glass": "#3a3438",
+   "wall": "#9a9082",
+   "glass": "#3a3f44",
    "crown": "flat",
-   "seen": "full"
+   "seen": "front",
+   "h": 62.0,
+   "wide": [
+    "Makati_007",
+    "Makati_004"
+   ]
   },
   "way/36782188": {
    "name": "BenLife",
@@ -2303,6 +2434,279 @@
    "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
    "roof": "#e7ecec",
    "h": 25.8
+  },
+  "way/533200151": {
+   "name": "Greenbelt Excelsior",
+   "facade": "concrete",
+   "h": 116.0,
+   "wall": "#dcd0c4",
+   "glass": "#5a504a",
+   "pattern": "punched",
+   "crown": "plant",
+   "crown_h": 9,
+   "plant_color": "#dcd0c4",
+   "seen": "full",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35939365": {
+   "name": "Bank of the Philippine Islands",
+   "facade": "glass",
+   "h": 106.0,
+   "wall": "#3a4450",
+   "glass": "#2a3440",
+   "pattern": "curtain",
+   "accent": "#e2e4e4",
+   "accent_as": "edges",
+   "crown": "plant",
+   "seen": "front",
+   "tower": 1,
+   "wide": [
+    "Makati_009",
+    "Makati_002"
+   ]
+  },
+  "way/96691309": {
+   "name": "Oxford Suites Makati",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/047_oxford-suites-makati.jpg",
+   "h": 122.0,
+   "wall": "#cfc4bc",
+   "glass": "#5a5450",
+   "pattern": "punched",
+   "crown": "plant",
+   "crown_h": 9,
+   "plant_color": "#7fc4ac",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/221967864": {
+   "name": "Makati Prime Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/075_makati-prime-tower.jpg",
+   "h": 104.0,
+   "wall": "#dedcd8",
+   "glass": "#3a3a3c",
+   "pattern": "punched",
+   "accent": "#b5706a",
+   "accent_as": "pier",
+   "crown": "plant",
+   "plant_color": "#b5706a",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/469744380": {
+   "name": "1898 Hotel",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/111_1898-hotel.jpg",
+   "h": 87.0,
+   "wall": "#4f555e",
+   "glass": "#33383f",
+   "pattern": "blank",
+   "podium": "#7888a0",
+   "podium_h": 52,
+   "tower": 1,
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/309392248": {
+   "name": "Y2 Residence Hotel",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/122_y2-residence-hotel.jpg",
+   "h": 70.0,
+   "wall": "#33383c",
+   "glass": "#1f2326",
+   "pattern": "balcony",
+   "accent": "#e2e4e4",
+   "accent_as": "edge",
+   "roof": "#5a6a5a",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/262823342": {
+   "name": "One Santillan Place",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/291_one-santillan-place.jpg",
+   "h": 32.0,
+   "wall": "#c9ccc8",
+   "glass": "#5a5d5c",
+   "pattern": "punched",
+   "roof": "#dcdedb",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/187141515": {
+   "name": "Red Planet Makati",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/268_red-planet-makati.jpg",
+   "h": 37.0,
+   "wall": "#a9a49c",
+   "glass": "#55524d",
+   "pattern": "fins",
+   "ends": "blank",
+   "roof": "#8f8b82",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/913948003": {
+   "name": "Destiny Hotel",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/151_destiny-hotel.jpg",
+   "h": 56.0,
+   "wall": "#dfe0de",
+   "glass": "#4a4c4e",
+   "pattern": "blank",
+   "accent": "#3a3c3e",
+   "accent_as": "pier",
+   "roof": "#c9c0a5",
+   "crown": "plant",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/98572700": {
+   "name": "Chang An Building",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/231_chang-an-building.jpg",
+   "h": 41.0,
+   "wall": "#dfe0dd",
+   "glass": "#3a4440",
+   "pattern": "ribbon",
+   "roof": "#5f3a3c",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/309399098": {
+   "name": "One Valero Suites",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/213_one-valero-suites.jpg",
+   "h": 43.0,
+   "wall": "#d9d2c2",
+   "glass": "#4f4a42",
+   "pattern": "balcony",
+   "ends": "blank",
+   "roof": "#8f7a5c",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Mandaluyong_002"
+   ]
+  },
+  "way/309392249": {
+   "name": "Lub d Manila",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/194_lub-d-manila.jpg",
+   "h": 48.0,
+   "wall": "#dcdad4",
+   "glass": "#33363a",
+   "pattern": "fins",
+   "ends": "blank",
+   "end_color": "#5a5d61",
+   "roof": "#d9d3c2",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/98572691": {
+   "name": "Blue Cross Building",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/230_blue-cross-building.jpg",
+   "h": 44.0,
+   "wall": "#dfe0e0",
+   "glass": "#26344a",
+   "pattern": "punched",
+   "accent": "#26344a",
+   "accent_as": "edge",
+   "roof": "#3f76b0",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
+  },
+  "way/309400671": {
+   "name": "U Hotels Makati",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/319_u-hotels-makati.jpg",
+   "h": 41.0,
+   "wall": "#b5b3ad",
+   "glass": "#3a3c3e",
+   "pattern": "punched",
+   "accent": "#2f9a54",
+   "accent_as": "edges",
+   "podium": "#b5b3ad",
+   "podium_h": 15,
+   "crown": "plant",
+   "plant_color": "#d5d3cb",
+   "seen": "full",
+   "wide": [
+    "Makati_009",
+    "Makati_014"
+   ]
+  },
+  "way/532010558": {
+   "name": "Milano Residences",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/013_milano-residences.jpg",
+   "h": 210.0,
+   "wall": "#b9b7b2",
+   "glass": "#2f3338",
+   "pattern": "balcony",
+   "crown": "frame",
+   "seen": "front",
+   "wide": [
+    "Makati_004",
+    "Makati_009"
+   ]
+  },
+  "way/914505605": {
+   "name": "Ayala Triangle Gardens Tower 2",
+   "facade": "glass",
+   "photo": "metro_manila/makati/015_ayala-triangle-gardens-tower-2.jpg",
+   "h": 175.0,
+   "wall": "#7f92a3",
+   "glass": "#4f6578",
+   "pattern": "curtain",
+   "crown": "plant",
+   "seen": "front",
+   "tower": 1,
+   "wide": [
+    "Makati_009",
+    "Makati_011"
+   ]
   }
  }
 }

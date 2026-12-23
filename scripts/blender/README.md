@@ -98,9 +98,10 @@ fins on glass curtain walls.
 tint, window pattern (curtain wall, ribbon windows, punched windows, balconies, vertical fins, or `blank`
 for windowless cladding), podium colour, and optionally a second colour: `accent` with `accent_as` set to
 `pier` (a painted column up each long side), `strips` (four thin ones), `slot` (a dark recess), `block` (a coloured corner
-block), `corners` (coloured glass bays) or `bands` (every other floor). These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
+block), `corners` (coloured glass bays), `edge` or `edges` (one painted end, or both), `checker` (blocks that change place every
+five floors) or `bands` (every other floor). These were read by eye from street photos (Mapillary, CC BY-SA 4.0, and Wikimedia
 Commons) in the Livezer0/3dpic repository and the photo finder (`docs/buildings/<district>-photo-finder.html`).
-They cover 742 buildings, about 200 of them in Makati and 100 in Ortigas, keyed by OpenStreetMap id (`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
+They cover 1069 buildings, keyed by OpenStreetMap id (`"way/123"`). Entries with a `photo` starting `metro_manila/` were read from, or checked against, the
 December 2026 photo set in 3dpic; buildings hidden in their photo were left out. To restyle a
 building, edit its entry; to add one, copy an entry and change the id. A tower without an entry takes its
 colour from its OpenStreetMap `building:colour` tag when a mapper set one (counted as `osm_coloured` in the
@@ -123,6 +124,9 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 | `roof`, `podium_roof`, `plant_color` | paint on the main roof, on the podium's roof, and on the rooftop plant room |
 | `helipad`, `tanks` | a helipad on the roof; big round water tanks |
 | `podium_h` | the podium's height (m) |
+| `stripes`, `band` | painted bands: `[colour, metres from one to the next, height]` up the whole tower; `[colour, height it starts at, its height]` for a single one |
+| `towers` | several like towers that the map draws as one outline: `[count, share of its length each fills]` |
+| `wide` | the wide or drone photos it was read from: names in `docs/photo-credits.csv` |
 | `parts` | another look or `h` for single `building:part` shapes, by id |
 | `tower`, `podium_floors` | how much of the outline the tower fills (1 = all) and how many floors its podium has |
 | `seen` | what the photos show: `full`, `front`, `sister`, `base` or `none` |
@@ -131,6 +135,10 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 where the camera was, draws the building outlines over the photo so each tower can be matched to its lot, and measures
 roof heights (its help text has the steps). Against 8 Makati towers whose height was already right it was within about
 1 m. Never commit the photo itself.
+
+**Measured wall colours.** `measured-walls.json` holds the wall colour of tall buildings that show up in a wide photo but
+too small to read their design. The colour replaces the generic one (`measured_walls` in the log); windows and roof stay a
+guess, so these buildings still count as not confirmed. A style entry always wins.
 
 **Buildings the map does not have yet.** `extra-buildings.json` adds shapes read from a photo, by district, and
 `replaces` drops outdated ones. Remove an entry once OpenStreetMap has the building.

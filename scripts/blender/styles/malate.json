@@ -8,7 +8,7 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
     "note": "how a style was read when its own photo does not show it (optional)",
     "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
     "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
     "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
     "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+    "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+    "band": "[colour, height it starts at, its height]: one band all round",
+    "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+    "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
   },
   "buildings": {
     "way/308673931": {
@@ -43,10 +47,18 @@
       "name": "Astral Tower",
       "facade": "concrete",
       "pattern": "ribbon",
-      "wall": "#a89f94",
-      "glass": "#3f3c3a",
+      "wall": "#e2e0dc",
+      "glass": "#5a4a44",
       "photo": "metro_manila/manila/078_astral-tower.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 54.0,
+      "accent": "#7a5a50",
+      "accent_as": "strips",
+      "crown": "flat",
+      "wide": [
+        "Manila_103",
+        "Manila_033"
+      ]
     },
     "way/1068060799": {
       "name": "Mahogany Tower",
@@ -107,10 +119,16 @@
       "name": "G.E. Antonino Building",
       "facade": "concrete",
       "pattern": "fins",
-      "wall": "#d9d2c6",
-      "glass": "#4a5058",
+      "wall": "#ddd3c2",
+      "glass": "#6a4f44",
       "photo": "metro_manila/manila/100_g-e-antonino-building.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 57.0,
+      "crown": "plant",
+      "wide": [
+        "Manila_031",
+        "Manila_084"
+      ]
     },
     "way/567079368": {
       "name": "Maple Tower",
@@ -152,20 +170,36 @@
       "name": "Paco Catholic School Residences",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#dcb878",
-      "glass": "#5a6a5c",
-      "podium": "#6fd0a8",
+      "wall": "#d6bda8",
+      "glass": "#5f5048",
       "photo": "metro_manila/manila/198_paco-catholic-school-residences.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 44.0,
+      "roof": "#8a3f3f",
+      "crown": "flat",
+      "wide": [
+        "Manila_083",
+        "Manila_165"
+      ]
     },
     "way/377696638": {
       "name": "Plaza Towers",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#a89e8e",
-      "glass": "#55584f",
+      "pattern": "ribbon",
+      "wall": "#e0e0dc",
+      "glass": "#4a5c70",
       "photo": "metro_manila/manila/200_plaza-towers.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 56.0,
+      "podium": "#3f5a7a",
+      "podium_h": 8,
+      "roof": "#5fae7c",
+      "crown": "plant",
+      "plant_color": "#e0e0dc",
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
     },
     "way/824007360": {
       "name": "1010 Building",
@@ -174,7 +208,14 @@
       "wall": "#8f8070",
       "glass": "#4a4744",
       "photo": "metro_manila/manila/233_1010-building.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 42.0,
+      "roof": "#8a8272",
+      "crown": "flat",
+      "wide": [
+        "Manila_031",
+        "Manila_084"
+      ]
     },
     "way/308673937": {
       "name": "Armada Hotel",
@@ -216,7 +257,14 @@
       "accent": "#cfd2d4",
       "accent_as": "pier",
       "photo": "metro_manila/manila/279_paragon-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 37.0,
+      "roof": "#5f7a74",
+      "crown": "flat",
+      "wide": [
+        "Manila_031",
+        "Manila_039"
+      ]
     },
     "way/231044603": {
       "name": "Orlando Suites",
@@ -231,20 +279,35 @@
     "way/533298902": {
       "name": "Birch Tower",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#e0a070",
-      "glass": "#6b5a4c",
+      "pattern": "balcony",
+      "wall": "#d0c4b0",
+      "glass": "#5a544e",
       "photo": "metro_manila/manila/321_birch-tower.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 160.0,
+      "crown": "plant",
+      "plant_color": "#b5654a",
+      "wide": [
+        "Manila_030",
+        "Manila_123"
+      ]
     },
     "way/90139029": {
       "name": "T.M. Kalaw Center",
       "facade": "concrete",
       "pattern": "ribbon",
-      "wall": "#d8d6ce",
+      "wall": "#c9c0b2",
       "glass": "#4c5256",
       "photo": "metro_manila/manila/349_t-m-kalaw-center.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 28.0,
+      "ends": "blank",
+      "roof": "#5f7f74",
+      "crown": "flat",
+      "wide": [
+        "Manila_115",
+        "Manila_123"
+      ]
     },
     "way/277961445": {
       "name": "GCK Building",
@@ -282,7 +345,14 @@
       "wall": "#a9bccb",
       "glass": "#3f4a54",
       "photo": "metro_manila/manila/413_times-plaza.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 78.0,
+      "crown": "plant",
+      "tower": 1,
+      "wide": [
+        "Manila_123",
+        "Manila_033"
+      ]
     },
     "way/562621531": {
       "name": "Jaime Cardinal Sin Building",
@@ -300,7 +370,16 @@
       "pattern": "fins",
       "wall": "#d9dcda",
       "glass": "#6b5a50",
-      "seen": "front"
+      "seen": "front",
+      "h": 71.0,
+      "ends": "blank",
+      "end_color": "#a9abac",
+      "crown": "plant",
+      "tower": 1,
+      "wide": [
+        "Manila_123",
+        "Manila_033"
+      ]
     },
     "way/38744402": {
       "name": "Royal Plaza",
@@ -316,9 +395,844 @@
       "facade": "concrete",
       "photo": "metro_manila/manila/277_national-museum-of-fine-arts.jpg",
       "pattern": "fins",
-      "wall": "#cdcbca",
+      "wall": "#e0dccf",
       "glass": "#5b5d63",
-      "seen": "front"
+      "seen": "full",
+      "h": 28.0,
+      "roof": "#d9d9d4",
+      "crown": "flat",
+      "wide": [
+        "Manila_039",
+        "Manila_134"
+      ]
+    },
+    "way/308674616": {
+      "name": "",
+      "facade": "concrete",
+      "h": 172.0,
+      "wall": "#e4e2df",
+      "glass": "#8a8a88",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Manila_157",
+        "Manila_152"
+      ]
+    },
+    "way/23593549": {
+      "name": "",
+      "facade": "concrete",
+      "h": 93.0,
+      "wall": "#e9e8e6",
+      "glass": "#4f555c",
+      "pattern": "punched",
+      "roof": "#c9c9c4",
+      "crown": "flat",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Manila_090",
+        "Manila_157"
+      ]
+    },
+    "way/34365411": {
+      "name": "Land Bank of the Philippines",
+      "facade": "glass",
+      "photo": "metro_manila/manila/294_land-bank-of-the-philippines.jpg",
+      "h": 134.0,
+      "wall": "#2f4a42",
+      "glass": "#2c463e",
+      "pattern": "curtain",
+      "accent": "#ddd8cc",
+      "accent_as": "block",
+      "crown": "frame",
+      "crown_color": "#2f4a42",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Manila_090",
+        "Manila_030"
+      ]
+    },
+    "way/38744074": {
+      "name": "Adriatico Square",
+      "facade": "concrete",
+      "h": 68.0,
+      "wall": "#bdb5a8",
+      "glass": "#4a4740",
+      "pattern": "punched",
+      "accent": "#2f4a44",
+      "accent_as": "pier",
+      "crown": "flat",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Manila_030",
+        "Manila_015"
+      ]
+    },
+    "way/823295207": {
+      "name": "La Nobleza Terrazas",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/274_la-nobleza-terrazas.jpg",
+      "h": 106.0,
+      "wall": "#d8d3c4",
+      "glass": "#33363a",
+      "pattern": "balcony",
+      "accent": "#33363a",
+      "accent_as": "strips",
+      "crown": "mansard",
+      "crown_h": 7,
+      "crown_color": "#3a3d44",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
+    },
+    "way/54029855": {
+      "name": "Pearl of the Orient",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/127_pearl-of-the-orient.jpg",
+      "h": 160.0,
+      "wall": "#a9c6d8",
+      "glass": "#5f7d92",
+      "pattern": "ribbon",
+      "podium": "#e0a3a8",
+      "podium_h": 50,
+      "crown": "canopy",
+      "crown_h": 8,
+      "seen": "front",
+      "tower": 0.94,
+      "wide": [
+        "Manila_157",
+        "Manila_030"
+      ]
+    },
+    "way/90308376": {
+      "name": "1322 Golden Empire Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/225_1322-golden-empire-tower.jpg",
+      "h": 165.0,
+      "wall": "#cdb58c",
+      "glass": "#3f3a33",
+      "pattern": "balcony",
+      "accent": "#d3bd96",
+      "accent_as": "strips",
+      "crown": "blade",
+      "crown_h": 12,
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Manila_090",
+        "Manila_123"
+      ]
+    },
+    "way/575422162": {
+      "name": "Grand Riviera Suites",
+      "facade": "concrete",
+      "h": 182.0,
+      "wall": "#5f7aa0",
+      "glass": "#3c4c68",
+      "pattern": "punched",
+      "accent": "#c9b07a",
+      "accent_as": "strips",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Manila_115",
+        "Manila_030"
+      ]
+    },
+    "way/533298898": {
+      "name": "Century Peak Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/006_century-peak-tower.jpg",
+      "h": 142.0,
+      "wall": "#e2dfd8",
+      "glass": "#3a3c40",
+      "pattern": "ribbon",
+      "accent": "#e6e2da",
+      "accent_as": "pier",
+      "podium": "#d9cfc2",
+      "podium_h": 20,
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
+    },
+    "way/367262432": {
+      "name": "8 Adriatico",
+      "facade": "concrete",
+      "h": 139.0,
+      "wall": "#cdc0ae",
+      "glass": "#3f4a54",
+      "pattern": "punched",
+      "accent": "#8a5a4a",
+      "accent_as": "edges",
+      "podium": "#a86a54",
+      "podium_h": 14,
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Manila_030",
+        "Manila_123"
+      ]
+    },
+    "way/89760235": {
+      "name": "Eton Baypark Manila",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/356_eton-baypark-manila.jpg",
+      "h": 102.0,
+      "wall": "#8a7468",
+      "glass": "#3f3a3a",
+      "pattern": "punched",
+      "podium": "#cfcac4",
+      "podium_h": 20,
+      "crown": "cornice",
+      "crown_color": "#d9d8d4",
+      "seen": "full",
+      "wide": [
+        "Manila_082",
+        "Manila_084"
+      ]
+    },
+    "way/90123959": {
+      "name": "Manila Residences Bocobo",
+      "facade": "concrete",
+      "h": 104.0,
+      "wall": "#e6e4de",
+      "glass": "#6a6c6c",
+      "pattern": "ribbon",
+      "accent": "#a8734a",
+      "accent_as": "pier",
+      "podium": "#ddd5c6",
+      "podium_h": 20,
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_115"
+      ]
+    },
+    "way/89830977": {
+      "name": "Manila Executive Regency",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/357_manila-executive-regency.jpg",
+      "h": 126.0,
+      "wall": "#e6e4e0",
+      "glass": "#6f706e",
+      "pattern": "balcony",
+      "accent": "#d98a68",
+      "accent_as": "strips",
+      "podium": "#e6e3dc",
+      "podium_h": 20,
+      "crown": "plant",
+      "seen": "full",
+      "tower": 0.94,
+      "wide": [
+        "Manila_030",
+        "Manila_123"
+      ]
+    },
+    "way/277981586": {
+      "name": "Vista GL Taft",
+      "facade": "concrete",
+      "h": 132.0,
+      "wall": "#c4c6c6",
+      "glass": "#6a6f74",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Manila_153",
+        "Manila_033"
+      ]
+    },
+    "way/90305613": {
+      "name": "Sunview Palace",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/258_sunview-palace.jpg",
+      "h": 130.0,
+      "wall": "#cfd8d2",
+      "glass": "#5a6660",
+      "pattern": "balcony",
+      "podium": "#a9cdbb",
+      "podium_h": 26,
+      "crown": "canopy",
+      "crown_h": 11,
+      "crown_color": "#dfe3df",
+      "seen": "full",
+      "wide": [
+        "Manila_086",
+        "Manila_031"
+      ]
+    },
+    "way/86401784": {
+      "name": "Mayfair Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/340_mayfair-tower.jpg",
+      "h": 110.0,
+      "wall": "#dcdcd6",
+      "glass": "#4a5f6c",
+      "pattern": "punched",
+      "accent": "#4a6272",
+      "accent_as": "corners",
+      "crown": "slant",
+      "crown_h": 18,
+      "crown_color": "#8fa0a8",
+      "mast": 6,
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_123"
+      ]
+    },
+    "way/533528310": {
+      "name": "",
+      "facade": "concrete",
+      "h": 66.0,
+      "wall": "#b3a890",
+      "glass": "#4a4f52",
+      "pattern": "curtain",
+      "ends": "blank",
+      "crown": "flat",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Manila_032",
+        "Manila_033"
+      ]
+    },
+    "way/818631728": {
+      "name": "",
+      "facade": "concrete",
+      "h": 67.0,
+      "wall": "#e2e1dc",
+      "glass": "#36453f",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "Manila_165",
+        "Manila_115"
+      ]
+    },
+    "way/1061988735": {
+      "name": "",
+      "facade": "concrete",
+      "h": 160.0,
+      "wall": "#e2dcd2",
+      "glass": "#6f6a64",
+      "pattern": "punched",
+      "podium": "#cfc9be",
+      "podium_h": 20,
+      "crown": "plant",
+      "seen": "front",
+      "tower": 0.94,
+      "wide": [
+        "Manila_079",
+        "Manila_083"
+      ]
+    },
+    "way/823685154": {
+      "name": "",
+      "facade": "concrete",
+      "h": 75.0,
+      "wall": "#dcd3c2",
+      "glass": "#5a5246",
+      "pattern": "punched",
+      "roof": "#6f6c66",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_090",
+        "Manila_157"
+      ]
+    },
+    "way/103494320": {
+      "name": "L & S Building",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/293_l-s-building.jpg",
+      "h": 38.0,
+      "wall": "#e2e0dc",
+      "glass": "#3f3c3a",
+      "pattern": "ribbon",
+      "roof": "#8f8d85",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_090",
+        "Manila_157"
+      ]
+    },
+    "way/308673838": {
+      "name": "Executive Hotel",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/132_executive-hotel.jpg",
+      "h": 48.0,
+      "wall": "#8a4a30",
+      "glass": "#3a2a24",
+      "pattern": "fins",
+      "roof": "#a9a59c",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_013"
+      ]
+    },
+    "way/38744069": {
+      "name": "Palm Plaza Hotel",
+      "facade": "concrete",
+      "h": 36.0,
+      "wall": "#d5d0c6",
+      "glass": "#4a4740",
+      "pattern": "fins",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_030",
+        "Manila_157"
+      ]
+    },
+    "way/267171200": {
+      "name": "Sunny Bay Suites",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/216_sunny-bay-suites.jpg",
+      "h": 50.0,
+      "wall": "#d9b26a",
+      "glass": "#5f4d33",
+      "pattern": "balcony",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Manila_090",
+        "Manila_123"
+      ]
+    },
+    "way/308695365": {
+      "name": "",
+      "facade": "concrete",
+      "h": 44.0,
+      "wall": "#d9d9d6",
+      "glass": "#4a4a4a",
+      "pattern": "blank",
+      "accent": "#44423f",
+      "accent_as": "pier",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Manila_090",
+        "Manila_030"
+      ]
+    },
+    "way/308696308": {
+      "name": "The Grand Place",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/174_the-grand-place.jpg",
+      "h": 45.0,
+      "wall": "#cfcdc8",
+      "glass": "#4a4a4a",
+      "pattern": "blank",
+      "accent": "#4a4744",
+      "accent_as": "pier",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_030",
+        "Manila_034"
+      ]
+    },
+    "way/823351018": {
+      "name": "Go Hotels Ermita-Manila",
+      "facade": "concrete",
+      "h": 47.0,
+      "wall": "#e6d28a",
+      "glass": "#6a5c3f",
+      "pattern": "punched",
+      "cap_color": "#dfc23c",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
+    },
+    "way/308587996": {
+      "name": "Vieve Hotel",
+      "facade": "concrete",
+      "h": 29.0,
+      "wall": "#cfcfca",
+      "glass": "#4a4a48",
+      "pattern": "punched",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_030",
+        "Manila_157"
+      ]
+    },
+    "way/823330148": {
+      "name": "",
+      "facade": "concrete",
+      "h": 45.0,
+      "wall": "#a9b0b5",
+      "glass": "#4f5a60",
+      "pattern": "punched",
+      "roof": "#4f7f9a",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_123"
+      ]
+    },
+    "way/90611391": {
+      "name": "Midland Plaza Manila Hotel",
+      "facade": "concrete",
+      "h": 50.0,
+      "wall": "#8f9aa0",
+      "glass": "#4d575e",
+      "pattern": "fins",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
+    },
+    "way/89770558": {
+      "name": "Red Planet Manila Bay",
+      "facade": "concrete",
+      "h": 62.0,
+      "wall": "#b5b0a9",
+      "glass": "#4a4644",
+      "pattern": "blank",
+      "accent": "#45413f",
+      "accent_as": "slot",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_084"
+      ]
+    },
+    "way/89831544": {
+      "name": "",
+      "facade": "concrete",
+      "h": 35.0,
+      "wall": "#6a7f58",
+      "glass": "#3f4a3a",
+      "pattern": "punched",
+      "ends": "blank",
+      "roof": "#7a3a34",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_084"
+      ]
+    },
+    "way/87754850": {
+      "name": "Bayview Park Hotel",
+      "facade": "concrete",
+      "h": 50.0,
+      "wall": "#b5432c",
+      "glass": "#6a2f26",
+      "pattern": "punched",
+      "crown": "barrel",
+      "crown_h": 6,
+      "crown_color": "#b5432c",
+      "seen": "full",
+      "wide": [
+        "Manila_157",
+        "Manila_090"
+      ]
+    },
+    "way/89777068": {
+      "name": "Don Alfonso Sycip Condominium",
+      "facade": "concrete",
+      "h": 34.0,
+      "wall": "#c9c9c4",
+      "glass": "#4f524f",
+      "pattern": "balcony",
+      "roof": "#6f9a84",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_013"
+      ]
+    },
+    "way/89832670": {
+      "name": "Ferguson Park Tower",
+      "facade": "concrete",
+      "h": 29.0,
+      "wall": "#c9b5ac",
+      "glass": "#5a4c46",
+      "pattern": "punched",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_030"
+      ]
+    },
+    "way/575422165": {
+      "name": "Maritime Plaza",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/126_maritime-plaza.jpg",
+      "h": 57.0,
+      "wall": "#dcc694",
+      "glass": "#5a4c38",
+      "pattern": "punched",
+      "roof": "#c5bfb2",
+      "crown": "pergola",
+      "seen": "full",
+      "crown_color": "#d5cdbd",
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
+    },
+    "way/89780661": {
+      "name": "",
+      "facade": "concrete",
+      "h": 28.0,
+      "wall": "#b5a285",
+      "glass": "#55493a",
+      "pattern": "punched",
+      "roof": "#b8b09a",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_115"
+      ]
+    },
+    "way/90162272": {
+      "name": "Pacific Place Apartelle Suites",
+      "facade": "concrete",
+      "h": 31.0,
+      "wall": "#dedddb",
+      "glass": "#3a4044",
+      "pattern": "ribbon",
+      "ends": "blank",
+      "roof": "#9aa394",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_030",
+        "Manila_031"
+      ]
+    },
+    "way/90305614": {
+      "name": "Maria Natividad Building",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/153_maria-natividad-building.jpg",
+      "h": 53.0,
+      "wall": "#8fb5aa",
+      "glass": "#2f3b3c",
+      "pattern": "ribbon",
+      "podium": "#33383a",
+      "podium_h": 10,
+      "roof": "#4f6f66",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_033"
+      ]
+    },
+    "way/824007362": {
+      "name": "Mabini Mansion",
+      "facade": "concrete",
+      "h": 43.0,
+      "wall": "#d9cdb8",
+      "glass": "#5a5042",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_084"
+      ]
+    },
+    "way/90128945": {
+      "name": "GLC Building",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/381_glc-building.jpg",
+      "h": 37.0,
+      "wall": "#6f5048",
+      "glass": "#33302f",
+      "pattern": "balcony",
+      "roof": "#8a4a42",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_033"
+      ]
+    },
+    "way/308701704": {
+      "name": "Kimmee Building",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/335_kimmee-building.jpg",
+      "h": 33.0,
+      "wall": "#a39478",
+      "glass": "#45403a",
+      "pattern": "balcony",
+      "roof": "#7f9068",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_031",
+        "Manila_153"
+      ]
+    },
+    "way/90160332": {
+      "name": "Physicians' Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/399_physicians-tower.jpg",
+      "h": 35.0,
+      "wall": "#a9a9a8",
+      "glass": "#4a4c4e",
+      "pattern": "balcony",
+      "roof": "#5f7f7a",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_123",
+        "Manila_115"
+      ]
+    },
+    "way/90301311": {
+      "name": "",
+      "facade": "concrete",
+      "h": 24.0,
+      "wall": "#d9d3bc",
+      "glass": "#4f5a50",
+      "pattern": "punched",
+      "accent": "#4f8a66",
+      "accent_as": "strips",
+      "roof": "#b9b5a8",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_032",
+        "Manila_031"
+      ]
+    },
+    "way/90138829": {
+      "name": "San Luis Terraces",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/404_san-luis-terraces.jpg",
+      "h": 26.0,
+      "wall": "#e6e4de",
+      "glass": "#4f4c48",
+      "pattern": "ribbon",
+      "roof": "#d5d2c8",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_032",
+        "Manila_033"
+      ]
+    },
+    "way/542698878": {
+      "name": "",
+      "facade": "concrete",
+      "h": 41.0,
+      "wall": "#e4d2ce",
+      "glass": "#4a4a4c",
+      "pattern": "ribbon",
+      "accent": "#d9959a",
+      "accent_as": "bands",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Manila_115",
+        "Manila_123"
+      ]
+    },
+    "way/762583397": {
+      "name": "",
+      "facade": "concrete",
+      "h": 42.0,
+      "wall": "#e4e4e2",
+      "glass": "#3a3c40",
+      "pattern": "punched",
+      "accent": "#9a8468",
+      "accent_as": "block",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_165",
+        "Manila_083"
+      ]
+    },
+    "way/1241836090": {
+      "name": "Dr. Carlos Tiu Building",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/376_dr-carlos-tiu-building.jpg",
+      "h": 27.0,
+      "wall": "#8a8d90",
+      "glass": "#4a4e52",
+      "pattern": "fins",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_149",
+        "Manila_029"
+      ]
+    },
+    "way/308673843": {
+      "name": "Imperial Bayfront Tower",
+      "facade": "concrete",
+      "h": 72.0,
+      "wall": "#c5b5ae",
+      "glass": "#4a4644",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Manila_090",
+        "Manila_030"
+      ]
+    },
+    "way/1063921925": {
+      "name": "Victoria de Malate",
+      "facade": "concrete",
+      "photo": "metro_manila/manila/256_victoria-de-malate.jpg",
+      "wall": "#a9a39a",
+      "glass": "#4a4846",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Manila_033",
+        "Manila_029"
+      ]
+    },
+    "way/190916845": {
+      "name": "",
+      "facade": "concrete",
+      "h": 135.0,
+      "wall": "#ddd5c5",
+      "glass": "#55504a",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Manila_157",
+        "Manila_030"
+      ]
     }
   }
 }

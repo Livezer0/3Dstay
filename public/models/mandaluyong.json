@@ -22,8 +22,9 @@
     "street_bridges": 13,
     "building_parts": 20,
     "flyover_m": 1221,
-    "styled": 31,
+    "styled": 40,
     "sites": 18,
+    "measured_walls": 10,
     "parts_built": 13,
     "buildings_with_parts": 10,
     "landmarks": 2,
@@ -44,7 +45,7 @@
     "median_km": 9.6,
     "shrubs": 2069
   },
-  "sizeBytes": 4127668,
-  "generatedAt": "2026-12-22T16:29:22Z",
+  "sizeBytes": 4349860,
+  "generatedAt": "2026-12-23T08:07:51Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

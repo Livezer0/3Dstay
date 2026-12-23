@@ -8,7 +8,7 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
   "note": "how a style was read when its own photo does not show it (optional)",
   "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
   "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
   "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
   "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+  "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+  "band": "[colour, height it starts at, its height]: one band all round",
+  "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+  "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
  },
  "buildings": {
   "way/840455849": {
@@ -70,7 +74,13 @@
    "accent": "#b5573a",
    "accent_as": "pier",
    "photo": "metro_manila/pasig/087_rockwell-tower-3.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 60.0,
+   "crown": "plant",
+   "wide": [
+    "Pasig_018",
+    "Mandaluyong_005"
+   ]
   },
   "way/1110151516": {
    "name": "Opus Mall",
@@ -109,6 +119,39 @@
    "glass": "#4f9a98",
    "photo": "metro_manila/pasig/108_christ-s-commision-fellowship.jpg",
    "seen": "front"
+  },
+  "way/924281704": {
+   "name": "",
+   "facade": "concrete",
+   "h": 75.0,
+   "wall": "#dfe0e0",
+   "glass": "#33363c",
+   "pattern": "ribbon",
+   "podium": "#8a7d70",
+   "podium_h": 9,
+   "crown": "flat",
+   "seen": "full",
+   "tower": 0.94,
+   "wide": [
+    "Pasig_018",
+    "QuezonCity_086"
+   ]
+  },
+  "relation/7150661": {
+   "name": "",
+   "facade": "concrete",
+   "h": 63.0,
+   "wall": "#dcdfe2",
+   "glass": "#5f8fb5",
+   "pattern": "ribbon",
+   "roof": "#8a4a48",
+   "crown": "plant",
+   "seen": "full",
+   "tower": 1,
+   "wide": [
+    "Pasig_018",
+    "Mandaluyong_005"
+   ]
   }
  }
 }

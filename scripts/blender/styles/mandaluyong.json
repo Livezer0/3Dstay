@@ -8,7 +8,7 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
   "note": "how a style was read when its own photo does not show it (optional)",
   "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
   "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
   "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
   "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+  "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+  "band": "[colour, height it starts at, its height]: one band all round",
+  "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+  "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
  },
  "buildings": {
   "way/1331269502": {
@@ -52,87 +56,149 @@
    "name": "Iguazu Tower",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#e0dfdb",
-   "glass": "#5f6b73",
-   "podium": "#d4d2cc",
+   "wall": "#dfe1e2",
+   "glass": "#4f5a68",
    "photo": "metro_manila/mandaluyong/004_iguazu-tower.jpg",
-   "seen": "base"
+   "seen": "full",
+   "crown": "pergola",
+   "crown_h": 7,
+   "crown_color": "#e4e6e8",
+   "h": 207.0,
+   "wide": [
+    "Makati_014",
+    "Makati_004"
+   ]
   },
   "way/532115277": {
    "name": "Edades Tower and Garden Villas",
    "facade": "glass",
-   "pattern": "curtain",
-   "wall": "#b9bdbb",
-   "glass": "#8fc0c0",
+   "pattern": "ribbon",
+   "wall": "#cfd5cf",
+   "glass": "#4f8575",
    "photo": "metro_manila/makati/010_edades-tower-and-garden-villas.jpg",
-   "seen": "base"
+   "seen": "full",
+   "h": 172.0,
+   "roof": "#7fae98",
+   "crown": "plant",
+   "wide": [
+    "Makati_016",
+    "Makati_007"
+   ]
   },
   "way/485448927": {
    "name": "Livingstone Tower",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#e0dfdb",
-   "glass": "#5f6b73",
-   "podium": "#d4d2cc",
+   "wall": "#dfe1e2",
+   "glass": "#4f5a68",
    "photo": "metro_manila/mandaluyong/005_livingstone-tower.jpg",
-   "seen": "front"
+   "seen": "full",
+   "crown": "pergola",
+   "crown_h": 7,
+   "crown_color": "#e4e6e8",
+   "h": 196.0,
+   "wide": [
+    "Makati_014",
+    "Makati_012"
+   ]
   },
   "way/448966905": {
    "name": "Sakura Tower",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#d8d6d2",
-   "glass": "#6a7a80",
+   "wall": "#8b8789",
+   "glass": "#3d3d42",
    "photo": "metro_manila/makati/016_sakura-tower.jpg",
-   "seen": "base"
+   "seen": "full",
+   "crown": "frame",
+   "crown_h": 9,
+   "crown_color": "#dfe1e4",
+   "h": 183.0,
+   "wide": [
+    "Makati_014",
+    "Makati_004"
+   ]
   },
   "way/448966907": {
    "name": "Lincoln Tower",
    "facade": "concrete",
-   "pattern": "ribbon",
-   "wall": "#d4d6d6",
-   "glass": "#5d7078",
+   "pattern": "balcony",
+   "wall": "#8b8789",
+   "glass": "#3d3d42",
    "photo": "metro_manila/makati/020_lincoln-tower.jpg",
-   "seen": "front"
+   "seen": "full",
+   "crown": "frame",
+   "crown_h": 9,
+   "crown_color": "#dfe1e4",
+   "h": 163.0,
+   "wide": [
+    "Makati_014",
+    "Makati_002"
+   ]
   },
   "way/485448926": {
    "name": "Dettifoss Tower",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#e0dfdb",
-   "glass": "#5f6b73",
-   "podium": "#d4d2cc",
+   "wall": "#dfe1e2",
+   "glass": "#4f5a68",
    "photo": "metro_manila/mandaluyong/006_dettifoss-tower.jpg",
-   "seen": "front"
+   "seen": "full",
+   "crown": "pergola",
+   "crown_h": 7,
+   "crown_color": "#e4e6e8",
+   "h": 170.0,
+   "wide": [
+    "Makati_014",
+    "Makati_012"
+   ]
   },
   "way/448966906": {
    "name": "Lorraine Tower",
    "facade": "concrete",
-   "pattern": "ribbon",
-   "wall": "#d4d6d6",
-   "glass": "#5d7078",
+   "pattern": "balcony",
+   "wall": "#8b8789",
+   "glass": "#3d3d42",
    "photo": "metro_manila/makati/025_lorraine-tower.jpg",
-   "seen": "base"
+   "seen": "full",
+   "crown": "frame",
+   "crown_h": 9,
+   "crown_color": "#dfe1e4",
+   "h": 159.0,
+   "wide": [
+    "Makati_016",
+    "Makati_007"
+   ]
   },
   "way/485448925": {
    "name": "Sutherland Tower",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#e0dfdb",
-   "glass": "#5f6b73",
-   "podium": "#d4d2cc",
+   "wall": "#d8d9d7",
+   "glass": "#6a6e72",
    "photo": "metro_manila/mandaluyong/012_sutherland-tower.jpg",
-   "seen": "sister"
+   "seen": "full",
+   "crown": "plant",
+   "roof": "#cfccc4",
+   "wide": [
+    "Makati_016",
+    "Makati_014"
+   ]
   },
   "way/485448924": {
    "name": "Niagara Tower",
    "facade": "concrete",
    "pattern": "balcony",
-   "wall": "#e0dfdb",
-   "glass": "#5f6b73",
-   "podium": "#d4d2cc",
+   "wall": "#d8d9d7",
+   "glass": "#6a6e72",
    "photo": "metro_manila/mandaluyong/015_niagara-tower.jpg",
-   "seen": "sister"
+   "seen": "full",
+   "crown": "plant",
+   "roof": "#cfccc4",
+   "wide": [
+    "Makati_016",
+    "Makati_007"
+   ]
   },
   "way/1066848828": {
    "name": "Icho Tower",
@@ -148,13 +214,21 @@
   "way/1063203997": {
    "name": "Novotel Suites Manila",
    "facade": "concrete",
-   "pattern": "balcony",
-   "wall": "#dfe3e6",
-   "glass": "#7f9db5",
-   "accent": "#3f78c0",
-   "accent_as": "pier",
+   "pattern": "punched",
+   "wall": "#e6e7e8",
+   "glass": "#5a6068",
    "photo": "metro_manila/mandaluyong/020_novotel-suites-manila.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 152.0,
+   "podium": "#e0e1e2",
+   "podium_h": 16,
+   "crown": "pergola",
+   "crown_h": 8,
+   "crown_color": "#e9eaeb",
+   "wide": [
+    "Makati_016",
+    "Makati_007"
+   ]
   },
   "way/925194483": {
    "name": "Century Diamond Tower",
@@ -181,33 +255,55 @@
   },
   "way/24547950": {
    "name": "Amorsolo East",
-   "facade": "glass",
-   "pattern": "curtain",
-   "wall": "#6b7075",
-   "glass": "#9cc0c2",
+   "facade": "concrete",
+   "pattern": "punched",
+   "wall": "#dfe3e0",
+   "glass": "#4f6a66",
    "photo": "metro_manila/makati/070_amorsolo-east.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 110.0,
+   "accent": "#3f4a4a",
+   "accent_as": "strips",
+   "crown": "plant",
+   "plant_color": "#7fae98",
+   "wide": [
+    "Makati_016",
+    "Makati_007"
+   ]
   },
   "way/291338344": {
    "name": "Edades Suite",
    "facade": "concrete",
    "pattern": "punched",
-   "wall": "#e4e2da",
-   "glass": "#8fb6b4",
-   "podium": "#5a5e62",
+   "wall": "#dfddd6",
+   "glass": "#5f7f76",
+   "podium": "#4a4644",
    "photo": "metro_manila/makati/141_edades-suite.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 85.0,
+   "podium_h": 8,
+   "roof": "#7fa88f",
+   "crown": "plant",
+   "plant_color": "#dfddd6",
+   "wide": [
+    "Makati_016",
+    "Makati_014"
+   ]
   },
   "way/102120793": {
    "name": "Willow Tower",
    "facade": "concrete",
-   "pattern": "punched",
-   "wall": "#cbb894",
-   "glass": "#5d5a52",
+   "pattern": "balcony",
+   "wall": "#cbbfae",
+   "glass": "#5a544c",
    "photo": "metro_manila/mandaluyong/067_willow-tower.jpg",
-   "cap_glass": "#dfe6ea",
-   "crown": "setback",
-   "seen": "full"
+   "crown": "cornice",
+   "seen": "front",
+   "crown_color": "#5a4038",
+   "h": 62.0,
+   "wide": [
+    "Mandaluyong_004"
+   ]
   },
   "way/929035705": {
    "name": "Marajo Group Building",
@@ -221,11 +317,21 @@
   "way/291339552": {
    "name": "Isabelle Royale Hotel",
    "facade": "concrete",
-   "pattern": "punched",
-   "wall": "#b98f6a",
-   "glass": "#54483c",
+   "pattern": "balcony",
+   "wall": "#4a6a9a",
+   "glass": "#3f4a58",
    "photo": "metro_manila/makati/191_isabelle-royale-hotel.jpg",
-   "seen": "base"
+   "seen": "full",
+   "h": 40.0,
+   "accent": "#4a6048",
+   "accent_as": "pier",
+   "crown": "pyramid",
+   "crown_h": 5,
+   "crown_color": "#a8685a",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
   },
   "way/291200710": {
    "name": "Makati City Building II",
@@ -240,11 +346,19 @@
   "way/291339534": {
    "name": "Leez Inn",
    "facade": "concrete",
-   "pattern": "ribbon",
-   "wall": "#c4bdb6",
-   "glass": "#2f3336",
+   "pattern": "balcony",
+   "wall": "#d5dcd6",
+   "glass": "#3f5a5a",
    "photo": "metro_manila/makati/236_leez-inn.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 38.0,
+   "accent": "#4f8f6a",
+   "accent_as": "strips",
+   "crown": "flat",
+   "wide": [
+    "Makati_009",
+    "Makati_007"
+   ]
   },
   "way/208167741": {
    "name": "Hop Inn",
@@ -272,11 +386,17 @@
    "name": "The Bonifacio Residences",
    "facade": "concrete",
    "pattern": "punched",
-   "wall": "#8a8580",
-   "glass": "#9fb8bd",
-   "podium": "#9a5c45",
+   "wall": "#e6e8ea",
+   "glass": "#3f454c",
    "photo": "metro_manila/mandaluyong/121_the-bonifacio-residences.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 37.0,
+   "roof": "#9aa0a0",
+   "crown": "flat",
+   "wide": [
+    "Mandaluyong_004",
+    "Makati_011"
+   ]
   },
   "way/929035707": {
    "name": "Maxx Hotel Makati",
@@ -314,6 +434,152 @@
    "pattern": "punched",
    "podium": "#3a3d42",
    "seen": "front"
+  },
+  "way/538171378": {
+   "name": "The Proscenium Residences",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/014_the-proscenium-residences.jpg",
+   "h": 197.0,
+   "wall": "#8b8d96",
+   "glass": "#444752",
+   "pattern": "ribbon",
+   "accent": "#3f4048",
+   "accent_as": "slot",
+   "crown": "canopy",
+   "crown_h": 10,
+   "crown_color": "#dfe1e4",
+   "seen": "front",
+   "wide": [
+    "Makati_014",
+    "Makati_002"
+   ]
+  },
+  "way/448966904": {
+   "name": "Kirov Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/017_kirov-tower.jpg",
+   "wall": "#8b8789",
+   "glass": "#3d3d42",
+   "pattern": "balcony",
+   "crown": "frame",
+   "crown_h": 9,
+   "crown_color": "#dfe1e4",
+   "h": 180.0,
+   "seen": "full",
+   "wide": [
+    "Makati_016",
+    "Mandaluyong_002"
+   ]
+  },
+  "way/389208607": {
+   "name": "",
+   "facade": "glass",
+   "h": 122.0,
+   "wall": "#dfe3e2",
+   "glass": "#5a8780",
+   "pattern": "curtain",
+   "podium": "#5f6366",
+   "podium_h": 22,
+   "cap_color": "#e2e5e4",
+   "crown": "plant",
+   "seen": "full",
+   "tower": 0.94,
+   "wide": [
+    "Makati_016",
+    "Makati_014"
+   ]
+  },
+  "way/701466778": {
+   "name": "Raymond Tower Boni",
+   "facade": "concrete",
+   "h": 117.0,
+   "wall": "#434f60",
+   "glass": "#8f9aa6",
+   "pattern": "punched",
+   "crown": "plant",
+   "seen": "full",
+   "wide": [
+    "Mandaluyong_004",
+    "Makati_011"
+   ]
+  },
+  "way/538171379": {
+   "name": "Proscenium Theater",
+   "facade": "concrete",
+   "photo": "metro_manila/makati/200_proscenium-theater.jpg",
+   "h": 50.0,
+   "wall": "#cfd2cf",
+   "glass": "#8a8f8f",
+   "pattern": "blank",
+   "roof": "#dcdedb",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Makati_007",
+    "Makati_016"
+   ]
+  },
+  "way/538562472": {
+   "name": "The Boni Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/mandaluyong/075_the-boni-tower.jpg",
+   "h": 59.0,
+   "wall": "#8fd0a4",
+   "glass": "#4a5f54",
+   "pattern": "punched",
+   "ends": "blank",
+   "end_color": "#e4e8e6",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Mandaluyong_004",
+    "Mandaluyong_002"
+   ]
+  },
+  "way/1066848829": {
+   "name": "Hinoki Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/mandaluyong/018_hinoki-tower.jpg",
+   "h": 130.0,
+   "wall": "#b9b9b6",
+   "glass": "#55585a",
+   "pattern": "balcony",
+   "seen": "front",
+   "tower": 1,
+   "wide": [
+    "Mandaluyong_004",
+    "Mandaluyong_002"
+   ]
+  },
+  "way/102120795": {
+   "name": "Sycamore Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/mandaluyong/038_sycamore-tower.jpg",
+   "wall": "#cbbfae",
+   "glass": "#5a544c",
+   "pattern": "balcony",
+   "crown": "cornice",
+   "crown_color": "#5a4038",
+   "seen": "front",
+   "h": 95.0,
+   "wide": [
+    "Mandaluyong_004"
+   ]
+  },
+  "way/102120797": {
+   "name": "Paloverde Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/mandaluyong/037_paloverde-tower.jpg",
+   "wall": "#cbbfae",
+   "glass": "#5a544c",
+   "pattern": "balcony",
+   "crown": "cornice",
+   "crown_color": "#5a4038",
+   "seen": "front",
+   "h": 95.0,
+   "wide": [
+    "Mandaluyong_004"
+   ]
   }
  }
 }

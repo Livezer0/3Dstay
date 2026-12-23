@@ -8,7 +8,7 @@
   "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
   "podium": "colour of the lower floors",
   "accent": "a second facade colour (optional)",
-  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+  "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
   "photo": "the photo the style was read from (optional)",
   "note": "how a style was read when its own photo does not show it (optional)",
   "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
   "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
   "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
   "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+  "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+  "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+  "band": "[colour, height it starts at, its height]: one band all round",
+  "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+  "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
  },
  "buildings": {
   "way/35798765": {
@@ -262,21 +266,33 @@
   },
   "way/499451178": {
    "name": "Aseana Three",
-   "facade": "glass",
+   "facade": "concrete",
    "pattern": "ribbon",
-   "wall": "#5a6068",
-   "glass": "#4f86a8",
+   "wall": "#4a4f52",
+   "glass": "#23282b",
    "photo": "metro_manila/paranaque/079_aseana-three.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 38.0,
+   "roof": "#7a7f78",
+   "crown": "flat",
+   "wide": [
+    "Parañaque_005"
+   ]
   },
   "way/340379043": {
    "name": "Solaire Parking Building",
    "facade": "concrete",
    "pattern": "ribbon",
-   "wall": "#b3a9a0",
+   "wall": "#cfc3b0",
    "glass": "#2e2f31",
    "photo": "metro_manila/paranaque/082_solaire-parking-building.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 38.0,
+   "roof": "#e4dfd8",
+   "crown": "flat",
+   "wide": [
+    "Parañaque_005"
+   ]
   },
   "way/706248370": {
    "name": "Sinocan Corporate Center",
@@ -289,22 +305,179 @@
   },
   "way/703809849": {
    "name": "8912 Asean Ave",
-   "facade": "glass",
+   "facade": "concrete",
    "pattern": "fins",
-   "wall": "#8b8f92",
-   "glass": "#5f7890",
-   "podium": "#8b8f92",
+   "wall": "#5a5d62",
+   "glass": "#33363a",
    "photo": "metro_manila/paranaque/094_8912-asean-ave.jpg",
-   "seen": "front"
+   "seen": "full",
+   "h": 28.0,
+   "roof": "#6a6c6c",
+   "crown": "flat",
+   "wide": [
+    "Parañaque_005"
+   ]
   },
   "way/315848440": {
    "name": "Solaire Casino",
    "facade": "concrete",
    "photo": "metro_manila/paranaque/087_solaire-casino.jpg",
+   "pattern": "blank",
+   "wall": "#8a7f78",
+   "glass": "#4a4440",
+   "seen": "full",
+   "roof": "#dcd8d2",
+   "crown": "flat",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/768706845": {
+   "name": "Bayshore Residential Resort 1",
+   "facade": "concrete",
+   "h": 44.0,
+   "wall": "#dfe2e5",
+   "glass": "#5a6a80",
+   "pattern": "punched",
+   "accent": "#5f84b0",
+   "accent_as": "strips",
+   "roof": "#9a9c9c",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/369984382": {
+   "name": "",
+   "facade": "glass",
+   "wall": "#dfe6ea",
+   "glass": "#8fa8b5",
+   "pattern": "curtain",
+   "crown": "flat",
+   "seen": "front",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "relation/10165432": {
+   "name": "Ayala Malls Manila Bay",
+   "facade": "concrete",
+   "wall": "#d5d0c6",
+   "glass": "#6a6862",
+   "pattern": "blank",
+   "roof": "#c9c5bc",
+   "crown": "flat",
+   "seen": "front",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/1318075490": {
+   "name": "",
+   "facade": "concrete",
+   "h": 47.0,
+   "wall": "#e4e3e0",
+   "glass": "#3f4246",
+   "pattern": "balcony",
+   "roof": "#dcdad5",
+   "crown": "plant",
+   "plant_color": "#dcdad5",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/1318075491": {
+   "name": "",
+   "facade": "concrete",
+   "h": 47.0,
+   "wall": "#e4e3e0",
+   "glass": "#3f4246",
+   "pattern": "balcony",
+   "roof": "#dcdad5",
+   "crown": "plant",
+   "plant_color": "#dcdad5",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/1318075493": {
+   "name": "",
+   "facade": "concrete",
+   "h": 47.0,
+   "wall": "#e4e3e0",
+   "glass": "#3f4246",
+   "pattern": "balcony",
+   "roof": "#dcdad5",
+   "crown": "plant",
+   "plant_color": "#dcdad5",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/775891992": {
+   "name": "Platinum Office Tower",
+   "facade": "concrete",
+   "photo": "metro_manila/paranaque/085_platinum-office-tower.jpg",
+   "h": 36.0,
+   "wall": "#44494c",
+   "glass": "#23282b",
    "pattern": "ribbon",
-   "wall": "#a89d93",
-   "glass": "#4a4643",
-   "seen": "front"
+   "roof": "#5a5f5e",
+   "helipad": 1,
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/572103623": {
+   "name": "Ri-Rance Corporate Center 1",
+   "facade": "concrete",
+   "photo": "metro_manila/paranaque/081_ri-rance-corporate-center-1.jpg",
+   "h": 42.0,
+   "wall": "#5a5f60",
+   "glass": "#2a2f32",
+   "pattern": "ribbon",
+   "roof": "#c9beb0",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/699343210": {
+   "name": "Hop Inn Hotel Aseana",
+   "facade": "concrete",
+   "h": 40.0,
+   "wall": "#dfe0de",
+   "glass": "#4a5058",
+   "pattern": "punched",
+   "accent": "#3f7fc0",
+   "accent_as": "edges",
+   "crown": "flat",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
+  },
+  "way/1318075492": {
+   "name": "",
+   "facade": "concrete",
+   "h": 47.0,
+   "wall": "#e4e3e0",
+   "glass": "#3f4246",
+   "pattern": "balcony",
+   "roof": "#dcdad5",
+   "crown": "plant",
+   "plant_color": "#dcdad5",
+   "seen": "full",
+   "wide": [
+    "Parañaque_005"
+   ]
   }
  }
 }

@@ -25,7 +25,7 @@
     "channel_m": 1061,
     "sites": 28,
     "promenade_m": 456,
-    "styled": 9,
+    "styled": 11,
     "parts_built": 15,
     "buildings_with_parts": 8,
     "plazas": 1,
@@ -42,7 +42,7 @@
     "median_km": 12.0,
     "shrubs": 2600
   },
-  "sizeBytes": 3184552,
-  "generatedAt": "2026-12-22T16:29:53Z",
+  "sizeBytes": 3230880,
+  "generatedAt": "2026-12-23T08:08:11Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

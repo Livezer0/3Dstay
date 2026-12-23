@@ -8,7 +8,7 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
     "note": "how a style was read when its own photo does not show it (optional)",
     "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,7 +18,11 @@
     "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
     "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
     "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+    "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+    "band": "[colour, height it starts at, its height]: one band all round",
+    "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+    "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
   },
   "buildings": {
     "way/568837224": {
@@ -34,14 +38,19 @@
     },
     "way/568837223": {
       "name": "Entrata",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#cfd3d8",
-      "glass": "#5f86a8",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#b9b0a4",
+      "glass": "#5f8fae",
       "photo": "metro_manila/muntinlupa/002_entrata.jpg",
-      "accent": "#a9a6b0",
-      "accent_as": "pier",
-      "seen": "front"
+      "seen": "front",
+      "h": 105.0,
+      "tower": 1,
+      "wide": [
+        "Muntinlupa_004",
+        "Muntinlupa_001"
+      ],
+      "crown": "flat"
     },
     "way/560878894": {
       "name": "Tower Four",
@@ -65,21 +74,28 @@
       "name": "Tower Three",
       "facade": "concrete",
       "pattern": "fins",
-      "wall": "#cfcfd0",
-      "glass": "#3a4248",
+      "wall": "#8a9096",
+      "glass": "#3a3f48",
       "photo": "metro_manila/muntinlupa/005_tower-three.jpg",
-      "seen": "front"
+      "seen": "front",
+      "crown": "flat",
+      "wide": [
+        "Muntinlupa_004",
+        "Muntinlupa_001"
+      ]
     },
     "way/555943181": {
       "name": "Tower Two",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#a9adb0",
-      "glass": "#5f8f9a",
+      "facade": "concrete",
+      "pattern": "fins",
+      "wall": "#b5b5b0",
+      "glass": "#2a2a2c",
       "photo": "metro_manila/muntinlupa/006_tower-two.jpg",
-      "accent": "#6f7470",
-      "accent_as": "strips",
-      "seen": "front"
+      "seen": "front",
+      "crown": "flat",
+      "wide": [
+        "Muntinlupa_001"
+      ]
     },
     "way/32977003": {
       "name": "Asian Star Building",
@@ -313,26 +329,42 @@
       "wall": "#c5cbd2",
       "glass": "#4c5f78",
       "photo": "metro_manila/muntinlupa/033_bpi-aia-center.jpg",
-      "seen": "front"
+      "seen": "full",
+      "roof": "#8f9490",
+      "crown": "plant",
+      "wide": [
+        "Muntinlupa_001"
+      ]
     },
     "way/1060931495": {
       "name": "CTP Asean Tower",
-      "facade": "glass",
+      "facade": "concrete",
       "pattern": "ribbon",
-      "wall": "#dfe3e6",
-      "glass": "#5f7d94",
+      "wall": "#c5c9c9",
+      "glass": "#232a30",
       "photo": "metro_manila/muntinlupa/036_ctp-asean-tower.jpg",
-      "crown": "flat",
-      "seen": "full"
+      "crown": "plant",
+      "seen": "front",
+      "h": 45.0,
+      "wide": [
+        "Muntinlupa_004"
+      ]
     },
     "way/1061229880": {
       "name": "Workspace",
-      "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#b9bbbb",
-      "glass": "#4d6076",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#3f4a5c",
+      "glass": "#1f2a36",
       "photo": "metro_manila/muntinlupa/038_workspace.jpg",
-      "seen": "front"
+      "seen": "full",
+      "ends": "blank",
+      "end_color": "#3f4a5c",
+      "roof": "#b9b5ac",
+      "crown": "flat",
+      "wide": [
+        "Muntinlupa_001"
+      ]
     },
     "way/44782958": {
       "name": "2301 Civic Place",
@@ -380,7 +412,12 @@
       "wall": "#dfe4e2",
       "glass": "#3f9a86",
       "photo": "metro_manila/muntinlupa/045_kingston-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "crown": "plant",
+      "plant_color": "#e2e4e2",
+      "wide": [
+        "Muntinlupa_001"
+      ]
     },
     "way/682261594": {
       "name": "Paz Madrigal Plaza",
@@ -394,11 +431,17 @@
     "way/87902026": {
       "name": "Mapfre Insular Building",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#a2867c",
-      "glass": "#6e4f45",
+      "pattern": "ribbon",
+      "wall": "#d3c5b2",
+      "glass": "#4a423c",
       "photo": "metro_manila/muntinlupa/054_mapfre-insular-building.jpg",
-      "seen": "front"
+      "seen": "full",
+      "accent": "#8a6a58",
+      "accent_as": "bands",
+      "crown": "plant",
+      "wide": [
+        "Muntinlupa_001"
+      ]
     },
     "way/50292475": {
       "name": "Civic Prime",
@@ -446,6 +489,214 @@
       "glass": "#4a5260",
       "photo": "metro_manila/muntinlupa/086_parkway-corporate-center.jpg",
       "seen": "base"
+    },
+    "way/691425160": {
+      "name": "One Griffinstone",
+      "facade": "glass",
+      "h": 71.0,
+      "wall": "#b9cdc8",
+      "glass": "#5f7f7c",
+      "pattern": "curtain",
+      "cap_color": "#e2e6e4",
+      "crown": "flat",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "Muntinlupa_004",
+        "Muntinlupa_001"
+      ]
+    },
+    "way/32976149": {
+      "name": "Insular Life Corporate Centre",
+      "facade": "glass",
+      "h": 124.0,
+      "wall": "#7f9a90",
+      "glass": "#4a6a62",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "towers": [
+        2,
+        0.8
+      ],
+      "wide": [
+        "Muntinlupa_004",
+        "Muntinlupa_001"
+      ]
+    },
+    "way/32976177": {
+      "name": "Vivere Suites",
+      "facade": "concrete",
+      "h": 90.0,
+      "wall": "#cfc3a0",
+      "glass": "#4a4740",
+      "pattern": "punched",
+      "accent": "#4a4a4a",
+      "accent_as": "strips",
+      "crown": "canopy",
+      "crown_h": 6,
+      "crown_color": "#5a5a5c",
+      "seen": "front",
+      "wide": [
+        "Muntinlupa_004",
+        "Muntinlupa_001"
+      ]
+    },
+    "way/107578939": {
+      "name": "Alabang Business Tower",
+      "facade": "concrete",
+      "wall": "#dcdcd6",
+      "glass": "#4a4e50",
+      "pattern": "punched",
+      "podium": "#7a5a50",
+      "podium_h": 8,
+      "crown": "mansard",
+      "crown_h": 4,
+      "crown_color": "#3a4a42",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/28092864": {
+      "name": "Page 1 Building",
+      "facade": "concrete",
+      "wall": "#dfdfdb",
+      "glass": "#55585a",
+      "pattern": "punched",
+      "ends": "blank",
+      "crown": "plant",
+      "plant_color": "#dfdfdb",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/451485137": {
+      "name": "CTP Alpha Tower",
+      "facade": "concrete",
+      "wall": "#8f9492",
+      "glass": "#2f3f3c",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/1061229898": {
+      "name": "1210 Acacia",
+      "facade": "concrete",
+      "photo": "metro_manila/muntinlupa/037_1210-acacia.jpg",
+      "wall": "#a9b5c2",
+      "glass": "#4f5a66",
+      "pattern": "ribbon",
+      "ends": "blank",
+      "roof": "#d5d8da",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/28092873": {
+      "name": "Philamlife IT Building",
+      "facade": "concrete",
+      "photo": "metro_manila/muntinlupa/050_philamlife-it-building.jpg",
+      "wall": "#7f8da2",
+      "glass": "#33363c",
+      "pattern": "ribbon",
+      "ends": "blank",
+      "roof": "#c9bfae",
+      "crown": "plant",
+      "plant_color": "#d5cbbd",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/151708973": {
+      "name": "The Paragon Corporate Centre",
+      "facade": "concrete",
+      "wall": "#dfe1e0",
+      "glass": "#3a4a5a",
+      "pattern": "punched",
+      "crown": "plant",
+      "plant_color": "#dfe1e0",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/32975846": {
+      "name": "Richville Corporate Tower",
+      "facade": "concrete",
+      "wall": "#93a5b8",
+      "glass": "#4f5f70",
+      "pattern": "punched",
+      "accent": "#8a5a52",
+      "accent_as": "pier",
+      "podium": "#5f738a",
+      "podium_h": 16,
+      "crown": "frame",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/71532260": {
+      "name": "Avida Towers Alabang",
+      "facade": "concrete",
+      "wall": "#e6e8e6",
+      "glass": "#6a7274",
+      "pattern": "balcony",
+      "accent": "#6a8f7c",
+      "accent_as": "pier",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001",
+        "Muntinlupa_004"
+      ]
+    },
+    "way/639259423": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#7f8699",
+      "glass": "#3a3f52",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/560878895": {
+      "name": "Vector Three",
+      "facade": "concrete",
+      "photo": "metro_manila/muntinlupa/013_vector-three.jpg",
+      "wall": "#7a808a",
+      "glass": "#2f3540",
+      "pattern": "fins",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Muntinlupa_001"
+      ]
+    },
+    "way/32975762": {
+      "name": "ALPAP II",
+      "facade": "concrete",
+      "h": 40.0,
+      "wall": "#e6e6e4",
+      "glass": "#4a4e52",
+      "pattern": "punched",
+      "crown": "flat",
+      "roof": "#dcdad4",
+      "seen": "full",
+      "wide": [
+        "Muntinlupa_001"
+      ]
     }
   }
 }

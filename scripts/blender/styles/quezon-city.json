@@ -8,7 +8,7 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
     "note": "how a style was read when its own photo does not show it (optional)",
     "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,63 +18,114 @@
     "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
     "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
     "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+    "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+    "band": "[colour, height it starts at, its height]: one band all round",
+    "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+    "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
   },
   "buildings": {
     "way/693142678": {
       "name": "The Crestmont",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e6e7e5",
-      "glass": "#6f8088",
+      "wall": "#dcdad4",
+      "glass": "#3f4044",
       "photo": "metro_manila/quezon-city/002_the-crestmont.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 158.0,
+      "accent": "#2f3033",
+      "accent_as": "strips",
+      "crown": "plant",
+      "plant_color": "#3a3b3e",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
     },
     "way/800231670": {
       "name": "High Park Tower 2",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e4e6e4",
-      "glass": "#4a9aa8",
+      "wall": "#e8eaec",
+      "glass": "#5f7480",
       "photo": "metro_manila/quezon-city/003_high-park-tower-2.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 158.0,
+      "crown": "plant",
+      "plant_color": "#e8eaec",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_040",
+        "QuezonCity_041"
+      ]
     },
     "way/1060944461": {
       "name": "One Vertis Plaza",
-      "facade": "concrete",
-      "pattern": "fins",
-      "wall": "#e6e6e6",
-      "glass": "#7c8288",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#6f8090",
+      "glass": "#44586c",
       "photo": "metro_manila/quezon-city/004_one-vertis-plaza.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 175.0,
+      "podium": "#5a6470",
+      "podium_h": 20,
+      "crown": "plant",
+      "tower": 0.94,
+      "wide": [
+        "QuezonCity_040",
+        "QuezonCity_041"
+      ]
     },
     "way/1060944462": {
       "name": "Tower 1",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e4e6e4",
-      "glass": "#4a9aa8",
+      "wall": "#b5b8a8",
+      "glass": "#4f5a58",
       "photo": "metro_manila/quezon-city/010_tower-1.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 130.0,
+      "accent": "#59605a",
+      "accent_as": "slot",
+      "crown": "plant",
+      "wide": [
+        "QuezonCity_041",
+        "QuezonCity_046"
+      ]
     },
     "way/800231669": {
       "name": "High Park Tower 1",
       "facade": "concrete",
-      "pattern": "balcony",
-      "wall": "#e3e4e2",
-      "glass": "#7b8b92",
+      "pattern": "punched",
+      "wall": "#e6e8ea",
+      "glass": "#4a5058",
       "photo": "metro_manila/quezon-city/026_high-park-tower-1.jpg",
       "crown": "frame",
-      "seen": "full"
+      "seen": "front",
+      "wide": [
+        "QuezonCity_040",
+        "QuezonCity_041"
+      ]
     },
     "way/261524953": {
       "name": "DILG–NAPOLCOM Center",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#d0d2ce",
-      "glass": "#9db0b5",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#dfe0e0",
+      "glass": "#2f3a48",
       "photo": "metro_manila/quezon-city/061_dilgnapolcom-center.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 96.0,
+      "podium": "#cfd0ce",
+      "podium_h": 20,
+      "crown": "flat",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_040"
+      ]
     },
     "way/134365832": {
       "name": "El Jardin del Presidente 2",
@@ -128,10 +179,18 @@
       "name": "La Breza Hotel",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#b9b9c2",
-      "glass": "#4a4c55",
+      "wall": "#ddd0ba",
+      "glass": "#4a4238",
       "photo": "metro_manila/quezon-city/086_la-breza-hotel.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 62.0,
+      "crown": "mansard",
+      "crown_h": 9,
+      "crown_color": "#5a3a34",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
     },
     "way/844734091": {
       "name": "MPlace Residences Tower B",
@@ -159,7 +218,13 @@
       "wall": "#dfe3e2",
       "glass": "#2f7a78",
       "photo": "metro_manila/quezon-city/109_west-trade-center.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 57.0,
+      "crown": "plant",
+      "wide": [
+        "QuezonCity_050",
+        "QuezonCity_046"
+      ]
     },
     "way/38896770": {
       "name": "Future Point Plaza 1",
@@ -173,11 +238,19 @@
     "way/927868909": {
       "name": "Triumph Square",
       "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#ebebe8",
-      "glass": "#3f474c",
+      "pattern": "punched",
+      "wall": "#dcdcd8",
+      "glass": "#4a4e52",
       "photo": "metro_manila/quezon-city/115_triumph-square.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 61.0,
+      "podium": "#d0d0c8",
+      "podium_h": 34,
+      "crown": "flat",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
     },
     "way/354590717": {
       "name": "Hexagon Corporate Center",
@@ -186,7 +259,15 @@
       "wall": "#8f7466",
       "glass": "#4c4f55",
       "photo": "metro_manila/quezon-city/120_hexagon-corporate-center.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 56.0,
+      "ends": "blank",
+      "end_color": "#4a4c52",
+      "crown": "plant",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_043"
+      ]
     },
     "way/260902214": {
       "name": "Bright Place Condominium",
@@ -265,11 +346,15 @@
     "way/731140217": {
       "name": "Victoria Sports Tower B",
       "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#7d7f80",
-      "glass": "#4c5560",
+      "pattern": "balcony",
+      "wall": "#b5bfc6",
+      "glass": "#64707a",
       "photo": "metro_manila/quezon-city/168_victoria-sports-tower-b.jpg",
-      "seen": "base"
+      "seen": "front",
+      "crown": "plant",
+      "wide": [
+        "QuezonCity_132"
+      ]
     },
     "way/251261183": {
       "name": "Cyberpod Three",
@@ -292,13 +377,17 @@
     "way/1060960825": {
       "name": "Victoria de Tomas Morato",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#dcdcd4",
-      "glass": "#6b7c86",
-      "accent": "#3f8fd6",
-      "accent_as": "pier",
+      "pattern": "balcony",
+      "wall": "#c5cbd0",
+      "glass": "#5a6672",
+      "accent": "#e6eaec",
+      "accent_as": "strips",
       "photo": "metro_manila/quezon-city/197_victoria-de-tomas-morato.jpg",
-      "seen": "front"
+      "seen": "front",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
     },
     "way/560350226": {
       "name": "TAM Building",
@@ -312,21 +401,33 @@
     },
     "way/987560997": {
       "name": "Pacific Century Tower",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#b9c4c8",
-      "glass": "#6f98a6",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#7a7570",
+      "glass": "#3a3a3c",
       "photo": "metro_manila/quezon-city/201_pacific-century-tower.jpg",
-      "seen": "front"
+      "seen": "full",
+      "h": 33.0,
+      "crown": "flat",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_043"
+      ]
     },
     "way/261031114": {
       "name": "Great Eastern Hotel",
       "facade": "concrete",
       "pattern": "ribbon",
-      "wall": "#d8d4cc",
-      "glass": "#5a5650",
+      "wall": "#d5d8da",
+      "glass": "#5f7f78",
       "photo": "metro_manila/quezon-city/206_great-eastern-hotel.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 52.0,
+      "crown": "flat",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
     },
     "way/261031556": {
       "name": "Coher Center",
@@ -353,10 +454,15 @@
       "name": "South Insula",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e3e3dd",
-      "glass": "#6a7478",
+      "wall": "#c5cfd6",
+      "glass": "#5a6670",
       "photo": "metro_manila/quezon-city/222_south-insula.jpg",
-      "seen": "front"
+      "seen": "front",
+      "h": 90.0,
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_120"
+      ]
     },
     "way/261031076": {
       "name": "Aberdeen Court",
@@ -403,12 +509,16 @@
       "name": "Torre Venezia",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#b98a76",
-      "glass": "#5a4c46",
+      "wall": "#b8aea4",
+      "glass": "#55504a",
       "photo": "metro_manila/quezon-city/240_torre-venezia.jpg",
-      "podium": "#8a4634",
       "crown": "flat",
-      "seen": "full"
+      "seen": "front",
+      "h": 100.0,
+      "wide": [
+        "QuezonCity_132",
+        "Manila_121"
+      ]
     },
     "way/177930639": {
       "name": "National Electrification Administration",
@@ -433,12 +543,422 @@
     },
     "way/30262887": {
       "name": "The Skysuites Tower",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#565c66",
-      "glass": "#3b4350",
+      "facade": "concrete",
+      "pattern": "ribbon",
+      "wall": "#7d8088",
+      "glass": "#3f434b",
       "photo": "metro_manila/quezon-city/267_the-skysuites-tower.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 222.0,
+      "crown": "flat",
+      "plant_color": "#c9ccd0",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
+    },
+    "way/75032727": {
+      "name": "Rosemont Tower",
+      "facade": "concrete",
+      "h": 58.0,
+      "wall": "#dcd8d2",
+      "glass": "#4a4a4c",
+      "pattern": "punched",
+      "accent": "#8a3f38",
+      "accent_as": "strips",
+      "crown": "mansard",
+      "crown_h": 5,
+      "crown_color": "#6a3f38",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
+    },
+    "way/57648669": {
+      "name": "Victoria Towers",
+      "facade": "concrete",
+      "h": 100.0,
+      "wall": "#aeb8c4",
+      "glass": "#4f5f74",
+      "pattern": "balcony",
+      "crown": "frame",
+      "crown_color": "#9aa3ad",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
+    },
+    "way/951607829": {
+      "name": "",
+      "facade": "concrete",
+      "h": 100.0,
+      "wall": "#b5bcc8",
+      "glass": "#4f5f74",
+      "pattern": "balcony",
+      "crown": "frame",
+      "crown_color": "#9aa3ad",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_132",
+        "Manila_121"
+      ]
+    },
+    "way/123675783": {
+      "name": "M Place @ South Triangle",
+      "facade": "concrete",
+      "h": 102.0,
+      "wall": "#c4c4bc",
+      "glass": "#5f666c",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_050",
+        "QuezonCity_132"
+      ]
+    },
+    "way/655567674": {
+      "name": "DDT Sky Tower",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/001_ddt-sky-tower.jpg",
+      "h": 26.0,
+      "wall": "#a39d93",
+      "glass": "#55524e",
+      "pattern": "punched",
+      "crown": "flat",
+      "seen": "none",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ],
+      "note": "The map gives the planned 280 m. The drone photo shows a building site a few floors high."
+    },
+    "way/547650705": {
+      "name": "Avida Towers Vita",
+      "facade": "concrete",
+      "wall": "#dfdfdc",
+      "glass": "#6a6c6c",
+      "pattern": "balcony",
+      "crown": "plant",
+      "seen": "full",
+      "podium": "#d9d9d5",
+      "wide": [
+        "QuezonCity_040",
+        "QuezonCity_041"
+      ],
+      "parts": {
+        "764525775": {
+          "h": 130,
+          "crown": "plant"
+        },
+        "764525774": {
+          "h": 107,
+          "crown": "plant"
+        },
+        "764525776": {
+          "h": 104,
+          "crown": "plant"
+        }
+      }
+    },
+    "way/123745122": {
+      "name": "UNTV Broadcast Center",
+      "facade": "glass",
+      "photo": "metro_manila/quezon-city/047_untv-broadcast-center.jpg",
+      "h": 126.0,
+      "wall": "#4a5866",
+      "glass": "#2c3946",
+      "pattern": "curtain",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_040",
+        "QuezonCity_050"
+      ]
+    },
+    "way/776509706": {
+      "name": "Solaire Resort North",
+      "facade": "glass",
+      "photo": "metro_manila/quezon-city/005_solaire-resort-north.jpg",
+      "h": 172.0,
+      "wall": "#8faab5",
+      "glass": "#5f8a9c",
+      "pattern": "curtain",
+      "podium": "#8a8f94",
+      "podium_h": 40,
+      "crown": "plant",
+      "seen": "front",
+      "tower": 0.94,
+      "wide": [
+        "QuezonCity_050",
+        "QuezonCity_041"
+      ]
+    },
+    "way/53198955": {
+      "name": "",
+      "facade": "concrete",
+      "h": 92.0,
+      "wall": "#bdb9a8",
+      "glass": "#5a5850",
+      "pattern": "punched",
+      "crown": "plant",
+      "plant_color": "#dcdcd6",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_050"
+      ]
+    },
+    "way/546800676": {
+      "name": "Seda Vertis North",
+      "facade": "concrete",
+      "h": 94.0,
+      "wall": "#8f8d8a",
+      "glass": "#3f4044",
+      "pattern": "punched",
+      "crown": "flat",
+      "seen": "front",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_050"
+      ]
+    },
+    "way/363338575": {
+      "name": "Sequoia Hotel",
+      "facade": "concrete",
+      "h": 26.0,
+      "wall": "#b5ada0",
+      "glass": "#4f4b46",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_132"
+      ]
+    },
+    "way/75032758": {
+      "name": "Crown 88 Condominium",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/130_crown-88-condominium.jpg",
+      "h": 48.0,
+      "wall": "#9a8076",
+      "glass": "#4a403c",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
+    },
+    "way/261031555": {
+      "name": "DN One Corporate Center",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/181_dn-one-corporate-center.jpg",
+      "h": 34.0,
+      "wall": "#d5dade",
+      "glass": "#3f5268",
+      "pattern": "ribbon",
+      "accent": "#3f4a58",
+      "accent_as": "corners",
+      "crown": "frame",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_043"
+      ]
+    },
+    "way/524490375": {
+      "name": "Future Point Plaza III",
+      "facade": "concrete",
+      "h": 53.0,
+      "wall": "#dfe2e5",
+      "glass": "#5f7590",
+      "pattern": "punched",
+      "roof": "#5f86a8",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
+    },
+    "way/177930634": {
+      "name": "Corporate 145",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/129_corporate-145.jpg",
+      "h": 52.0,
+      "wall": "#cdbfa0",
+      "glass": "#4a423a",
+      "pattern": "blank",
+      "accent": "#4a423a",
+      "accent_as": "strips",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
+    },
+    "way/261044987": {
+      "name": "",
+      "facade": "concrete",
+      "h": 52.0,
+      "wall": "#cfcdc8",
+      "glass": "#4f4c48",
+      "pattern": "punched",
+      "roof": "#8f9a80",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_132"
+      ]
+    },
+    "way/524491530": {
+      "name": "Victoria One Building",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/246_victoria-one-building.jpg",
+      "h": 34.0,
+      "wall": "#cfcdbf",
+      "glass": "#45443f",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
+    },
+    "way/41246190": {
+      "name": "Cyberpod One",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/178_cyberpod-one.jpg",
+      "h": 41.0,
+      "wall": "#d0d3d2",
+      "glass": "#5a7068",
+      "pattern": "punched",
+      "roof": "#e2e4e4",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_043",
+        "QuezonCity_120"
+      ]
+    },
+    "way/559120890": {
+      "name": "Office of the Ombudsman Annex Building",
+      "facade": "concrete",
+      "h": 26.0,
+      "wall": "#e2e4e4",
+      "glass": "#6f7a80",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_041",
+        "QuezonCity_132"
+      ]
+    },
+    "way/103493554": {
+      "name": "Hop Inn Hotel - North EDSA",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/117_hop-inn-hotel-north-edsa.jpg",
+      "h": 60.0,
+      "wall": "#dfe2e4",
+      "glass": "#4f565c",
+      "pattern": "punched",
+      "accent": "#2456a0",
+      "accent_as": "edge",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_050"
+      ]
+    },
+    "way/603400099": {
+      "name": "Cyberpod Five",
+      "facade": "concrete",
+      "wall": "#c5c9cc",
+      "glass": "#2f353a",
+      "pattern": "fins",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_046"
+      ]
+    },
+    "way/948575769": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#a9a59b",
+      "glass": "#5a5850",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_050",
+        "QuezonCity_046"
+      ]
+    },
+    "way/948575768": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#a9a59b",
+      "glass": "#5a5850",
+      "pattern": "punched",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_050"
+      ]
+    },
+    "way/958274677": {
+      "name": "Future Point Plaza Suites",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/084_future-point-plaza-suites.jpg",
+      "h": 70.0,
+      "wall": "#8fa9c5",
+      "glass": "#3a5070",
+      "pattern": "punched",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_132",
+        "Manila_121"
+      ]
+    },
+    "way/134365779": {
+      "name": "Future Point Plaza 2",
+      "facade": "concrete",
+      "h": 36.0,
+      "wall": "#c5d3dc",
+      "glass": "#55708a",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_132"
+      ]
+    },
+    "way/97539344": {
+      "name": "Wil Tower",
+      "facade": "concrete",
+      "wall": "#b3aaa0",
+      "glass": "#4f4c4a",
+      "pattern": "balcony",
+      "crown": "frame",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_132",
+        "QuezonCity_050"
+      ]
     }
   }
 }

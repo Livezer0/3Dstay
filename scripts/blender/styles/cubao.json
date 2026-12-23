@@ -8,7 +8,7 @@
     "pattern": "curtain | ribbon | punched | balcony | fins | blank (windowless cladding)",
     "podium": "colour of the lower floors",
     "accent": "a second facade colour (optional)",
-    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | bands (every other floor)",
+    "accent_as": "where the accent goes: pier (a painted column up each long side) | strips (four thin columns) | slot (a dark recess) | block (a coloured corner block) | corners (coloured glass bays at both ends) | edge / edges (a painted end or both ends) | checker (blocks that change place every five floors) | bands (every other floor)",
     "photo": "the photo the style was read from (optional)",
     "note": "how a style was read when its own photo does not show it (optional)",
     "crown": "the top, only when a photo shows it: flat | plant | mast | cornice | mansard | pergola | frame | setback | slant | peaks | barrel | canopy | blade | pyramid | spire | dome (optional; without it the roof is plain)",
@@ -18,17 +18,30 @@
     "tower": "how much of the outline the tower fills above its podium, 1 = all; podium_floors: floors of the podium (optional)",
     "h": "height of the main roof in metres, measured in an aerial photo; parts: {OSM id of a mapped part: its own keys}; podium_h: height of the base under mapped parts (optional)",
     "roof": "colour the roof is painted, podium_roof: the same for the base, plant_color: the rooms on the roof, tanks: large water tanks, helipad: 1 (optional)",
-    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)"
+    "seen": "what the photos show: full (front and top) | front (the front, not the top) | sister (only an identical tower of the same complex) | base (only the lower floors) | none (hidden; the look is a guess)",
+    "stripes": "[colour, metres from one to the next, height of each]: painted bands repeating up the tower",
+    "band": "[colour, height it starts at, its height]: one band all round",
+    "towers": "[number of like towers the map draws as one outline, share of its length each fills]",
+    "wide": "Wikimedia Commons photos it was read from: file names in docs/photo-credits.csv"
   },
   "buildings": {
     "way/541731679": {
       "name": "The Viridian at Greenhills",
-      "facade": "glass",
-      "pattern": "curtain",
-      "wall": "#dfe4e2",
-      "glass": "#a9cbbf",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#d9c49a",
+      "glass": "#6a6258",
       "photo": "metro_manila/san-juan/002_the-viridian-at-greenhills.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 178.0,
+      "crown": "plant",
+      "crown_h": 12,
+      "plant_color": "#7a6450",
+      "tower": 1,
+      "wide": [
+        "Mandaluyong_013",
+        "Manila_134"
+      ]
     },
     "way/1061038512": {
       "name": "Tower B",
@@ -98,21 +111,37 @@
       "name": "Tower 1",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#ded6c8",
-      "glass": "#6a625a",
-      "accent": "#9a7f6a",
-      "accent_as": "pier",
+      "wall": "#e0d8c8",
+      "glass": "#5f5a54",
+      "accent": "#cdb67a",
+      "accent_as": "strips",
       "photo": "metro_manila/quezon-city/036_tower-1.jpg",
-      "seen": "base"
+      "seen": "full",
+      "crown": "barrel",
+      "crown_h": 6,
+      "crown_color": "#c98a55",
+      "wide": [
+        "QuezonCity_004",
+        "QuezonCity_132"
+      ]
     },
     "way/533523930": {
       "name": "Tower 2",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e6dccb",
-      "glass": "#6f6a62",
+      "wall": "#e0d8c8",
+      "glass": "#5f5a54",
       "photo": "metro_manila/quezon-city/037_tower-2.jpg",
-      "seen": "front"
+      "seen": "full",
+      "accent": "#cdb67a",
+      "accent_as": "strips",
+      "crown": "barrel",
+      "crown_h": 6,
+      "crown_color": "#c98a55",
+      "wide": [
+        "QuezonCity_004",
+        "QuezonCity_132"
+      ]
     },
     "way/311074620": {
       "name": "Winland Tower 5",
@@ -174,23 +203,36 @@
     },
     "way/264400869": {
       "name": "Atlanta Centre",
-      "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#b98f84",
-      "glass": "#6f8c90",
-      "accent": "#a94f3f",
-      "accent_as": "pier",
+      "facade": "glass",
+      "pattern": "curtain",
+      "wall": "#5a7080",
+      "glass": "#3a5468",
       "photo": "metro_manila/san-juan/013_atlanta-centre.jpg",
-      "seen": "base"
+      "seen": "full",
+      "h": 126.0,
+      "cap_color": "#9a8f86",
+      "crown": "pyramid",
+      "crown_h": 14,
+      "crown_color": "#8a8078",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
     },
     "way/81233130": {
       "name": "One Beverly Place",
       "facade": "concrete",
-      "pattern": "punched",
-      "wall": "#c9bdb2",
-      "glass": "#6f7c80",
+      "pattern": "balcony",
+      "wall": "#c9bfb5",
+      "glass": "#4a4440",
       "photo": "metro_manila/san-juan/014_one-beverly-place.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 104.0,
+      "crown": "setback",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
     },
     "way/262969734": {
       "name": "Portovita North Tower",
@@ -243,20 +285,37 @@
     "way/81233134": {
       "name": "Annapolis Wilshire Plaza",
       "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#cfcac0",
-      "glass": "#3f7478",
+      "pattern": "punched",
+      "wall": "#dfe0de",
+      "glass": "#4a4f56",
       "photo": "metro_manila/san-juan/017_annapolis-wilshire-plaza.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 80.0,
+      "crown": "setback",
+      "steps": [
+        [
+          0.6,
+          0.6
+        ]
+      ],
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
     },
     "way/81233133": {
       "name": "Antel Platinum 1000",
       "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#e6e2e4",
-      "glass": "#3fbfc4",
+      "pattern": "balcony",
+      "wall": "#e2e2e2",
+      "glass": "#6a7078",
       "photo": "metro_manila/san-juan/018_antel-platinum-1000.jpg",
-      "seen": "base"
+      "seen": "front",
+      "h": 74.0,
+      "wide": [
+        "Mandaluyong_013",
+        "Pasig_019"
+      ]
     },
     "way/48958657": {
       "name": "Gilmore Heights",
@@ -586,6 +645,179 @@
       "glass": "#3f5468",
       "photo": "metro_manila/quezon-city/266_robinsons-cybergate-magnolia.jpg",
       "seen": "front"
+    },
+    "way/1060927036": {
+      "name": "Primex Tower",
+      "facade": "glass",
+      "photo": "metro_manila/san-juan/003_primex-tower.jpg",
+      "h": 186.0,
+      "wall": "#5a6874",
+      "glass": "#2f3d48",
+      "pattern": "ribbon",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
+    },
+    "way/533523937": {
+      "name": "Cyberpark 1",
+      "facade": "glass",
+      "photo": "metro_manila/quezon-city/041_cyberpark-1.jpg",
+      "h": 102.0,
+      "wall": "#e3e8e8",
+      "glass": "#7fa6a0",
+      "pattern": "fins",
+      "crown": "plant",
+      "plant_color": "#e3e8e8",
+      "seen": "full",
+      "tower": 1,
+      "wide": [
+        "QuezonCity_004",
+        "Mandaluyong_013"
+      ]
+    },
+    "way/533523931": {
+      "name": "Tower 3",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/038_tower-3.jpg",
+      "wall": "#e0d8c8",
+      "glass": "#5f5a54",
+      "pattern": "punched",
+      "accent": "#cdb67a",
+      "accent_as": "strips",
+      "crown": "barrel",
+      "crown_h": 6,
+      "seen": "full",
+      "crown_color": "#8fa0a8",
+      "wide": [
+        "QuezonCity_004",
+        "QuezonCity_132"
+      ]
+    },
+    "way/323123057": {
+      "name": "PhilamLife Building",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/209_philamlife-building.jpg",
+      "h": 26.0,
+      "wall": "#d9d4c0",
+      "glass": "#5f5c50",
+      "pattern": "ribbon",
+      "roof": "#6f9a7c",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "QuezonCity_004"
+      ]
+    },
+    "way/533523938": {
+      "name": "",
+      "facade": "glass",
+      "h": 105.0,
+      "wall": "#e4eae6",
+      "glass": "#3f8a70",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_004",
+        "Mandaluyong_013"
+      ]
+    },
+    "way/283066350": {
+      "name": "The Residences at Paragon Centre",
+      "facade": "concrete",
+      "photo": "metro_manila/san-juan/001_the-residences-at-paragon-centre.jpg",
+      "h": 176.0,
+      "wall": "#b9b2ad",
+      "glass": "#5f5c60",
+      "pattern": "balcony",
+      "crown": "frame",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
+    },
+    "way/264400870": {
+      "name": "Verano Greenhills",
+      "facade": "concrete",
+      "photo": "metro_manila/san-juan/004_verano-greenhills.jpg",
+      "h": 174.0,
+      "wall": "#cfd2d4",
+      "glass": "#3f464e",
+      "pattern": "ribbon",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
+    },
+    "way/264400868": {
+      "name": "27 Annapolis",
+      "facade": "concrete",
+      "photo": "metro_manila/san-juan/006_27-annapolis.jpg",
+      "h": 146.0,
+      "wall": "#6a7276",
+      "glass": "#3a4246",
+      "pattern": "balcony",
+      "crown": "setback",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_013",
+        "Pasig_019"
+      ]
+    },
+    "way/737035567": {
+      "name": "Chimes Greenhills",
+      "facade": "concrete",
+      "photo": "metro_manila/san-juan/007_chimes-greenhills.jpg",
+      "h": 130.0,
+      "wall": "#3f4f66",
+      "glass": "#2f3a4a",
+      "pattern": "punched",
+      "accent": "#c5ccd6",
+      "accent_as": "checker",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
+    },
+    "way/81233135": {
+      "name": "Platinum 2000",
+      "facade": "concrete",
+      "photo": "metro_manila/san-juan/020_platinum-2000.jpg",
+      "h": 68.0,
+      "wall": "#e2e0dc",
+      "glass": "#3f3c3c",
+      "pattern": "punched",
+      "accent": "#3a3638",
+      "accent_as": "slot",
+      "crown": "barrel",
+      "crown_h": 4,
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_013",
+        "QuezonCity_004"
+      ]
+    },
+    "way/720824778": {
+      "name": "The Sentinel Residences",
+      "facade": "concrete",
+      "photo": "metro_manila/quezon-city/049_the-sentinel-residences.jpg",
+      "h": 108.0,
+      "wall": "#dfdfdc",
+      "glass": "#4a5058",
+      "pattern": "balcony",
+      "seen": "front",
+      "wide": [
+        "QuezonCity_004",
+        "Mandaluyong_013"
+      ]
     }
   }
 }

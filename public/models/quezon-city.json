@@ -25,10 +25,10 @@
     "buildings_with_parts": 32,
     "channel_m": 3797,
     "flyover_m": 1843,
-    "styled": 43,
+    "styled": 69,
     "sites": 31,
     "plazas": 4,
-    "osm_coloured": 2,
+    "measured_walls": 16,
     "promenade_m": 166,
     "bike_lane_m": 2205,
     "open_lots": 1382,
@@ -44,7 +44,7 @@
     "median_km": 23.2,
     "shrubs": 5026
   },
-  "sizeBytes": 4555240,
-  "generatedAt": "2026-12-22T16:29:35Z",
+  "sizeBytes": 4966188,
+  "generatedAt": "2026-12-23T08:08:24Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

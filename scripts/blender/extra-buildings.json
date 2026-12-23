@@ -185,5 +185,37 @@
    ],
    "note": "The dark recessed wing that joins the two towers of Paseo de Roces."
   }
+ ],
+ "binondo": [
+  {
+   "id": 9000000012,
+   "tags": {
+    "building": "apartments",
+    "height": "168"
+   },
+   "ring": [
+    [
+     14.6018431,
+     120.9783321
+    ],
+    [
+     14.6022529,
+     120.9784064
+    ],
+    [
+     14.6022918,
+     120.9781781
+    ],
+    [
+     14.601882,
+     120.9781038
+    ]
+   ],
+   "replaces": [
+    "way/183695998",
+    "way/183949005"
+   ],
+   "note": "The purple tower beside Anchor Skysuites. The map does not have it; placed from two drone photos to about 5 m."
+  }
  ]
 }
