@@ -1,27 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ask } from "@/lib/request";
 import { readTokens } from "@/lib/guest-tokens";
 import type { BookingWithUnit } from "@/lib/types";
+
+/** demo: one click marks it paid; test: PayMongo without real money; live: real money; none: not set up. */
+export type PayMode = "demo" | "test" | "live" | "none";
 
 export function useTrips() {
   const [trips, setTrips] = useState<BookingWithUnit[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [demoPay, setDemoPay] = useState(false);
+  const [pay, setPay] = useState<PayMode>("none");
 
   const load = useCallback(async () => {
     const tokens = readTokens(); // may be empty: a signed-in guest's bookings come with their account
-    try {
-      const res = await fetch(`/api/bookings?tokens=${encodeURIComponent(tokens.join(","))}`, { cache: "no-store" });
-      const body = (await res.json()) as { trips?: BookingWithUnit[]; demoPay?: boolean; error?: string };
-      if (!res.ok) throw new Error(body.error ?? "Could not load trips");
-      setTrips(body.trips ?? []);
-      setDemoPay(body.demoPay === true);
-      setError(null);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not load trips");
-      setTrips([]);
+    const res = await ask<{ trips: BookingWithUnit[]; pay: PayMode }>(`/api/bookings?tokens=${encodeURIComponent(tokens.join(","))}`);
+    if (res.ok) {
+      setTrips(res.data.trips);
+      setPay(res.data.pay);
     }
+    setError(res.ok ? null : res.error); // what was shown stays
   }, []);
 
   useEffect(() => {
@@ -30,5 +29,5 @@ export function useTrips() {
     void load();
   }, [load]);
 
-  return { trips, demoPay, error, reload: load };
+  return { trips, pay, error, reload: load };
 }

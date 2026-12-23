@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Manila3D Stays: checks the rules of schema.sql on your own database.
 -- Paste this whole file into the Supabase SQL Editor and click Run, after schema.sql.
--- It makes two pretend hosts and two pretend guests, tries things they must not be able to do,
+-- It makes a few pretend hosts and guests, tries things they must not be able to do,
 -- and undoes everything again: nothing it creates is kept.
 -- Good result: every row says PASS.
 -- =============================================================================
@@ -38,6 +38,8 @@ declare
   unit_a  uuid := gen_random_uuid();
   day     date := (now() at time zone 'Asia/Manila')::date + 60;
   book    text;
+  direct  text;
+  id_doc  text;
   c       record;
   got     text;
   log     jsonb := '[]';
@@ -54,7 +56,13 @@ begin
       values (unit_a, 'check-tower', host_a, 'Check unit', 5, 'N', 1000, 2, 'https://calendar.invalid/private.ics');
     insert into public.units (id, tower_id, host_id, title, listing_type, floor_number, view_orientation, monthly_rent_php, max_guests)
       values (unit_r, 'check-tower', host_a, 'Check rental', 'rent', 6, 'N', 20000, 2);
-    book := format('select public.create_booking(%L, ''Check Guest'', ''g@check.invalid'', ''09170000000'', 1, ', unit_a) || '%L, %L, null)';
+    insert into storage.objects (bucket_id, name) values ('guest-ids', 'check/' || unit_a);
+    -- every pretend guest has an email address and phone number of their own
+    book := format('select public.create_booking(%L, ''Check Guest'', coalesce(auth.uid()::text, ''visitor'') || ''@check.invalid'', ''09'' || translate(left(md5(coalesce(auth.uid()::text, '''')), 9), ''abcdef'', ''012345''), 1, ', unit_a)
+      || '%L, %L, ' || quote_literal('storage://guest-ids/check/' || unit_a) || ')';
+    direct := 'select public.create_booking(' || quote_literal(unit_a) || ', %L, %L, %L, 1, %L, %L, %L)';
+    id_doc := 'storage://guest-ids/check/' || unit_a;
+    update public.units set unit_number = '512' where id = unit_a;
 
     for c in
       select * from (values
@@ -128,6 +136,30 @@ begin
         (60, 'and note that it was sent', boss, format('select public.admin_settle(id, ''refunded'') from public.admin_cases() where check_in = %L', day - 62), '1 rows'),
         (61, 'A finished booking can''t change any more', server, format('update public.bookings set payment_status = ''payout_released'' where check_in = %L and guest_id = %L', day - 62, guest_b), 'refused: invalid payment_status%'),
         (62, 'Nobody can make themselves admin', guest_a, format('update public.profiles set role = ''admin'' where id = %L', guest_a), 'refused: permission denied%'),
+        -- names, IDs, limits, late payments
+        (80, 'A blank name is refused', null, format(direct, '  ', 'n@check.invalid', '09170000001', day + 10, day + 11, id_doc), 'refused: invalid_guest'),
+        (81, 'A missing name is refused', null, format(direct, null, 'n@check.invalid', '09170000001', day + 10, day + 11, id_doc), 'refused: invalid_guest'),
+        (82, 'No ID is refused', null, format(direct, 'Ana', 'n@check.invalid', '09170000001', day + 10, day + 11, null), 'refused: id_required'),
+        (83, 'An ID that was never uploaded is refused', null, format(direct, 'Ana', 'n@check.invalid', '09170000001', day + 10, day + 11, 'storage://guest-ids/nothing.png'), 'refused: id_required'),
+        (84, 'A visitor can hold one stay', null, format(direct, 'Ana', 'n@check.invalid', '09170000001', day + 10, day + 11, id_doc), '1 rows'),
+        (85, 'and a second', null, format(direct, 'Ana', 'n+2@Check.invalid', '09170000002', day + 11, day + 12, id_doc), '1 rows'),
+        (86, 'A third with the same email is refused', null, format(direct, 'Ana', 'N+3@check.invalid', '09170000003', day + 12, day + 13, id_doc), 'refused: too_many_holds'),
+        (87, 'Other visitors can''t hold more than 3 stays of one unit unpaid', null, format('select public.create_booking(%L, ''Eve'', n || ''e@check.invalid'', ''0918000000'' || n, 1, %L::date + n, %L::date + n + 1, %L) from generate_series(1, 9) n', unit_a, day + 20, day + 20, id_doc), 'refused: too_many_holds'),
+        (88, 'Late money is put down for a refund', server, format('select 1 where public.record_payment((select id from public.bookings where guest_id = %L and payment_status = ''expired'' limit 1), ''check'', ''late1'', 100000) = ''refund''', guest_b), '1 rows'),
+        (89, 'Told twice, it is still one refund', server, format('select 1 from (select public.record_payment((select id from public.bookings where guest_id = %L and payment_status = ''expired'' limit 1), ''check'', ''late1'', 100000)) x, public.refunds where payment_reference = ''late1''', guest_b), '1 rows'),
+        (90, 'The admin sees it', boss, 'select 1 from public.admin_refunds() where payment_reference = ''late1''', '1 rows'),
+        (91, 'Others don''t', guest_a, 'select * from public.admin_refunds()', 'refused: admins only'),
+        (92, 'Nobody reads the refunds table', guest_a, 'select * from public.refunds', 'refused: permission denied%'),
+        (93, 'Nobody records a payment', guest_a, 'select public.record_payment(id, ''x'', ''x'', 1) from public.my_bookings()', 'refused: permission denied%'),
+        (94, 'One refund call gets the money to send back', server, 'select * from public.claim_refund(''check'', ''late1'')', '1 rows'),
+        (941, 'A second call at the same time gets nothing', server, 'select * from public.claim_refund(''check'', ''late1'')', '0 rows'),
+        -- door numbers
+        (95, 'Visitors can''t read the door number', null, 'select unit_number from public.units', 'refused: permission denied%'),
+        (96, 'Nor can other hosts', host_b, 'select unit_number from public.units', 'refused: permission denied%'),
+        (97, 'The host can', host_a, 'select 1 from public.my_units() where unit_number = ''512''', '1 rows'),
+        (98, 'A guest who has not paid can''t', guest_a, 'select * from public.guest_unit_numbers(array(select access_token from public.my_bookings()))', '0 rows'),
+        (99, '(set up: guest_a pays for a stay)', server, format('select public.confirm_payment(id, ''check'', ''r2'', total_php) from public.bookings where guest_id = %L and payment_status = ''pending_payment''', guest_a), '1 rows'),
+        (100, 'A guest who paid can', guest_a, 'select * from public.guest_unit_numbers(array(select access_token from public.my_bookings()))', '1 rows'),
         -- buildings and inquiries
         (70, 'A user can''t add an invented building', host_a, format('select public.add_tower(%L, ''osm-way-1'', ''Fake'', ''Makati'', ''Makati'', 14.55, 121.02, 10)', host_a), 'refused: permission denied%'),
         (71, 'Five inquiries from one address are fine', null, format('insert into public.inquiries (unit_id, name, email, phone) select %L, ''x'', ''a@check.invalid'', ''0917000000'' from generate_series(1, 5)', unit_r), '5 rows'),

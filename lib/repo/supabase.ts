@@ -4,8 +4,8 @@ import { rangesOverlap } from "@/lib/dates";
 import { supabaseUrlProblem } from "@/lib/env";
 import { getAdminSupabase, getPublicSupabase, getServerSupabase } from "@/lib/supabase/server";
 import { noShowIsOverdue, transition, type BookingAction } from "@/lib/payout";
-import type { BlockedDate, Booking, HostBooking, Inquiry, Tower, Unit } from "@/lib/types";
-import { RepoError, type IcalSyncSummary, type Repo } from "./types";
+import type { BlockedDate, Booking, HostBooking, Inquiry, PendingRefund, Tower, Unit } from "@/lib/types";
+import { RepoError, TOO_MANY_HOLDS, unitRow, type IcalSyncSummary, type Repo } from "./types";
 
 /** The columns of units everyone may read (see the grants in supabase/schema.sql). */
 const UNIT_COLUMNS =
@@ -20,6 +20,9 @@ function fail(error: PostgrestError | null, fallback = "Database error"): never 
   }
   if (error?.message.includes("not_bookable")) throw new RepoError("not_bookable", "This unit can't be booked online; send an inquiry instead");
   if (error?.message.includes("too_many_guests")) throw new RepoError("too_many_guests", "Too many guests");
+  if (error?.message.includes("too_many_holds")) throw new RepoError("rate_limited", TOO_MANY_HOLDS);
+  if (error?.message.includes("invalid_guest")) throw new RepoError("invalid_guest", "Check the guest's name, email and mobile number");
+  if (error?.message.includes("id_required")) throw new RepoError("invalid_guest", "Upload a valid government ID");
   if (error?.message.includes("invalid_dates")) throw new RepoError("invalid_dates", "Pick 1 to 30 nights, from today on");
   if (error?.message.includes("too_many_inquiries")) throw new RepoError("rate_limited", "Too many inquiries were sent just now. Please try again later");
   if (error?.message.includes("admins only")) throw new RepoError("forbidden", "Only a site admin can open this page");
@@ -75,7 +78,7 @@ function step(booking: Parameters<typeof transition>[0], action: BookingAction, 
 
 /** A unit as everyone may see it: the private columns are not readable, so they are always null here. */
 function publicUnit(data: unknown): Unit {
-  return { ...row<Omit<Unit, "airbnb_ical_url" | "sync_error">>(data), airbnb_ical_url: null, sync_error: null };
+  return { ...row<Omit<Unit, "airbnb_ical_url" | "sync_error" | "unit_number">>(data), airbnb_ical_url: null, sync_error: null, unit_number: null };
 }
 
 async function db(): Promise<SupabaseClient> {
@@ -155,9 +158,15 @@ export const supabaseRepo: Repo = {
     return rows<Booking>(data);
   },
 
+  async listUnitNumbers(tokens) {
+    const { data, error } = await (await db()).rpc("guest_unit_numbers", { p_tokens: tokens });
+    if (error) fail(error);
+    return new Map(rows<{ booking_id: string; unit_number: string }>(data).map((r) => [r.booking_id, r.unit_number]));
+  },
+
   async applyGuestAction(bookingId, token, action, reason) {
     if (action === "pay") {
-      throw new RepoError("payments_unavailable", "Online payment is not open yet. No money was taken");
+      throw new RepoError("payments_unavailable", "Pay with the button on the trips page");
     }
     const booking = (await this.getBookingsByTokens([token])).find((b) => b.id === bookingId);
     if (!booking) throw new RepoError("not_found", "Booking not found");
@@ -189,6 +198,15 @@ export const supabaseRepo: Repo = {
     const { data, error } = await (await db()).rpc("admin_cases");
     if (error) fail(error);
     return rows<Booking>(data);
+  },
+  async adminRefunds() {
+    const { data, error } = await (await db()).rpc("admin_refunds");
+    if (error) fail(error);
+    return rows<PendingRefund>(data);
+  },
+  async adminRefundSent(provider, reference) {
+    const { error } = await (await db()).rpc("admin_refund_sent", { p_provider: provider, p_reference: reference });
+    if (error) fail(error);
   },
   async adminSettle(bookingId, action, note) {
     const booking = (await this.adminCases()).find((b) => b.id === bookingId);
@@ -296,11 +314,19 @@ export const supabaseRepo: Repo = {
         amenities: input.amenities,
         photos: [],
         airbnb_ical_url: input.airbnbIcalUrl,
+        unit_number: input.unitNumber,
       })
       .select(UNIT_COLUMNS)
       .single();
     if (error) fail(error);
-    return publicUnit(data);
+    return { ...publicUnit(data), unit_number: input.unitNumber };
+  },
+
+  async updateUnit(unit, changes) {
+    // the signed-in host's own client: the database lets nobody change another host's unit
+    const { data, error } = await (await db()).from("units").update(unitRow(changes)).eq("id", unit.id).eq("host_id", unit.host_id).select(UNIT_COLUMNS).single();
+    if (error) fail(error);
+    return { ...publicUnit(data), unit_number: changes.unitNumber };
   },
 
   async deleteUnit(unit) {

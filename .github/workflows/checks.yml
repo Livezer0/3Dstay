@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Tests, lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build # without keys: demo mode
+
+  database:
+    name: Database rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start an empty Supabase
+        run: |
+          mkdir "$RUNNER_TEMP/db" && cd "$RUNNER_TEMP/db"
+          npx --yes supabase@2 init --force
+          npx --yes supabase@2 start --exclude studio,edge-runtime,logflare,vector,realtime,imgproxy,supavisor,postgres-meta
+      - name: Set up the database, twice (an existing one must take it too), and check the rules
+        run: bash supabase/run-checks.sh

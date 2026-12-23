@@ -19,12 +19,14 @@
 - 3D Studio looks: Clean (default; cream clay towers, dark ground, orange `ACCENT` for selection and floor rings), Detailed (textured model / glass towers with cutaway), Realistic (Google tiles, only with a key).
 - Time of day: one hour value (`TimeBar` slider, 5:00–21:00, with play) drives the sun's path, colour, sky, haze, lit windows and Google-tile tint through `components/studio/timeOfDay.ts`; post-processing (AO, bloom, ACES tone mapping) lives in `components/studio/Effects.tsx`. Keep the sun well above the ambient fill, or shadows wash out and the city looks like flat blocks.
 - Supabase via `@supabase/supabase-js` + `@supabase/ssr`. When Supabase env keys are missing or placeholders, the app falls back to `data/mock-stays.ts` (in-memory store) so it runs immediately.
-- Database rules: `units.airbnb_ical_url`/`sync_error` and `bookings.access_token` are not readable with the public key, so never `select("*")` on those tables: use `UNIT_COLUMNS`, `my_units()` and `my_bookings()`. A new public unit column goes in both the grant in `supabase/schema.sql` and `UNIT_COLUMNS` (`lib/repo/supabase.ts`). Bookings are written only by the database functions. After changing `schema.sql`, run `supabase/check-security.sql`: every row must say PASS.
+- Database rules: `units.airbnb_ical_url`/`sync_error`/`unit_number` and `bookings.access_token` are not readable with the public key, so never `select("*")` on those tables: use `UNIT_COLUMNS`, `my_units()` and `my_bookings()`; guests who paid get the unit number from `guest_unit_numbers()`. A new public unit column goes in both the grant in `supabase/schema.sql` and `UNIT_COLUMNS` (`lib/repo/supabase.ts`). Bookings are written only by the database functions. After changing `schema.sql`, run `supabase/check-security.sql`: every row must say PASS.
 
 ## Commands
 - `npm run dev` — dev server
 - `npm run build` — production typecheck & build (must pass with zero errors)
 - `npm run lint` — linting
+- `npm test` — booking, sync, payout and payment tests (`tests/`, Vitest, no keys needed)
+- `.github/workflows/checks.yml` runs all of these and `supabase/run-checks.sh` (schema twice + `check-security.sql` on an empty local Supabase) on every push.
 
 ## SSR safety
 - Import `mapbox-gl` / `three` / load Google Maps and create map or 3D scene instances ONLY inside `"use client"` components, loaded via `next/dynamic` with `ssr: false`. SSR must never reference `window`.
@@ -34,6 +36,9 @@
 
 ## Mobile-first UI
 - Tower/unit details: collapsible right-hand drawer on desktop (`md:` and up), smooth draggable bottom sheet on mobile.
+
+## Browser requests
+- Call our own API with `ask()` (`lib/request.ts`), never bare `fetch`: it returns the error to show, also without internet. Show it with a way to try again.
 
 ## iCal sync invariants
 - Parse `VEVENT` blocks strictly by `UID` (never match/dedupe by date range).
@@ -47,6 +52,9 @@
 - Unpaid: `pending_payment` -> `cancelled` or `expired` (30 minutes; pg_cron `expire_unpaid_bookings`), which open the dates again.
 - `paid_held_in_escrow` -> `refund_pending` (guest cancels 48h or more before the check-in day) or `no_show` (host reports it, or 24h after checkout without check-in) -> `payout_released` after 24h, or `disputed`.
 - `disputed` -> `payout_released` or `refund_pending` -> `refunded`: decided on `/admin` by a profile with role `admin`.
-- A booking becomes paid only through the database function `confirm_payment()` (service role), to be called by the payment provider's webhook. No provider is chosen yet; the "Pay now" button exists in demo mode only.
+- Payments: PayMongo hosted checkout, only with Supabase, the service role key and `PAYMONGO_SECRET_KEY` (test key; a live key also needs `PAYMONGO_ALLOW_LIVE=true`). `lib/payments.ts` holds the rules, `lib/paymongo.ts` everything specific to PayMongo, `lib/repo/payments.ts` the database side. In demo mode "Pay now" marks the booking paid.
+- A booking becomes paid only through the database function `record_payment()` -> `confirm_payment()` (service role). What was paid is always asked from PayMongo (`settleSession`): when the guest comes back, on the webhook `/api/payments/paymongo`, and every minute from `lib/schedule.ts`. Never trust the webhook's or browser's word for it.
+- Money that can't pay for its booking (late, twice, wrong amount) goes to the table `refunds` and is sent back at once; a refund that fails waits on `/admin`. `claim_refund()` keeps a payment from being refunded twice.
+- Unpaid holds: at most 2 per visitor (account, email or phone) and 3 per unit, in `create_booking()` and `MAX_HOLDS` (`lib/payout.ts`): change both together.
 - The same steps are enforced by `enforce_payment_transition` in `schema.sql`: change both together.
 - All transitions go through `lib/payout.ts`; never set `payment_status` directly elsewhere.

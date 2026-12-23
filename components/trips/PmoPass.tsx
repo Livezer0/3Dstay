@@ -8,13 +8,14 @@ import { STATUS_LABELS } from "@/lib/payout";
 import { useTrips } from "./useTrips";
 
 export function PmoPass({ bookingId }: { bookingId: string }) {
-  const { trips } = useTrips();
+  const { trips, error, reload } = useTrips();
+  if (trips === null && error) return <p role="alert" className="rounded-xl bg-rose-50 p-4 text-rose-700">{error} <button type="button" onClick={reload} className="font-medium underline">Try again</button></p>;
   if (trips === null) return <div className="h-96 animate-pulse rounded-3xl bg-neutral-200" />;
   const trip = trips.find((t) => t.booking.id === bookingId);
   if (!trip) {
     return <p className="rounded-xl bg-rose-50 p-4 text-rose-700">This pass isn&apos;t available on this device. Open it from the browser you booked with.</p>;
   }
-  const { booking, unit, tower } = trip;
+  const { booking, unit, tower, unitNumber } = trip;
   if (!booking.pmo_pass_generated) {
     return <p className="rounded-xl bg-amber-50 p-4 text-amber-900">Your PMO pass is generated once payment is received. <Link className="underline" href="/trips">Back to trips</Link></p>;
   }
@@ -49,7 +50,8 @@ export function PmoPass({ bookingId }: { bookingId: string }) {
           {row("Mobile", booking.guest_phone)}
           {row("Email", booking.guest_email)}
           {row("Number of guests", String(booking.guests))}
-          {row("Unit", `Floor ${unit.floor_number} (~${floorHeightMeters(unit.floor_number)} m) · ${unit.title}`)}
+          {row("Unit number", unitNumber ?? "Not given yet: ask your host")}
+          {row("Floor and listing", `Floor ${unit.floor_number} (~${floorHeightMeters(unit.floor_number)} m) · ${unit.title}`)}
           {row("Check-in", `${formatDate(booking.check_in, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} · from 2:00 PM`)}
           {row("Check-out", `${formatDate(booking.check_out, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} · by 11:00 AM`)}
           {row("Valid government ID", booking.guest_id_doc_url ? "Uploaded by the guest, not checked. Compare with the original ID" : "Not provided")}

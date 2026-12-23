@@ -2,6 +2,7 @@ import { handleError, int, jsonError, str } from "@/lib/api";
 import { isIsoDate, isRangeFree, manilaToday, nightsBetween } from "@/lib/dates";
 import { genuineFile } from "@/lib/files";
 import { getRepo } from "@/lib/repo";
+import { payments } from "@/lib/repo/payments";
 import type { BookingWithUnit } from "@/lib/types";
 
 const MAX_ID_BYTES = 5 * 1024 * 1024;
@@ -84,16 +85,17 @@ export async function GET(request: Request) {
     const repo = getRepo();
     const [byToken, mine] = await Promise.all([repo.getBookingsByTokens(tokens), repo.listMyBookings()]);
     const bookings = [...new Map([...byToken, ...mine].map((b) => [b.id, b])).values()];
-    const [units, towers] = await Promise.all([repo.listUnits(), repo.listTowers()]);
+    const [units, towers, numbers] = await Promise.all([repo.listUnits(), repo.listTowers(), bookings.length ? repo.listUnitNumbers(tokens) : new Map<string, string>()]);
     const trips: BookingWithUnit[] = [];
     for (const booking of bookings) {
       const unit = units.find((u) => u.id === booking.unit_id);
       const tower = unit && towers.find((t) => t.id === unit.tower_id);
-      if (unit && tower) trips.push({ booking, unit, tower });
+      if (unit && tower) trips.push({ booking, unit, tower, unitNumber: numbers.get(booking.id) ?? null });
     }
     trips.sort((a, b) => a.booking.check_in.localeCompare(b.booking.check_in));
-    // only the demo has a pay button: real bookings are paid through the payment provider
-    return Response.json({ trips, demoPay: repo.mode === "mock" });
+    // demo: one click marks it paid; test: PayMongo without real money; live: real money; none: not set up yet
+    const pay = repo.mode === "mock" ? "demo" : (payments()?.test ?? null);
+    return Response.json({ trips, pay: pay === "demo" ? "demo" : pay === null ? "none" : pay ? "test" : "live" });
   } catch (err) {
     return handleError(err);
   }

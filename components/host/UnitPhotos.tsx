@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/lib/request";
 import Image from "next/image";
 import { useState } from "react";
 import { MAX_PHOTOS } from "@/lib/listing";
@@ -31,11 +32,8 @@ export async function uploadPhotos(unitId: string, files: File[]): Promise<strin
     const form = new FormData();
     form.set("unitId", unitId);
     form.set("photo", new File([photo], "photo.jpg", { type: "image/jpeg" }));
-    const res = await fetch("/api/host/photos", { method: "POST", body: form });
-    if (!res.ok) {
-      const body = (await res.json().catch(() => null)) as { error?: string } | null;
-      return body?.error ?? `Upload failed (${res.status})`;
-    }
+    const res = await ask("/api/host/photos", { method: "POST", body: form });
+    if (!res.ok) return res.error;
   }
   return null;
 }
@@ -52,9 +50,8 @@ export function UnitPhotos({ unit, onChanged }: { unit: Unit; onChanged: () => P
     setBusy(null);
   }
   const send = async (url: string, body: Record<string, string>): Promise<string | null> => {
-    const res = await fetch(url, { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    if (res.ok) return null;
-    return ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? `Request failed (${res.status})`;
+    const res = await ask(url, { method: "DELETE", json: body });
+    return res.ok ? null : res.error;
   };
 
   return (

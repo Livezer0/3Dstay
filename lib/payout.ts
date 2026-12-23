@@ -13,6 +13,8 @@ import type { Booking, PaymentStatus } from "./types";
 export const PAYOUT_HOLD_MS = 24 * 60 * 60 * 1000;
 /** How long an unpaid booking holds its dates. The same as in create_booking() in schema.sql. */
 export const UNPAID_HOLD_MS = 30 * 60 * 1000;
+/** Unpaid bookings at the same time, per visitor and per unit. The same as in create_booking() in schema.sql. */
+export const MAX_HOLDS = { visitor: 2, unit: 3 } as const;
 /** Paid bookings can be cancelled for a full refund until this long before the check-in day begins. */
 export const FREE_CANCEL_MS = 48 * 60 * 60 * 1000;
 

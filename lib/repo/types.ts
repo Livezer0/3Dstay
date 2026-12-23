@@ -1,9 +1,6 @@
-import type { Booking, BlockedDate } from "@/lib/types";
 import type { IcalEvent } from "@/lib/ical";
 import type { BookingAction } from "@/lib/payout";
-import type { Area, HostBooking, Inquiry, ListingType, SyncStatus, Tower, Unit } from "@/lib/types";
-
-
+import type { Area, BlockedDate, Booking, HostBooking, Inquiry, ListingType, SyncStatus, PendingRefund, Tower, Unit } from "@/lib/types";
 
 export const GUEST_ACTIONS = ["pay", "check_in", "dispute", "cancel"] as const satisfies BookingAction[];
 export type GuestAction = (typeof GUEST_ACTIONS)[number];
@@ -14,6 +11,7 @@ export type RepoErrorCode =
   | "not_found"
   | "not_bookable"
   | "invalid_dates"
+  | "invalid_guest"
   | "dates_unavailable"
   | "too_many_guests"
   | "invalid_transition"
@@ -32,6 +30,22 @@ export class RepoError extends Error {
     super(message);
     this.name = "RepoError";
   }
+}
+
+export const TOO_MANY_HOLDS = "You already have unpaid bookings, or others are paying for this unit right now. Pay or cancel one first, or try again in 30 minutes";
+
+/** The database columns of a host's changes. */
+export function unitRow(c: UnitChanges) {
+  return {
+    title: c.title,
+    nightly_rate_php: c.nightlyRatePhp,
+    cleaning_fee_php: c.cleaningFeePhp,
+    monthly_rent_php: c.monthlyRentPhp,
+    sale_price_php: c.salePricePhp,
+    max_guests: c.maxGuests,
+    bedrooms: c.bedrooms,
+    unit_number: c.unitNumber,
+  };
 }
 
 export interface NewBookingInput {
@@ -61,7 +75,11 @@ export interface NewUnitInput {
   maxGuests: number;
   amenities: string[];
   airbnbIcalUrl: string | null;
+  unitNumber: string | null;
 }
+
+/** What a host may change about a unit later. */
+export type UnitChanges = Pick<NewUnitInput, "title" | "nightlyRatePhp" | "cleaningFeePhp" | "monthlyRentPhp" | "salePricePhp" | "maxGuests" | "bedrooms" | "unitNumber">;
 
 /** A building of the map that gets its first listing. */
 export interface NewTowerInput {
@@ -106,6 +124,8 @@ export interface Repo {
   getBookingsByTokens(tokens: string[]): Promise<Booking[]>;
   /** The signed-in guest's own bookings, from any device; none when signed out. */
   listMyBookings(): Promise<Booking[]>;
+  /** Door numbers by booking id, for paid bookings with these tokens or of the signed-in guest. */
+  listUnitNumbers(tokens: string[]): Promise<Map<string, string>>;
   /** Guest-initiated transition, authorised by access token. "pay" is a simulation that only demo mode has. */
   applyGuestAction(bookingId: string, token: string, action: GuestAction, reason?: string): Promise<Booking>;
   /** Bookings of these units, for their host. */
@@ -115,6 +135,10 @@ export interface Repo {
   /** Disputes and refunds; admins only. */
   adminCases(): Promise<Booking[]>;
   adminSettle(bookingId: string, action: AdminAction, note?: string): Promise<Booking>;
+  /** Payments that must go back to a guest and have not yet; admins only. */
+  adminRefunds(): Promise<PendingRefund[]>;
+  /** The admin sent this one back by hand. */
+  adminRefundSent(provider: string, reference: string): Promise<void>;
   /** Trusted job: files overdue no-shows and releases every payout whose 24h hold has elapsed. */
   releaseDuePayouts(now: Date): Promise<Booking[]>;
 
@@ -130,6 +154,7 @@ export interface Repo {
   /** Adds a building when it is not there yet; returns the row either way. */
   addTower(input: NewTowerInput): Promise<Tower>;
   createUnit(input: NewUnitInput): Promise<Unit>;
+  updateUnit(unit: Unit, changes: UnitChanges): Promise<Unit>;
   /** Not possible once a unit has bookings. */
   deleteUnit(unit: Unit): Promise<void>;
   addUnitPhoto(unit: Unit, file: File): Promise<Unit>;

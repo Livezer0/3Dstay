@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/dates";
 import { allowedActions, freeCancelUntil, payoutReleaseAt, STATUS_LABELS, STATUS_ORDER, type BookingAction } from "@/lib/payout";
 import { formatPhp } from "@/lib/pricing";
+import { ask } from "@/lib/request";
 import type { Booking, BookingWithUnit } from "@/lib/types";
-import { useTrips } from "./useTrips";
+import { useTrips, type PayMode } from "./useTrips";
 
 type TripAction = "pay" | "check_in" | "dispute" | "cancel";
 
 const ACTION_LABEL: Record<TripAction, string> = {
-  pay: "Pay now (demo, no real money)",
+  pay: "Pay now",
   check_in: "Confirm I've checked in",
   dispute: "Report a problem",
   cancel: "Cancel booking",
@@ -42,42 +43,70 @@ function StatusTimeline({ booking }: { booking: Booking }) {
   );
 }
 
-function TripCard({ trip, demoPay, highlight, onChanged }: { trip: BookingWithUnit; demoPay: boolean; highlight: boolean; onChanged: () => void }) {
+/** Back from the payment page: ask until the payment is there, for about a minute. The server keeps looking after that. */
+function usePaymentCheck(booking: Booking, returned: boolean, onChanged: () => Promise<void>): boolean {
+  const waiting = returned && booking.payment_status === "pending_payment";
+  const [gaveUp, setGaveUp] = useState(false);
+  const latest = useRef(onChanged);
+  useEffect(() => {
+    latest.current = onChanged;
+  });
+  useEffect(() => {
+    if (!waiting) return;
+    let stop = false;
+    void (async () => {
+      for (let i = 0; i < 12 && !stop; i++) {
+        await ask(`/api/bookings/${encodeURIComponent(booking.id)}/pay`, { method: "POST", json: { token: booking.access_token, action: "check" } });
+        if (stop) return;
+        await latest.current();
+        await new Promise((r) => setTimeout(r, 5_000));
+      }
+      if (!stop) setGaveUp(true);
+    })();
+    return () => {
+      stop = true;
+    };
+  }, [waiting, booking.id, booking.access_token]);
+  return waiting && !gaveUp;
+}
+
+function TripCard({ trip, pay, highlight, returned, onChanged }: { trip: BookingWithUnit; pay: PayMode; highlight: boolean; returned: boolean; onChanged: () => Promise<void> }) {
   const { booking, unit, tower } = trip;
   const [busy, setBusy] = useState<BookingAction | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const actions = allowedActions(booking).filter(isTripAction).filter((a) => a !== "pay" || demoPay);
+  /** The step that failed, to try again with the same words. */
+  const [failed, setFailed] = useState<{ message: string; action: TripAction; reason?: string } | null>(null);
+  const checking = usePaymentCheck(booking, returned && pay !== "demo", onChanged);
+  const actions = allowedActions(booking).filter(isTripAction).filter((a) => a !== "pay" || (pay !== "none" && !checking));
   const releaseAt = payoutReleaseAt(booking);
 
-  async function run(action: TripAction) {
-    let reason: string | undefined;
-    if (action === "dispute") {
+  async function run(action: TripAction, again?: { reason?: string }) {
+    let reason = again?.reason;
+    if (action === "dispute" && !again) {
       const r = window.prompt("What went wrong? Your payment stays frozen while we review.");
       if (r === null) return;
       reason = r;
     }
-    if (action === "cancel" && !window.confirm(booking.payment_status === "pending_payment" ? "Cancel this booking? You have not paid anything." : "Cancel this booking for a full refund?")) return;
+    if (action === "cancel" && !again && !window.confirm(booking.payment_status === "pending_payment" ? "Cancel this booking? You have not paid anything." : "Cancel this booking for a full refund?")) return;
     setBusy(action);
-    setError(null);
-    try {
-      const res = await fetch(`/api/bookings/${encodeURIComponent(booking.id)}/status`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token: booking.access_token, action, reason }),
-      });
-      if (!res.ok) {
-        const body = (await res.json()) as { error?: string };
-        setError(body.error ?? "Action failed");
-      }
-      onChanged();
-    } finally {
-      setBusy(null);
+    setFailed(null);
+    const path = `/api/bookings/${encodeURIComponent(booking.id)}`;
+    if (action === "pay" && pay !== "demo") {
+      const res = await ask<{ url: string }>(`${path}/pay`, { method: "POST", json: { token: booking.access_token, action: "open", origin: window.location.origin } });
+      if (res.ok) return window.location.assign(res.data.url); // stays busy until the payment page is there
+      setFailed({ message: res.error, action });
+      if (res.status !== 0) await onChanged();
+      return setBusy(null);
     }
+    const res = await ask(`${path}/status`, { method: "POST", json: { token: booking.access_token, action, reason } });
+    if (!res.ok) setFailed({ message: res.error, action, reason });
+    if (res.status !== 0) await onChanged();
+    setBusy(null);
   }
 
   return (
     <li className={`rounded-3xl border bg-white p-5 shadow-sm ${highlight ? "border-emerald-400 ring-2 ring-emerald-200" : "border-neutral-200"}`}>
       {highlight && booking.payment_status === "pending_payment" && <p className="mb-3 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-900">🎉 Reserved! Your dates are blocked. Complete payment to secure your stay.</p>}
+      {checking && <p role="status" className="mb-3 rounded-xl bg-sky-50 px-3 py-2 text-sm font-medium text-sky-900">Checking your payment… This can take a minute. Don&apos;t pay again.</p>}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">{unit.title}</h2>
@@ -94,7 +123,15 @@ function TripCard({ trip, demoPay, highlight, onChanged }: { trip: BookingWithUn
       {booking.payment_status === "pending_payment" && (
         <p className="mt-3 text-sm text-amber-800">
           {booking.expires_at && <>Not paid yet. Your dates are held until {at(booking.expires_at)}, then they open again. </>}
-          {!demoPay && "Online payment is not open yet, so nothing can be paid now."}
+          {pay === "none" && "Online payment is not open yet, so nothing can be paid now."}
+          {(pay === "test" || pay === "demo") && "Test mode: no real money moves."}
+        </p>
+      )}
+      {booking.late_payment_at && (
+        <p className="mt-3 text-sm text-amber-800">
+          {booking.late_refunded_at
+            ? `We got a payment that could not be used for this booking and sent it back on ${at(booking.late_refunded_at)}. It can take some days to arrive.`
+            : "We got a payment that could not be used for this booking. You will get it back in full; our team is on it."}
         </p>
       )}
       {booking.payment_status === "paid_held_in_escrow" && (
@@ -131,19 +168,31 @@ function TripCard({ trip, demoPay, highlight, onChanged }: { trip: BookingWithUn
           <span className="rounded-full border border-dashed border-neutral-300 px-4 py-2 text-sm text-neutral-500">PMO pass unlocks after payment</span>
         )}
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-rose-600">{error}</p>}
+      {failed && (
+        <p role="alert" className="mt-2 text-sm text-rose-600">
+          {failed.message} <button type="button" disabled={busy !== null} onClick={() => run(failed.action, { reason: failed.reason })} className="font-medium underline">Try again</button>
+        </p>
+      )}
     </li>
   );
 }
 
 export function TripsDashboard() {
-  const booked = useSearchParams().get("booked");
-  const { trips, demoPay, error, reload } = useTrips();
+  const params = useSearchParams();
+  const booked = params.get("booked");
+  const returned = params.get("paid") === "1";
+  const { trips, pay, error, reload } = useTrips();
+  const problem = error && (
+    <p role="alert" className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">
+      {error} <button type="button" onClick={reload} className="font-medium underline">Try again</button>
+    </p>
+  );
 
+  if (trips === null && problem) return problem;
   if (trips === null) return <div className="h-48 animate-pulse rounded-3xl bg-neutral-200" />;
   return (
     <>
-      {error && <p role="alert" className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+      {problem}
       {trips.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-neutral-300 p-10 text-center">
           <p className="text-neutral-600">No trips on this device yet.</p>
@@ -152,7 +201,7 @@ export function TripsDashboard() {
       ) : (
         <ul className="space-y-4">
           {trips.map((t) => (
-            <TripCard key={t.booking.id} trip={t} demoPay={demoPay} highlight={t.booking.id === booked} onChanged={reload} />
+            <TripCard key={t.booking.id} trip={t} pay={pay} highlight={t.booking.id === booked} returned={returned && t.booking.id === booked} onChanged={reload} />
           ))}
         </ul>
       )}

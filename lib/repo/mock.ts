@@ -1,10 +1,10 @@
 import "server-only";
 import { DEMO_HOST_ID, MOCK_TOWERS, MOCK_UNITS, mockBlockedDates } from "@/data/mock-stays";
 import { isRangeFree, nightsBetween, rangesOverlap } from "@/lib/dates";
-import { noShowIsOverdue, opensDates, transition, UNPAID_HOLD_MS, type BookingAction } from "@/lib/payout";
+import { MAX_HOLDS, noShowIsOverdue, opensDates, transition, UNPAID_HOLD_MS, type BookingAction } from "@/lib/payout";
 import { quote } from "@/lib/pricing";
 import type { BlockedDate, Booking, Inquiry, Tower, Unit } from "@/lib/types";
-import { RepoError, type IcalSyncSummary, type NewBookingInput, type NewInquiryInput, type NewTowerInput, type NewUnitInput, type Repo } from "./types";
+import { RepoError, TOO_MANY_HOLDS, type IcalSyncSummary, type NewBookingInput, type NewInquiryInput, type NewTowerInput, type NewUnitInput, unitRow, type Repo } from "./types";
 
 interface MockState {
   towers: Tower[];
@@ -31,7 +31,7 @@ function state(): MockState {
 const clone = <T,>(v: T): T => structuredClone(v);
 
 /** What visitors may see: the host's private calendar address stays here. */
-const publicUnit = (u: Unit): Unit => ({ ...clone(u), airbnb_ical_url: null, sync_error: null });
+const publicUnit = (u: Unit): Unit => ({ ...clone(u), airbnb_ical_url: null, sync_error: null, unit_number: null });
 
 /** Every change of a booking's status goes through here: lib/payout.ts decides, then the dates follow. */
 function move(b: Booking, action: BookingAction, now: Date, note?: string): void {
@@ -90,6 +90,17 @@ export const mockRepo: Repo = {
       throw new RepoError("not_bookable", "This unit is not a staycation; send an inquiry instead");
     }
     const nightlyRate = unit.nightly_rate_php;
+    if (!input.guestName.trim()) throw new RepoError("invalid_guest", "Enter the guest's full name");
+    if (!input.idDocumentPath) throw new RepoError("invalid_guest", "Upload a valid government ID");
+    const phone = (p: string) => p.replace(/\D/g, "").slice(-10);
+    const email = (e: string) => e.trim().toLowerCase().replace(/\+[^@]*@/, "@");
+    const holds = s.bookings.filter((b) => b.payment_status === "pending_payment");
+    if (
+      holds.filter((b) => email(b.guest_email) === email(input.guestEmail) || phone(b.guest_phone) === phone(input.guestPhone)).length >= MAX_HOLDS.visitor ||
+      holds.filter((b) => b.unit_id === unit.id).length >= MAX_HOLDS.unit
+    ) {
+      throw new RepoError("rate_limited", TOO_MANY_HOLDS);
+    }
     if (input.guests > unit.max_guests) throw new RepoError("too_many_guests", `Max ${unit.max_guests} guests`);
     const blocked = s.blocks
       .filter((b) => b.unit_id === unit.id)
@@ -129,6 +140,10 @@ export const mockRepo: Repo = {
       resolved_at: null,
       resolution_note: null,
       refunded_at: null,
+      payment_provider: null,
+      payment_reference: null,
+      late_payment_at: null,
+      late_refunded_at: null,
     };
     // Synchronous section: check + insert happen without an await in between.
     s.bookings.push(booking);
@@ -149,6 +164,15 @@ export const mockRepo: Repo = {
     expireUnpaid();
     return clone(state().bookings.filter((b) => tokens.includes(b.access_token)));
   },
+
+  async listUnitNumbers(tokens) {
+    const paid = state().bookings.filter((b) => tokens.includes(b.access_token) && ["paid_held_in_escrow", "checked_in", "payout_released", "disputed"].includes(b.payment_status));
+    return new Map(paid.flatMap((b) => { const n = mustUnit(b.unit_id).unit_number; return n ? [[b.id, n] as const] : []; }));
+  },
+  async adminRefunds() {
+    return []; // no real money in demo mode
+  },
+  async adminRefundSent() {},
 
   async listMyBookings() {
     return []; // no guest accounts in demo mode: trips come from this device's tokens
@@ -262,12 +286,19 @@ export const mockRepo: Repo = {
       amenities: input.amenities,
       photos: [],
       airbnb_ical_url: input.airbnbIcalUrl,
+      unit_number: input.unitNumber,
       last_synced_at: null,
       sync_status: "never",
       sync_error: null,
     };
     s.units.push(unit);
     return clone(unit);
+  },
+
+  async updateUnit(unit, c) {
+    const own = mustUnit(unit.id);
+    Object.assign(own, unitRow(c));
+    return clone(own);
   },
 
   async deleteUnit(unit) {

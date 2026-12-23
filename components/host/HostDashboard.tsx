@@ -9,6 +9,8 @@ import { floorsOf, towerIdFor } from "@/lib/buildings";
 import { addDays, formatDate, manilaToday } from "@/lib/dates";
 import { formatPhp } from "@/lib/pricing";
 import { AMENITIES, LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, MAX_PHOTOS, unitPriceLabel } from "@/lib/listing";
+import { ask } from "@/lib/request";
+import { EditUnit, UnitNumberField } from "./EditUnit";
 import { UnitPhotos, uploadPhotos } from "./UnitPhotos";
 import { allowedActions, STATUS_LABELS } from "@/lib/payout";
 import { LISTING_TYPES, type BlockedDate, type HostBooking, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
@@ -35,16 +37,6 @@ const VIEW_OPTIONS = [
   "Interior / courtyard",
 ];
 
-async function errorMessage(res: Response): Promise<string> {
-  try {
-    const body = (await res.json()) as { error?: string; fields?: Record<string, string> };
-    const fields = body.fields ? Object.values(body.fields).join(" · ") : "";
-    return [body.error, fields].filter(Boolean).join(": ") || `Request failed (${res.status})`;
-  } catch {
-    return `Request failed (${res.status})`;
-  }
-}
-
 export function syncLabel(unit: Unit, now: number): { text: string; tone: "ok" | "error" | "idle" } {
   if (unit.sync_status === "error") return { text: "Sync error", tone: "error" };
   if (!unit.last_synced_at) return { text: unit.airbnb_ical_url ? "Not synced yet" : "No Airbnb feed", tone: "idle" };
@@ -60,11 +52,18 @@ export function HostDashboard() {
   // Set on load (not during prerender) so the page shell stays static.
   const [now, setNow] = useState(0);
 
+  /** Why the newest reload failed, while the page still shows what it had. */
+  const [stale, setStale] = useState<string | null>(null);
+
   const load = useCallback(async () => {
-    const res = await fetch("/api/host/units", { cache: "no-store" });
+    const res = await ask<HostData>("/api/host/units");
     if (res.status === 401) return setState({ kind: "signed_out" });
-    if (!res.ok) return setState({ kind: "error", message: await errorMessage(res) });
-    setState({ kind: "ready", data: (await res.json()) as HostData });
+    if (!res.ok) {
+      setStale(res.error);
+      return setState((s) => (s.kind === "ready" ? s : { kind: "error", message: res.error }));
+    }
+    setStale(null);
+    setState({ kind: "ready", data: res.data });
     setNow(Date.now());
   }, []);
 
@@ -84,11 +83,12 @@ export function HostDashboard() {
       </div>
     );
   }
-  if (state.kind === "error") return <p role="alert" className="rounded-xl bg-rose-50 p-4 text-rose-700">{state.message}</p>;
+  if (state.kind === "error") return <RetryNote message={state.message} onRetry={load} />;
 
   const { data } = state;
   return (
     <div className="space-y-10">
+      {stale && <RetryNote message={`This page may be out of date. ${stale}`} onRetry={load} />}
       {data.mode === "mock" && (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Demo mode: you&apos;re signed in as the demo host and changes live in server memory until restart. Units with a demo Airbnb feed can be synced offline.
@@ -116,6 +116,16 @@ export function HostDashboard() {
         )}
       </section>
       <AddUnitForm towers={data.towers} onCreated={load} />
+    </div>
+  );
+}
+
+function RetryNote({ message, onRetry }: { message: string; onRetry: () => Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-rose-50 p-4 text-rose-700">
+      <span>{message}</span>
+      <button type="button" disabled={busy} onClick={async () => { setBusy(true); await onRetry(); setBusy(false); }} className="rounded-full bg-rose-600 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-50">{busy ? "Trying…" : "Try again"}</button>
     </div>
   );
 }
@@ -156,6 +166,7 @@ function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tow
       ) : (
         <p className="mt-3 text-sm text-neutral-500">No inquiries yet.</p>
       )}
+      <EditUnit unit={unit} onChanged={onChanged} />
       <UnitPhotos unit={unit} onChanged={onChanged} />
     </li>
   );
@@ -169,8 +180,8 @@ function UnitBookings({ bookings, now, onChanged }: { bookings: HostBooking[]; n
   async function noShow(b: HostBooking) {
     if (!window.confirm(`Report that ${b.guest_name} never came? They have 24 hours to object before you are paid.`)) return;
     setError(null);
-    const res = await fetch("/api/host/bookings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bookingId: b.id, action: "no_show" }) });
-    if (!res.ok) setError(await errorMessage(res));
+    const res = await ask("/api/host/bookings", { method: "POST", json: { bookingId: b.id, action: "no_show" } });
+    if (!res.ok) setError(res.error);
     await onChanged();
   }
 
@@ -219,13 +230,12 @@ function StayUnitRow({ unit, tower, blocks, bookings, now, onChanged }: { unit: 
   async function sync() {
     setSyncing(true);
     setMessage(null);
-    const res = await fetch("/api/ical/sync", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unitId: unit.id }) });
-    const body = (await res.json()) as { ok?: boolean; error?: string; summary?: { added: number; updated: number; removed: number; conflicts: string[] } };
-    if (body.ok && body.summary) {
-      const s = body.summary;
+    const res = await ask<{ summary: { added: number; updated: number; removed: number; conflicts: string[] } }>("/api/ical/sync", { method: "POST", json: { unitId: unit.id } });
+    if (res.ok) {
+      const s = res.data.summary;
       setMessage(`+${s.added} new, ${s.updated} changed, ${s.removed} removed${s.conflicts.length ? ` · ⚠️ ${s.conflicts.length} overlap a Manila3D booking` : ""}`);
     } else {
-      setMessage(body.error ?? "Sync failed");
+      setMessage(res.error);
     }
     await onChanged();
     setSyncing(false);
@@ -242,14 +252,14 @@ function StayUnitRow({ unit, tower, blocks, bookings, now, onChanged }: { unit: 
   async function addBlock(e: FormEvent) {
     e.preventDefault();
     setMessage(null);
-    const res = await fetch("/api/host/blocks", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unitId: unit.id, start: blockStart, end: blockEnd, note: "Blocked by host" }) });
-    if (!res.ok) setMessage(await errorMessage(res));
+    const res = await ask("/api/host/blocks", { method: "POST", json: { unitId: unit.id, start: blockStart, end: blockEnd, note: "Blocked by host" } });
+    if (!res.ok) setMessage(res.error);
     await onChanged();
   }
 
   async function removeBlock(id: string) {
-    const res = await fetch(`/api/host/blocks?unitId=${encodeURIComponent(unit.id)}&blockId=${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (!res.ok) setMessage(await errorMessage(res));
+    const res = await ask(`/api/host/blocks?unitId=${encodeURIComponent(unit.id)}&blockId=${encodeURIComponent(id)}`, { method: "DELETE" });
+    if (!res.ok) setMessage(res.error);
     await onChanged();
   }
 
@@ -327,6 +337,7 @@ function StayUnitRow({ unit, tower, blocks, bookings, now, onChanged }: { unit: 
         </form>
       </div>
       {message && <p className="mt-3 text-sm text-neutral-700" role="status">{message}</p>}
+      <EditUnit unit={unit} onChanged={onChanged} />
       <UnitPhotos unit={unit} onChanged={onChanged} />
     </li>
   );
@@ -376,10 +387,9 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
     const get = (k: string) => String(fd.get(k) ?? "");
     setSaving(true);
     setError(null);
-    const res = await fetch("/api/host/units", {
+    const res = await ask<{ unit: Unit; syncError: string | null }>("/api/host/units", {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
+      json: {
         ...(tower ? { towerId: tower.id } : { buildingId: building?.id, totalFloors: floors }),
         listingType,
         title: get("title"),
@@ -394,13 +404,14 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
         viewOrientation: get("viewOrientation"),
         airbnbIcalUrl: get("airbnbIcalUrl"),
         amenities: fd.getAll("amenities").map(String),
-      }),
+        unitNumber: get("unitNumber"),
+      },
     });
     if (!res.ok) {
       setSaving(false);
-      return setError(await errorMessage(res));
+      return setError(res.error);
     }
-    const { unit, syncError } = (await res.json()) as { unit: Unit; syncError: string | null };
+    const { unit, syncError } = res.data;
     const problem = await uploadPhotos(unit.id, fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0));
     setSaving(false);
     form.reset();
@@ -474,6 +485,7 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
           <label className="text-sm">Floor area (sqm){listingType === "stay" ? ", optional" : ""}<input name="floorAreaSqm" type="number" min={10} max={2000} required={listingType !== "stay"} placeholder="42" className={input} /></label>
           <label className="text-sm">Max guests<input name="maxGuests" type="number" required min={1} max={20} defaultValue={2} className={input} /></label>
           <label className="text-sm">Bedrooms (0 = studio)<input name="bedrooms" type="number" required min={0} max={10} defaultValue={1} className={input} /></label>
+          <UnitNumberField />
           {listingType === "stay" && (
             <label className="text-sm sm:col-span-2">Airbnb calendar export URL (.ics), optional
               <input name="airbnbIcalUrl" type="url" placeholder="https://www.airbnb.com/calendar/ical/12345.ics?s=…" className={input} />

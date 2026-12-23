@@ -58,6 +58,19 @@ export function serviceRoleKey(): string | null {
   return isReal(key) ? key : null;
 }
 
+/** Server-only. PayMongo's secret key; a live one (real money) works only once PAYMONGO_ALLOW_LIVE=true is set too. */
+export function paymongoKey(): string | null {
+  const key = process.env.PAYMONGO_SECRET_KEY?.trim();
+  if (!isReal(key)) return null;
+  return key.startsWith("sk_test_") || (key.startsWith("sk_live_") && process.env.PAYMONGO_ALLOW_LIVE === "true") ? key : null;
+}
+
+/** Server-only. The secret PayMongo signs its messages with (whsk_...). */
+export function paymongoWebhookSecret(): string | null {
+  const key = process.env.PAYMONGO_WEBHOOK_SECRET?.trim();
+  return isReal(key) ? key : null;
+}
+
 export function cronSecret(): string | null {
   return process.env.CRON_SECRET || null;
 }

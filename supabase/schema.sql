@@ -128,6 +128,8 @@ alter table public.units add column if not exists floor_area_sqm numeric(7,2) ch
 alter table public.units add column if not exists monthly_rent_php integer check (monthly_rent_php > 0);
 alter table public.units add column if not exists sale_price_php bigint check (sale_price_php > 0);
 alter table public.units alter column nightly_rate_php drop not null;
+-- The door number ("2012", "20-F"). Private: only the host (my_units) and paid guests (guest_unit_numbers) read it.
+alter table public.units add column if not exists unit_number text check (length(unit_number) between 1 and 20);
 
 -- Each listing type must carry its own price.
 alter table public.units drop constraint if exists units_price_matches_type;
@@ -220,6 +222,8 @@ alter table public.bookings add column if not exists resolution_note text;
 alter table public.bookings add column if not exists refunded_at timestamptz;
 alter table public.bookings add column if not exists payment_provider text;
 alter table public.bookings add column if not exists payment_reference text;
+alter table public.bookings add column if not exists late_payment_at timestamptz;    -- money came that could not pay for this booking
+alter table public.bookings add column if not exists late_refunded_at timestamptz;   -- and was sent back
 create unique index if not exists bookings_payment_reference_idx on public.bookings (payment_provider, payment_reference);
 update public.bookings set expires_at = now() + interval '30 minutes' where payment_status = 'pending_payment' and expires_at is null;
 alter table public.bookings drop constraint if exists bookings_no_overlap;
@@ -335,6 +339,14 @@ create trigger blocked_dates_clear_holds
 
 -- Atomic availability check + booking + native block in one transaction.
 -- guest_id is always taken from the caller's session (null for signed-out guests).
+-- An email address or phone number without the usual variations (a+1@x.com, +63 917... and 0917...).
+create or replace function public.plain_email(p text) returns text language sql immutable set search_path = public as $$
+  select regexp_replace(lower(trim(p)), '\+[^@]*@', '@');
+$$;
+create or replace function public.plain_phone(p text) returns text language sql immutable set search_path = public as $$
+  select right(regexp_replace(p, '\D', '', 'g'), 10);
+$$;
+
 create or replace function public.create_booking(
   p_unit_id uuid, p_guest_name text, p_guest_email text, p_guest_phone text,
   p_guests integer, p_check_in date, p_check_out date, p_guest_id_doc_url text
@@ -352,8 +364,29 @@ begin
   if n is null or n not between 1 and 30 or p_check_in < (now() at time zone 'Asia/Manila')::date then
     raise exception 'invalid_dates';
   end if;
-  if p_guests > u.max_guests then raise exception 'too_many_guests'; end if;
-  perform public.expire_unpaid_bookings(p_unit_id);
+  if p_guests is null or p_guests < 1 or p_guests > u.max_guests then raise exception 'too_many_guests'; end if;
+  if length(trim(coalesce(p_guest_name, ''))) not between 1 and 120
+     or length(coalesce(p_guest_email, '')) > 200 or coalesce(p_guest_email, '') !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'
+     or coalesce(p_guest_phone, '') !~ '^[+0-9][0-9 ()-]{6,19}$' then
+    raise exception 'invalid_guest';
+  end if;
+  -- the ID must really have been uploaded
+  if not exists (select 1 from storage.objects o
+                 where o.bucket_id = 'guest-ids' and 'storage://guest-ids/' || o.name = p_guest_id_doc_url) then
+    raise exception 'id_required';
+  end if;
+  perform public.expire_unpaid_bookings();
+  -- At most 2 unpaid bookings per visitor (account, email or phone) and 3 per unit; the same as MAX_HOLDS in
+  -- lib/payout.ts. One at a time per visitor, or many sent at once would all see a free place.
+  perform pg_advisory_xact_lock(3, hashtext(public.plain_email(p_guest_email)));
+  perform pg_advisory_xact_lock(4, hashtext(public.plain_phone(p_guest_phone)));
+  if auth.uid() is not null then perform pg_advisory_xact_lock(5, hashtext(auth.uid()::text)); end if;
+  if (select count(*) from public.bookings k where k.payment_status = 'pending_payment'
+        and (k.guest_id = auth.uid() or public.plain_email(k.guest_email) = public.plain_email(p_guest_email)
+             or public.plain_phone(k.guest_phone) = public.plain_phone(p_guest_phone))) >= 2
+     or (select count(*) from public.bookings k where k.payment_status = 'pending_payment' and k.unit_id = p_unit_id) >= 3 then
+    raise exception 'too_many_holds';
+  end if;
   if exists (
     select 1 from public.blocked_dates d
     where d.unit_id = p_unit_id
@@ -366,7 +399,7 @@ begin
     unit_id, guest_id, guest_name, guest_email, guest_phone, guests, check_in, check_out,
     nightly_rate_php, cleaning_fee_php, platform_fee_php, total_php, guest_id_doc_url, expires_at
   ) values (
-    p_unit_id, auth.uid(), p_guest_name, p_guest_email, p_guest_phone, p_guests, p_check_in, p_check_out,
+    p_unit_id, auth.uid(), trim(p_guest_name), trim(p_guest_email), p_guest_phone, p_guests, p_check_in, p_check_out,
     u.nightly_rate_php, u.cleaning_fee_php, 0, u.nightly_rate_php * n + u.cleaning_fee_php, p_guest_id_doc_url,
     now() + interval '30 minutes' -- the same as UNPAID_HOLD_MS in lib/payout.ts
   ) returning * into b;
@@ -376,6 +409,38 @@ begin
 
   return b;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- payments (only the site's server reads or writes these two tables)
+-- ---------------------------------------------------------------------------
+-- A payment page opened at the provider. It stays open here until it is known to be paid or closed for good.
+create table if not exists public.payment_sessions (
+  id            text primary key,
+  booking_id    uuid not null references public.bookings (id) on delete cascade,
+  checkout_url  text not null,
+  created_at    timestamptz not null default now(),
+  closed_at     timestamptz
+);
+create index if not exists payment_sessions_open_idx on public.payment_sessions (created_at) where closed_at is null;
+create index if not exists payment_sessions_booking_idx on public.payment_sessions (booking_id);
+
+-- Money that has to go back, one row per payment, so that no payment is ever refunded twice.
+create table if not exists public.refunds (
+  provider           text not null,
+  payment_reference  text not null,
+  booking_id         uuid not null references public.bookings (id),
+  amount_centavos    integer not null check (amount_centavos > 0),
+  reason             text not null check (reason in ('late', 'duplicate', 'wrong_amount', 'booking')),
+  status             text not null default 'due' check (status in ('due', 'sending', 'sent', 'failed')),
+  error              text,
+  refund_reference   text,
+  created_at         timestamptz not null default now(),
+  updated_at         timestamptz not null default now(),
+  primary key (provider, payment_reference)
+);
+alter table public.payment_sessions enable row level security;
+alter table public.refunds enable row level security;
+revoke all on public.payment_sessions, public.refunds from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- inquiries (long-term rentals and units for sale are inquired about, not booked)
@@ -726,6 +791,69 @@ begin
   return b;
 end $$;
 
+-- What the server calls for every payment the provider reports. Money that can't pay for the booking any more
+-- (too late, twice, or the wrong amount) is never dropped: it is put down for a refund.
+create or replace function public.record_payment(p_id uuid, p_provider text, p_reference text, p_centavos integer)
+returns text language plpgsql security definer set search_path = public as $$
+declare b public.bookings;
+begin
+  select * into b from public.bookings where id = p_id for update;
+  if not found then raise exception 'booking_not_found'; end if;
+  if b.payment_provider = p_provider and b.payment_reference = p_reference then return 'paid'; end if; -- told twice
+  if exists (select 1 from public.refunds where provider = p_provider and payment_reference = p_reference) then return 'refund'; end if;
+  if b.payment_status = 'pending_payment' and p_centavos = b.total_php * 100 then
+    perform public.confirm_payment(p_id, p_provider, p_reference, b.total_php);
+    return 'paid';
+  end if;
+  insert into public.refunds (provider, payment_reference, booking_id, amount_centavos, reason) values (
+    p_provider, p_reference, p_id, p_centavos,
+    case when b.payment_status = 'pending_payment' then 'wrong_amount' when b.paid_at is not null then 'duplicate' else 'late' end);
+  update public.bookings set late_payment_at = now(), late_refunded_at = null where id = p_id;
+  return 'refund';
+end $$;
+
+-- Before the server asks the provider for a refund: only one caller at a time gets the row. A call that never
+-- reported back can be tried again after 5 minutes (the provider refuses to send back more than was paid).
+create or replace function public.claim_refund(p_provider text, p_reference text)
+returns setof public.refunds language sql security definer set search_path = public as $$
+  update public.refunds set status = 'sending', error = null, updated_at = now()
+  where provider = p_provider and payment_reference = p_reference
+    and (status in ('due', 'failed') or (status = 'sending' and updated_at < now() - interval '5 minutes'))
+  returning *;
+$$;
+
+create or replace function public.finish_refund(p_provider text, p_reference text, p_sent boolean, p_refund_reference text, p_error text)
+returns void language plpgsql security definer set search_path = public as $$
+declare r public.refunds;
+begin
+  update public.refunds set status = case when p_sent then 'sent' else 'failed' end, error = left(p_error, 500),
+    refund_reference = coalesce(p_refund_reference, refund_reference), updated_at = now()
+  where provider = p_provider and payment_reference = p_reference and status <> 'sent' returning * into r;
+  if not found or not p_sent then return; end if;
+  if r.reason = 'booking' then
+    update public.bookings set payment_status = 'refunded', refunded_at = now() where id = r.booking_id and payment_status = 'refund_pending';
+  else
+    update public.bookings set late_refunded_at = now() where id = r.booking_id;
+  end if;
+end $$;
+
+-- Puts the payment of a cancelled or decided booking down for a refund.
+create or replace function public.queue_booking_refund(p_id uuid)
+returns void language sql security definer set search_path = public as $$
+  insert into public.refunds (provider, payment_reference, booking_id, amount_centavos, reason)
+  select payment_provider, payment_reference, id, total_php * 100, 'booking' from public.bookings
+  where id = p_id and payment_status = 'refund_pending' and payment_reference is not null
+  on conflict do nothing;
+$$;
+
+-- The door number, for guests who paid and whose stay is still on.
+create or replace function public.guest_unit_numbers(p_tokens uuid[])
+returns table (booking_id uuid, unit_number text) language sql stable security definer set search_path = public as $$
+  select b.id, u.unit_number from public.bookings b join public.units u on u.id = b.unit_id
+  where (b.access_token = any (p_tokens) or b.guest_id = auth.uid()) and u.unit_number is not null
+    and b.payment_status in ('paid_held_in_escrow', 'checked_in', 'payout_released', 'disputed');
+$$;
+
 -- The host of the unit reports that a paid guest never came, from the day after check-in. The guest then has
 -- 24 hours to object before the payout is released.
 create or replace function public.report_no_show(p_id uuid)
@@ -758,6 +886,26 @@ begin
   return query select * from public.bookings where payment_status::text in ('disputed', 'refund_pending') order by created_at;
 end $$;
 
+-- Payments that could not pay for a booking and are not sent back yet, and refunds that failed.
+create or replace function public.admin_refunds()
+returns table (provider text, payment_reference text, booking_id uuid, amount_centavos integer, reason text, status text, error text,
+  created_at timestamptz, guest_name text, guest_email text, guest_phone text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform public.require_admin();
+  return query select r.provider, r.payment_reference, r.booking_id, r.amount_centavos, r.reason, r.status, r.error,
+      r.created_at, b.guest_name, b.guest_email, b.guest_phone
+    from public.refunds r join public.bookings b on b.id = r.booking_id where r.status <> 'sent' order by r.created_at;
+end $$;
+
+-- The admin sent the money back by hand, outside the site.
+create or replace function public.admin_refund_sent(p_provider text, p_reference text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform public.require_admin();
+  perform public.finish_refund(p_provider, p_reference, true, 'by hand', null);
+end $$;
+
 create or replace function public.admin_settle(p_id uuid, p_status payment_status, p_note text default null)
 returns public.bookings language plpgsql security definer set search_path = public as $$
 declare
@@ -778,11 +926,22 @@ begin
     payout_released_at = case when wanted = 'payout_released' then now() else payout_released_at end,
     refunded_at        = case when wanted = 'refunded' then now() else refunded_at end
   where id = p_id returning * into b;
+  if wanted = 'refunded' then
+    update public.refunds set status = 'sent', refund_reference = coalesce(refund_reference, 'by hand'), error = null, updated_at = now()
+      where booking_id = p_id and reason = 'booking';
+  end if;
   return b;
 end $$;
 
 revoke all on function public.expire_unpaid_bookings(uuid), public.confirm_payment(uuid, text, text, integer), public.require_admin() from public, anon, authenticated;
 grant execute on function public.expire_unpaid_bookings(uuid), public.confirm_payment(uuid, text, text, integer) to service_role;
+revoke all on function public.record_payment(uuid, text, text, integer), public.claim_refund(text, text),
+  public.finish_refund(text, text, boolean, text, text), public.queue_booking_refund(uuid) from public, anon, authenticated;
+grant execute on function public.record_payment(uuid, text, text, integer), public.claim_refund(text, text),
+  public.finish_refund(text, text, boolean, text, text), public.queue_booking_refund(uuid) to service_role;
+revoke all on function public.admin_refunds(), public.admin_refund_sent(text, text) from public, anon;
+grant execute on function public.admin_refunds(), public.admin_refund_sent(text, text) to authenticated;
+grant execute on function public.guest_unit_numbers(uuid[]) to anon, authenticated, service_role;
 revoke all on function public.report_no_show(uuid), public.admin_cases(), public.admin_settle(uuid, payment_status, text) from public, anon;
 grant execute on function public.report_no_show(uuid), public.admin_cases(), public.admin_settle(uuid, payment_status, text) to authenticated;
 
