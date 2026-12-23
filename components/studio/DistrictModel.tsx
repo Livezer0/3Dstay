@@ -9,6 +9,7 @@ import type { Area } from "@/lib/types";
 import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover, CleanPalette } from "./CityStudio";
 import type { Ground } from "./ground";
+import { reportProgress } from "./modelProgress";
 import { lanesOf, makeWater, wear } from "./surfaces";
 
 /**
@@ -73,22 +74,56 @@ interface DistrictProps {
   names: FootprintIndex | null;
   onBuildingHover: BuildingHover;
   onBuildingPick: BuildingPick;
+  /** The model is in place and shows. */
+  onReady: (url: string) => void;
 }
 
 /** Loads the model, lays it on the real ground once, and only then shows it. */
 export default function DistrictModel(props: DistrictProps) {
-  const { url, ground, buildings } = props;
-  const { scene } = useGLTF(url, "/draco/");
+  const { url, ground, buildings, onReady } = props;
+  const { scene } = useGLTF(url, "/draco/", true, reportProgress);
   const [laid, setLaid] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (!buildings) return;
     let cancelled = false;
-    void layOnGround(scene, ground, buildings).then(() => !cancelled && setLaid(scene));
+    void layOnGround(scene, ground, buildings).then(() => {
+      if (cancelled) return;
+      setLaid(scene);
+      onReady(url);
+      keepFew(url, scene);
+    });
     return () => {
       cancelled = true;
     };
-  }, [scene, ground, buildings]);
+  }, [scene, ground, buildings, url, onReady]);
   return laid === scene ? <LaidModel {...props} scene={scene} /> : null;
+}
+
+/** Models kept ready: the open one and the one before it. */
+const KEPT = 2;
+const kept: { url: string; scene: THREE.Object3D }[] = [];
+
+/** Frees the graphics memory of districts visited longer ago: each one holds hundreds of textures. */
+function keepFew(url: string, scene: THREE.Object3D) {
+  const i = kept.findIndex((k) => k.url === url);
+  if (i >= 0) kept.splice(i, 1);
+  kept.push({ url, scene });
+  while (kept.length > KEPT) {
+    const old = kept.shift();
+    if (!old) return;
+    useGLTF.clear(old.url);
+    old.scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      o.geometry.dispose();
+      // the model's own materials: those of the Clean look are shared by all districts
+      const own = (o.userData as { original?: THREE.Material | THREE.Material[] }).original ?? o.material;
+      for (const m of (Array.isArray(own) ? own : [own]) as THREE.MeshStandardMaterial[]) {
+        m.map?.dispose();
+        m.emissiveMap?.dispose();
+        m.dispose();
+      }
+    });
+  }
 }
 
 const laying = new WeakMap<THREE.Object3D, Promise<void>>();
@@ -177,7 +212,7 @@ function LaidModel({
   names,
   onBuildingHover,
   onBuildingPick,
-}: DistrictProps & { scene: THREE.Object3D }) {
+}: Omit<DistrictProps, "onReady"> & { scene: THREE.Object3D }) {
   const offset = useMemo(
     () => toLocal(center, meta.origin.lat, meta.origin.lng),
     [center, meta.origin.lat, meta.origin.lng],

@@ -22,6 +22,7 @@ import { loadGround, type Ground } from "./ground";
 import { frameMetro } from "./metroView";
 import LiteDistricts, { parseLite, type LiteDistrict } from "./LiteDistricts";
 import { METRO_ORIGIN } from "./metro";
+import ModelStatus from "./ModelStatus";
 import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
 import Surroundings, { type Zone } from "./Surroundings";
@@ -242,6 +243,24 @@ export default function CityStudio(props: CityStudioProps) {
       cancelled = true;
     };
   }, [wantLite]);
+  // The open district's own light version stands in for the detailed model until that has arrived.
+  const [standIn, setStandIn] = useState<LiteDistrict | null>(null);
+  useEffect(() => {
+    if (area === "All") return;
+    let cancelled = false;
+    fetch(`/models/${DISTRICT_SLUG[area]}.lite.json`)
+      .then(async (res) => (res.ok ? parseLite((await res.json()) as unknown, area, DISTRICT_SLUG[area]) : null))
+      .then((d) => !cancelled && setStandIn(d))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [area]);
+  const [modelTry, setModelTry] = useState(0);
+  const modelUrl = district && area !== "All" ? `/models/${DISTRICT_SLUG[area]}.glb${modelTry ? `?try=${modelTry}` : ""}` : null;
+  const [readyUrl, setReadyUrl] = useState<string | null>(null);
+  const modelReady = modelUrl !== null && readyUrl === modelUrl;
+  const own = !modelReady && district && standIn?.area === area ? standIn : null;
   const around = useMemo(() => lite.filter((d) => d.area !== area), [lite, area]);
 
   // Trees and traffic lanes of the open district (<slug>.scene.json).
@@ -479,7 +498,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} lift={lift} district={district} clean={clean} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -563,6 +582,7 @@ export default function CityStudio(props: CityStudioProps) {
           <span className="max-w-xl rounded-2xl bg-neutral-900/85 px-4 py-2 text-center text-sm text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-xl">Realistic buildings unavailable ({tilesError}). Check that Map Tiles API is enabled for your Google key. Showing the model city.</span>
         </div>
       )}
+      {look !== "real" && area !== "All" && modelUrl && !modelReady && <ModelStatus key={modelUrl} url={modelUrl} area={area} onRetry={() => setModelTry((n) => n + 1)} />}
       {look !== "real" && area !== "All" && load.status === "loading" && !district && (
         <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
           <span className="rounded-full bg-neutral-900/85 px-4 py-2 text-sm text-neutral-200 ring-1 ring-white/10 backdrop-blur-xl">Building the 3D city from OpenStreetMap… the first load of an area can take up to a minute.</span>
@@ -629,6 +649,10 @@ interface SceneProps extends CityStudioProps {
   terrain: Terrain;
   /** Light versions of the districts that are not open. */
   lite: LiteDistrict[];
+  /** The open district's light version, while its detailed model is on its way. */
+  standIn: LiteDistrict | null;
+  modelUrl: string | null;
+  onModelReady: (url: string) => void;
   extras: SceneExtras | null;
   city: CityData | null;
   center: { lat: number; lng: number };
@@ -806,7 +830,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, lift, district, clean, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -970,7 +994,7 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
           </mesh>
         </group>
       )}
-      {!city && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
+      {!city && !hasGround && <gridHelper args={[radius * 4, 80, "#64748b", "#334155"]} position={[0, 0.2, 0]} />}
     </>
   );
 
@@ -1037,6 +1061,7 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
       <group position-y={-terrain.datum}>
         {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} clean={clean} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
         {showSurroundings && ground && lite.length > 0 && <LiteDistricts districts={lite} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={inMain} />}
+        {showSurroundings && ground && standIn && <LiteDistricts key={standIn.slug} districts={[standIn]} ground={ground} center={center} preset={lightPreset} clean={clean} windows={light.windows} hidden={null} />}
         {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} clean={clean} />}
       </group>
       <hemisphereLight args={[clean ? "#dfe8ff" : "#c4d6ff", "#4a4540", sun.hemi]} />
@@ -1064,12 +1089,12 @@ function Scene({ area, terrain, lite, extras, city, center, radius, towers, skip
 
       {look === "real" && googleMapsKey ? (
         <GoogleTiles key={`${center.lat},${center.lng}`} apiKey={googleMapsKey} center={center} groundAt={terrain.at} tint={light.tint} onError={onTilesError} onAttribution={onGoogleAttribution} />
-      ) : isAll ? null : district ? (
-        <ModelBoundary url={`/models/${DISTRICT_SLUG[area]}.glb`} fallback={cleanCity ?? procedural}>
+      ) : isAll ? null : district && modelUrl ? (
+        <ModelBoundary key={modelUrl} url={modelUrl} fallback={cleanCity ?? procedural}>
           <Suspense fallback={cleanCity ?? procedural}>
             {ground && (
               <group position-y={-terrain.datum}>
-                <DistrictModel url={`/models/${DISTRICT_SLUG[area]}.glb`} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} clean={clean} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
               </group>
             )}
             {extras && ground && (
