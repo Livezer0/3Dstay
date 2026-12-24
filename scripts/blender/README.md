@@ -155,9 +155,13 @@ guess, so these buildings still count as not confirmed. A style entry always win
 piece by piece from photos (GT Tower International). Remove an entry once OpenStreetMap has the building.
 
 **Heights the map lacks.** `measured-heights.json` corrects heights and floor counts by OpenStreetMap id: `h` (roof),
-`top` (published, to the top), `floors`, and `src` (`satellite`, `floors` or `published`). `build_district.py` puts them
-into the map's tags before it builds. A height measured in a photo (`h` in `styles/`) always wins. Satellite heights
-(Google Open Buildings 2.5D 2023, CC BY 4.0) are rough and stop near 95 m.
+`top` (published, to the top), `min` (where a roof on top of other buildings starts), `floors`, and `src` (`satellite`,
+`photo`, `floors` or `published`). `build_district.py` puts them into the map's tags before it builds. A height measured
+in a photo (`h` in `styles/`) always wins, also in a neighbouring district that has the same building. Satellite heights
+(Google Open Buildings 2.5D, CC BY 4.0) are rough and stop near 95 m. Use the median of the 2018, 2020 and 2022 layers:
+in 16 Binondo and Makati buildings measured in drone photos the 2023 layer read about 14 m too high. Next to a much
+taller tower take the lowest of the three. A tower on a wide low base needs two heights: the base here, the tower as a
+`building:part` in `extra-buildings.json`.
 
 **Which designs are confirmed.** `seen` goes into `<slug>.buildings.json`; the site shows it when you point at a tall
 building. `python3 scripts/blender/unsure.py` lists every building that still needs a photo in

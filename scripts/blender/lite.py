@@ -45,17 +45,29 @@ def box(p):
     return best[1:] if best else None
 
 
+def read_styles(path):
+    """The photo readings of a district, plus those of its neighbours: a building on the border is in two models
+    and must look the same, and be as tall, in both. The district's own reading wins, unless only the other one
+    has a measured height."""
+    out = {}
+    folder = os.path.dirname(path)
+    others = sorted(n for n in os.listdir(folder) if n.endswith(".json") and n != os.path.basename(path))
+    for name in [*others, os.path.basename(path)]:
+        if os.path.exists(os.path.join(folder, name)):
+            with open(os.path.join(folder, name)) as f:
+                for key, style in json.load(f).get("buildings", {}).items():
+                    if key not in out or style.get("h") or not out[key].get("h"):
+                        out[key] = style
+    return out
+
+
 def write_lite(slug, models=MODELS):
     with open(os.path.join(models, f"{slug}.buildings.json")) as f:
         buildings = json.load(f)["buildings"]
     with open(os.path.join(models, f"{slug}.json")) as f:
         b = json.load(f)["bounds"]
     bounds = [b["south"], b["west"], b["north"], b["east"]]
-    styles = {}
-    path = os.path.join(HERE, "styles", f"{slug}.json")
-    if os.path.exists(path):
-        with open(path) as f:
-            styles = json.load(f).get("buildings", {})
+    styles = read_styles(os.path.join(HERE, "styles", f"{slug}.json"))
     shapes = {}
     path = os.path.join(HERE, "shapes", f"{slug}.json")
     if os.path.exists(path):

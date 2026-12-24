@@ -598,6 +598,60 @@
     ]
    ],
    "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+  },
+  {
+   "id": 9000000303,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/320330370",
+    "height": "91"
+   },
+   "ring": [
+    [
+     14.5512941,
+     121.0263073
+    ],
+    [
+     14.5515418,
+     121.0260529
+    ],
+    [
+     14.5517713,
+     121.0262887
+    ],
+    [
+     14.5515237,
+     121.0265431
+    ]
+   ],
+   "note": "One of the two towers of the hotel on Glorietta 4, which the map leaves out; outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m, and its height."
+  },
+  {
+   "id": 9000000304,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/320330370",
+    "height": "86"
+   },
+   "ring": [
+    [
+     14.5507604,
+     121.026298
+    ],
+    [
+     14.5509809,
+     121.0260715
+    ],
+    [
+     14.5512105,
+     121.0263073
+    ],
+    [
+     14.55099,
+     121.0265338
+    ]
+   ],
+   "note": "One of the two towers of the hotel on Glorietta 4, which the map leaves out; outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m, and its height."
   }
  ],
  "binondo": [
@@ -713,6 +767,89 @@
     ]
    ],
    "note": "Asian Development Bank headquarters, which the map draws as one solid block: read from the drone photo Mandaluyong_002. Covered walk between the garden and the fountain court."
+  },
+  {
+   "id": 9000000302,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/35677506",
+    "height": "116"
+   },
+   "ring": [
+    [
+     14.5815608,
+     121.0610175
+    ],
+    [
+     14.5815608,
+     121.060702
+    ],
+    [
+     14.5818865,
+     121.060702
+    ],
+    [
+     14.5818865,
+     121.0610175
+    ]
+   ],
+   "note": "Tycoon Centre: the tower at the northern end, 33 floors (officepro.ph); outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m."
+  },
+  {
+   "id": 9000000305,
+   "tags": {
+    "building": "apartments",
+    "height": "98",
+    "building:levels": "30"
+   },
+   "ring": [
+    [
+     14.5814817,
+     121.0645072
+    ],
+    [
+     14.5814817,
+     121.0642102
+    ],
+    [
+     14.581735,
+     121.0642102
+    ],
+    [
+     14.581735,
+     121.0645072
+    ]
+   ],
+   "note": "The third of the Renaissance towers on Meralco Avenue, which the map leaves out; outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m; 30 floors (zipmatch.com)."
+  }
+ ],
+ "quezon-city": [
+  {
+   "id": 9000000301,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/28360628",
+    "height": "72"
+   },
+   "ring": [
+    [
+     14.6390006,
+     121.0354736
+    ],
+    [
+     14.6395728,
+     121.0349356
+    ],
+    [
+     14.6399357,
+     121.0353419
+    ],
+    [
+     14.6393636,
+     121.03588
+    ]
+   ],
+   "note": "ELJ Communications Center: the tall part stands on a low base; outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m, and its height."
   }
  ]
 }

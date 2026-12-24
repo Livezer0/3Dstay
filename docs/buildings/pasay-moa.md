@@ -11,7 +11,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 
 None recorded.
 
-## High-rises (60 to 150 m): 5
+## High-rises (60 to 150 m): 4
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -19,9 +19,8 @@ None recorded.
 | 2 | Antel Seaview Tower A | residential | 71 | 20 | OSM height | [way/295828569](https://www.openstreetmap.org/way/295828569) |
 | 3 | Antel Seaview Tower B | residential | 71 | 20 | OSM height | [way/295828570](https://www.openstreetmap.org/way/295828570) |
 | 4 | Antel Seaview Tower C | residential | 71 | 20 | OSM height | [way/295828571](https://www.openstreetmap.org/way/295828571) |
-| 5 | Aseana One |  | 65 | ~21 | satellite, rough | [way/158324447](https://www.openstreetmap.org/way/158324447) |
 
-## Mid-rises (24 to 60 m): 50
+## Mid-rises (24 to 60 m): 55
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -31,53 +30,58 @@ None recorded.
 | 4 | Two E-com Center | office | 51 | 4 | OSM floors | [way/38209726](https://www.openstreetmap.org/way/38209726) |
 | 5 | Aseana Two |  | 49 | ~16 | satellite, rough | [way/236008655](https://www.openstreetmap.org/way/236008655) |
 | 6 | I.Land Bay Plaza | commercial | 49 | ~16 | satellite, rough | [way/1317079314](https://www.openstreetmap.org/way/1317079314) |
-| 7 | Oceanaire | residential | 48 | 8 | OSM floors | [way/356577528](https://www.openstreetmap.org/way/356577528) |
-| 8 | Pixel Residences | residential | 48 | 15 | OSM floors | [way/710769425](https://www.openstreetmap.org/way/710769425) |
-| 9 | Harton Corporate Center | office | 48 | 15 | OSM floors | [way/1382197311](https://www.openstreetmap.org/way/1382197311) |
-| 10 | Shell Residences | residential | 48 | 1 | OSM floors | [relation/5416938](https://www.openstreetmap.org/relation/5416938) |
-| 11 | Sea Residences |  | 48 | 1 | OSM floors | [relation/5431404](https://www.openstreetmap.org/relation/5431404) |
-| 12 | Bayprime Hotel and Condominium |  | 47 | ~15 | satellite, rough | [way/1382197754](https://www.openstreetmap.org/way/1382197754) |
-| 13 | Midas Hotel and Casino |  | 46 | 13 | OSM height | [way/24063525](https://www.openstreetmap.org/way/24063525) |
-| 14 | Reach | commercial | 46 | ~15 | satellite, rough | [way/929007745](https://www.openstreetmap.org/way/929007745) |
-| 15 | Hong Ji Gardens | residential | 44 | 14 | OSM floors | [way/241125080](https://www.openstreetmap.org/way/241125080) |
-| 16 | S Residences Tower 1 | residential | 44 | 14 | OSM floors | [way/927685939](https://www.openstreetmap.org/way/927685939) |
-| 17 | S Residences Tower 3 | residential | 44 | 14 | OSM floors | [way/927685941](https://www.openstreetmap.org/way/927685941) |
-| 18 | One Wheels Condominium | office | 40 | ~13 | satellite, rough | [way/1381656317](https://www.openstreetmap.org/way/1381656317) |
-| 19 | Copacabana Apartment Hotel | hotel | 39 | 11 | OSM height | [way/35356285](https://www.openstreetmap.org/way/35356285) |
-| 20 | Y Tower | commercial | 39 | ~13 | satellite, rough | [way/703080659](https://www.openstreetmap.org/way/703080659) |
-| 21 | Eastfield Center | commercial | 38 | 12 | OSM floors | [way/538669622](https://www.openstreetmap.org/way/538669622) |
-| 22 | Filinvest Cyberzone Bay City | office | 38 | 12 | OSM floors | [way/538669623](https://www.openstreetmap.org/way/538669623) |
-| 23 | DoubleDragon Center West | commercial | 38 | 12 | OSM floors | [way/927682138](https://www.openstreetmap.org/way/927682138) |
-| 24 | Ri Rance Corporate Center Two | commercial | 38 | 12 | OSM floors | [way/929009283](https://www.openstreetmap.org/way/929009283) |
-| 25 | DoubleDragon Tower |  | 38 | 12 | OSM floors | [way/1018918355](https://www.openstreetmap.org/way/1018918355) |
-| 26 | DoubleDragon Center East | commercial | 38 | 12 | OSM floors | [way/1018918357](https://www.openstreetmap.org/way/1018918357) |
-| 27 | DoubleDragon Plaza | commercial | 38 | 10 | OSM floors | [way/1056572863](https://www.openstreetmap.org/way/1056572863) |
-| 28 | Philflex | office | 38 | 12 | OSM floors | [way/1381659184](https://www.openstreetmap.org/way/1381659184) |
-| 29 | Aspire Corporate Plaza | office | 38 | 11 | OSM height | [way/683977159](https://www.openstreetmap.org/way/683977159) |
-| 30 | Toyota Manila Bay |  | 38 | ~12 | satellite, rough | [way/693445694](https://www.openstreetmap.org/way/693445694) |
-| 31 | Richview Residence | residential | 36 | 10 | OSM height | [way/1063059594](https://www.openstreetmap.org/way/1063059594) |
-| 32 | Citadines Bay City Manila | hotel | 35 | 3 | OSM floors | [way/1080154350](https://www.openstreetmap.org/way/1080154350) |
-| 33 | One E-com Center | office | 35 | 10 | OSM floors | [relation/5416937](https://www.openstreetmap.org/relation/5416937) |
-| 34 | Hop Inn Hotel Aseana | hotel | 35 | 3 | OSM height | [way/699343210](https://www.openstreetmap.org/way/699343210) |
-| 35 | Five E-com Center | office | 32 | 4 | OSM floors | [way/129308114](https://www.openstreetmap.org/way/129308114) |
-| 36 | Four-Ecom Center | commercial | 32 | 4 | OSM floors | [way/356703484](https://www.openstreetmap.org/way/356703484) |
-| 37 | Three Ecom Center | commercial | 32 | 4 | OSM floors | [way/356703485](https://www.openstreetmap.org/way/356703485) |
-| 38 | NexGen Tower | commercial | 32 | 10 | OSM floors | [way/662356072](https://www.openstreetmap.org/way/662356072) |
-| 39 | Sinocan Corporate Center | office | 32 | 10 | OSM floors | [way/706248370](https://www.openstreetmap.org/way/706248370) |
-| 40 | SM Retail Headquarters | commercial | 32 | 4 | OSM floors | [way/985064141](https://www.openstreetmap.org/way/985064141) |
-| 41 | DD Meridian Tower | apartments | 32 | 10 | OSM floors | [way/1186703111](https://www.openstreetmap.org/way/1186703111) |
-| 42 | North Wing |  | 31 | 10 | OSM height | [way/28734393](https://www.openstreetmap.org/way/28734393) |
-| 43 | South Wing |  | 31 | 8 | OSM height | [way/28734455](https://www.openstreetmap.org/way/28734455) |
-| 44 | National University | university | 29 | 9 | OSM floors | [way/684169667](https://www.openstreetmap.org/way/684169667) |
-| 45 | MAAX Building | commercial | 29 | 10 | OSM height | [way/48954382](https://www.openstreetmap.org/way/48954382) |
-| 46 | Emgrand Spa |  | 28 | ~9 | satellite, rough | [way/699342608](https://www.openstreetmap.org/way/699342608) |
-| 47 | Lucksys Building |  | 26 | 8 | OSM floors | [way/278142979](https://www.openstreetmap.org/way/278142979) |
-| 48 | MOA Square | commercial | 26 | 8 | OSM floors | [way/707188468](https://www.openstreetmap.org/way/707188468) |
-| 49 | Main Mall |  | 25 | 5 | OSM height | [way/131561646](https://www.openstreetmap.org/way/131561646) |
-| 50 | Entertainment Mall | retail | 25 | 5 | OSM floors | [relation/2121803](https://www.openstreetmap.org/relation/2121803) |
+| 7 | Aseana One |  | 49 | ~16 | satellite, rough | [way/158324447](https://www.openstreetmap.org/way/158324447) |
+| 8 | Oceanaire | residential | 48 | 8 | OSM floors | [way/356577528](https://www.openstreetmap.org/way/356577528) |
+| 9 | Pixel Residences | residential | 48 | 15 | OSM floors | [way/710769425](https://www.openstreetmap.org/way/710769425) |
+| 10 | Harton Corporate Center | office | 48 | 15 | OSM floors | [way/1382197311](https://www.openstreetmap.org/way/1382197311) |
+| 11 | Shell Residences | residential | 48 | 1 | OSM floors | [relation/5416938](https://www.openstreetmap.org/relation/5416938) |
+| 12 | Sea Residences |  | 48 | 1 | OSM floors | [relation/5431404](https://www.openstreetmap.org/relation/5431404) |
+| 13 | Bayprime Hotel and Condominium |  | 47 | ~15 | satellite, rough | [way/1382197754](https://www.openstreetmap.org/way/1382197754) |
+| 14 | Midas Hotel and Casino |  | 46 | 13 | OSM height | [way/24063525](https://www.openstreetmap.org/way/24063525) |
+| 15 | Reach | commercial | 46 | ~15 | satellite, rough | [way/929007745](https://www.openstreetmap.org/way/929007745) |
+| 16 | Hong Ji Gardens | residential | 44 | 14 | OSM floors | [way/241125080](https://www.openstreetmap.org/way/241125080) |
+| 17 | S Residences Tower 1 | residential | 44 | 14 | OSM floors | [way/927685939](https://www.openstreetmap.org/way/927685939) |
+| 18 | S Residences Tower 3 | residential | 44 | 14 | OSM floors | [way/927685941](https://www.openstreetmap.org/way/927685941) |
+| 19 | One Wheels Condominium | office | 40 | ~13 | satellite, rough | [way/1381656317](https://www.openstreetmap.org/way/1381656317) |
+| 20 | Hop Inn Hotel Aseana | hotel | 40 | ~13 | measured in an aerial photo | [way/699343210](https://www.openstreetmap.org/way/699343210) |
+| 21 | Copacabana Apartment Hotel | hotel | 39 | 11 | OSM height | [way/35356285](https://www.openstreetmap.org/way/35356285) |
+| 22 | Y Tower | commercial | 39 | ~13 | satellite, rough | [way/703080659](https://www.openstreetmap.org/way/703080659) |
+| 23 | Eastfield Center | commercial | 38 | 12 | OSM floors | [way/538669622](https://www.openstreetmap.org/way/538669622) |
+| 24 | Filinvest Cyberzone Bay City | office | 38 | 12 | OSM floors | [way/538669623](https://www.openstreetmap.org/way/538669623) |
+| 25 | DoubleDragon Center West | commercial | 38 | 12 | OSM floors | [way/927682138](https://www.openstreetmap.org/way/927682138) |
+| 26 | Ri Rance Corporate Center Two | commercial | 38 | 12 | OSM floors | [way/929009283](https://www.openstreetmap.org/way/929009283) |
+| 27 | DoubleDragon Tower |  | 38 | 12 | OSM floors | [way/1018918355](https://www.openstreetmap.org/way/1018918355) |
+| 28 | DoubleDragon Center East | commercial | 38 | 12 | OSM floors | [way/1018918357](https://www.openstreetmap.org/way/1018918357) |
+| 29 | DoubleDragon Plaza | commercial | 38 | 10 | OSM floors | [way/1056572863](https://www.openstreetmap.org/way/1056572863) |
+| 30 | Philflex | office | 38 | 12 | OSM floors | [way/1381659184](https://www.openstreetmap.org/way/1381659184) |
+| 31 | Aspire Corporate Plaza | office | 38 | 11 | OSM height | [way/683977159](https://www.openstreetmap.org/way/683977159) |
+| 32 | Toyota Manila Bay |  | 38 | ~12 | satellite, rough | [way/693445694](https://www.openstreetmap.org/way/693445694) |
+| 33 | Richview Residence | residential | 36 | 10 | OSM height | [way/1063059594](https://www.openstreetmap.org/way/1063059594) |
+| 34 | Citadines Bay City Manila | hotel | 35 | 3 | OSM floors | [way/1080154350](https://www.openstreetmap.org/way/1080154350) |
+| 35 | One E-com Center | office | 35 | 10 | OSM floors | [relation/5416937](https://www.openstreetmap.org/relation/5416937) |
+| 36 | Berma |  | 34 | ~11 | satellite, rough | [way/241125090](https://www.openstreetmap.org/way/241125090) |
+| 37 | SMX Convention Center | commercial | 32 | ~10 | satellite, rough | [way/28500639](https://www.openstreetmap.org/way/28500639) |
+| 38 | Five E-com Center | office | 32 | 4 | OSM floors | [way/129308114](https://www.openstreetmap.org/way/129308114) |
+| 39 | Four-Ecom Center | commercial | 32 | 4 | OSM floors | [way/356703484](https://www.openstreetmap.org/way/356703484) |
+| 40 | Three Ecom Center | commercial | 32 | 4 | OSM floors | [way/356703485](https://www.openstreetmap.org/way/356703485) |
+| 41 | NexGen Tower | commercial | 32 | 10 | OSM floors | [way/662356072](https://www.openstreetmap.org/way/662356072) |
+| 42 | Sinocan Corporate Center | office | 32 | 10 | OSM floors | [way/706248370](https://www.openstreetmap.org/way/706248370) |
+| 43 | SM Retail Headquarters | commercial | 32 | 4 | OSM floors | [way/985064141](https://www.openstreetmap.org/way/985064141) |
+| 44 | DD Meridian Tower | apartments | 32 | 10 | OSM floors | [way/1186703111](https://www.openstreetmap.org/way/1186703111) |
+| 45 | North Wing |  | 31 | 10 | OSM height | [way/28734393](https://www.openstreetmap.org/way/28734393) |
+| 46 | South Wing |  | 31 | 8 | OSM height | [way/28734455](https://www.openstreetmap.org/way/28734455) |
+| 47 | Concordia Office and Residences | construction | 29 | ~9 | satellite, rough | [way/1585733395](https://www.openstreetmap.org/way/1585733395) |
+| 48 | National University | university | 29 | 9 | OSM floors | [way/684169667](https://www.openstreetmap.org/way/684169667) |
+| 49 | MAAX Building | commercial | 29 | 10 | OSM height | [way/48954382](https://www.openstreetmap.org/way/48954382) |
+| 50 | Emgrand Spa |  | 28 | ~9 | satellite, rough | [way/699342608](https://www.openstreetmap.org/way/699342608) |
+| 51 | ICE Tower | residential | 27 | ~9 | satellite, rough | [way/1125674745](https://www.openstreetmap.org/way/1125674745) |
+| 52 | Lucksys Building |  | 26 | 8 | OSM floors | [way/278142979](https://www.openstreetmap.org/way/278142979) |
+| 53 | MOA Square | commercial | 26 | 8 | OSM floors | [way/707188468](https://www.openstreetmap.org/way/707188468) |
+| 54 | Main Mall |  | 25 | 5 | OSM height | [way/131561646](https://www.openstreetmap.org/way/131561646) |
+| 55 | Entertainment Mall | retail | 25 | 5 | OSM floors | [relation/2121803](https://www.openstreetmap.org/relation/2121803) |
 
-## Other named buildings: 79
+## Other named buildings: 75
 
-88 Courtyard Hotel, Archdiocesan Shrine of Jesus, the Way, the Truth and the Life, Ascott-DD Meridian Park Manila, Baclaran Church, Baclaran Pumping Station, Berma, BPI, Building A, Building B, Building C, Building D, Building E, Building F, Building G, Building H, Building I, Building J, Building K, Building L, Bulwagan ng Katarungan ng Lungsod ng Pasay, Bulwagan ng Lungsod ng Pasay, Bumper Car, Burger King, C-Side Commercial Center, Candle Chapel, Casa Ibarra, Cecillion Tower, Centerstage Family KTV & Restobar, Concordia Office and Residences, Convent, Diplomat Condominium, East Ocean Palace 東海, Esplanade Seaside Terminal, food trip, Ford Manila Bay, Genba Business Management Co., Ltd., Honda Cars Manila Bay, ICE Tower, Jetti, Jetti Business Center, Jollibee, JVMI 1, JVMI 2, K1 Center, Krispy Kreme, Landbank, Landers Aseana, Lanson Place, Le Parc Event Hall, McDonald's, McDonald's Bluebay Walk, Met Park Sports Center, Metropolitan Technological Park Building, Micar Shopping Center, MOA/Corporate Building C, MOA/Corporate Building F, Nissan, Pamantasan ng Lungsod ng Pasay, Pasay City Central Police Station, Petron, Queensland Hotel, Raf Mansion, Red Planet Hotels, Redemptorist–Aseana, RePhil, San Juan de Dios Educational Foundation Inc. - Hospital, Seaside Seafoods Market, Shell, Smokees Fashion Center, SMX Convention Center, St. John Paul II Church, Station 1, Station 2, Station 3, Subaru Manila Bay, The Heritage Hotel, Uniqlo, Victory Food Market, Yellow Cab Pizza
+88 Courtyard Hotel, Archdiocesan Shrine of Jesus, the Way, the Truth and the Life, Ascott-DD Meridian Park Manila, Baclaran Church, Baclaran Pumping Station, BPI, Building A, Building B, Building C, Building D, Building E, Building F, Building G, Building H, Building I, Building J, Building K, Building L, Bulwagan ng Katarungan ng Lungsod ng Pasay, Bulwagan ng Lungsod ng Pasay, Bumper Car, Burger King, C-Side Commercial Center, Candle Chapel, Casa Ibarra, Cecillion Tower, Centerstage Family KTV & Restobar, Convent, Diplomat Condominium, East Ocean Palace 東海, Esplanade Seaside Terminal, food trip, Ford Manila Bay, Genba Business Management Co., Ltd., Honda Cars Manila Bay, Jetti, Jetti Business Center, Jollibee, JVMI 1, JVMI 2, K1 Center, Krispy Kreme, Landbank, Landers Aseana, Lanson Place, Le Parc Event Hall, McDonald's, McDonald's Bluebay Walk, Met Park Sports Center, Metropolitan Technological Park Building, Micar Shopping Center, MOA/Corporate Building C, MOA/Corporate Building F, Nissan, Pamantasan ng Lungsod ng Pasay, Pasay City Central Police Station, Petron, Queensland Hotel, Raf Mansion, Red Planet Hotels, Redemptorist–Aseana, RePhil, San Juan de Dios Educational Foundation Inc. - Hospital, Seaside Seafoods Market, Shell, Smokees Fashion Center, St. John Paul II Church, Station 1, Station 2, Station 3, Subaru Manila Bay, The Heritage Hotel, Uniqlo, Victory Food Market, Yellow Cab Pizza
 
-_Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
+_Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_

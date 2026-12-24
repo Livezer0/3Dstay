@@ -120,7 +120,7 @@ class Roofs {
       this.findRoofs();
       // the buildings in view come first
       const away = this.buildings.map((b) => (b.pts[0][0] - look.x) ** 2 + (b.pts[0][1] - look.z) ** 2);
-      this.todo = this.buildings.map((_, i) => i).filter((i) => this.buildings[i].h >= 6.5).sort((a, b) => away[b] - away[a]);
+      this.todo = this.buildings.map((_, i) => i).filter((i) => this.buildings[i].h >= 6.5 && this.buildings[i].kind !== "roof").sort((a, b) => away[b] - away[a]);
     }
     if (this.todo.length > 0) {
       const until = performance.now() + SLICE_MS;

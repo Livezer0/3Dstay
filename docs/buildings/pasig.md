@@ -7,23 +7,25 @@ Heights come from OpenStreetMap's `height` tag, from its floor count, from publi
 known landmarks, or are estimates (marked `estimate`, floors marked `~`). Missing or wrong names can
 be fixed on openstreetmap.org and will show up after the next rebuild.
 
-## Skyscrapers (150 m and taller): 0
+## Skyscrapers (150 m and taller): 1
 
-None recorded.
+| # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
+|---|---|---|---|---|---|---|
+| 1 | 18 Avenue De Triomphe | construction | 162 | 43 | published | [way/1337513197](https://www.openstreetmap.org/way/1337513197) |
 
 ## High-rises (60 to 150 m): 16
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | The Glaston Tower | commercial | 133 | 34 | published floors | [way/902576124](https://www.openstreetmap.org/way/902576124) |
-| 2 | GBF Center | office | 117 | 30 | published floors | [way/799270270](https://www.openstreetmap.org/way/799270270) |
-| 3 | Tower C | apartments | 113 | 36 | OSM floors | [way/453652646](https://www.openstreetmap.org/way/453652646) |
-| 4 | Tower D | apartments | 113 | 36 | OSM floors | [way/453652647](https://www.openstreetmap.org/way/453652647) |
-| 5 | Giga Tower | office | 105 | 7 | OSM height | [way/929523581](https://www.openstreetmap.org/way/929523581) |
-| 6 | Tower E | apartments | 97 | 31 | OSM floors | [way/453652644](https://www.openstreetmap.org/way/453652644) |
-| 7 | Tower F | apartments | 97 | 31 | OSM floors | [way/453652645](https://www.openstreetmap.org/way/453652645) |
-| 8 | Cirrus Residences | construction | 90 | ~29 | satellite, rough | [way/795255375](https://www.openstreetmap.org/way/795255375) |
-| 9 | 18 Avenue De Triomphe | construction | 81 | ~26 | satellite, rough | [way/1337513197](https://www.openstreetmap.org/way/1337513197) |
+| 2 | Maple at Verdant Towers | apartments | 131 | 42 | published floors | [way/879306871](https://www.openstreetmap.org/way/879306871) |
+| 3 | GBF Center | office | 117 | 30 | published floors | [way/799270270](https://www.openstreetmap.org/way/799270270) |
+| 4 | Tower C | apartments | 113 | 36 | OSM floors | [way/453652646](https://www.openstreetmap.org/way/453652646) |
+| 5 | Tower D | apartments | 113 | 36 | OSM floors | [way/453652647](https://www.openstreetmap.org/way/453652647) |
+| 6 | Giga Tower | office | 105 | 7 | OSM height | [way/929523581](https://www.openstreetmap.org/way/929523581) |
+| 7 | Tower E | apartments | 97 | 31 | OSM floors | [way/453652644](https://www.openstreetmap.org/way/453652644) |
+| 8 | Tower F | apartments | 97 | 31 | OSM floors | [way/453652645](https://www.openstreetmap.org/way/453652645) |
+| 9 | Cirrus Residences | construction | 90 | ~29 | satellite, rough | [way/795255375](https://www.openstreetmap.org/way/795255375) |
 | 10 | Parklinks North Tower | construction | 79 | ~26 | satellite, rough | [way/923094794](https://www.openstreetmap.org/way/923094794) |
 | 11 | Tower B | apartments | 78 | 25 | OSM floors | [way/453652648](https://www.openstreetmap.org/way/453652648) |
 | 12 | Tower A | apartments | 78 | 25 | OSM floors | [way/453652649](https://www.openstreetmap.org/way/453652649) |
@@ -32,22 +34,20 @@ None recorded.
 | 15 | Zeta Tower | office | 65 | 7 | OSM height | [way/1162292395](https://www.openstreetmap.org/way/1162292395) |
 | 16 | Rockwell Tower 3 | commercial | 60 | 15 | measured in an aerial photo | [way/130570075](https://www.openstreetmap.org/way/130570075) |
 
-## Mid-rises (24 to 60 m): 9
+## Mid-rises (24 to 60 m): 7
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | One Paseo | commercial | 54 | 17 | OSM floors | [way/285472077](https://www.openstreetmap.org/way/285472077) |
 | 2 | Rockwell Tower 1 | commercial | 48 | 15 | OSM floors | [way/156578258](https://www.openstreetmap.org/way/156578258) |
 | 3 | Rockwell Tower 2 | commercial | 48 | 15 | OSM floors | [way/156578259](https://www.openstreetmap.org/way/156578259) |
-| 4 | Startek | commercial | 37 | ~12 | satellite, rough | [way/363987040](https://www.openstreetmap.org/way/363987040) |
-| 5 | 2151 Pointe | commercial | 33 | ~11 | satellite, rough | [way/1286178276](https://www.openstreetmap.org/way/1286178276) |
-| 6 | Transcom Center | commercial | 31 | ~10 | satellite, rough | [way/28809379](https://www.openstreetmap.org/way/28809379) |
-| 7 | Opus Mall | commercial | 31 | 5 | OSM height | [way/1110151516](https://www.openstreetmap.org/way/1110151516) |
-| 8 | Armal Plaza |  | 30 | ~10 | satellite, rough | [way/692810389](https://www.openstreetmap.org/way/692810389) |
-| 9 | Christ's Commision Fellowship | religious | 29 | 9 | OSM floors | [way/840455847](https://www.openstreetmap.org/way/840455847) |
+| 4 | 2151 Pointe | commercial | 33 | ~11 | satellite, rough | [way/1286178276](https://www.openstreetmap.org/way/1286178276) |
+| 5 | Opus Mall | commercial | 31 | 5 | OSM height | [way/1110151516](https://www.openstreetmap.org/way/1110151516) |
+| 6 | Armal Plaza |  | 30 | ~10 | satellite, rough | [way/692810389](https://www.openstreetmap.org/way/692810389) |
+| 7 | Christ's Commision Fellowship | religious | 29 | 9 | OSM floors | [way/840455847](https://www.openstreetmap.org/way/840455847) |
 
-## Other named buildings: 129
+## Other named buildings: 130
 
-2151 Residences, 24th place, 7-Eleven, 888 Building, Alfamart, Alfonso Specialist Hospital, Altea, Anvil Publishing, Arco de Emperador, ArcoVia Grand Showroom, Ate Luz's kitchen, Autocamp, Bahay Pamahalaan ng Barangay Ugong, Basketball Covered Court (VV2), BDO, Benissa, Bistro Mateo, Block 2 Lot 2, BPI, Building A, Building B, Buildings & Grounds, Bulwagang Pambarangay ng Rosario, Business Solution Center, Caltex, Cantrabia, Capitol Publishing House Inc., Capri Oasis, Cathay Builders Inc., Ceramic Tiles & More, Chowking, Color, Delbros Inc., Domuschola international School, Edan Warehouse, Escuela de Santo Rosario, First Assembly of God, Fish2Go, Flower Patch, Green Meadows Clubhouse, Hampton Gardens Arcade, Havoline Autopro, HGS, Iglesia ni Cristo, JEMCO Building, Jmp Building, Jollibee, Kurimi, Landers Superstore, Le Pont Residences, LMC 2 Building, Lotte, LTO Drivers License Renewal Center, Luxury Plaza, Manila Water, Maple at Verdant Towers, Masil, Max's Restaurant, Maybunga Barangay Hall, McDonald's, Meralco Fitness Center, Mercato Centrale, metropole, Mitsubishi Motors, Monomer, Motech, Multi-purpose Hall, New Rosario Ortigas Arcade, Nonthaburi 88, Nuestra Señora del Rosario Chapel, O Bar, Olympic Badminton Center, One Affordable Supermarket, one hub, Our Lady of the Most Blessed Sacrament Chapel, Pan de Manila, Papa John's, Pasig Green Pasture Christian School, People's Village, Petron, Petron Gasul, Popeyes, Powertech, Prime Dialysis Center Inc., Princeton Square, Puregold, Reliance Business IT Center, Rey Home Centre, Roario Multi-purpose Hall, Rosario Cars, Rosario Construction Supply, Rosario Covered Court, Rosario Super Health Center, Sacmar Apartment, Sacred Heart of Jesus Chapel, Saint Therese of the Child Jesus Chapel, San Antonio Abad Parish Church, San Elias Bldg., Santo Rosario Church, SCT Propensity Hardware Inc., Security Outpost, Shell, Silver City Automall, Sitel OJV, Sitel OJV Canteen, SM Center Pasig, Solen Building, Solid Lumber Building, SPCP Tent, Stainless Steel Industrial, Inc, Starbucks, Super Mightee Mart, Temporary Pasig City Hall, The Grove by Rockwell Tower A & B Lobby, The Hideout Comedy Bar & Restaurant, The Marketplace, The Red Dot, The Strip, The View Deck, Tile Center Ortigas East, Ugong Covered Court, Ugong Health Center, Ugong Norte Community Center, Ultracote Paints and Coatings Corporation, Uptown Industrial Sales, Valle Verde 1 Function Hall, Valle Verde 2 Clubhouse, Valle Verde 6 Clubhouse, Wilcon Depot
+2151 Residences, 24th place, 7-Eleven, 888 Building, Alfamart, Alfonso Specialist Hospital, Altea, Anvil Publishing, Arco de Emperador, ArcoVia Grand Showroom, Ate Luz's kitchen, Autocamp, Bahay Pamahalaan ng Barangay Ugong, Basketball Covered Court (VV2), BDO, Benissa, Bistro Mateo, Block 2 Lot 2, BPI, Building A, Building B, Buildings & Grounds, Bulwagang Pambarangay ng Rosario, Business Solution Center, Caltex, Cantrabia, Capitol Publishing House Inc., Capri Oasis, Cathay Builders Inc., Ceramic Tiles & More, Chowking, Color, Delbros Inc., Domuschola international School, Edan Warehouse, Escuela de Santo Rosario, First Assembly of God, Fish2Go, Flower Patch, Green Meadows Clubhouse, Hampton Gardens Arcade, Havoline Autopro, HGS, Iglesia ni Cristo, JEMCO Building, Jmp Building, Jollibee, Kurimi, Landers Superstore, Le Pont Residences, LMC 2 Building, Lotte, LTO Drivers License Renewal Center, Luxury Plaza, Manila Water, Masil, Max's Restaurant, Maybunga Barangay Hall, McDonald's, Meralco Fitness Center, Mercato Centrale, metropole, Mitsubishi Motors, Monomer, Motech, Multi-purpose Hall, New Rosario Ortigas Arcade, Nonthaburi 88, Nuestra Señora del Rosario Chapel, O Bar, Olympic Badminton Center, One Affordable Supermarket, one hub, Our Lady of the Most Blessed Sacrament Chapel, Pan de Manila, Papa John's, Pasig Green Pasture Christian School, People's Village, Petron, Petron Gasul, Popeyes, Powertech, Prime Dialysis Center Inc., Princeton Square, Puregold, Reliance Business IT Center, Rey Home Centre, Roario Multi-purpose Hall, Rosario Cars, Rosario Construction Supply, Rosario Covered Court, Rosario Super Health Center, Sacmar Apartment, Sacred Heart of Jesus Chapel, Saint Therese of the Child Jesus Chapel, San Antonio Abad Parish Church, San Elias Bldg., Santo Rosario Church, SCT Propensity Hardware Inc., Security Outpost, Shell, Silver City Automall, Sitel OJV, Sitel OJV Canteen, SM Center Pasig, Solen Building, Solid Lumber Building, SPCP Tent, Stainless Steel Industrial, Inc, Starbucks, Startek, Super Mightee Mart, Temporary Pasig City Hall, The Grove by Rockwell Tower A & B Lobby, The Hideout Comedy Bar & Restaurant, The Marketplace, The Red Dot, The Strip, The View Deck, Tile Center Ortigas East, Transcom Center, Ugong Covered Court, Ugong Health Center, Ugong Norte Community Center, Ultracote Paints and Coatings Corporation, Uptown Industrial Sales, Valle Verde 1 Function Hall, Valle Verde 2 Clubhouse, Valle Verde 6 Clubhouse, Wilcon Depot
 
-_Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
+_Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_

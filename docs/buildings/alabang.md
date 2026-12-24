@@ -53,7 +53,7 @@ None recorded.
 | 36 | The Paragon Corporate Centre | commercial | 61 | ~20 | estimate | [way/151708973](https://www.openstreetmap.org/way/151708973) |
 | 37 | Frabelle South Tower | construction | 61 | 4 | OSM height | [way/1061605783](https://www.openstreetmap.org/way/1061605783) |
 
-## Mid-rises (24 to 60 m): 45
+## Mid-rises (24 to 60 m): 46
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -94,17 +94,18 @@ None recorded.
 | 35 | Alabang Town Center Corporate Center | office | 38 | 1 | OSM floors | [way/23378635](https://www.openstreetmap.org/way/23378635) |
 | 36 | Parktrade Centre | office | 38 | 10 | OSM height | [way/32975753](https://www.openstreetmap.org/way/32975753) |
 | 37 | Hop Inn Alabang | hotel | 38 | ~12 | estimate | [way/678160792](https://www.openstreetmap.org/way/678160792) |
-| 38 | JGC Building | commercial | 34 | 9 | OSM height | [way/32975520](https://www.openstreetmap.org/way/32975520) |
-| 39 | Plaz@D: First Source |  | 33 | ~11 | satellite, rough | [way/153303794](https://www.openstreetmap.org/way/153303794) |
-| 40 | Sycamore Prime | commercial | 30 | ~10 | satellite, rough | [way/111369247](https://www.openstreetmap.org/way/111369247) |
-| 41 | Unioil Center | office | 30 | 8 | OSM height | [way/32975781](https://www.openstreetmap.org/way/32975781) |
-| 42 | iHub2 | office | 30 | 9 | OSM height | [way/64624500](https://www.openstreetmap.org/way/64624500) |
-| 43 | ARO Building | commercial | 27 | ~9 | satellite, rough | [way/776976442](https://www.openstreetmap.org/way/776976442) |
-| 44 | Richville Corporate Centre | office | 26 | 7 | OSM height | [way/32975714](https://www.openstreetmap.org/way/32975714) |
-| 45 | Westgate Tower | office | 26 | 7 | OSM height | [way/107578931](https://www.openstreetmap.org/way/107578931) |
+| 38 | Genpact |  | 35 | ~11 | satellite, rough | [way/64624498](https://www.openstreetmap.org/way/64624498) |
+| 39 | JGC Building | commercial | 34 | 9 | OSM height | [way/32975520](https://www.openstreetmap.org/way/32975520) |
+| 40 | Plaz@D: First Source |  | 33 | ~11 | satellite, rough | [way/153303794](https://www.openstreetmap.org/way/153303794) |
+| 41 | Sycamore Prime | commercial | 30 | ~10 | satellite, rough | [way/111369247](https://www.openstreetmap.org/way/111369247) |
+| 42 | Unioil Center | office | 30 | 8 | OSM height | [way/32975781](https://www.openstreetmap.org/way/32975781) |
+| 43 | iHub2 | office | 30 | 9 | OSM height | [way/64624500](https://www.openstreetmap.org/way/64624500) |
+| 44 | ARO Building | commercial | 27 | ~9 | satellite, rough | [way/776976442](https://www.openstreetmap.org/way/776976442) |
+| 45 | Richville Corporate Centre | office | 26 | 7 | OSM height | [way/32975714](https://www.openstreetmap.org/way/32975714) |
+| 46 | Westgate Tower | office | 26 | 7 | OSM height | [way/107578931](https://www.openstreetmap.org/way/107578931) |
 
-## Other named buildings: 99
+## Other named buildings: 98
 
-1001 Parkway Residences, 5&2 (5 Loaves 2 Fish), 7-Eleven, Abenson, Admiralty Building, Alabang Medical Center, Alabang Philippines Temple, Alabang Town Center, Alabang Town Center Lift Center, Alabang Town Center Parking, Antonio Centre, Audi Alabang, Aurora Building, Ayala Alabang Barangay Community Center, Ayala Alabang Barangay Hall, Belo Medical Group, Beyond, BLK 513, Budnikov Martial Arts Center, Building 6, Building 7, Building 8, Capital One, Caviar Restaurant and Champagne Bar, Christ's Commission Fellowship, Clinic, CM Estrellita Center, Conti's, Convergys Alabang 1, CT Citimotors Alabang Inc., CW Home Depot, Dental Clinic, Denza Alabang, EastWest Unibank, Fitness First Platinum, FMW Building, Frabelle Alabang Building, Fully Booked, Genpact, Gymboree, iHub1, Informatics, Isuzu Alabang, JAC Motors Alabang, JJACCIS Building, Jollibee, Kennedy Center, Landmark Alabang, Madrigal Business Park Administration Building, Madrigal Center, Mandarine, Max's Restaurant, Mazda Alabang, McDonald's, Meralco, Metro Department Store, MG Motor Alabang, Molito Commercial Complex B, Mr Jeff, MSA Prime Building, Muntinlupa City Fire and Rescue, New Life Main, Old Department of Health Building, Our Lady of Lourdes Chapel, Philippine Business Bank Corporate Centre, Phoenix, Plaz@A, Plaz@B, Plaz@C: APAC, PLDT, Potato Corner, Promenade Steel Carpark, S&R Membership Shopping, Saint Jerome Emiliani and Santa Susana Parish Church, San Jose Gym, Seoul Koreana, Shakey's, Skunac Building, South Gate Building, SouthStation Carpark 1, SouthStation Carpark 2, Sports Complex, Subaru, Sushi Ninja, Sycamore Arcade (1), Sycamore Arcs 1, The Coffee Bean & Tea Leaf, The Filinvest Tent, The Sycamore, Tierra Nueva Basketball Court, Tuloy Gym, UCC Coffee Café Terrace, Uniqlo, Venture Building, Westgate Hub, Wilcon Depot, Wildflour, Wine Depot, YoCoco
+1001 Parkway Residences, 5&2 (5 Loaves 2 Fish), 7-Eleven, Abenson, Admiralty Building, Alabang Medical Center, Alabang Philippines Temple, Alabang Town Center, Alabang Town Center Lift Center, Alabang Town Center Parking, Antonio Centre, Audi Alabang, Aurora Building, Ayala Alabang Barangay Community Center, Ayala Alabang Barangay Hall, Belo Medical Group, Beyond, BLK 513, Budnikov Martial Arts Center, Building 6, Building 7, Building 8, Capital One, Caviar Restaurant and Champagne Bar, Christ's Commission Fellowship, Clinic, CM Estrellita Center, Conti's, Convergys Alabang 1, CT Citimotors Alabang Inc., CW Home Depot, Dental Clinic, Denza Alabang, EastWest Unibank, Fitness First Platinum, FMW Building, Frabelle Alabang Building, Fully Booked, Gymboree, iHub1, Informatics, Isuzu Alabang, JAC Motors Alabang, JJACCIS Building, Jollibee, Kennedy Center, Landmark Alabang, Madrigal Business Park Administration Building, Madrigal Center, Mandarine, Max's Restaurant, Mazda Alabang, McDonald's, Meralco, Metro Department Store, MG Motor Alabang, Molito Commercial Complex B, Mr Jeff, MSA Prime Building, Muntinlupa City Fire and Rescue, New Life Main, Old Department of Health Building, Our Lady of Lourdes Chapel, Philippine Business Bank Corporate Centre, Phoenix, Plaz@A, Plaz@B, Plaz@C: APAC, PLDT, Potato Corner, Promenade Steel Carpark, S&R Membership Shopping, Saint Jerome Emiliani and Santa Susana Parish Church, San Jose Gym, Seoul Koreana, Shakey's, Skunac Building, South Gate Building, SouthStation Carpark 1, SouthStation Carpark 2, Sports Complex, Subaru, Sushi Ninja, Sycamore Arcade (1), Sycamore Arcs 1, The Coffee Bean & Tea Leaf, The Filinvest Tent, The Sycamore, Tierra Nueva Basketball Court, Tuloy Gym, UCC Coffee Café Terrace, Uniqlo, Venture Building, Westgate Hub, Wilcon Depot, Wildflour, Wine Depot, YoCoco
 
-_Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
+_Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_

@@ -7,51 +7,51 @@ Heights come from OpenStreetMap's `height` tag, from its floor count, from publi
 known landmarks, or are estimates (marked `estimate`, floors marked `~`). Missing or wrong names can
 be fixed on openstreetmap.org and will show up after the next rebuild.
 
-## Skyscrapers (150 m and taller): 18
+## Skyscrapers (150 m and taller): 17
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | The Stratford Residences | construction | 312 | 74 | OSM height | [way/301875277](https://www.openstreetmap.org/way/301875277) |
-| 2 | Century Spire Residence | residential | 245 | 60 | published | [way/1331269502](https://www.openstreetmap.org/way/1331269502) |
-| 3 | The Gramercy Residences | residential | 244 | 73 | published | [way/119300655](https://www.openstreetmap.org/way/119300655) |
-| 4 | Iguazu Tower | apartments | 214 | 56 | measured in an aerial photo | [way/485448923](https://www.openstreetmap.org/way/485448923) |
-| 5 | Knightsbridge Residences | residential | 210 | 62 | OSM height | [way/253778125](https://www.openstreetmap.org/way/253778125) |
-| 6 | The Proscenium Residences | apartments | 207 | 60 | measured in an aerial photo | [way/538171378](https://www.openstreetmap.org/way/538171378) |
-| 7 | Livingstone Tower | apartments | 203 | 53 | measured in an aerial photo | [way/485448927](https://www.openstreetmap.org/way/485448927) |
-| 8 | Sakura Tower | apartments | 192 | 51 | measured in an aerial photo | [way/448966905](https://www.openstreetmap.org/way/448966905) |
-| 9 | Kirov Tower | apartments | 189 | 56 | measured in an aerial photo | [way/448966904](https://www.openstreetmap.org/way/448966904) |
-| 10 | Dettifoss Tower | apartments | 177 | 46 | measured in an aerial photo | [way/485448926](https://www.openstreetmap.org/way/485448926) |
-| 11 | Lincoln Tower | apartments | 172 | 47 | measured in an aerial photo | [way/448966907](https://www.openstreetmap.org/way/448966907) |
-| 12 | Edades Tower and Garden Villas | apartments | 172 | 53 | measured in an aerial photo | [way/532115277](https://www.openstreetmap.org/way/532115277) |
-| 13 | Lorraine Tower | apartments | 168 | 56 | measured in an aerial photo | [way/448966906](https://www.openstreetmap.org/way/448966906) |
-| 14 | Sutherland Tower | apartments | 163 | 44 | OSM height | [way/485448925](https://www.openstreetmap.org/way/485448925) |
-| 15 | Novotel Suites Manila | hotel | 160 | 41 | measured in an aerial photo | [way/1063203997](https://www.openstreetmap.org/way/1063203997) |
-| 16 | Niagara Tower | apartments | 155 | 42 | OSM height | [way/485448924](https://www.openstreetmap.org/way/485448924) |
-| 17 | Icho Tower | construction | 152 | 41 | OSM height | [way/1066848828](https://www.openstreetmap.org/way/1066848828) |
-| 18 | Century Diamond Tower |  | 150 | 41 | OSM height | [way/925194483](https://www.openstreetmap.org/way/925194483) |
+| 1 | The Gramercy Residences | residential | 244 | 73 | published | [way/119300655](https://www.openstreetmap.org/way/119300655) |
+| 2 | Century Spire Residence | residential | 216 | 60 | measured in an aerial photo | [way/1331269502](https://www.openstreetmap.org/way/1331269502) |
+| 3 | Iguazu Tower | apartments | 214 | 56 | measured in an aerial photo | [way/485448923](https://www.openstreetmap.org/way/485448923) |
+| 4 | Knightsbridge Residences | residential | 209 | 62 | measured in an aerial photo | [way/253778125](https://www.openstreetmap.org/way/253778125) |
+| 5 | The Proscenium Residences | apartments | 207 | 60 | measured in an aerial photo | [way/538171378](https://www.openstreetmap.org/way/538171378) |
+| 6 | Livingstone Tower | apartments | 203 | 53 | measured in an aerial photo | [way/485448927](https://www.openstreetmap.org/way/485448927) |
+| 7 | Sakura Tower | apartments | 192 | 51 | measured in an aerial photo | [way/448966905](https://www.openstreetmap.org/way/448966905) |
+| 8 | Kirov Tower | apartments | 189 | 56 | measured in an aerial photo | [way/448966904](https://www.openstreetmap.org/way/448966904) |
+| 9 | Dettifoss Tower | apartments | 177 | 46 | measured in an aerial photo | [way/485448926](https://www.openstreetmap.org/way/485448926) |
+| 10 | Lincoln Tower | apartments | 172 | 47 | measured in an aerial photo | [way/448966907](https://www.openstreetmap.org/way/448966907) |
+| 11 | Edades Tower and Garden Villas | apartments | 172 | 53 | measured in an aerial photo | [way/532115277](https://www.openstreetmap.org/way/532115277) |
+| 12 | Lorraine Tower | apartments | 168 | 56 | measured in an aerial photo | [way/448966906](https://www.openstreetmap.org/way/448966906) |
+| 13 | Sutherland Tower | apartments | 163 | 44 | OSM height | [way/485448925](https://www.openstreetmap.org/way/485448925) |
+| 14 | Novotel Suites Manila | hotel | 160 | 41 | measured in an aerial photo | [way/1063203997](https://www.openstreetmap.org/way/1063203997) |
+| 15 | Niagara Tower | apartments | 155 | 42 | OSM height | [way/485448924](https://www.openstreetmap.org/way/485448924) |
+| 16 | Icho Tower | construction | 152 | 41 | OSM height | [way/1066848828](https://www.openstreetmap.org/way/1066848828) |
+| 17 | Century Diamond Tower |  | 151 | 41 | measured in an aerial photo | [way/925194483](https://www.openstreetmap.org/way/925194483) |
 
-## High-rises (60 to 150 m): 18
+## High-rises (60 to 150 m): 19
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Sugi Tower | apartments | 144 | 39 | OSM height | [way/1066848831](https://www.openstreetmap.org/way/1066848831) |
-| 2 | Serenity Suites | hotel | 138 | 6 | OSM height | [way/925196221](https://www.openstreetmap.org/way/925196221) |
-| 3 | Hinoki Tower | construction | 130 | 41 | measured in an aerial photo | [way/1066848829](https://www.openstreetmap.org/way/1066848829) |
-| 4 | Antel Spa Suites | hotel | 127 | 32 | OSM height | [way/115951433](https://www.openstreetmap.org/way/115951433) |
-| 5 | Centuria Medical Center | hospital | 118 | 31 | OSM height | [way/532013383](https://www.openstreetmap.org/way/532013383) |
-| 6 | Raymond Tower Boni | parking | 117 | ~38 | measured in an aerial photo | [way/701466778](https://www.openstreetmap.org/way/701466778) |
+| 2 | Hinoki Tower | construction | 130 | 41 | measured in an aerial photo | [way/1066848829](https://www.openstreetmap.org/way/1066848829) |
+| 3 | Antel Spa Suites | hotel | 127 | 32 | OSM height | [way/115951433](https://www.openstreetmap.org/way/115951433) |
+| 4 | Serenity Suites | hotel | 124 | ~40 | measured in an aerial photo | [way/925196221](https://www.openstreetmap.org/way/925196221) |
+| 5 | Raymond Tower Boni | parking | 117 | ~38 | measured in an aerial photo | [way/701466778](https://www.openstreetmap.org/way/701466778) |
+| 6 | Centuria Medical Center | hospital | 111 | 31 | measured in an aerial photo | [way/532013383](https://www.openstreetmap.org/way/532013383) |
 | 7 | Amorsolo East | residential | 110 | 30 | measured in an aerial photo | [way/24547950](https://www.openstreetmap.org/way/24547950) |
 | 8 | A.Venue Hotel Suites | hotel | 105 | ~34 | estimate | [way/113539122](https://www.openstreetmap.org/way/113539122) |
 | 9 | Bauhinia Tower | apartments | 104 | 28 | OSM height | [relation/15905165](https://www.openstreetmap.org/relation/15905165) |
-| 10 | Sycamore Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120795](https://www.openstreetmap.org/way/102120795) |
-| 11 | Paloverde Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120797](https://www.openstreetmap.org/way/102120797) |
-| 12 | Edades Suite | residential | 85 | 20 | measured in an aerial photo | [way/291338344](https://www.openstreetmap.org/way/291338344) |
-| 13 | Y2 Residence Hotel |  | 78 | 21 | OSM height | [way/309392248](https://www.openstreetmap.org/way/309392248) |
+| 10 | The Stratford Residences | construction | 100 | 74 | measured in an aerial photo | [way/301875277](https://www.openstreetmap.org/way/301875277) |
+| 11 | Sycamore Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120795](https://www.openstreetmap.org/way/102120795) |
+| 12 | Paloverde Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120797](https://www.openstreetmap.org/way/102120797) |
+| 13 | Edades Suite | residential | 85 | 20 | measured in an aerial photo | [way/291338344](https://www.openstreetmap.org/way/291338344) |
 | 14 | Makati City Hall |  | 78 | 22 | OSM height | [way/844522094](https://www.openstreetmap.org/way/844522094) |
 | 15 | Mandaluyong Legislative Building | construction | 78 | 17 | OSM height | [way/1579258315](https://www.openstreetmap.org/way/1579258315) |
-| 16 | Amorsolo West | residential | 67 | 18 | OSM height | [way/531942633](https://www.openstreetmap.org/way/531942633) |
-| 17 | MRJ Corporate Center | office | 64 | 17 | OSM height | [way/929036702](https://www.openstreetmap.org/way/929036702) |
+| 16 | Y2 Residence Hotel |  | 70 | 21 | measured in an aerial photo | [way/309392248](https://www.openstreetmap.org/way/309392248) |
+| 17 | Amorsolo West | residential | 67 | 18 | OSM height | [way/531942633](https://www.openstreetmap.org/way/531942633) |
 | 18 | Willow Tower | apartments | 62 | 18 | measured in an aerial photo | [way/102120793](https://www.openstreetmap.org/way/102120793) |
+| 19 | MRJ Corporate Center | office | 62 | 17 | measured in an aerial photo | [way/929036702](https://www.openstreetmap.org/way/929036702) |
 
 ## Mid-rises (24 to 60 m): 29
 
@@ -60,35 +60,35 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 1 | The Boni Tower | residential | 59 | 16 | measured in an aerial photo | [way/538562472](https://www.openstreetmap.org/way/538562472) |
 | 2 | Marajo Group Building |  | 52 | 14 | OSM height | [way/929035705](https://www.openstreetmap.org/way/929035705) |
 | 3 | Proscenium Theater | apartments | 50 | ~16 | measured in an aerial photo | [way/538171379](https://www.openstreetmap.org/way/538171379) |
-| 4 | Lub d Manila | hotel | 49 | 13 | OSM height | [way/309392249](https://www.openstreetmap.org/way/309392249) |
+| 4 | Lub d Manila | hotel | 48 | 13 | measured in an aerial photo | [way/309392249](https://www.openstreetmap.org/way/309392249) |
 | 5 | Makati City Building II |  | 45 | 12 | OSM height | [way/291200710](https://www.openstreetmap.org/way/291200710) |
-| 6 | One Valero Suites | apartments | 45 | 12 | OSM height | [way/309399098](https://www.openstreetmap.org/way/309399098) |
-| 7 | First Metro Strata | apartments | 44 | 12 | OSM height | [way/153739392](https://www.openstreetmap.org/way/153739392) |
-| 8 | SNAGAH Building | university | 44 | 12 | OSM height | [way/377896243](https://www.openstreetmap.org/way/377896243) |
-| 9 | Princeville Condominium | residential | 44 | 12 | OSM height | [way/798178532](https://www.openstreetmap.org/way/798178532) |
-| 10 | Blue Cross Building | office | 41 | 11 | OSM height | [way/98572691](https://www.openstreetmap.org/way/98572691) |
-| 11 | Chang An Building | commercial | 41 | 12 | OSM height | [way/98572700](https://www.openstreetmap.org/way/98572700) |
-| 12 | One Sapphire Condominium | apartments | 41 | 11 | OSM height | [way/166091096](https://www.openstreetmap.org/way/166091096) |
-| 13 | Isabelle Royale Hotel | hotel | 40 | 12 | measured in an aerial photo | [way/291339552](https://www.openstreetmap.org/way/291339552) |
-| 14 | Leez Inn | hotel | 38 | 11 | measured in an aerial photo | [way/291339534](https://www.openstreetmap.org/way/291339534) |
-| 15 | Hop Inn | hotel | 37 | 10 | OSM height | [way/208167741](https://www.openstreetmap.org/way/208167741) |
-| 16 | San Francisco Gardens | residential | 37 | 10 | OSM height | [way/32775503](https://www.openstreetmap.org/way/32775503) |
-| 17 | The Bonifacio Residences | residential | 37 | 10 | measured in an aerial photo | [way/929366514](https://www.openstreetmap.org/way/929366514) |
-| 18 | SC Johnson | office | 36 | ~12 | satellite, rough | [way/291338390](https://www.openstreetmap.org/way/291338390) |
-| 19 | Maxx Hotel Makati | hotel | 36 | 10 | OSM height | [way/929035707](https://www.openstreetmap.org/way/929035707) |
+| 6 | First Metro Strata | apartments | 44 | 12 | OSM height | [way/153739392](https://www.openstreetmap.org/way/153739392) |
+| 7 | SNAGAH Building | university | 44 | 12 | OSM height | [way/377896243](https://www.openstreetmap.org/way/377896243) |
+| 8 | Princeville Condominium | residential | 44 | 12 | OSM height | [way/798178532](https://www.openstreetmap.org/way/798178532) |
+| 9 | Blue Cross Building | office | 44 | 11 | measured in an aerial photo | [way/98572691](https://www.openstreetmap.org/way/98572691) |
+| 10 | One Valero Suites | apartments | 43 | 12 | measured in an aerial photo | [way/309399098](https://www.openstreetmap.org/way/309399098) |
+| 11 | Chang An Building | commercial | 41 | 12 | measured in an aerial photo | [way/98572700](https://www.openstreetmap.org/way/98572700) |
+| 12 | U Hotels Makati | hotel | 41 | 9 | measured in an aerial photo | [way/309400671](https://www.openstreetmap.org/way/309400671) |
+| 13 | One Sapphire Condominium | apartments | 41 | 11 | OSM height | [way/166091096](https://www.openstreetmap.org/way/166091096) |
+| 14 | Isabelle Royale Hotel | hotel | 40 | 12 | measured in an aerial photo | [way/291339552](https://www.openstreetmap.org/way/291339552) |
+| 15 | Hop Inn | hotel | 38 | 10 | measured in an aerial photo | [way/208167741](https://www.openstreetmap.org/way/208167741) |
+| 16 | Leez Inn | hotel | 38 | 11 | measured in an aerial photo | [way/291339534](https://www.openstreetmap.org/way/291339534) |
+| 17 | San Francisco Gardens | residential | 37 | 10 | OSM height | [way/32775503](https://www.openstreetmap.org/way/32775503) |
+| 18 | The Bonifacio Residences | residential | 37 | 10 | measured in an aerial photo | [way/929366514](https://www.openstreetmap.org/way/929366514) |
+| 19 | Maxx Hotel Makati | hotel | 36 | 10 | measured in an aerial photo | [way/929035707](https://www.openstreetmap.org/way/929035707) |
 | 20 | Sannovex Building | office | 35 | 11 | OSM floors | [way/1534969182](https://www.openstreetmap.org/way/1534969182) |
-| 21 | Century City Mall | retail | 30 | 5 | OSM height | [way/301875276](https://www.openstreetmap.org/way/301875276) |
-| 22 | PLDT InnoLabs |  | 30 | ~10 | satellite, rough | [way/392723841](https://www.openstreetmap.org/way/392723841) |
+| 21 | Lica Mall | commercial | 31 | ~10 | satellite, rough | [way/148833155](https://www.openstreetmap.org/way/148833155) |
+| 22 | Century City Mall | retail | 30 | 5 | OSM height | [way/301875276](https://www.openstreetmap.org/way/301875276) |
 | 23 | Makati City Hall of Justice |  | 29 | ~9 | satellite, rough | [way/208167702](https://www.openstreetmap.org/way/208167702) |
-| 24 | U Hotels Makati | hotel | 29 | 9 | OSM floors | [way/309400671](https://www.openstreetmap.org/way/309400671) |
-| 25 | Mandaluyong City Jail – Male Dormitory | prison | 29 | 9 | OSM floors | [way/470125599](https://www.openstreetmap.org/way/470125599) |
-| 26 | Building 8 | apartments | 29 | 9 | OSM floors | [way/1079338231](https://www.openstreetmap.org/way/1079338231) |
-| 27 | Building 7 | apartments | 29 | 9 | OSM floors | [way/1079338398](https://www.openstreetmap.org/way/1079338398) |
+| 24 | Mandaluyong City Jail – Male Dormitory | prison | 29 | 9 | OSM floors | [way/470125599](https://www.openstreetmap.org/way/470125599) |
+| 25 | Building 8 | apartments | 29 | 9 | OSM floors | [way/1079338231](https://www.openstreetmap.org/way/1079338231) |
+| 26 | Building 7 | apartments | 29 | 9 | OSM floors | [way/1079338398](https://www.openstreetmap.org/way/1079338398) |
+| 27 | SC Johnson | office | 29 | ~9 | satellite, rough | [way/291338390](https://www.openstreetmap.org/way/291338390) |
 | 28 | East Garden Villas |  | 28 | ~9 | satellite, rough | [way/835084019](https://www.openstreetmap.org/way/835084019) |
 | 29 | North Garden VIllas | apartments | 26 | ~8 | satellite, rough | [way/835084021](https://www.openstreetmap.org/way/835084021) |
 
 ## Other named buildings: 311
 
-100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 21 Martinez Building, 500 Shaw Zentrum, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, Academia De Progressiva De Manila, Addition Hills Barangay Hall, Addition Hills Block 34 Fire Sub-station, Administration Building, Alfamart, All Day, Andres Bonifacio Integrated School Gymnasium, Angeli Dei School, Annette 2 Building, Aurora Building, Bahay Pamahalaan ng Barangay Barangka Ibaba, Bahay Pamahalaan ng Barangay Barangka Itaas, Bahay Pamahalaan ng Barangay San Jose, Barachina, Barangay Addition Hills Cluster 3 Command Base, Barangay Operations Center, Barangka Drive Barangay and Multi-purpose Hall, Barangka Drive Barangay Hall, BDO, Block 12 Covered Court, Block 19-B Multi Purpose Hall, Block 32 Alternative Learning System Center, Block 34 Addition Hills Multi-purpose Hall, Block 36 Halfway, Block 36 Multipurpose Hall, Block 37 Covered Court, Block 37 Multipurpose Hall, Bonito Builders Corporation, BPI, Buencasa Construction Supply Inc., Buenconsejo by TransPhil, Building 5, Building 6, Building 9, Building № 1, Building № 2, Bulwagan ng Katarungan, Bulwagang Pambarangay ng Hagdan Bato Itaas, Bulwagang Pambarangay ng Mauway, Bureau of Internal Revenue RDO 41-Mandaluyong City, Caltex, Casa Nene, Casa San Miguel, Cebuana Lhuillier, Chicken Wings And Sausage, Christian Church Ministries of Mandaluyong, Church Upon The Rock Methodist Church, Cifra Building, Citihomes Parking Garage, Command Base, Commission on Elections, common area, Core Oil, CSV Properties Building, Dali, Decanter Trading, Denso Service, Dormitory, Dunkin', Edades West, Eight Wealth Trading, El Patron, Engineering Laboratory Building, Engineering Office Motorpool, Evangelista Sports Arena, Feliciano Homes, Filemon Javier Elementary School, G-square, Garv's Boutique Hotel, Gatorade Hoops Center, GFS Building, Globill Mansion Apartments, Grand Pen, Guadalupe Viejo Elementary School, Hagdan Bato Itaas Covered Court, HJ Bakery, Holistic Education Montessori Center, Holy Cross Chapel, HSI Building, Hulo Ferry Station, Ice Plant, ICON Metal Industries, iMerch, In Storage, Isabel Building, jeepney stand, Jemtee Building, Jesus First Christian Ministries, John Will Building, Johnbert Trading, Jojemar Building, Josefina Estolas ( ESTOLAS ), JR Building, Kaban ng Hiyas, Kingdom Hall of Jehovah's Witnesses, La Galleria, La Piedra Building, LCB Building, Library Building, Lica Mall, Little Thams Learning Center, Lokal ng Barangka, Lola Ching Household, lotto, Lourdes Building Ⅱ, Lourdes Building Ⅲ, Lourdes I, Luna Basketball Court, Lydia M. Profeta ( PROFETA ), Mahogany Mansions Condominium, Main Building ( MAB ), Makati Disaster Risk Reduction and Management Dispatch, Makati DRRM Headquarters, Makati Health Department, Makati Police Station 9, Malaya Lumber and Hardware Supply, Mandaluyong City Dialysis Center, Mandaluyong City Hall, Mandaluyong Colosseum & Civic Complex, Mandaluyong Manpower & Youth Development Training Center, Mandaluyong Public Market II, Mandaluyong Seventh-Day Adventist Church, Mandaluyong Youth Development Center, Manoloto Apartment, Martinez Electronics Center, Martinez Public Market, Mauway Executive Sports Complex, Mauway Health Center, Mauway Multi-purpose Hall, Mauway Police Sub-station, Maximum Data Infrastructure Technologies Inc., McDonald's, Mckinley General Merchandise, Mechanical Engineering, MEGA-RMG? Building, Mercury Drug, Metrobank, Molave Court, Multi-Purpose Building, Muscle Town Gym, Mushroom & Orchid Tech Shed, National Center for Mental Health (Charity Ops), NCMH Morgue, New Zaniga Barangay Hall, New Zañiga Barangay Hall, Nora Lyz Suites, Old Building, Old Building ( OB ), Old Casa Mansion, Old Presidencia, Old Zaniga Covered Court, Old Zañiga Basketball Court, One Primrose Place, Ongcaping Building, Oriental Toolmaster Corporation, Our Lady of Fatima Parish, Our Lady of Miraculous Medallion Chapel, Our Lady of the Abandoned Parish, P. Cruz Barangay Covered Court, Pag-asa Hall, Pancho Cafe, Pavilion 1, Pavilion 18, Pavilion 19, Pavilion 2, Pavilion 21, Pavilion 25, Pavilion 3, Pavilion 34, Pavilion 4, Pavilion 5, Pavilion 7 Infirmary, Pavilion 8, Paz Building, Petron, Pharma Dynamic, Inc, Plainview Barangay Hall, Pleasant Hills Barangay Hall, Poblacion Barangay Hall, Poblacion Covered Court, Poblacion Fire Sub-station, Poblacion Multipurpose Hall, Poblacion Sewage Treatment Plant, Power Plant Mall, Puregold, PVL, Rac Building, RCBC, Regina Heights, Repent, RFS Building, RJ Francisco Building, RND Building., RV Steel, Sacred Heart of Jesus Parish, Sacred Heart of Jesus Sub-parish, Safehouse, Saint Joseph, Saints Peter and Paul Parish Church, Sakatuki Sports Court, SALVO Tailors, Samahang the Happy XII, Inc., San Antonio Chapel, San Jose Barangay Health Center, San Jose Barangay Multi-purpose Hall, San Jose Covered Court, San Rafael Lofts, San Roque Parish Church, Seaoil, Senior High School, Shell, Six Axis Center, SKH Mansion, SPI Global, St. Joseph Residences, St. Jude Chapel, Stage, Starbucks, Sulatan Tower, Sunshine Square, Sydney Plaza, talyer ni mang enteng, Tapa King, TB DOTS Clinic, The Aster Business Center, The Church of Jesus Christ of Latter-day Saints, The Place, The United Church of the Good Shepherd, The Whitehouse, Tissue Warehouse, Toyota Shaw, Unciano General Hospital, Unigold Homes, UnionBank, Unit 21, Block 3, Villa Eden, Welfareville Main Health Center, Wellness & Health, West Garden Villas, Yellow Cab Pizza, Zafra Motors
+100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 21 Martinez Building, 500 Shaw Zentrum, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, Academia De Progressiva De Manila, Addition Hills Barangay Hall, Addition Hills Block 34 Fire Sub-station, Administration Building, Alfamart, All Day, Andres Bonifacio Integrated School Gymnasium, Angeli Dei School, Annette 2 Building, Aurora Building, Bahay Pamahalaan ng Barangay Barangka Ibaba, Bahay Pamahalaan ng Barangay Barangka Itaas, Bahay Pamahalaan ng Barangay San Jose, Barachina, Barangay Addition Hills Cluster 3 Command Base, Barangay Operations Center, Barangka Drive Barangay and Multi-purpose Hall, Barangka Drive Barangay Hall, BDO, Block 12 Covered Court, Block 19-B Multi Purpose Hall, Block 32 Alternative Learning System Center, Block 34 Addition Hills Multi-purpose Hall, Block 36 Halfway, Block 36 Multipurpose Hall, Block 37 Covered Court, Block 37 Multipurpose Hall, Bonito Builders Corporation, BPI, Buencasa Construction Supply Inc., Buenconsejo by TransPhil, Building 5, Building 6, Building 9, Building № 1, Building № 2, Bulwagan ng Katarungan, Bulwagang Pambarangay ng Hagdan Bato Itaas, Bulwagang Pambarangay ng Mauway, Bureau of Internal Revenue RDO 41-Mandaluyong City, Caltex, Casa Nene, Casa San Miguel, Cebuana Lhuillier, Chicken Wings And Sausage, Christian Church Ministries of Mandaluyong, Church Upon The Rock Methodist Church, Cifra Building, Citihomes Parking Garage, Command Base, Commission on Elections, common area, Core Oil, CSV Properties Building, Dali, Decanter Trading, Denso Service, Dormitory, Dunkin', Edades West, Eight Wealth Trading, El Patron, Engineering Laboratory Building, Engineering Office Motorpool, Evangelista Sports Arena, Feliciano Homes, Filemon Javier Elementary School, G-square, Garv's Boutique Hotel, Gatorade Hoops Center, GFS Building, Globill Mansion Apartments, Grand Pen, Guadalupe Viejo Elementary School, Hagdan Bato Itaas Covered Court, HJ Bakery, Holistic Education Montessori Center, Holy Cross Chapel, HSI Building, Hulo Ferry Station, Ice Plant, ICON Metal Industries, iMerch, In Storage, Isabel Building, jeepney stand, Jemtee Building, Jesus First Christian Ministries, John Will Building, Johnbert Trading, Jojemar Building, Josefina Estolas ( ESTOLAS ), JR Building, Kaban ng Hiyas, Kingdom Hall of Jehovah's Witnesses, La Galleria, La Piedra Building, LCB Building, Library Building, Little Thams Learning Center, Lokal ng Barangka, Lola Ching Household, lotto, Lourdes Building Ⅱ, Lourdes Building Ⅲ, Lourdes I, Luna Basketball Court, Lydia M. Profeta ( PROFETA ), Mahogany Mansions Condominium, Main Building ( MAB ), Makati Disaster Risk Reduction and Management Dispatch, Makati DRRM Headquarters, Makati Health Department, Makati Police Station 9, Malaya Lumber and Hardware Supply, Mandaluyong City Dialysis Center, Mandaluyong City Hall, Mandaluyong Colosseum & Civic Complex, Mandaluyong Manpower & Youth Development Training Center, Mandaluyong Public Market II, Mandaluyong Seventh-Day Adventist Church, Mandaluyong Youth Development Center, Manoloto Apartment, Martinez Electronics Center, Martinez Public Market, Mauway Executive Sports Complex, Mauway Health Center, Mauway Multi-purpose Hall, Mauway Police Sub-station, Maximum Data Infrastructure Technologies Inc., McDonald's, Mckinley General Merchandise, Mechanical Engineering, MEGA-RMG? Building, Mercury Drug, Metrobank, Molave Court, Multi-Purpose Building, Muscle Town Gym, Mushroom & Orchid Tech Shed, National Center for Mental Health (Charity Ops), NCMH Morgue, New Zaniga Barangay Hall, New Zañiga Barangay Hall, Nora Lyz Suites, Old Building, Old Building ( OB ), Old Casa Mansion, Old Presidencia, Old Zaniga Covered Court, Old Zañiga Basketball Court, One Primrose Place, Ongcaping Building, Oriental Toolmaster Corporation, Our Lady of Fatima Parish, Our Lady of Miraculous Medallion Chapel, Our Lady of the Abandoned Parish, P. Cruz Barangay Covered Court, Pag-asa Hall, Pancho Cafe, Pavilion 1, Pavilion 18, Pavilion 19, Pavilion 2, Pavilion 21, Pavilion 25, Pavilion 3, Pavilion 34, Pavilion 4, Pavilion 5, Pavilion 7 Infirmary, Pavilion 8, Paz Building, Petron, Pharma Dynamic, Inc, Plainview Barangay Hall, PLDT InnoLabs, Pleasant Hills Barangay Hall, Poblacion Barangay Hall, Poblacion Covered Court, Poblacion Fire Sub-station, Poblacion Multipurpose Hall, Poblacion Sewage Treatment Plant, Power Plant Mall, Puregold, PVL, Rac Building, RCBC, Regina Heights, Repent, RFS Building, RJ Francisco Building, RND Building., RV Steel, Sacred Heart of Jesus Parish, Sacred Heart of Jesus Sub-parish, Safehouse, Saint Joseph, Saints Peter and Paul Parish Church, Sakatuki Sports Court, SALVO Tailors, Samahang the Happy XII, Inc., San Antonio Chapel, San Jose Barangay Health Center, San Jose Barangay Multi-purpose Hall, San Jose Covered Court, San Rafael Lofts, San Roque Parish Church, Seaoil, Senior High School, Shell, Six Axis Center, SKH Mansion, SPI Global, St. Joseph Residences, St. Jude Chapel, Stage, Starbucks, Sulatan Tower, Sunshine Square, Sydney Plaza, talyer ni mang enteng, Tapa King, TB DOTS Clinic, The Aster Business Center, The Church of Jesus Christ of Latter-day Saints, The Place, The United Church of the Good Shepherd, The Whitehouse, Tissue Warehouse, Toyota Shaw, Unciano General Hospital, Unigold Homes, UnionBank, Unit 21, Block 3, Villa Eden, Welfareville Main Health Center, Wellness & Health, West Garden Villas, Yellow Cab Pizza, Zafra Motors
 
-_Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
+_Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_

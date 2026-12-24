@@ -39,7 +39,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "air-residences", name: "Air Residences", area: "Makati", district: "Ayala Ave Extension", city: "Makati",
-    lat: 14.56244, lng: 121.01457, total_floors: 52,
+    lat: 14.56244, lng: 121.01457, total_floors: 60,
     nearby_pois: [
       { name: "Cash & Carry Mall", kind: "mall", minutes: 13, mode: "walk" },
       { name: "Ayala Triangle Gardens", kind: "park", minutes: 10, mode: "ride" },
@@ -66,7 +66,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "one-uptown-residence", name: "One Uptown Residence", area: "BGC", district: "Uptown Bonifacio", city: "Taguig",
-    lat: 14.55697, lng: 121.05301, total_floors: 49,
+    lat: 14.55697, lng: 121.05301, total_floors: 45,
     nearby_pois: [
       { name: "Uptown Mall", kind: "mall", minutes: 2, mode: "walk" },
       { name: "Mitsukoshi BGC", kind: "mall", minutes: 7, mode: "walk" },
@@ -102,7 +102,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "ga-tower-1", name: "GA Tower 1", area: "Ortigas", district: "EDSA Boni", city: "Mandaluyong",
-    lat: 14.5741, lng: 121.0478, total_floors: 30,
+    lat: 14.5741, lng: 121.0478, total_floors: 40,
     nearby_pois: [
       { name: "MRT-3 Boni", kind: "transit", minutes: 3, mode: "walk" },
       { name: "SM Megamall", kind: "mall", minutes: 10, mode: "ride" },

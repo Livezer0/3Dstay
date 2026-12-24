@@ -26,15 +26,16 @@
     "sites": 28,
     "promenade_m": 456,
     "styled": 11,
-    "parts_built": 17,
+    "parts_built": 18,
     "buildings_with_parts": 8,
     "plazas": 1,
+    "landmarks": 1,
     "open_lots": 1202,
     "open_lots_m2": 1269840,
     "lot_trees": 4000,
     "car_parks": 56,
     "parked_cars": 2403,
-    "roof_items": 3390,
+    "roof_items": 3402,
     "sidewalk_km": 129.5,
     "crossings": 739,
     "lamps": 434,
@@ -42,7 +43,7 @@
     "median_km": 12.0,
     "shrubs": 2578
   },
-  "sizeBytes": 3392616,
-  "generatedAt": "2026-12-24T13:16:21Z",
-  "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
+  "sizeBytes": 3387648,
+  "generatedAt": "2026-12-24T23:49:39Z",
+  "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

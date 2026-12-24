@@ -2203,6 +2203,18 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
     rng = random.Random(oid)
     area = abs(ring_area(ring))
     kind = t.get("building", "yes")
+    if kind == "roof" and minh >= 4 and not style:  # a canopy high up: a slab on columns, open underneath
+        mb.prism(ring, minh, h, mats.concrete, mats.seen_roof(oid) or mats.roof_flat, bottom=True)
+        log_shapes, mb.log = mb.log, None  # the columns are no part of the shape the far version draws
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            n = max(1, round(math.dist((x1, y1), (x2, y2)) / 14))
+            for i in range(n):
+                x, y = x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n
+                cx, cy = centroid(ring)
+                k = min(1.0, 1.2 / max(0.1, math.dist((x, y), (cx, cy))))
+                mb.box(x + (cx - x) * k, y + (cy - y) * k, 0.0, 0.8, 0.8, minh, mats.concrete)
+        mb.log = log_shapes
+        return None
     if podium:  # the base of a building whose tower is mapped as separate parts
         if style and style.get("podium"):
             mat = mats.podium_for(style["podium"])
@@ -3811,8 +3823,10 @@ def apply_heights(data):
     for el in data.get("elements", []):
         t = el.get("tags", {}) or {}
         fix = known.get(f"{el.get('type')}/{el.get('id')}")
-        if fix and "building" in t:
+        if fix and ("building" in t or "building:part" in t):
             t = dict(t)
+            if fix.get("min"):
+                t["min_height"] = str(fix["min"])
             if fix.get("h"):
                 t["height"] = str(fix["h"])
                 t.pop("building:levels", None)
@@ -3999,9 +4013,8 @@ def main():
     styles_path = opts["styles"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles", f"{opts['name']}.json")
     styles = {}
     if os.path.exists(styles_path):
-        with open(styles_path) as f:
-            styles = json.load(f).get("buildings", {})
-        log(f"facade styles from street photos: {len(styles)} buildings ({styles_path})")
+        styles = lite.read_styles(styles_path)
+        log(f"facade styles from photos: {len(styles)} buildings, the neighbouring districts included ({styles_path})")
     elif opts["styles"]:
         raise SystemExit(f"Styles file not found: {styles_path}")
 
@@ -4051,7 +4064,7 @@ def main():
         "counts": counts,
         "sizeBytes": os.path.getsize(glb),
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "attribution": "Map data (c) OpenStreetMap contributors"
+        "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0)"
                        + ("; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)" if cover_path else ""),
     }
     with open(os.path.join(out_dir, f"{opts['name']}.json"), "w") as f:

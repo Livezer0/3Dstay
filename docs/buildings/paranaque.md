@@ -11,35 +11,33 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 
 None recorded.
 
-## High-rises (60 to 150 m): 18
+## High-rises (60 to 150 m): 16
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | Cluster B | apartments | 79 | ~25 | satellite, rough | [way/775865050](https://www.openstreetmap.org/way/775865050) |
-| 2 | Chateau de Baie | residential | 77 | 21 | OSM height | [way/35798765](https://www.openstreetmap.org/way/35798765) |
-| 3 | Diamond Bay Tower | residential | 77 | 4 | OSM height | [way/1063059597](https://www.openstreetmap.org/way/1063059597) |
-| 4 | Cluster I | apartments | 76 | ~25 | satellite, rough | [way/1344465990](https://www.openstreetmap.org/way/1344465990) |
-| 5 | Eduarosa Tower | apartments | 74 | 20 | OSM height | [way/102944062](https://www.openstreetmap.org/way/102944062) |
-| 6 | Bayview International Tower 2 & 3 | apartments | 74 | 20 | OSM height | [way/245317904](https://www.openstreetmap.org/way/245317904) |
-| 7 | Bayview International Tower 1 | apartments | 74 | 20 | OSM height | [way/896427384](https://www.openstreetmap.org/way/896427384) |
-| 8 | Diamond Tower | construction | 66 | 18 | OSM height | [way/1063059588](https://www.openstreetmap.org/way/1063059588) |
-| 9 | South Tower | apartments | 66 | ~21 | satellite, rough | [way/1344465993](https://www.openstreetmap.org/way/1344465993) |
-| 10 | Grand Marina Luxury Residences | apartments | 66 | 18 | OSM height | [way/745291696](https://www.openstreetmap.org/way/745291696) |
-| 11 | Cluster C | apartments | 64 | ~21 | satellite, rough | [way/775865052](https://www.openstreetmap.org/way/775865052) |
-| 12 | Kingsford Hotel | hotel | 63 | 20 | OSM floors | [way/775865048](https://www.openstreetmap.org/way/775865048) |
-| 13 | Crowne Bay Tower | residential | 62 | 17 | OSM height | [way/85692795](https://www.openstreetmap.org/way/85692795) |
-| 14 | Tower F | apartments | 62 | 17 | OSM height | [way/396615361](https://www.openstreetmap.org/way/396615361) |
-| 15 | Tower D | apartments | 62 | 17 | OSM height | [way/1063059599](https://www.openstreetmap.org/way/1063059599) |
-| 16 | Tower E | apartments | 62 | 17 | OSM height | [way/1063059602](https://www.openstreetmap.org/way/1063059602) |
-| 17 | Cluster E | apartments | 61 | ~20 | satellite, rough | [way/1344465986](https://www.openstreetmap.org/way/1344465986) |
-| 18 | Pacific Coast Plaza | apartments | 60 | 20 | OSM height | [way/181985245](https://www.openstreetmap.org/way/181985245) |
+| 1 | Chateau de Baie | residential | 77 | 21 | OSM height | [way/35798765](https://www.openstreetmap.org/way/35798765) |
+| 2 | Diamond Bay Tower | residential | 77 | 4 | OSM height | [way/1063059597](https://www.openstreetmap.org/way/1063059597) |
+| 3 | Cluster I | apartments | 76 | ~25 | satellite, rough | [way/1344465990](https://www.openstreetmap.org/way/1344465990) |
+| 4 | Eduarosa Tower | apartments | 74 | 20 | OSM height | [way/102944062](https://www.openstreetmap.org/way/102944062) |
+| 5 | Bayview International Tower 2 & 3 | apartments | 74 | 20 | OSM height | [way/245317904](https://www.openstreetmap.org/way/245317904) |
+| 6 | Bayview International Tower 1 | apartments | 74 | 20 | OSM height | [way/896427384](https://www.openstreetmap.org/way/896427384) |
+| 7 | Diamond Tower | construction | 66 | 18 | OSM height | [way/1063059588](https://www.openstreetmap.org/way/1063059588) |
+| 8 | South Tower | apartments | 66 | ~21 | satellite, rough | [way/1344465993](https://www.openstreetmap.org/way/1344465993) |
+| 9 | Grand Marina Luxury Residences | apartments | 66 | 18 | OSM height | [way/745291696](https://www.openstreetmap.org/way/745291696) |
+| 10 | Kingsford Hotel | hotel | 63 | 20 | OSM floors | [way/775865048](https://www.openstreetmap.org/way/775865048) |
+| 11 | Crowne Bay Tower | residential | 62 | 17 | OSM height | [way/85692795](https://www.openstreetmap.org/way/85692795) |
+| 12 | Tower F | apartments | 62 | 17 | OSM height | [way/396615361](https://www.openstreetmap.org/way/396615361) |
+| 13 | Tower D | apartments | 62 | 17 | OSM height | [way/1063059599](https://www.openstreetmap.org/way/1063059599) |
+| 14 | Tower E | apartments | 62 | 17 | OSM height | [way/1063059602](https://www.openstreetmap.org/way/1063059602) |
+| 15 | Cluster E | apartments | 61 | ~20 | satellite, rough | [way/1344465986](https://www.openstreetmap.org/way/1344465986) |
+| 16 | Pacific Coast Plaza | apartments | 60 | 20 | OSM height | [way/181985245](https://www.openstreetmap.org/way/181985245) |
 
-## Mid-rises (24 to 60 m): 37
+## Mid-rises (24 to 60 m): 41
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Cluster H | apartments | 59 | ~19 | satellite, rough | [way/1344465989](https://www.openstreetmap.org/way/1344465989) |
-| 2 | Cluster A | apartments | 56 | ~18 | satellite, rough | [way/775865049](https://www.openstreetmap.org/way/775865049) |
+| 2 | Cluster B | apartments | 56 | ~18 | satellite, rough | [way/775865050](https://www.openstreetmap.org/way/775865050) |
 | 3 | Building 5 | apartments | 55 | 15 | OSM height | [way/572091702](https://www.openstreetmap.org/way/572091702) |
 | 4 | Building 4 | apartments | 55 | 15 | OSM height | [way/572091704](https://www.openstreetmap.org/way/572091704) |
 | 5 | Building 2 | apartments | 55 | 15 | OSM height | [way/572091707](https://www.openstreetmap.org/way/572091707) |
@@ -52,20 +50,20 @@ None recorded.
 | 12 | SSK Building | office | 55 | 15 | OSM height | [way/941716528](https://www.openstreetmap.org/way/941716528) |
 | 13 | Building 6 | apartments | 55 | 15 | OSM height | [way/1063059593](https://www.openstreetmap.org/way/1063059593) |
 | 14 | Central Link | construction | 54 | 17 | OSM height | [way/924173335](https://www.openstreetmap.org/way/924173335) |
-| 15 | The Excelsior | residential | 52 | 14 | OSM height | [way/85692793](https://www.openstreetmap.org/way/85692793) |
-| 16 | Cluster D | apartments | 51 | ~16 | satellite, rough | [way/775865051](https://www.openstreetmap.org/way/775865051) |
+| 15 | Cluster C | apartments | 52 | ~17 | satellite, rough | [way/775865052](https://www.openstreetmap.org/way/775865052) |
+| 16 | The Excelsior | residential | 52 | 14 | OSM height | [way/85692793](https://www.openstreetmap.org/way/85692793) |
 | 17 | Cluster F | apartments | 50 | ~16 | satellite, rough | [way/1344465987](https://www.openstreetmap.org/way/1344465987) |
 | 18 | Cluster G | apartments | 48 | ~16 | satellite, rough | [way/1344465988](https://www.openstreetmap.org/way/1344465988) |
 | 19 | VM Tower Condominium |  | 48 | 13 | OSM height | [way/85692796](https://www.openstreetmap.org/way/85692796) |
 | 20 | North Tower | apartments | 48 | ~15 | satellite, rough | [way/1344465992](https://www.openstreetmap.org/way/1344465992) |
 | 21 | Okada Manila | commercial | 48 | 2 | OSM floors | [relation/7935161](https://www.openstreetmap.org/relation/7935161) |
 | 22 | Bayprime Hotel and Condominium |  | 47 | ~15 | satellite, rough | [way/1382197754](https://www.openstreetmap.org/way/1382197754) |
-| 23 | Uzume | commercial | 44 | 12 | OSM height | [way/696675896](https://www.openstreetmap.org/way/696675896) |
-| 24 | Go Hotels Manila-Airport Road | hotel | 44 | 2 | OSM height | [way/859965334](https://www.openstreetmap.org/way/859965334) |
-| 25 | Bayshore Residential Resort 1 | residential | 44 | ~14 | measured in an aerial photo | [way/768706845](https://www.openstreetmap.org/way/768706845) |
-| 26 | Sequoia Hotel |  | 43 | ~14 | satellite, rough | [way/1382198160](https://www.openstreetmap.org/way/1382198160) |
-| 27 | Ri-Rance Corporate Center 1 | commercial | 42 | 12 | measured in an aerial photo | [way/572103623](https://www.openstreetmap.org/way/572103623) |
-| 28 | Millennium Building |  | 41 | ~13 | satellite, rough | [way/308807592](https://www.openstreetmap.org/way/308807592) |
+| 23 | Cluster A | apartments | 46 | ~15 | satellite, rough | [way/775865049](https://www.openstreetmap.org/way/775865049) |
+| 24 | Uzume | commercial | 44 | 12 | OSM height | [way/696675896](https://www.openstreetmap.org/way/696675896) |
+| 25 | Go Hotels Manila-Airport Road | hotel | 44 | 2 | OSM height | [way/859965334](https://www.openstreetmap.org/way/859965334) |
+| 26 | Bayshore Residential Resort 1 | residential | 44 | ~14 | measured in an aerial photo | [way/768706845](https://www.openstreetmap.org/way/768706845) |
+| 27 | Sequoia Hotel |  | 43 | ~14 | satellite, rough | [way/1382198160](https://www.openstreetmap.org/way/1382198160) |
+| 28 | Ri-Rance Corporate Center 1 | commercial | 42 | 12 | measured in an aerial photo | [way/572103623](https://www.openstreetmap.org/way/572103623) |
 | 29 | Hop Inn Hotel Aseana | hotel | 40 | ~13 | measured in an aerial photo | [way/699343210](https://www.openstreetmap.org/way/699343210) |
 | 30 | Solaire Casino | parking | 38 | 10 | OSM floors | [way/315848440](https://www.openstreetmap.org/way/315848440) |
 | 31 | Ri Rance Corporate Center Two | commercial | 38 | 12 | OSM floors | [way/929009283](https://www.openstreetmap.org/way/929009283) |
@@ -73,11 +71,15 @@ None recorded.
 | 33 | Solaire Parking Building | parking | 38 | 12 | measured in an aerial photo | [way/340379043](https://www.openstreetmap.org/way/340379043) |
 | 34 | Aseana Three | commercial | 38 | 12 | measured in an aerial photo | [way/499451178](https://www.openstreetmap.org/way/499451178) |
 | 35 | Platinum Office Tower | office | 36 | 10 | measured in an aerial photo | [way/775891992](https://www.openstreetmap.org/way/775891992) |
-| 36 | Sinocan Corporate Center | office | 32 | 10 | OSM floors | [way/706248370](https://www.openstreetmap.org/way/706248370) |
-| 37 | 8912 Asean Ave | commercial | 28 | 8 | measured in an aerial photo | [way/703809849](https://www.openstreetmap.org/way/703809849) |
+| 36 | Cluster D | apartments | 34 | ~11 | satellite, rough | [way/775865051](https://www.openstreetmap.org/way/775865051) |
+| 37 | Millennium Building |  | 34 | ~11 | satellite, rough | [way/308807592](https://www.openstreetmap.org/way/308807592) |
+| 38 | Sinocan Corporate Center | office | 32 | 10 | OSM floors | [way/706248370](https://www.openstreetmap.org/way/706248370) |
+| 39 | Park 'N Fly | parking | 28 | ~9 | satellite, rough | [way/308807582](https://www.openstreetmap.org/way/308807582) |
+| 40 | 8912 Asean Ave | commercial | 28 | 8 | measured in an aerial photo | [way/703809849](https://www.openstreetmap.org/way/703809849) |
+| 41 | Nipa Building | commercial | 25 | 3 | satellite, rough | [way/1051207648](https://www.openstreetmap.org/way/1051207648) |
 
-## Other named buildings: 77
+## Other named buildings: 75
 
-Abaca Building, Achievers Airport Hotel, AD Building, Adobe Building, Agripina Apartment, Airport Global Plaza, Anflocor Building, AP Cargo Logistics Network, Banig Building, Baymont Suites & Residences, Broadlands Place Bldg. A, Broadlands Place Building B, Caltex, Capiz Building, Cebu Pacific Airline Operations Center, Cebu Pacific Training and Development Center, Chowking, Club House, Cogon Building, Commercial Building, CSM Building, Dali, Dhom & Ced's Restaurant, Divi Mall, Dragon Building, East Ocean Palace 東海, Edison Lodge Inn, FDI Building, Gallio Events Hall, Grand Westside Hotel, Hotel Sogo - Macapagal, IEMELIF Church, Jollibee, Kawayan Building, KFC, Lamesang Pinoy, Landers Aseana, Landmark Manila Bay, M Diagnostics Philippines, Marina Clubhouse, Martyrs' Memorial United Methodist Church, Meralco Parañaque Auxilliary Business Office, MIA Road, Nipa Building, No. 9, Optima, Palacio de Memoria Museum, Palmaris, Parañaque City Police Station, Parañaque National High School – Don Galo Annex, Park 'N Fly, PCP 2 Solaire, Pearl Plaza, Petron, PITX, PITX LRT Building, PTT, Rattan Building, Roligon Mega Cockpit, Royal Air Hangar, Sawali Building, Shakey's, Shell, Sky Freight Center, St. Joseph Parish Church, Tambo Barangay Hall, Tambo National High School, The Blue Leaf Filipinas, The Loggia, Total, Total Quartz, Tower 1, Tower 2, Ultima, WGM Building, Willymart Mechandizing, Yumol's Office
+Abaca Building, Achievers Airport Hotel, AD Building, Adobe Building, Agripina Apartment, Airport Global Plaza, Anflocor Building, AP Cargo Logistics Network, Banig Building, Baymont Suites & Residences, Broadlands Place Bldg. A, Broadlands Place Building B, Caltex, Capiz Building, Cebu Pacific Airline Operations Center, Cebu Pacific Training and Development Center, Chowking, Club House, Cogon Building, Commercial Building, CSM Building, Dali, Dhom & Ced's Restaurant, Divi Mall, Dragon Building, East Ocean Palace 東海, Edison Lodge Inn, FDI Building, Gallio Events Hall, Grand Westside Hotel, Hotel Sogo - Macapagal, IEMELIF Church, Jollibee, Kawayan Building, KFC, Lamesang Pinoy, Landers Aseana, Landmark Manila Bay, M Diagnostics Philippines, Marina Clubhouse, Martyrs' Memorial United Methodist Church, Meralco Parañaque Auxilliary Business Office, MIA Road, No. 9, Optima, Palacio de Memoria Museum, Palmaris, Parañaque City Police Station, Parañaque National High School – Don Galo Annex, PCP 2 Solaire, Pearl Plaza, Petron, PITX, PITX LRT Building, PTT, Rattan Building, Roligon Mega Cockpit, Royal Air Hangar, Sawali Building, Shakey's, Shell, Sky Freight Center, St. Joseph Parish Church, Tambo Barangay Hall, Tambo National High School, The Blue Leaf Filipinas, The Loggia, Total, Total Quartz, Tower 1, Tower 2, Ultima, WGM Building, Willymart Mechandizing, Yumol's Office
 
-_Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
+_Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
