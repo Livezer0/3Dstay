@@ -23,7 +23,7 @@ export function FilterBar({ filters, onChange, resultCount }: FilterBarProps) {
   const range = filters.type === "all" ? null : PRICE_RANGE[filters.type];
 
   return (
-    <div className="pointer-events-auto w-full max-w-4xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
+    <div data-keep-clear className="pointer-events-auto w-full max-w-4xl rounded-2xl bg-neutral-900/80 p-2 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl [color-scheme:dark]">
       <AreaRow value={filters.area} onChange={(area) => set({ area })} />
 
       <div className="mt-1.5 flex items-center gap-2">

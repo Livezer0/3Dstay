@@ -23,6 +23,7 @@ import { loadGround, type Ground } from "./ground";
 import { frameMetro } from "./metroView";
 import LiteDistricts, { parseLite, type LiteDistrict } from "./LiteDistricts";
 import { METRO_ORIGIN } from "./metro";
+import { placeAll, type Rect, type Shift } from "./labelLayout";
 import ModelStatus from "./ModelStatus";
 import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
@@ -400,10 +401,10 @@ export default function CityStudio(props: CityStudioProps) {
           <button
             type="button"
             onClick={() => props.onSelectArea(d.area)}
-            className="flex items-baseline gap-1.5 rounded-lg bg-neutral-900/85 px-2 py-0.5 whitespace-nowrap md:px-2.5 md:py-1 text-white shadow-lg ring-1 ring-white/15 backdrop-blur hover:bg-orange-500 focus-visible:bg-orange-500"
+            className="flex items-baseline gap-1.5 rounded-lg bg-neutral-900/85 px-1.5 py-0.5 whitespace-nowrap md:px-2.5 md:py-1 text-white shadow-lg ring-1 ring-white/15 backdrop-blur hover:bg-orange-500 focus-visible:bg-orange-500"
           >
             <span className="text-xs font-semibold md:text-sm">{d.area}</span>
-            <span className="text-[11px] text-white/80" title={`Ground height above sea level: about ${AREA_HEIGHT[d.area].typical} m, mostly ${AREA_HEIGHT[d.area].low} to ${AREA_HEIGHT[d.area].high} m`}>
+            <span className="hidden text-[11px] text-white/80 md:inline" title={`Ground height above sea level: about ${AREA_HEIGHT[d.area].typical} m, mostly ${AREA_HEIGHT[d.area].low} to ${AREA_HEIGHT[d.area].high} m`}>
               {AREA_HEIGHT[d.area].typical} m
             </span>
             {n > 0 && <span className="rounded-full bg-white/20 px-1.5 text-[10px] font-semibold" title={`${n} tower${n === 1 ? "" : "s"} with listings`}>{n}</span>}
@@ -521,7 +522,7 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
       </div>
       {showHeights && (
-        <div className={`pointer-events-none absolute right-3 bottom-[23.75rem] z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem] ${waiting ? "max-md:hidden" : ""}`}>
+        <div data-keep-clear className={`pointer-events-none absolute right-3 bottom-[23.75rem] z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem] ${waiting ? "max-md:hidden" : ""}`}>
           <HeightLegend />
           {area === "All" ? (
             <span className="hidden md:inline">⛰️ Metres next to each name: ground above sea level</span>
@@ -544,10 +545,11 @@ export default function CityStudio(props: CityStudioProps) {
           </span>
         </div>
       )}
-      <div className="absolute right-3 bottom-[20.5rem] z-10 flex gap-2 transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[12rem]">
+      <div className="pointer-events-none absolute right-3 bottom-[20.5rem] z-10 flex gap-2 [&>*]:pointer-events-auto transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[12rem]">
         {look !== "real" && (
           <button
             type="button"
+            data-keep-clear
             aria-pressed={heights}
             onClick={() => setHeights((on) => !on)}
             title="Colour the ground by its height above the sea"
@@ -559,6 +561,7 @@ export default function CityStudio(props: CityStudioProps) {
         {googleMapsKey && (
           <button
             type="button"
+            data-keep-clear
             aria-pressed={look === "real"}
             disabled={tilesError !== null}
             onClick={() => setRealistic((on) => !on)}
@@ -745,51 +748,80 @@ function OverGround({ at }: { at: Terrain["at"] }) {
 
 /** Space kept between area names, in pixels. */
 const LABEL_GAP = 4;
-/** Middle of the highest name (px): below the search bar, the filters and the demo notice. */
-const LABEL_TOP = 212;
+/** An area name goes at most this far (px) from its place to find a free spot; beyond that it is left out. */
+const LABEL_REACH = 190;
+/** How often (ms) the bars, buttons and panel that area names keep clear of are measured. */
+const LABEL_MEASURE_MS = 250;
 
-/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names that would overlap move up or down. While the loading message shows, labels under it move to just below it. */
+/** Moves the HTML labels to where their 3D anchor points are on screen. `apart`: names keep clear of each other and of everything marked `data-keep-clear` (bars, buttons, the panel), each in the free spot nearest to its place. While the loading message shows, labels under it move to just below it. */
 function LabelProjector({ labels, labelEls, messageEl, apart }: { labels: Label[]; labelEls: RefObject<Map<string, HTMLDivElement>>; messageEl: RefObject<HTMLSpanElement | null>; apart: boolean }) {
   const camera = useThree((st) => st.camera);
   const size = useThree((st) => st.size);
   const v = useMemo(() => new THREE.Vector3(), []);
-  const sizes = useRef(new WeakMap<HTMLElement, { screen: number; w: number; h: number }>());
-  useFrame(({ gl }) => {
+  const sizes = useRef(new WeakMap<HTMLElement, { w: number; h: number }>());
+  const bars = useRef<{ at: number; rects: Rect[] }>({ at: -Infinity, rects: [] });
+  const shifts = useRef(new WeakMap<HTMLElement, { to: Shift; at: Shift }>());
+  const solved = useRef<{ view: string; tidy: boolean; spots: { el: HTMLElement; x: number; y: number }[] }>({ view: "", tidy: false, spots: [] });
+  useFrame(({ gl }, dt) => {
     const message = messageEl.current;
-    const spots: { el: HTMLDivElement; x: number; y: number; anchor: number; w: number; h: number; shown: boolean }[] = [];
+    const now = performance.now();
+    const measure = apart && now - bars.current.at > LABEL_MEASURE_MS;
+    const spots: { el: HTMLDivElement; x: number; y: number; w: number; h: number; shown: boolean }[] = [];
     for (const l of labels) {
       const el = labelEls.current.get(l.key);
       if (!el) continue;
       v.set(l.at[0], l.at[1], l.at[2]).project(camera);
       let box = sizes.current.get(el);
-      if (apart && (!box || box.screen !== size.width)) {
-        box = { screen: size.width, w: el.offsetWidth, h: el.offsetHeight };
+      if (message || measure || (apart && !box)) {
+        box = { w: el.offsetWidth, h: el.offsetHeight }; // again and again: texts may change
         sizes.current.set(el, box);
       }
-      if (message) box = { screen: -1, w: el.offsetWidth, h: el.offsetHeight }; // measured afresh: texts may change
-      const y = ((1 - v.y) / 2) * size.height;
-      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y, anchor: y, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
+      spots.push({ el, x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, w: box?.w ?? 0, h: box?.h ?? 0, shown: v.z <= 1 && v.z >= -1 });
     }
     if (apart) {
-      // from the middle outwards; each next name takes the free place nearest to its own, above or below
+      if (measure) {
+        const view = gl.domElement.getBoundingClientRect();
+        bars.current = {
+          at: now,
+          rects: [...document.querySelectorAll("[data-keep-clear]")].map((el) => {
+            const r = el.getBoundingClientRect();
+            return { left: r.left - view.left, right: r.right - view.left, top: r.top - view.top, bottom: r.bottom - view.top };
+          }).filter((r) => r.right > r.left && r.bottom > r.top),
+        };
+      }
+      // names of places out of view stay out
+      for (const s of spots) if (s.x < 0 || s.x > size.width || s.y < 0 || s.y > size.height) s.shown = false;
       const seen = spots.filter((s) => s.shown);
-      const mid = seen.reduce((sum, s) => sum + s.y, 0) / Math.max(1, seen.length);
-      seen.sort((a, b) => Math.abs(a.y - mid) - Math.abs(b.y - mid));
-      seen.forEach((s, i) => {
-        const near = seen.slice(0, i).filter((o) => Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP);
-        const free = (y: number) => near.every((o) => Math.abs(y - o.y) >= (s.h + o.h) / 2 + LABEL_GAP - 0.01);
-        const places = [s.y, ...near.flatMap((o) => [o.y - (s.h + o.h) / 2 - LABEL_GAP, o.y + (s.h + o.h) / 2 + LABEL_GAP])];
-        s.y = places.filter(free).reduce((best, y) => (Math.abs(y - s.y) < Math.abs(best - s.y) ? y : best), Infinity);
-      });
-      // names of places in view that ended up under the bars at the top come out from there and push the ones below on
-      seen.sort((a, b) => a.y - b.y);
-      seen.forEach((s, i) => {
-        if (s.anchor > 0 && s.y < LABEL_TOP) s.y = LABEL_TOP;
-        for (const o of seen.slice(0, i)) {
-          const need = (s.h + o.h) / 2 + LABEL_GAP;
-          if (Math.abs(s.x - o.x) < (s.w + o.w) / 2 + LABEL_GAP && s.y < o.y + need && s.y > o.y - need) s.y = o.y + need;
+      // Worked out again when the bars and names are measured, and when names come into view or leave it: only
+      // roughly while the view moves (names travel with the map in between), properly once it rests.
+      const before = solved.current;
+      const changed = seen.length !== before.spots.length || seen.some((s, i) => s.el !== before.spots[i].el);
+      if (changed || measure) {
+        const view = JSON.stringify([size.width, size.height, bars.current.rects, seen.map((s) => [Math.round(s.w), Math.round(s.h)])]);
+        const rests = !changed && view === before.view && seen.every((s, i) => Math.abs(s.x - before.spots[i].x) < 1 && Math.abs(s.y - before.spots[i].y) < 1);
+        if (!rests || !before.tidy) {
+          const last = seen.map((s) => shifts.current.get(s.el)?.to);
+          placeAll(seen, bars.current.rects, size, LABEL_GAP, LABEL_REACH, last, rests).forEach((to, i) => {
+            const { el } = seen[i];
+            if (!to) shifts.current.delete(el);
+            else shifts.current.set(el, { to, at: shifts.current.get(el)?.at ?? to });
+          });
         }
-      });
+        solved.current = { view, tidy: rests, spots: seen.map((s) => ({ el: s.el, x: s.x, y: s.y })) };
+      }
+      const blend = 1 - Math.exp(-dt * 10);
+      for (const s of seen) {
+        const shift = shifts.current.get(s.el);
+        if (!shift) {
+          s.shown = false;
+          continue;
+        }
+        // glide to a new spot instead of jumping
+        const { to, at } = shift;
+        shift.at = Math.hypot(to[0] - at[0], to[1] - at[1]) < 0.5 ? to : [at[0] + (to[0] - at[0]) * blend, at[1] + (to[1] - at[1]) * blend];
+        s.x += shift.at[0];
+        s.y += shift.at[1];
+      }
     }
     if (message) {
       const view = gl.domElement.getBoundingClientRect(), m = message.getBoundingClientRect();

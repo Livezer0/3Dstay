@@ -45,10 +45,12 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
       <aside
         className={`pointer-events-auto absolute top-0 right-0 bottom-0 z-20 flex w-[400px] transition-transform duration-300 ease-out ${collapsed ? "translate-x-full" : "translate-x-0"}`}
         aria-label="Tower details"
+        data-keep-clear
         data-drawer={collapsed ? "collapsed" : "open"}
       >
         <button
           type="button"
+          data-keep-clear
           onClick={() => setCollapsed((c) => !c)}
           className="absolute top-1/2 -left-9 flex h-16 w-9 -translate-y-1/2 items-center justify-center rounded-l-xl bg-neutral-900/90 text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur-xl hover:text-orange-400"
           aria-label={collapsed ? "Expand drawer" : "Collapse drawer"}
@@ -94,6 +96,7 @@ export function ResponsiveSheet({ title, subtitle, children, focusKey, onBack }:
   return (
     <div
       ref={sheetRef}
+      data-keep-clear
       className={`pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex flex-col rounded-t-3xl bg-neutral-950/95 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur-xl ${dragY === null ? "transition-[top] duration-300 ease-out" : ""}`}
       style={{ top: dragY !== null ? `${dragY}px` : `calc(100dvh - ${SNAP_VISIBLE[snap]})` }}
       aria-label="Tower details"

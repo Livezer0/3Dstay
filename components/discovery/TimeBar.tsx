@@ -45,7 +45,7 @@ export function TimeBar({ hour, onHour, playing, onPlaying, className = "" }: { 
 
   const pct = ((hour - MIN_H) / (MAX_H - MIN_H)) * 100;
   return (
-    <div className={`flex items-center gap-3 rounded-full bg-neutral-900/80 py-1.5 pr-4 pl-1.5 shadow-lg ring-1 ring-white/10 backdrop-blur-xl ${className}`}>
+    <div data-keep-clear className={`flex items-center gap-3 rounded-full bg-neutral-900/80 py-1.5 pr-4 pl-1.5 shadow-lg ring-1 ring-white/10 backdrop-blur-xl ${className}`}>
       <button
         type="button"
         onClick={() => onPlaying(!playing)}

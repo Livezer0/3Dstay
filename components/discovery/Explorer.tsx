@@ -158,7 +158,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, showDemoNotice }: {
       )}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2 p-3 transition-[right] duration-300 ease-out md:right-[var(--panel)] md:p-4">
-        <div className={`pointer-events-auto relative z-20 flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-2 ${GLASS}`}>
+        <div data-keep-clear className={`pointer-events-auto relative z-20 flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-2 ${GLASS}`}>
           <Link href="/" className="shrink-0 font-semibold tracking-tight text-white">
             Manila<span className="text-orange-500">3D</span> Stays
           </Link>
@@ -171,7 +171,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, showDemoNotice }: {
         </div>
         <FilterBar filters={filters} onChange={onFilters} resultCount={results.length} />
         {showDemoNotice && (
-          <span className="pointer-events-auto rounded-full bg-amber-400/15 px-3 py-1 text-xs font-medium text-amber-300 ring-1 ring-amber-300/20 backdrop-blur">
+          <span data-keep-clear className="pointer-events-auto rounded-full bg-amber-400/15 px-3 py-1 text-xs font-medium text-amber-300 ring-1 ring-amber-300/20 backdrop-blur">
             Demo data · add Supabase keys to go live
           </span>
         )}
@@ -182,8 +182,8 @@ export function Explorer({ data, googleMapsKey, mapboxToken, showDemoNotice }: {
         )}
       </div>
 
-      <div className="absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 transition-[right] duration-300 ease-out md:right-[calc(var(--panel)+16px)] md:bottom-6">
-        <div className={`flex self-end overflow-hidden ${PILL}`} role="radiogroup" aria-label="View">
+      <div className="pointer-events-none absolute right-3 bottom-[10.5rem] z-10 flex flex-col gap-2 [&>*]:pointer-events-auto transition-[right] duration-300 ease-out md:right-[calc(var(--panel)+16px)] md:bottom-6">
+        <div data-keep-clear className={`flex self-end overflow-hidden ${PILL}`} role="radiogroup" aria-label="View">
           {(["studio", "map"] as const).map((v) => (
             <button
               key={v}
@@ -214,6 +214,7 @@ export function Explorer({ data, googleMapsKey, mapboxToken, showDemoNotice }: {
             )}
             <button
               type="button"
+              data-keep-clear
               onClick={() => {
                 onSelectTowerNone();
                 setHomeSignal((n) => n + 1);
