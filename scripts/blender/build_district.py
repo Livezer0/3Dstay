@@ -1238,6 +1238,8 @@ LANDMARK_HEIGHTS = [
 
 
 def landmark_height(t):
+    if t.get("_top"):  # a published height from measured-heights.json
+        return float(t["_top"])
     names = " | ".join(str(t.get(k, "")) for k in ("name", "name:en", "alt_name", "official_name", "old_name")).lower()
     if not names.strip(" |"):
         return None
@@ -3089,6 +3091,10 @@ def build(data, bounds, mats, styles=None, cover_path=None):
             k = float(style["h"]) / max((p["h"] or outline_h) for p in mine)
             for p in mine:
                 p["h"] = (p["h"] or outline_h) * k
+        elif t.get("_top"):  # the same, for a published height
+            k = max(1.0, float(t["_top"]) - crown_above(style)) / max((p["h"] or outline_h) for p in mine)
+            for p in mine:
+                p["h"] = (p["h"] or outline_h) * k
         for p in mine:
             if looks.get(str(p["oid"]), {}).get("h"):
                 p["h"] = float(looks[str(p["oid"])]["h"])
@@ -3114,6 +3120,11 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                 podium_h = max(podium_h, min(p["min"] for p in raised))  # the body reaches up to the first raised part
                 counts["raised_parts"] = counts.get("raised_parts", 0) + 1
                 log("  body added under raised parts:", building_name(t) or f"{otype}/{oid}", f"{podium_h:.0f} m")
+            if explicit and tallest < 0.5 * outline_h and not (style or {}).get("podium_h"):
+                # only a low piece is mapped as a part (a porch, a car park): the outline is the tower itself
+                podium_h = tallest = outline_h
+                counts["low_parts"] = counts.get("low_parts", 0) + 1
+                log("  outline kept as the tower over low parts:", building_name(t) or f"{otype}/{oid}", f"{outline_h:.0f} m")
             podium_h = min(float((style or {}).get("podium_h") or podium_h), tallest)
             add_building(b_mb, r_mb, mats, ring, podium_h, max(0.0, min_height(t)), t, oid, style,
                          podium="main" if podium_h >= 0.4 * tallest else True)
@@ -3528,6 +3539,34 @@ def add_from_photos(data, name):
     return {**data, "elements": kept}
 
 
+def apply_heights(data):
+    """Put the heights and floor counts of measured-heights.json into the map's tags, before anything is built."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "measured-heights.json")
+    with open(path, encoding="utf8") as f:
+        known = json.load(f)["buildings"]
+    done, elements = 0, []
+    for el in data.get("elements", []):
+        t = el.get("tags", {}) or {}
+        fix = known.get(f"{el.get('type')}/{el.get('id')}")
+        if fix and "building" in t:
+            t = dict(t)
+            if fix.get("h"):
+                t["height"] = str(fix["h"])
+                t.pop("building:levels", None)
+            elif fix.get("top"):
+                t["height"] = t["_top"] = str(fix["top"])
+            elif not t.get("height") and t.get("building:levels"):
+                t["height"] = f"{building_height(t):.1f}"  # only the floor count changes, not the height it gave
+            if fix.get("floors"):
+                t["building:levels"] = str(fix["floors"])
+            t["_src"] = fix["src"]
+            el = {**el, "tags": t}
+            done += 1
+        elements.append(el)
+    log(f"heights and floors corrected: {done} buildings")
+    return {**data, "elements": elements}
+
+
 def building_record(t, ring, h, oid, otype, style=None):
     """Name, type, height and footprint of one building. The footprint is in the glb's own
     frame ([x, z] meters, z = -north), so the app can look up the building under the mouse."""
@@ -3546,10 +3585,12 @@ def building_record(t, ring, h, oid, otype, style=None):
         pass
     if (style or {}).get("h"):
         rec["src"] = "photo"  # measured in an aerial photo
-        if "l" in rec and rec["l"] * 5 < h:
+        if "l" in rec and rec["l"] * 5 < h and not t.get("_src"):
             del rec["l"]  # the map counts only the floors of its base
         if style.get("floors"):
             rec["l"] = int(style["floors"])
+    elif t.get("_src"):
+        rec["src"] = t["_src"]
     elif h >= 24 and landmark_height(t):
         rec["src"] = "published"
     elif t.get("height"):
@@ -3594,7 +3635,8 @@ def write_building_list(records, path, title, attribution):
         seen.add(key)
         rows.append(r)
 
-    src_label = {"photo": "measured in an aerial photo", "osm-height": "OSM height", "osm-levels": "OSM floors", "published": "published"}
+    src_label = {"photo": "measured in an aerial photo", "osm-height": "OSM height", "osm-levels": "OSM floors", "published": "published",
+                 "satellite": "satellite, rough", "floors": "published floors"}
 
     def table(items):
         out = ["| # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |",
@@ -3663,7 +3705,7 @@ def main():
                         next((c for c in (os.path.join(cache_dir, f"{opts['name']}{v}.osm.json") for v in (".v3", ".v2", ""))
                               if os.path.exists(c)), None))
     log("OpenStreetMap elements:", len(data.get("elements", [])))
-    data = add_from_photos(data, opts["name"])
+    data = apply_heights(add_from_photos(data, opts["name"]))
 
     styles_path = opts["styles"] or os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles", f"{opts['name']}.json")
     styles = {}

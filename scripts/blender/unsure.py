@@ -46,7 +46,7 @@ def rows():
                 continue
             n = len(b["p"]) // 2
             x, z = sum(b["p"][::2]) / n, sum(b["p"][1::2]) / n
-            lat = origin["lat"] - z / 111320
+            lat = origin["lat"] - z / 110540  # M_PER_DEG_LAT in build_district.py
             lng = origin["lng"] + x / (111320 * math.cos(math.radians(origin["lat"])))
             row = {"name": b.get("n") or more.get(b["id"]) or "", "area": area.strip(), "h": b["h"], "seen": seen, "mapped": bool(b.get("parts")), "lat": lat, "lng": lng, "id": b["id"],
                    "photos": "https://commons.wikimedia.org/wiki/Category:" + quote(commons[b["id"]].replace(" ", "_")) if b["id"] in commons else ""}

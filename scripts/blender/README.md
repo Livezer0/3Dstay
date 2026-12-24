@@ -144,6 +144,11 @@ guess, so these buildings still count as not confirmed. A style entry always win
 **Buildings the map does not have yet.** `extra-buildings.json` adds shapes read from a photo, by district, and
 `replaces` drops outdated ones. Remove an entry once OpenStreetMap has the building.
 
+**Heights the map lacks.** `measured-heights.json` corrects heights and floor counts by OpenStreetMap id: `h` (roof),
+`top` (published, to the top), `floors`, and `src` (`satellite`, `floors` or `published`). `build_district.py` puts them
+into the map's tags before it builds. A height measured in a photo (`h` in `styles/`) always wins. Satellite heights
+(Google Open Buildings 2.5D 2023, CC BY 4.0) are rough and stop near 95 m.
+
 **Which designs are confirmed.** `seen` goes into `<slug>.buildings.json`; the site shows it when you point at a tall
 building. `python3 scripts/blender/unsure.py` lists every building that still needs a photo in
 `docs/buildings/not-sure.md` (60 m and up) and `not-sure.csv` (24 m and up). After adding a photo: edit the entry in

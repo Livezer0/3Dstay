@@ -48,7 +48,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "gramercy-residences", name: "The Gramercy Residences", area: "Makati", district: "Century City, Poblacion", city: "Makati",
-    lat: 14.5655, lng: 121.0279, total_floors: 73,
+    lat: 14.5656, lng: 121.0284, total_floors: 73,
     nearby_pois: [
       { name: "Century City Mall", kind: "mall", minutes: 2, mode: "walk" },
       { name: "Poblacion bars", kind: "landmark", minutes: 8, mode: "walk" },
@@ -66,7 +66,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "one-uptown-residence", name: "One Uptown Residence", area: "BGC", district: "Uptown Bonifacio", city: "Taguig",
-    lat: 14.5569, lng: 121.0539, total_floors: 49,
+    lat: 14.55697, lng: 121.05301, total_floors: 49,
     nearby_pois: [
       { name: "Uptown Mall", kind: "mall", minutes: 2, mode: "walk" },
       { name: "Mitsukoshi BGC", kind: "mall", minutes: 7, mode: "walk" },
@@ -75,7 +75,7 @@ export const MOCK_TOWERS: Tower[] = [
   },
   {
     id: "uptown-parksuites", name: "Uptown Parksuites", area: "BGC", district: "Uptown Bonifacio", city: "Taguig",
-    lat: 14.5582, lng: 121.055, total_floors: 47,
+    lat: 14.55857, lng: 121.05362, total_floors: 47,
     nearby_pois: [
       { name: "Uptown Mall", kind: "mall", minutes: 3, mode: "walk" },
       { name: "Uptown Parade", kind: "landmark", minutes: 3, mode: "walk" },

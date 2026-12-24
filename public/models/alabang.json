@@ -36,7 +36,7 @@
     "lot_trees": 700,
     "car_parks": 67,
     "parked_cars": 3500,
-    "roof_items": 1819,
+    "roof_items": 1801,
     "sidewalk_km": 132.2,
     "crossings": 751,
     "lamps": 370,
@@ -44,7 +44,7 @@
     "median_km": 15.1,
     "shrubs": 3323
   },
-  "sizeBytes": 3749280,
-  "generatedAt": "2026-12-23T08:07:03Z",
+  "sizeBytes": 3762384,
+  "generatedAt": "2026-12-24T06:21:55Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }
