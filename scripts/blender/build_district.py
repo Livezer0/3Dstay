@@ -1068,6 +1068,7 @@ class Materials:
         self.lamp = material("lamp_post", color="#3f6b55", rough=0.5, metal=0.4)
         self.styled = {}
         self.relief = {}
+        self.strips = {}
         self.palette = {}  # colours in use, by group: see shared()
         self.crown_gold = material("crown_gold", color="#b8955a", rough=0.35, metal=0.8)
         self.crown_metal = material("crown_metal", color="#8d949a", rough=0.4, metal=0.6)
@@ -1166,6 +1167,12 @@ class Materials:
             else:
                 self.relief[key] = material(f"facade_office_fin_{i}", color=color, rough=0.35, metal=0.5)
         return self.relief[key]
+
+    def light_strip(self, color):
+        """Decorative light tubes on a facade; the site makes light_strip* glow after dark."""
+        if color not in self.strips:
+            self.strips[color] = material(f"light_strip_{len(self.strips)}", color=color, rough=0.5)
+        return self.strips[color]
 
     def roof_paint(self, color):
         """A flat roof painted or covered in a colour seen in an aerial photo."""
@@ -2010,11 +2017,15 @@ def fin_front(mb, mats, ring, base, h, t, style, down, centre):
 
     for s in style["front"]:
         glass = s.get("glass")
-        mat = mats.facade_for({**style, "glass": glass, "wall": glass, "pattern": "curtain", "finish": None}) if glass else mats.relief_mat("slab", s["color"])
+        mat = mats.facade_for({"facade": "concrete", "glass": glass, "wall": glass, "pattern": "curtain"}) if glass else mats.relief_mat("slab", s["color"])
         drop = float(s.get("drop") or 0)
         panel(s["from"], s["to"], lambda f: base, lambda f, drop=drop: roof(f) - drop, 0.5 if glass else 0.9, mat)
     if style.get("rim"):
         panel(0.0, 1.0, lambda f: roof(f) - 1.6, roof, 0.95, mats.relief_mat("slab", style["rim"]))
+    if style.get("lights"):  # thin light tubes along the slope and up the high edge, lit after dark by the site
+        tube = mats.light_strip(style["lights"])
+        panel(0.0, 1.0, lambda f: roof(f) - 0.5, roof, 1.15, tube)
+        panel(0.0, 0.5 / length, lambda f: base + 6, lambda f: roof(f) - 0.4, 1.15, tube)
     if style.get("belts"):
         start = max([s["to"] for s in style["front"]], default=0.0)
         mat = mats.relief_mat("slab", style.get("belt_color") or style["wall"])
@@ -2023,6 +2034,22 @@ def fin_front(mb, mats, ring, base, h, t, style, down, centre):
             end = 1.0 if roof(1.0) >= z else start + (1 - start) * (roof(start) - z) / (roof(start) - roof(1.0))
             panel(start, end, lambda f, z=z: z - 0.3, lambda f, z=z: z, 0.6, mat)
             z += style["belts"] * FLOOR_M
+
+
+def lattice_crown(mb, mats, centre, z, radius, height, mast, color):
+    """An open pyramid of white steel tubes on eight posts, with a mast, as on the AXA Life tower."""
+    mat = mats.light_strip(color)
+    foot, tip = z + height * 0.22, z + height
+    x0, y0 = centre
+    spots = [(math.cos(math.pi * k / 4 + 0.39), math.sin(math.pi * k / 4 + 0.39)) for k in range(8)]
+    for k, (cx, cy) in enumerate(spots):
+        nx, ny = spots[(k + 1) % 8]
+        beam(mb, (x0 + cx * radius, y0 + cy * radius, z), (x0 + cx * radius, y0 + cy * radius, foot), 0.36, mat)
+        beam(mb, (x0 + cx * radius, y0 + cy * radius, foot), (x0 + cx * 0.6, y0 + cy * 0.6, tip), 0.36, mat)
+        for f in (0.0, 0.2, 0.4, 0.6, 0.8):
+            r, zz = radius * (1 - f) + 0.6 * f, foot + (tip - foot) * f
+            beam(mb, (x0 + cx * r, y0 + cy * r, zz), (x0 + nx * r, y0 + ny * r, zz), 0.22, mat)
+    beam(mb, (x0, y0, tip - 1), (x0, y0, tip + mast), 0.36, mat)
 
 
 def belt_lines(mb, mats, ring, base, h, style):
@@ -2054,6 +2081,9 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, par
         return
     facade, tile, pattern, frame = tower_look(t, rng, h, style, mats)
     shape = str(t.get("roof:shape", "")).lower()
+    if style and style.get("lattice"):  # an open steel pyramid on a flat roof, which the map draws as a solid one
+        shape = ""
+        lattice_crown(roofs, mats, centroid(ring), h, *style["lattice"])
     wall_top = shaped_roof(mb, roofs, mats, ring, base, h, shape, t, facade, tile, uoff, down)
     if wall_top is not None:
         relief(mb, mats, ring, base, wall_top, pattern, frame)
@@ -3159,15 +3189,16 @@ def build(data, bounds, mats, styles=None, cover_path=None):
             part_grid.setdefault((int(cx // 100), int(cy // 100)), []).append(len(parts) - 1)
     counts["building_parts"] = len(parts)
 
-    def parts_in(ring):
+    def parts_in(ring, key):
+        """The parts whose middle lies in this outline, or that name the building in `part_of` (extra-buildings.json)."""
         xs, ys = [p[0] for p in ring], [p[1] for p in ring]
         found = []
         for gx in range(int(min(xs) // 100), int(max(xs) // 100) + 1):
             for gy in range(int(min(ys) // 100), int(max(ys) // 100) + 1):
                 for i in part_grid.get((gx, gy), ()):
-                    if not parts[i]["used"] and point_in(parts[i]["c"], ring):
+                    if not parts[i]["used"] and not parts[i]["t"].get("part_of") and point_in(parts[i]["c"], ring):
                         found.append(parts[i])
-        return found
+        return found + [p for p in parts if p["t"].get("part_of") == key and not p["used"]]
 
     def fin_on_edge(p, ph, mine):
         """Does a thin, taller part (a glass fin) stand on the edge of this one's roof?"""
@@ -3266,7 +3297,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                 t = {**t, "name": named}
             if "building" in t:
                 ring = clean_ring(pts)
-                mine = parts_in(ring) if ring and parts else []
+                mine = parts_in(ring, f"{otype}/{oid}") if ring and parts else []
                 if ring and mine:
                     h = building_height(t)
                     style = styles.get(f"{otype}/{oid}")

@@ -16,6 +16,7 @@ export const atmosphere = {
   uCloudShade: { value: new THREE.Color("#9aa8b8") },
   uCloudCover: { value: 0.5 },
   uNight: { value: 0 },
+  uDisc: { value: 1 },
   uNoise: { value: null as THREE.Texture | null },
 };
 
@@ -30,6 +31,7 @@ export function setAtmosphere(light: DayLight) {
   a.uCloudShade.value.set(light.cloudShade);
   a.uCloudCover.value = light.cloudCover;
   a.uNight.value = Math.min(1, light.windows / 0.65);
+  a.uDisc.value = light.disc;
   a.uNoise.value ??= noiseTexture();
 }
 
@@ -49,6 +51,12 @@ vec3 skyGradient( vec3 d ) {
   // the sky brightens around the sun, most of all when it is low
   col += uGlow * ( pow( c, 6.0 ) * 0.16 + pow( c, 48.0 ) * 0.3 ) * ( 1.0 - uNight * 0.9 );
   return col;
+}`;
+
+/** The colour of the street lamps at a place: mostly sodium orange, whiter along some avenues. */
+export const LAMP_LIGHT_GLSL = /* glsl */ `
+vec3 lampLight( vec2 at, sampler2D clouds ) {
+  return mix( vec3( 1.0, 0.5, 0.16 ), vec3( 1.0, 0.8, 0.56 ), smoothstep( 0.42, 0.72, texture2D( clouds, at / 2600.0 ).r ) );
 }`;
 
 let noise: THREE.DataTexture | null = null;

@@ -22,6 +22,7 @@ ${SKY_UNIFORMS_GLSL}
 uniform vec3 uCloudLit;
 uniform vec3 uCloudShade;
 uniform float uCloudCover;
+uniform float uDisc;
 varying vec3 vDir;
 float cloudField( vec2 p ) {
   float big = texture2D( uNoise, p * 0.21 + 0.37 ).r;
@@ -33,14 +34,16 @@ void main() {
   vec3 d = normalize( vDir );
   vec3 col = skyGradient( d );
   float c = dot( d, uSunDir );
-  col += uSunCol * smoothstep( 0.99985, 0.99994, c ) * 6.0 * ( 1.0 - uNight * 0.75 ); // the sun, or the moon
+  col += uSunCol * smoothstep( 0.99985, 0.99994, c ) * 6.0 * ( 1.0 - uNight * 0.75 ) * uDisc; // the sun, or the moon
   if ( d.y > 0.012 ) {
     vec2 p = d.xz / ( d.y + 0.06 ) * 0.085 + uTime * vec2( 0.00035, 0.00012 );
     vec2 toSun = uSunDir.xz * 0.012;
     float trans = 1.0;
     vec3 sum = vec3( 0.0 );
+    // each pixel starts its walk through the cloud at another height, so that the steps do not show as lines
+    float start = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) );
     for ( int i = 0; i < 7; i ++ ) {
-      float h = float( i ) / 6.0; // 0 at the flat base, 1 at the top
+      float h = ( float( i ) + start ) / 7.0; // 0 at the flat base, 1 at the top
       vec2 q = p * ( 1.0 + h * 0.09 );
       float n = cloudField( q );
       float cut = 1.0 - uCloudCover + h * h * 0.2 + 0.04 * ( 1.0 - h );

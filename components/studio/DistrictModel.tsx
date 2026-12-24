@@ -9,8 +9,8 @@ import type { Area } from "@/lib/types";
 import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover } from "./CityStudio";
 import type { Ground } from "./ground";
-import { glassFacade } from "./glass";
-import { isMirror, useNeighbourReflections } from "./mirrorGlass";
+import { glassFacade, litFromStreet, NEAR_STREET_M } from "./glass";
+import { isMirror, useNeighbourReflections, type Spot } from "./mirrorGlass";
 import { reportProgress } from "./modelProgress";
 import { lanesOf, makeWater, wear } from "./surfaces";
 
@@ -178,6 +178,8 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
   const count = index ? index.count : pos.count;
   const done = new Uint8Array(pos.count);
   const data = Float32Array.from({ length: pos.count }, (_, i) => pos.getY(i));
+  // how near each point is to the street, for the light of the lamps on the lower floors (glass.ts)
+  g.setAttribute("street", new THREE.BufferAttribute(Uint8Array.from(data, (y) => Math.round(255 * Math.min(1, Math.max(0, 1 - y / NEAR_STREET_M)))), 1, true));
   const at = [0, 0, 0];
   for (let i = 0; i + 2 < count; i += 3) {
     for (let k = 0; k < 3; k++) at[k] = index ? index.getX(i + k) : i + k;
@@ -210,6 +212,8 @@ function LaidModel({
   windows,
   lightKey,
   names,
+  ground,
+  buildings,
   onBuildingHover,
   onBuildingPick,
 }: Omit<DistrictProps, "onReady"> & { scene: THREE.Object3D }) {
@@ -233,7 +237,8 @@ function LaidModel({
       o.castShadow = !name.startsWith("land") && !name.startsWith("water") && !name.startsWith("roads");
       o.receiveShadow = true;
       for (const m of materialsOf(o)) {
-        if (m.name.startsWith("facade") && m.map) glassFacade(m, isMirror(m));
+        if (m.name.startsWith("facade") && m.map) glassFacade(m, isMirror(m) ? 1 : m.name.startsWith("facade_office") ? 0.8 : 0.5);
+        else if (m.name.startsWith("facade")) litFromStreet(m);
         if (m.name.startsWith("water")) makeWater(m, "river");
         else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt") });
         else if (WORN.test(m.name)) wear(m, {});
@@ -252,6 +257,14 @@ function LaidModel({
     scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       for (const m of materialsOf(o)) {
+        if (m.name.startsWith("light_strip")) {
+          if (!m.userData.tube) {
+            m.userData.tube = true;
+            m.emissive.copy(m.color);
+            m.color.lerp(new THREE.Color("#8d877a"), 0.85); // by day the tubes are off, and dull
+          }
+          m.emissiveIntensity = windows * windows * 2.2;
+        }
         if (!m.emissiveMap) continue;
         m.emissive.set("#ffffff");
         m.emissiveIntensity = windows;
@@ -259,7 +272,14 @@ function LaidModel({
     });
   }, [scene, windows]);
 
-  useNeighbourReflections(scene, lightKey);
+  // the glass of the whole district shows what stands around its tallest building
+  const spot = useMemo<Spot | null>(() => {
+    const b = buildings?.reduce<NamedFootprint | null>((best, x) => (best && best.h >= x.h ? best : x), null);
+    if (!b) return null;
+    const [x, z] = centroid(b.pts);
+    return { x, y: ground.height(x, z) + b.h * 0.5, z, reach: Math.max(...b.pts.map(([px, pz]) => Math.hypot(px - x, pz - z))) + 4 };
+  }, [buildings, ground]);
+  useNeighbourReflections(scene, lightKey, spot);
 
   const hoverBuilding = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();

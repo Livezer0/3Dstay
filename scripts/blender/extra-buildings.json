@@ -184,6 +184,420 @@
     ]
    ],
    "note": "The dark recessed wing that joins the two towers of Paseo de Roces."
+  },
+  {
+   "id": 9000000101,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "170"
+   },
+   "ring": [
+    [
+     14.5597028,
+     121.0170573
+    ],
+    [
+     14.5598815,
+     121.0168005
+    ],
+    [
+     14.5599,
+     121.0168062
+    ],
+    [
+     14.5599275,
+     121.0167755
+    ],
+    [
+     14.5600858,
+     121.0168103
+    ],
+    [
+     14.5601636,
+     121.016813
+    ],
+    [
+     14.560206,
+     121.016834
+    ],
+    [
+     14.5599823,
+     121.0171609
+    ],
+    [
+     14.5597534,
+     121.0170365
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The tower itself, with the fold in its north-west front.",
+   "replaces": [
+    "way/28044227",
+    "way/580255691",
+    "way/580255692",
+    "way/1061369098"
+   ]
+  },
+  {
+   "id": 9000000102,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "217.3",
+    "roof:shape": "skillion",
+    "roof:direction": "125.5",
+    "roof:height": "36.3"
+   },
+   "ring": [
+    [
+     14.5598833,
+     121.0167835
+    ],
+    [
+     14.5596904,
+     121.0170608
+    ],
+    [
+     14.5596992,
+     121.0170672
+    ],
+    [
+     14.5598921,
+     121.01679
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The taller glass blade, along H.V. dela Costa Street."
+  },
+  {
+   "id": 9000000103,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "191",
+    "roof:shape": "skillion",
+    "roof:direction": "11.8",
+    "roof:height": "20"
+   },
+   "ring": [
+    [
+     14.5599132,
+     121.0167639
+    ],
+    [
+     14.5600877,
+     121.0168012
+    ],
+    [
+     14.5600855,
+     121.0168121
+    ],
+    [
+     14.559911,
+     121.0167748
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The lower glass blade, along Ayala Avenue."
+  },
+  {
+   "id": 9000000104,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "187"
+   },
+   "ring": [
+    [
+     14.5598946,
+     121.0167877
+    ],
+    [
+     14.559882,
+     121.0168058
+    ],
+    [
+     14.5599015,
+     121.01681
+    ],
+    [
+     14.5599225,
+     121.0167797
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The dark slot between the blades."
+  },
+  {
+   "id": 9000000105,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "188.5"
+   },
+   "ring": [
+    [
+     14.5600827,
+     121.0168639
+    ],
+    [
+     14.5599832,
+     121.0169103
+    ],
+    [
+     14.5600193,
+     121.0170309
+    ],
+    [
+     14.5601189,
+     121.0169845
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: Plant room on the roof, upper step."
+  },
+  {
+   "id": 9000000106,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "181.5"
+   },
+   "ring": [
+    [
+     14.5601143,
+     121.0168407
+    ],
+    [
+     14.5600827,
+     121.016862
+    ],
+    [
+     14.5601189,
+     121.0169827
+    ],
+    [
+     14.5601505,
+     121.0169613
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: Plant room on the roof, lower step."
+  },
+  {
+   "id": 9000000116,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "8"
+   },
+   "ring": [
+    [
+     14.5598202,
+     121.0167943
+    ],
+    [
+     14.5596572,
+     121.0170285
+    ],
+    [
+     14.5596926,
+     121.0170544
+    ],
+    [
+     14.5598555,
+     121.0168202
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The low white front on H.V. dela Costa Street."
+  },
+  {
+   "id": 9000000117,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "40"
+   },
+   "ring": [
+    [
+     14.560206,
+     121.016834
+    ],
+    [
+     14.5603722,
+     121.0169047
+    ],
+    [
+     14.560051,
+     121.0173251
+    ],
+    [
+     14.5598176,
+     121.0171738
+    ],
+    [
+     14.5599823,
+     121.0171609
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The base behind the tower."
+  },
+  {
+   "id": 9000000118,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "48"
+   },
+   "ring": [
+    [
+     14.5596809,
+     121.0170744
+    ],
+    [
+     14.5596625,
+     121.0171008
+    ],
+    [
+     14.5596772,
+     121.0171116
+    ],
+    [
+     14.5596956,
+     121.0170852
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: The free-standing white pier at the south-east end."
+  },
+  {
+   "id": 9000000110,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "24"
+   },
+   "ring": [
+    [
+     14.5599327,
+     121.0166495
+    ],
+    [
+     14.5599407,
+     121.0166512
+    ],
+    [
+     14.5599178,
+     121.0167639
+    ],
+    [
+     14.5599098,
+     121.0167622
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+  },
+  {
+   "id": 9000000111,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "21"
+   },
+   "ring": [
+    [
+     14.5599664,
+     121.0166795
+    ],
+    [
+     14.5599743,
+     121.0166812
+    ],
+    [
+     14.5599559,
+     121.0167721
+    ],
+    [
+     14.5599479,
+     121.0167704
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+  },
+  {
+   "id": 9000000112,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "18"
+   },
+   "ring": [
+    [
+     14.56,
+     121.0167094
+    ],
+    [
+     14.560008,
+     121.0167111
+    ],
+    [
+     14.559994,
+     121.0167802
+    ],
+    [
+     14.559986,
+     121.0167785
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+  },
+  {
+   "id": 9000000113,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "15"
+   },
+   "ring": [
+    [
+     14.5600337,
+     121.0167394
+    ],
+    [
+     14.5600417,
+     121.0167411
+    ],
+    [
+     14.5600321,
+     121.0167883
+    ],
+    [
+     14.5600241,
+     121.0167866
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+  },
+  {
+   "id": 9000000114,
+   "tags": {
+    "building:part": "yes",
+    "part_of": "way/1061369099",
+    "height": "12"
+   },
+   "ring": [
+    [
+     14.5600673,
+     121.0167693
+    ],
+    [
+     14.5600753,
+     121.016771
+    ],
+    [
+     14.5600701,
+     121.0167965
+    ],
+    [
+     14.5600622,
+     121.0167948
+    ]
+   ],
+   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
   }
  ],
  "binondo": [

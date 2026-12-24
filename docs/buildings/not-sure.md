@@ -6,15 +6,15 @@ Of the 2,362 buildings of 24 m and up in the model:
 |---|---|
 | Front and roof | 442 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 461 |
+| The front, not the roof | 465 |
 | Only the lower floors | 106 |
-| Nothing usable | 1325 |
+| Nothing usable | 1321 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 421
+## Not sure about anything: 417
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -24,7 +24,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Discovery Primea | Makati | 239 m | [open](https://www.google.com/maps/search/?api=1&query=14.553550,121.026781) |  |
 | Corporate Finance Plaza | Ortigas | 226 m | [open](https://www.google.com/maps/search/?api=1&query=14.585681,121.060741) |  |
 | BPI Headquarters | Makati | 224 m | [open](https://www.google.com/maps/search/?api=1&query=14.556408,121.020520) |  |
-| Alphaland Makati Place | Makati | 220 m | [open](https://www.google.com/maps/search/?api=1&query=14.562749,121.016102) |  |
 | Petron Megaplaza | Makati | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.561690,121.025824) | [Commons](https://commons.wikimedia.org/wiki/Category:Petron_Megaplaza) |
 | The Rise Makati | Makati | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.562242,121.013839) |  |
 | The Podium | Ortigas | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.585027,121.059267) |  |
@@ -33,7 +32,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Air Residences | Makati | 196 m | [open](https://www.google.com/maps/search/?api=1&query=14.562313,121.014560) |  |
 | One Central | Makati | 195 m | [open](https://www.google.com/maps/search/?api=1&query=14.561158,121.017352) |  |
 | Fairlane Residences | Ortigas | 193 m | [open](https://www.google.com/maps/search/?api=1&query=14.569649,121.055237) |  |
-| Yuchengco Tower | Makati | 192 m | [open](https://www.google.com/maps/search/?api=1&query=14.560828,121.016336) |  |
 | Avenida Home Depot | Binondo | 189 m | [open](https://www.google.com/maps/search/?api=1&query=14.602261,120.981400) |  |
 | SM Green Residences | Malate | 185 m | [open](https://www.google.com/maps/search/?api=1&query=14.567378,120.992479) |  |
 | Infinity Tower | BGC | 183 m | [open](https://www.google.com/maps/search/?api=1&query=14.547033,121.051339) |  |
@@ -164,7 +162,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Sora Tower | Ortigas | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.569702,121.049415) |  |
 | Tower C | Pasig | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.586318,121.081525) |  |
 | Tower D | Pasig | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.585704,121.081309) |  |
-| The Columns Tower 3 | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | BDO-Equitable Tower | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.557982,121.023823) | [Commons](https://commons.wikimedia.org/wiki/Category:BDO_Equitable_Tower) |
 | Easton Place | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.559357,121.019804) |  |
 | Makati Executive Tower I | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.557517,121.008900) | [Commons](https://commons.wikimedia.org/wiki/Category:Makati_Executive_Towers_%28Pio_del_Pilar%2C_Makati_City%29) |
@@ -240,7 +237,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Suntree Tower | Ortigas | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.585934,121.063379) |  |
 | President Towers | Quezon City | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.634367,121.039440) |  |
 | Skyland Plaza | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.561179,121.013492) |  |
-| Philippine AXA Life Tower | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.561449,121.014188) |  |
 | Rada Regency | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.556510,121.018947) |  |
 | Twenty-four Seven McKinley | BGC | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.547117,121.047937) |  |
 | Lion Tower | Binondo | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.605730,120.969591) |  |
@@ -467,7 +463,7 @@ Without a name on the map (43):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 283
+## Not sure about the roof only: 287
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -484,7 +480,9 @@ Without a name on the map (43):
 | Light 2 Residences Tower 1 | Ortigas | 205 m | [open](https://www.google.com/maps/search/?api=1&query=14.574747,121.049782) |  |
 | T One Garden Residences | Binondo | 205 m | [open](https://www.google.com/maps/search/?api=1&query=14.604630,120.976215) |  |
 | 1328 Soler Residences | Binondo | 200 m | [open](https://www.google.com/maps/search/?api=1&query=14.603223,120.978033) |  |
+| Alphaland Makati Place | Makati | 196 m | [open](https://www.google.com/maps/search/?api=1&query=14.562749,121.016102) |  |
 | The Seasons Residences | BGC | 195 m | [open](https://www.google.com/maps/search/?api=1&query=14.558492,121.052608) |  |
+| RCBC Plaza | Makati | 192 m | [open](https://www.google.com/maps/search/?api=1&query=14.560828,121.016336) |  |
 | The Viridian at Greenhills | Cubao | 190 m | [open](https://www.google.com/maps/search/?api=1&query=14.601812,121.052378) |  |
 | The Exchange Square | Ortigas | 188 m | [open](https://www.google.com/maps/search/?api=1&query=14.582684,121.060458) |  |
 | Primex Tower | Cubao | 186 m | [open](https://www.google.com/maps/search/?api=1&query=14.601791,121.058689) |  |
@@ -650,6 +648,8 @@ Without a name on the map (43):
 | West Tower | Ortigas | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.582577,121.061333) |  |
 | Seda Vertis North | Quezon City | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.650469,121.035552) |  |
 | Chinatown Steel Towers Condo Corporation | Binondo | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.599238,120.970316) |  |
+| Philippine AXA Life Tower | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.561449,121.014188) |  |
+| The Columns Ayala Avenue | Makati | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |

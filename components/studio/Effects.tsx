@@ -61,7 +61,7 @@ export default function Effects({ windows, saturation, lowGpu = false, heights =
       <N8AO ref={opaqueOnly} aoRadius={24} distanceFalloff={0.6} intensity={3} halfRes quality="performance" />
       {glow ? <Bloom ref={bloom} intensity={0.5} luminanceThreshold={0.55} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
       <HueSaturation ref={grade} saturation={0} />
-      <BrightnessContrast contrast={0.1} />
+      <BrightnessContrast contrast={0.17} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       {heights ? <Heights {...heights} /> : <></>}
       <Vignette offset={0.32} darkness={0.38} />

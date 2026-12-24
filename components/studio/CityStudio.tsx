@@ -1031,11 +1031,11 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
     <>
       {hasGround ? (
         // Manila haze: the city stays crisp, the bay and the mountains fade into the sky
-        <fogExp2 attach="fog" args={[light.fog, isAll ? light.haze * 0.42 : light.haze]} />
+        <fogExp2 attach="fog" args={[light.fog, isAll ? light.haze * 0.24 : light.haze]} />
       ) : (
         <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
       )}
-      {isAll && hasGround && <HighHaze density={light.haze * 0.42} />}
+      {isAll && hasGround && <HighHaze density={light.haze * 0.24} />}
       <SkyDome radius={60000} />
       {light.stars > 0.05 && <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />}
       {/* heights above the sea, lowered to the scene's own zero */}
@@ -1045,7 +1045,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
         {showSurroundings && ground && standIn && <LiteDistricts key={standIn.slug} districts={[standIn]} ground={ground} center={center} preset={lightPreset} windows={light.windows} hidden={null} />}
         {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} />}
       </group>
-      <hemisphereLight args={["#c4d6ff", "#4a4540", light.hemi]} />
+      <hemisphereLight args={[light.hemiColor, "#4a4540", light.hemi]} />
       <directionalLight
         key={radius}
         position={isAll ? [light.sun[0] * 8, light.sun[1] * 8, light.sun[2] * 8] : light.sun}

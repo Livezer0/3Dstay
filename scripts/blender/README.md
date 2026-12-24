@@ -131,7 +131,8 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 | `parts` | another look or `h` for single `building:part` shapes, by id |
 | `finish` | `mirror` for glass in which a photo shows the towers around it: the site draws those reflections (`components/studio/mirrorGlass.ts`). For now one building per district |
 | `belts`, `belt_color` | a thin line round the glass on every so many floors, and its colour |
-| `front`, `rim` | for a sloped glass fin, inside `parts`: the strips on its outer face from the high end down (`from`, `to`, and `color` or `glass`, `drop`), and the metal edge along the slope |
+| `front`, `rim`, `lights` | for a sloped glass fin, inside `parts`: the strips on its outer face from the high end down (`from`, `to`, and `color` or `glass`, `drop`), the metal edge along the slope, and the colour of light tubes along it (`light_strip*`, lit after dark) |
+| `lattice` | an open steel pyramid on the roof: `[radius, height, mast, colour]` |
 | `tower`, `podium_floors` | how much of the outline the tower fills (1 = all) and how many floors its podium has |
 | `seen` | what the photos show: `full`, `front`, `sister`, `base` or `none` |
 
@@ -145,7 +146,8 @@ too small to read their design. The colour replaces the generic one (`measured_w
 guess, so these buildings still count as not confirmed. A style entry always wins.
 
 **Buildings the map does not have yet.** `extra-buildings.json` adds shapes read from a photo, by district, and
-`replaces` drops outdated ones. Remove an entry once OpenStreetMap has the building.
+`replaces` drops outdated ones. A `building:part` there can name its building in the tag `part_of`, so a tower can be shaped
+piece by piece from photos (GT Tower International). Remove an entry once OpenStreetMap has the building.
 
 **Heights the map lacks.** `measured-heights.json` corrects heights and floor counts by OpenStreetMap id: `h` (roof),
 `top` (published, to the top), `floors`, and `src` (`satellite`, `floors` or `published`). `build_district.py` puts them

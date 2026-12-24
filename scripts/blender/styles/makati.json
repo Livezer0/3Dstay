@@ -1650,36 +1650,246 @@
     "Makati_014"
    ]
   },
-  "way/1061369099": {
-   "name": "GT Tower International",
-   "facade": "glass",
-   "wall": "#8f9ba8",
-   "glass": "#2b3846",
-   "finish": "mirror",
-   "pattern": "curtain",
-   "seen": "full",
-   "crown": "peaks",
-   "crown_h": 32,
-   "crown_color": "#5d7188",
-   "belts": 5,
-   "belt_color": "#9aa3ab",
+  "way/477674254": {
+   "facade": "concrete",
+   "wall": "#dfd8d0",
+   "glass": "#46505a",
+   "pattern": "punched",
+   "crown": "flat",
+   "cap_color": "#c8a26c",
+   "seen": "front",
+   "note": "photo over Ayala Avenue at dusk, sent by the owner of the app",
    "parts": {
-    "580255692": {
-     "rim": "#c3c8cc",
-     "front": [
-      {"from": 0, "to": 0.1, "color": "#c3c8cc"},
-      {"from": 0.1, "to": 0.27, "glass": "#1c242d", "drop": 1.6},
-      {"from": 0.27, "to": 0.31, "color": "#c3c8cc"}
-     ]
+    "477674253": {
+     "h": 195.5
     },
-    "1061369098": {
-     "rim": "#c3c8cc",
-     "front": [
-      {"from": 0, "to": 0.3, "glass": "#1c242d", "drop": 3},
-      {"from": 0.3, "to": 0.38, "color": "#c3c8cc"}
+    "477674251": {
+     "h": 175
+    },
+    "477674248": {
+     "h": 138
+    }
+   }
+  },
+  "relation/5472566": {
+   "name": "RCBC Plaza",
+   "facade": "glass",
+   "wall": "#bdb7b5",
+   "glass": "#2f4a49",
+   "pattern": "ribbon",
+   "crown": "flat",
+   "seen": "front",
+   "note": "photo over Ayala Avenue at dusk, sent by the owner of the app",
+   "parts": {
+    "368383980": {
+     "h": 183,
+     "facade": "concrete",
+     "pattern": "ribbon"
+    },
+    "368383981": {
+     "facade": "concrete",
+     "pattern": "blank",
+     "wall": "#c9c3c2"
+    },
+    "368383984": {
+     "facade": "concrete",
+     "pattern": "blank",
+     "wall": "#c9c3c2"
+    },
+    "977798399": {
+     "facade": "concrete",
+     "pattern": "blank",
+     "wall": "#bdb7b5"
+    }
+   }
+  },
+  "way/22788857": {
+   "name": "The Columns Ayala Avenue",
+   "facade": "concrete",
+   "wall": "#e9e5e1",
+   "glass": "#3b444c",
+   "pattern": "punched",
+   "accent": "#a87a70",
+   "accent_as": "strips",
+   "plant_color": "#a87a70",
+   "seen": "front",
+   "note": "photo over Ayala Avenue at dusk, sent by the owner of the app",
+   "parts": {
+    "1061369095": {
+     "h": 93
+    },
+    "1061369096": {
+     "h": 93
+    },
+    "1061369097": {
+     "h": 93
+    }
+   }
+  },
+  "way/32867972": {
+   "facade": "concrete",
+   "wall": "#d2cfcc",
+   "glass": "#28456f",
+   "pattern": "ribbon",
+   "crown": "flat",
+   "seen": "front",
+   "note": "photo over Ayala Avenue at dusk, sent by the owner of the app",
+   "parts": {
+    "533191760": {
+     "lattice": [
+      11,
+      13,
+      10,
+      "#dfe8df"
      ]
     }
    }
+  },
+  "way/35972847": {
+   "facade": "concrete",
+   "wall": "#969aa5",
+   "glass": "#3a424e",
+   "pattern": "blank",
+   "roof": "#5c6272",
+   "h": 20,
+   "crown": "flat",
+   "seen": "front",
+   "note": "photo over Ayala Avenue at dusk, sent by the owner of the app"
+  },
+  "way/1061369099": {
+   "name": "GT Tower International",
+   "facade": "glass",
+   "wall": "#7c858d",
+   "glass": "#232d38",
+   "finish": "mirror",
+   "pattern": "curtain",
+   "seen": "full",
+   "belts": 5,
+   "belt_color": "#7b858e",
+   "parts": {
+    "9000000102": {
+     "rim": "#c3c8cc",
+     "lights": "#ff9d1c",
+     "front": [
+      {
+       "from": 0,
+       "to": 0.12,
+       "color": "#c3c8cc"
+      },
+      {
+       "from": 0.12,
+       "to": 0.26,
+       "glass": "#1c242d",
+       "drop": 1.6
+      },
+      {
+       "from": 0.26,
+       "to": 0.3,
+       "color": "#c3c8cc"
+      }
+     ]
+    },
+    "9000000103": {
+     "rim": "#c3c8cc",
+     "lights": "#ff9d1c",
+     "front": [
+      {
+       "from": 0,
+       "to": 0.13,
+       "color": "#c3c8cc"
+      }
+     ]
+    },
+    "9000000104": {
+     "facade": "glass",
+     "wall": "#1c242d",
+     "glass": "#1c242d",
+     "pattern": "curtain",
+     "finish": null,
+     "belts": null
+    },
+    "9000000105": {
+     "facade": "concrete",
+     "wall": "#8f8a93",
+     "glass": "#8f8a93",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000106": {
+     "facade": "concrete",
+     "wall": "#8f8a93",
+     "glass": "#8f8a93",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000116": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#39424a",
+     "pattern": "punched",
+     "finish": null,
+     "belts": null
+    },
+    "9000000117": {
+     "facade": "concrete",
+     "wall": "#c9c7c2",
+     "glass": "#39424a",
+     "pattern": "ribbon",
+     "finish": null,
+     "belts": null
+    },
+    "9000000118": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#c9c7c2",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000110": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#c9c7c2",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000111": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#c9c7c2",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000112": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#c9c7c2",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000113": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#c9c7c2",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    },
+    "9000000114": {
+     "facade": "concrete",
+     "wall": "#d5d3cd",
+     "glass": "#c9c7c2",
+     "pattern": "blank",
+     "finish": null,
+     "belts": null
+    }
+   },
+   "crown": "flat"
   },
   "way/22788808": {
    "name": "Philamlife Tower",

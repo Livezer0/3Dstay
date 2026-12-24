@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { atmosphere, SKY_UNIFORMS_GLSL, withAtmosphere } from "./atmosphere";
+import { atmosphere, LAMP_LIGHT_GLSL, SKY_UNIFORMS_GLSL, withAtmosphere } from "./atmosphere";
 
 /** Shader patches for the ground surfaces: water that mirrors the sky, and streets with traffic wear. */
 
@@ -152,7 +152,7 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
     // height over the street, kept from before the model was laid on the hills (ground.ts)
     shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nattribute float above;\nvarying float vAbove;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAbove = above;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uNight;")
+      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uNight;" + LAMP_LIGHT_GLSL)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
@@ -183,14 +183,14 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-        float lamps = 0.16;
+        float lamps = 0.6;
         #ifdef USE_MAP
         if ( uLanes > 0.5 ) {
           float m = ( fract( vMapUv.y * 0.75 ) - 0.5 ) * 32.0;
-          lamps = 0.2 + 0.75 * exp( - m * m / 60.0 );
+          lamps = 1.0 + 3.2 * exp( - m * m / 60.0 );
         }
         #endif
-        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.74, 0.46 ) * lamps * uNight * step( -0.001, vAbove ) * ( 1.0 - smoothstep( 14.0, 22.0, vAbove ) );`,
+        totalEmissiveRadiance += diffuseColor.rgb * lampLight( vWPos.xz, uNoise ) * lamps * uNight * step( -0.001, vAbove ) * ( 1.0 - smoothstep( 14.0, 22.0, vAbove ) );`,
       )
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp( roughnessFactor + wearRough - stains * 0.08, 0.3, 1.0 );");
   };
