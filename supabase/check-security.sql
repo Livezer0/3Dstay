@@ -164,7 +164,12 @@ begin
         (70, 'A user can''t add an invented building', host_a, format('select public.add_tower(%L, ''osm-way-1'', ''Fake'', ''Makati'', ''Makati'', 14.55, 121.02, 10)', host_a), 'refused: permission denied%'),
         (71, 'Five inquiries from one address are fine', null, format('insert into public.inquiries (unit_id, name, email, phone) select %L, ''x'', ''a@check.invalid'', ''0917000000'' from generate_series(1, 5)', unit_r), '5 rows'),
         (72, 'The sixth is refused', null, format('insert into public.inquiries (unit_id, name, email, phone) values (%L, ''x'', ''A@check.invalid'', ''0917000000'')', unit_r), 'refused: too_many_inquiries'),
-        (73, 'So are 60 from different addresses', null, format('insert into public.inquiries (unit_id, name, email, phone) select %L, ''x'', n || ''@check.invalid'', ''0917000000'' from generate_series(1, 60) n', unit_r), 'refused: too_many_inquiries')
+        (73, 'So are 60 from different addresses', null, format('insert into public.inquiries (unit_id, name, email, phone) select %L, ''x'', n || ''@check.invalid'', ''0917000000'' from generate_series(1, 60) n', unit_r), 'refused: too_many_inquiries'),
+        (74, 'A staycation can be asked about with dates', null, format('insert into public.inquiries (unit_id, name, email, phone, check_in, check_out, guests) values (%L, ''x'', ''s@check.invalid'', ''0917000000'', %L, %L, 2)', unit_a, day, day + 2), '1 rows'),
+        (75, 'Not without dates', null, format('insert into public.inquiries (unit_id, name, email, phone) values (%L, ''x'', ''s@check.invalid'', ''0917000000'')', unit_a), 'refused: new row violates row-level security%'),
+        (76, 'Nor with dates the wrong way round', null, format('insert into public.inquiries (unit_id, name, email, phone, check_in, check_out, guests) values (%L, ''x'', ''s@check.invalid'', ''0917000000'', %L, %L, 2)', unit_a, day + 2, day), 'refused: %inquiries_stay_check%'),
+        (77, 'Other hosts can''t read it', host_b, 'select * from public.inquiries', '0 rows'),
+        (78, 'Its host can', host_a, 'select * from public.inquiries where check_in is not null', '1 rows')
       ) as t (nr, what, who, stmt, want) order by nr
     loop
       got := pg_temp.attempt(c.who::uuid, c.stmt);

@@ -247,6 +247,9 @@ export const supabaseRepo: Repo = {
       phone: input.phone,
       message: input.message,
       preferred_viewing_date: input.preferredViewingDate,
+      check_in: input.stay?.checkIn ?? null,
+      check_out: input.stay?.checkOut ?? null,
+      guests: input.stay?.guests ?? null,
     });
     if (error) fail(error);
   },

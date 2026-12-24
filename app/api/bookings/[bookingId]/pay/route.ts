@@ -1,4 +1,5 @@
 import { handleError, jsonError, readJson, str } from "@/lib/api";
+import { onlineBooking } from "@/lib/mode";
 import { openCheckout, settleOpen } from "@/lib/payments";
 import { PaymongoError } from "@/lib/paymongo";
 import { getRepo } from "@/lib/repo";
@@ -25,6 +26,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/bookings/[b
   const token = str(body?.token, 64);
   const origin = siteOrigin(body?.origin);
   if (!token || (body?.action !== "check" && !(body?.action === "open" && origin))) return jsonError("token and a valid action are required", 400);
+  if (body.action === "open" && !onlineBooking()) return jsonError("Online payment is not open yet. No money was taken", 403);
   try {
     const repo = getRepo();
     const booking = (await repo.getBookingsByTokens([token])).find((b) => b.id === bookingId);

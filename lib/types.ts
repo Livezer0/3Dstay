@@ -174,6 +174,10 @@ export interface Inquiry {
   phone: string;
   message: string;
   preferred_viewing_date: string | null;
+  /** The stay asked about; null for rentals and units for sale. */
+  check_in: string | null;
+  check_out: string | null;
+  guests: number | null;
   created_at: string;
 }
 

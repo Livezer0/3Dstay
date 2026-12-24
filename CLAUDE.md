@@ -40,6 +40,10 @@
 ## Browser requests
 - Call our own API with `ask()` (`lib/request.ts`), never bare `fetch`: it returns the error to show, also without internet. Show it with a way to try again.
 
+## Inquiries first
+- Staycations are inquiry-only until `NEXT_PUBLIC_ONLINE_BOOKING=true` (`lib/mode.ts`): no payment, no ID upload, dates are not held. `/api/bookings` and opening a payment page refuse while it is off. An inquiry about a stay always carries dates and guests, one about a rental or sale never does (`schema.sql` enforces it).
+- `/privacy`, `/terms` and `/contact` take the operator's details from the `NEXT_PUBLIC_OPERATOR_*` and `NEXT_PUBLIC_CONTACT_*` settings. Keep the privacy page true when the data the site collects changes.
+
 ## iCal sync invariants
 - Parse `VEVENT` blocks strictly by `UID` (never match/dedupe by date range).
 - `DTEND` is exclusive: it is the checkout morning, not a blocked night.

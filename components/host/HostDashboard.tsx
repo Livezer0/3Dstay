@@ -9,6 +9,7 @@ import { floorsOf, towerIdFor } from "@/lib/buildings";
 import { addDays, formatDate, manilaToday } from "@/lib/dates";
 import { formatPhp } from "@/lib/pricing";
 import { AMENITIES, LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, MAX_PHOTOS, unitPriceLabel } from "@/lib/listing";
+import { onlineBooking } from "@/lib/mode";
 import { ask } from "@/lib/request";
 import { EditUnit, UnitNumberField } from "./EditUnit";
 import { UnitPhotos, uploadPhotos } from "./UnitPhotos";
@@ -138,7 +139,23 @@ const SOURCE_STYLE: Record<BlockedDate["source"], { label: string; cls: string }
 
 function UnitRow({ unit, tower, blocks, inquiries, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
   if (unit.listing_type !== "stay") return <InquiryUnitRow unit={unit} tower={tower} inquiries={inquiries} onChanged={onChanged} />;
-  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} bookings={bookings} now={now} onChanged={onChanged} />;
+  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} inquiries={inquiries} bookings={bookings} now={now} onChanged={onChanged} />;
+}
+
+function InquiryList({ inquiries }: { inquiries: Inquiry[] }) {
+  return (
+    <ul className="mt-4 divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
+      {inquiries.map((q) => (
+        <li key={q.id} className="py-3 text-sm">
+          <p className="font-medium">{q.name} · <a className="underline" href={`mailto:${q.email}`}>{q.email}</a> · <a className="underline" href={`tel:${q.phone.replace(/\s/g, "")}`}>{q.phone}</a></p>
+          {q.check_in && q.check_out && <p className="text-neutral-600">{formatDate(q.check_in)} → {formatDate(q.check_out)} · {q.guests} guest{q.guests === 1 ? "" : "s"}</p>}
+          {q.preferred_viewing_date && <p className="text-neutral-600">Viewing: {formatDate(q.preferred_viewing_date, { weekday: "short", month: "short", day: "numeric" })}</p>}
+          {q.message && <p className="mt-1 text-neutral-700">“{q.message}”</p>}
+          <p className="text-xs text-neutral-400">{new Date(q.created_at).toLocaleString("en-PH")}</p>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tower?: Tower; inquiries: Inquiry[]; onChanged: () => Promise<void> }) {
@@ -153,16 +170,7 @@ function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tow
         <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700">{inquiries.length} inquir{inquiries.length === 1 ? "y" : "ies"}</span>
       </div>
       {inquiries.length > 0 ? (
-        <ul className="mt-4 divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
-          {inquiries.map((q) => (
-            <li key={q.id} className="py-3 text-sm">
-              <p className="font-medium">{q.name} · <a className="underline" href={`mailto:${q.email}`}>{q.email}</a> · <a className="underline" href={`tel:${q.phone.replace(/\s/g, "")}`}>{q.phone}</a></p>
-              {q.preferred_viewing_date && <p className="text-neutral-600">Viewing: {formatDate(q.preferred_viewing_date, { weekday: "short", month: "short", day: "numeric" })}</p>}
-              {q.message && <p className="mt-1 text-neutral-700">“{q.message}”</p>}
-              <p className="text-xs text-neutral-400">{new Date(q.created_at).toLocaleString("en-PH")}</p>
-            </li>
-          ))}
-        </ul>
+        <InquiryList inquiries={inquiries} />
       ) : (
         <p className="mt-3 text-sm text-neutral-500">No inquiries yet.</p>
       )}
@@ -210,7 +218,7 @@ function UnitBookings({ bookings, now, onChanged }: { bookings: HostBooking[]; n
   );
 }
 
-function StayUnitRow({ unit, tower, blocks, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
+function StayUnitRow({ unit, tower, blocks, inquiries, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
   const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -308,7 +316,14 @@ function StayUnitRow({ unit, tower, blocks, bookings, now, onChanged }: { unit: 
         </div>
       </div>
 
-      <UnitBookings bookings={bookings} now={now} onChanged={onChanged} />
+      {(!onlineBooking() || inquiries.length > 0) && (
+        <div className="mt-4">
+          <p className="mb-2 text-sm font-semibold">Inquiries ({inquiries.length})</p>
+          {inquiries.length > 0 ? <InquiryList inquiries={inquiries} /> : <p className="text-sm text-neutral-500">No inquiries yet.</p>}
+          {inquiries.length > 0 && !onlineBooking() && <p className="mt-2 text-xs text-neutral-500">Reply by email or phone. Once you agree on a stay, block its dates below so nobody else asks for them.</p>}
+        </div>
+      )}
+      {(onlineBooking() || bookings.length > 0) && <UnitBookings bookings={bookings} now={now} onChanged={onChanged} />}
 
       <div className="mt-4">
         <p className="mb-2 text-sm font-semibold">Upcoming blocked dates</p>

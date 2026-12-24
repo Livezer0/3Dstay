@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { SiteFooter } from "@/components/ui/SiteFooter";
 import { UnitBooking } from "@/components/booking/UnitBooking";
 import { UnitInquiry } from "@/components/unit/UnitInquiry";
 import { isIsoDate, manilaToday, nightsBetween } from "@/lib/dates";
+import { onlineBooking } from "@/lib/mode";
 import { getRepo } from "@/lib/repo";
 
 export const metadata: Metadata = { title: "Unit details — Manila3D Stays" };
@@ -17,6 +19,7 @@ export default function UnitPage(props: PageProps<"/units/[unitId]">) {
       <Suspense fallback={<div className="mt-6 h-96 animate-pulse rounded-3xl bg-neutral-200" />}>
         <UnitLoader {...props} />
       </Suspense>
+      <SiteFooter />
     </main>
   );
 }
@@ -43,6 +46,7 @@ async function UnitLoader({ params, searchParams }: PageProps<"/units/[unitId]">
 
   return (
     <UnitBooking
+      online={onlineBooking()}
       unit={unit}
       nightlyRate={unit.nightly_rate_php}
       tower={tower}

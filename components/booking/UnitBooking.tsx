@@ -6,10 +6,13 @@ import { UnitFacts, UnitGallery } from "@/components/unit/UnitShowcase";
 import { formatDate, isRangeFree } from "@/lib/dates";
 import { saveToken } from "@/lib/guest-tokens";
 import { formatPhp, quote } from "@/lib/pricing";
+import { ask } from "@/lib/request";
 import type { Booking, DateRange, Tower, Unit } from "@/lib/types";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
 
 export interface UnitBookingProps {
+  /** False: the form sends the host an inquiry; no ID, no payment, and the dates stay open. */
+  online: boolean;
   unit: Unit;
   /** The unit's nightly rate (stays always have one). */
   nightlyRate: number;
@@ -26,7 +29,7 @@ function isFieldErrors(v: unknown): v is FieldErrors {
   return typeof v === "object" && v !== null && Object.values(v).every((x) => typeof x === "string");
 }
 
-export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn, initialCheckOut, initialGuests }: UnitBookingProps) {
+export function UnitBooking({ online, unit, nightlyRate, tower, blocked, initialCheckIn, initialCheckOut, initialGuests }: UnitBookingProps) {
   const router = useRouter();
   const validInitial =
     initialCheckIn && initialCheckOut && initialCheckOut > initialCheckIn && isRangeFree(initialCheckIn, initialCheckOut, blocked);
@@ -36,6 +39,8 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
   });
   const [guests, setGuests] = useState(initialGuests);
   const [submitting, setSubmitting] = useState(false);
+  /** What the host was asked, kept apart from the calendar, which can still change. */
+  const [sent, setSent] = useState<{ checkIn: string; checkOut: string; guests: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
@@ -55,6 +60,20 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
     setSubmitting(true);
     setError(null);
     setFieldErrors({});
+    if (!online) {
+      const res = await ask("/api/inquiries", {
+        method: "POST",
+        json: {
+          unitId: unit.id, checkIn: range.checkIn, checkOut: range.checkOut, guests,
+          name: form.get("guestName"), email: form.get("guestEmail"), phone: form.get("guestPhone"), message: form.get("message"),
+        },
+      });
+      setSubmitting(false);
+      if (res.ok) return setSent({ checkIn: range.checkIn, checkOut: range.checkOut, guests });
+      setError(res.error);
+      if (res.status === 409) router.refresh();
+      return;
+    }
     try {
       const res = await fetch("/api/bookings", { method: "POST", body: form });
       const body: unknown = await res.json();
@@ -94,7 +113,13 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
           </section>
         </div>
 
-        {/* Booking card */}
+        {sent ? (
+          <div role="status" className="h-fit space-y-2 rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900 lg:sticky lg:top-6">
+            <p className="text-lg font-semibold">Inquiry sent</p>
+            <p className="text-sm">You asked for {formatDate(sent.checkIn)} to {formatDate(sent.checkOut)}, {sent.guests} guest{sent.guests > 1 ? "s" : ""}. The host will contact you by email or mobile.</p>
+            <p className="text-sm">The dates are not held yet. Before you send any money, make sure the host has confirmed them and that you know who you are paying.</p>
+          </div>
+        ) : (
         <form onSubmit={onSubmit} className="h-fit space-y-4 rounded-3xl border border-neutral-200 bg-white p-5 shadow-lg lg:sticky lg:top-6" noValidate>
           <p className="text-xl">
             <span className="font-semibold">{formatPhp(nightlyRate)}</span>
@@ -123,9 +148,9 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
           </label>
 
           <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold">Guest details (for the condo PMO)</legend>
+            <legend className="text-sm font-semibold">{online ? "Guest details (for the condo PMO)" : "Your details"}</legend>
             <label className="block text-sm">
-              Full name (as on ID)
+              {online ? "Full name (as on ID)" : "Full name"}
               <input name="guestName" required autoComplete="name" className={inputCls} />
               {fieldErrors.guestName && <span className="text-xs text-rose-600">{fieldErrors.guestName}</span>}
             </label>
@@ -139,12 +164,19 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
               <input name="guestPhone" type="tel" required autoComplete="tel" placeholder="+63 917 123 4567" className={inputCls} />
               {fieldErrors.guestPhone && <span className="text-xs text-rose-600">{fieldErrors.guestPhone}</span>}
             </label>
+            {online ? (
             <label className="block text-sm">
               Valid government ID
               <input name="idDocument" type="file" required accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" className="mt-1 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-white" />
               <span className="mt-1 block text-xs text-neutral-500">Required by building PMOs for lobby authorization. JPG, PNG, HEIC or PDF up to 5 MB. Stored privately.</span>
               {fieldErrors.idDocument && <span className="text-xs text-rose-600">{fieldErrors.idDocument}</span>}
             </label>
+            ) : (
+            <label className="block text-sm">
+              Message (optional)
+              <textarea name="message" rows={3} maxLength={2000} placeholder="Arrival time, parking, special occasion…" className={inputCls} />
+            </label>
+            )}
           </fieldset>
 
           {q && (
@@ -152,22 +184,27 @@ export function UnitBooking({ unit, nightlyRate, tower, blocked, initialCheckIn,
               <div className="flex justify-between"><dt>{formatPhp(q.nightlyRate)} × {q.nights} night{q.nights > 1 ? "s" : ""}</dt><dd>{formatPhp(q.subtotal)}</dd></div>
               <div className="flex justify-between"><dt>Cleaning fee</dt><dd>{formatPhp(q.cleaningFee)}</dd></div>
               <div className="flex justify-between"><dt>Platform fee <span className="rounded bg-emerald-100 px-1 text-[11px] font-semibold text-emerald-800">0% launch promo</span></dt><dd>{formatPhp(q.platformFee)}</dd></div>
-              <div className="flex justify-between border-t border-neutral-200 pt-2 text-base font-semibold"><dt>Total</dt><dd>{formatPhp(q.total)}</dd></div>
+              <div className="flex justify-between border-t border-neutral-200 pt-2 text-base font-semibold"><dt>{online ? "Total" : "Estimated total"}</dt><dd>{formatPhp(q.total)}</dd></div>
             </dl>
           )}
 
+          {online && (
           <div className="flex gap-3 rounded-2xl bg-emerald-50 p-3 text-emerald-900">
             <span className="text-xl" aria-hidden>🛡️</span>
             <p className="text-sm"><strong>Payment Protected</strong> — Held safely until 24 hours after check-in</p>
           </div>
+          )}
 
           {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
 
           <button type="submit" disabled={submitting || !q} className="w-full rounded-xl bg-rose-500 py-3 font-semibold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-50">
-            {submitting ? "Reserving…" : q ? `Reserve · ${formatPhp(q.total)}` : "Select dates to reserve"}
+            {online
+              ? submitting ? "Reserving…" : q ? `Reserve · ${formatPhp(q.total)}` : "Select dates to reserve"
+              : submitting ? "Sending…" : q ? "Send inquiry" : "Select dates to ask the host"}
           </button>
-          <p className="text-center text-xs text-neutral-500">Dates are held for you as soon as you reserve.</p>
+          <p className="text-center text-xs text-neutral-500">{online ? "Dates are held for you as soon as you reserve." : "Free to send. The host confirms the dates, price and how to pay. Manila3D Stays does not collect payment. Your details go only to this unit\u2019s host."}</p>
         </form>
+        )}
       </div>
     </div>
   );

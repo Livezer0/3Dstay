@@ -9,6 +9,7 @@ import { BuildingSearch, type BuildingChoice } from "@/components/ui/BuildingSea
 import { ResponsiveSheet } from "@/components/ui/ResponsiveSheet";
 import { kindLabel, type Building } from "@/lib/buildings";
 import { DEFAULT_FILTERS, filterTowers, type Filters } from "@/lib/filters";
+import { onlineBooking } from "@/lib/mode";
 import type { DiscoveryData } from "@/lib/types";
 import { BuildingPanel } from "./BuildingPanel";
 import { FallbackMap } from "./FallbackMap";
@@ -165,8 +166,9 @@ export function Explorer({ data, googleMapsKey, mapboxToken, dataMode }: { data:
           {/* on a phone the field takes the whole bar while typing */}
           <BuildingSearch dark towers={data.towers} counts={counts} onPick={onFound} className="min-w-0 flex-1 max-md:focus-within:absolute max-md:focus-within:inset-x-2 md:max-w-md" />
           <nav className="flex shrink-0 gap-4 text-sm font-medium text-neutral-400">
-            <Link href="/trips" className="hover:text-white">Trips</Link>
+            {onlineBooking() && <Link href="/trips" className="hover:text-white">Trips</Link>}
             <Link href="/host" className="hover:text-white">Host</Link>
+            <Link href="/contact" className="hover:text-white">Contact</Link>
           </nav>
         </div>
         <FilterBar filters={filters} onChange={onFilters} resultCount={results.length} />

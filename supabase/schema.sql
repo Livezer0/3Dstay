@@ -443,7 +443,7 @@ alter table public.refunds enable row level security;
 revoke all on public.payment_sessions, public.refunds from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- inquiries (long-term rentals and units for sale are inquired about, not booked)
+-- inquiries (about rentals, units for sale and, while online booking is off, staycations)
 -- ---------------------------------------------------------------------------
 create table if not exists public.inquiries (
   id                      uuid primary key default gen_random_uuid(),
@@ -453,7 +453,19 @@ create table if not exists public.inquiries (
   phone                   text not null check (length(phone) between 7 and 30),
   message                 text not null default '' check (length(message) <= 2000),
   preferred_viewing_date  date,
+  check_in                date,
+  check_out               date,
+  guests                  integer,
   created_at              timestamptz not null default now()
+);
+alter table public.inquiries add column if not exists check_in date;
+alter table public.inquiries add column if not exists check_out date;
+alter table public.inquiries add column if not exists guests integer;
+alter table public.inquiries drop constraint if exists inquiries_stay_check;
+alter table public.inquiries add constraint inquiries_stay_check check (
+     (check_in is null and check_out is null and guests is null)
+  or (check_in is not null and check_out is not null and guests is not null
+      and check_out > check_in and check_out - check_in <= 30 and guests between 1 and 20)
 );
 create index if not exists inquiries_unit_idx on public.inquiries (unit_id, created_at desc);
 create index if not exists inquiries_email_idx on public.inquiries (lower(email), created_at desc);
@@ -552,11 +564,11 @@ alter table public.bookings      enable row level security;
 alter table public.blocked_dates enable row level security;
 alter table public.inquiries     enable row level security;
 
--- inquiries: anyone may send one about a rent/sale unit; only that unit's host can read them.
+-- inquiries: anyone may send one, with dates for a staycation and without for the rest; only that unit's host can read them.
 drop policy if exists inquiries_public_insert on public.inquiries;
 create policy inquiries_public_insert on public.inquiries
   for insert to anon, authenticated with check (
-    exists (select 1 from public.units u where u.id = unit_id and u.listing_type in ('rent', 'sale'))
+    exists (select 1 from public.units u where u.id = unit_id and (u.listing_type = 'stay') = (check_in is not null))
   );
 drop policy if exists inquiries_host_read on public.inquiries;
 create policy inquiries_host_read on public.inquiries

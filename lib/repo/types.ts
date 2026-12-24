@@ -101,6 +101,8 @@ export interface NewInquiryInput {
   phone: string;
   message: string;
   preferredViewingDate: string | null;
+  /** The stay asked about; null for rentals and units for sale. */
+  stay: { checkIn: string; checkOut: string; guests: number } | null;
 }
 
 export interface IcalSyncSummary {
@@ -142,7 +144,7 @@ export interface Repo {
   /** Trusted job: files overdue no-shows and releases every payout whose 24h hold has elapsed. */
   releaseDuePayouts(now: Date): Promise<Booking[]>;
 
-  /** Rent/sale inquiries. Insert-only for the public; hosts read their own. */
+  /** Inquiries about any unit. Insert-only for the public; hosts read their own. */
   createInquiry(input: NewInquiryInput): Promise<void>;
   listInquiries(unitIds: string[]): Promise<Inquiry[]>;
 

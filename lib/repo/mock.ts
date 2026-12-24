@@ -220,7 +220,7 @@ export const mockRepo: Repo = {
 
   async createInquiry(input: NewInquiryInput) {
     const unit = mustUnit(input.unitId);
-    if (unit.listing_type === "stay") throw new RepoError("not_bookable", "Staycations are booked, not inquired about");
+    if ((unit.listing_type === "stay") !== (input.stay !== null)) throw new RepoError("not_bookable", "Add dates and guests for a staycation, and only then");
     const since = (ms: number) => new Date(Date.now() - ms).toISOString();
     const recent = state().inquiries;
     if (
@@ -237,6 +237,9 @@ export const mockRepo: Repo = {
       phone: input.phone,
       message: input.message,
       preferred_viewing_date: input.preferredViewingDate,
+      check_in: input.stay?.checkIn ?? null,
+      check_out: input.stay?.checkOut ?? null,
+      guests: input.stay?.guests ?? null,
       created_at: new Date().toISOString(),
     });
   },

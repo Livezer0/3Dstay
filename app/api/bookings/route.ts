@@ -1,6 +1,7 @@
 import { handleError, int, jsonError, str } from "@/lib/api";
 import { isIsoDate, isRangeFree, manilaToday, nightsBetween } from "@/lib/dates";
 import { genuineFile } from "@/lib/files";
+import { onlineBooking } from "@/lib/mode";
 import { getRepo } from "@/lib/repo";
 import { payments } from "@/lib/repo/payments";
 import type { BookingWithUnit } from "@/lib/types";
@@ -12,6 +13,7 @@ const PHONE_RE = /^[+\d][\d\s()-]{6,19}$/;
 
 /** POST multipart/form-data: create a booking and block its dates immediately. */
 export async function POST(request: Request) {
+  if (!onlineBooking()) return jsonError("Online booking is not open yet. Send the host an inquiry instead", 403);
   let form: FormData;
   try {
     form = await request.formData();

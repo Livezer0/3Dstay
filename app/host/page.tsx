@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SiteFooter } from "@/components/ui/SiteFooter";
 import { AccountBar } from "@/components/auth/AccountBar";
 import { HostDashboard } from "@/components/host/HostDashboard";
 
@@ -16,6 +17,7 @@ export default function HostPage() {
       <Suspense fallback={null}>
         <HostDashboard />
       </Suspense>
+      <SiteFooter />
     </main>
   );
 }

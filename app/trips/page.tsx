@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SiteFooter } from "@/components/ui/SiteFooter";
 import { AccountBar } from "@/components/auth/AccountBar";
 import { TripsDashboard } from "@/components/trips/TripsDashboard";
 
@@ -16,6 +17,7 @@ export default function TripsPage() {
       <Suspense fallback={<div className="h-48 animate-pulse rounded-3xl bg-neutral-200" />}>
         <TripsDashboard />
       </Suspense>
+      <SiteFooter />
     </main>
   );
 }
