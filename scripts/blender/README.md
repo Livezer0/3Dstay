@@ -55,11 +55,14 @@ The script saves `public/models/<district>.glb` plus a `.json` file. When those 
 3D Studio shows them automatically, and each listed tower's
 vacant floors glow on top of the building.
 
-Two more files go with it. `<district>.scene.json` lists the trees and the road lanes: the website draws the
+More files go with it. `<district>.scene.json` lists the trees and the road lanes: the website draws the
 trees (leafy ones near the camera) and the moving traffic itself, so they are not in the `.glb`.
 `<district>.lite.json` is a light version shown when another district, or **All**, is open; its low houses are
 in `<district>.houses.json`, fetched only when the camera is near
 (`python3 scripts/blender/lite.py` writes it again without Blender, e.g. after a change to `styles/`).
+
+`<district>.streets.json` holds the named streets: name, other and former names, and their lines. After a change of
+names in OpenStreetMap, renew only this file with `--streets-only`.
 
 `building_index.py` collects the names of all districts into `public/geo/buildings.json` for the site's search
 box (`build-districts.sh` runs it at the end); `building_names.py` finds names that OpenStreetMap does not
@@ -222,6 +225,7 @@ git add public/models docs/buildings && git commit -m "Add Makati 3D district" &
 | `--input file.json` | Use saved Overpass JSON instead of downloading. |
 | `--overpass URL` | Try this Overpass server first. |
 | `--no-draco` | Skip compression (bigger file). |
+| `--streets-only` | Only renew `<district>.streets.json`, the street names. The model stays as it is. |
 | `--styles file.json` | Use this facade-style file instead of `styles/<district>.json`. |
 
 The download is cached in `.cache/blender/<district>.v3.osm.json` (the number goes up when the script

@@ -27,6 +27,8 @@ import { placeAll, type Rect, type Shift } from "./labelLayout";
 import ModelStatus from "./ModelStatus";
 import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
+import Streets from "./Streets";
+import { parseStreets, type Street } from "./streets";
 import Surroundings, { type Zone } from "./Surroundings";
 import type { SurroundingsData } from "./surroundingsGeometry";
 import { lightAt, presetAt } from "./timeOfDay";
@@ -135,6 +137,7 @@ export default function CityStudio(props: CityStudioProps) {
   }, [gpuLost, gpuResets]);
   const [realistic, setRealistic] = useState(false);
   const [heights, setHeights] = useState(false);
+  const [streetNames, setStreetNames] = useState(true);
   const [tilesError, setTilesError] = useState<string | null>(null);
   const [googleAttribution, setGoogleAttribution] = useState("");
   const look: Look = realistic && googleMapsKey && !tilesError ? "real" : "model";
@@ -261,6 +264,25 @@ export default function CityStudio(props: CityStudioProps) {
   }, [sceneUrl]);
   const extras = sceneState && sceneState.url === sceneUrl ? sceneState.extras : null;
 
+  // Names of its streets (<slug>.streets.json), and the street that was clicked or tapped.
+  const streetsUrl = district && area !== "All" ? `/models/${DISTRICT_SLUG[area]}.streets.json` : null;
+  const [streetsState, setStreetsState] = useState<{ url: string; streets: Street[] } | null>(null);
+  useEffect(() => {
+    if (!streetsUrl) return;
+    let cancelled = false;
+    fetch(streetsUrl)
+      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
+      .then((v) => !cancelled && setStreetsState({ url: streetsUrl, streets: parseStreets(v) }))
+      .catch(() => !cancelled && setStreetsState({ url: streetsUrl, streets: [] }));
+    return () => {
+      cancelled = true;
+    };
+  }, [streetsUrl]);
+  const streets = streetsState && streetsState.url === streetsUrl ? streetsState.streets : null;
+  const [streetPick, setStreetPick] = useState<Street | null>(null);
+  const pickedStreet = streetPick && streets?.includes(streetPick) && look !== "real" ? streetPick : null;
+  const streetLayer = useRef<HTMLDivElement>(null);
+
   // Building outlines of the Blender district (<slug>.buildings.json): hover names, clicks and tower placement.
   const namesUrl = district && area !== "All" ? `/models/${DISTRICT_SLUG[area]}.buildings.json` : null;
   const [namesState, setNamesState] = useState<{ url: string; items: NamedFootprint[] } | null>(null);
@@ -376,12 +398,15 @@ export default function CityStudio(props: CityStudioProps) {
     const box = el.parentElement?.getBoundingClientRect();
     const x = clientX - (box?.left ?? 0);
     const y = clientY - (box?.top ?? 0);
-    const [title, detail, design] = Array.from(el.children);
+    const [title, detail, design, hint] = Array.from(el.children);
     if (title) title.textContent = info.title;
     if (detail) detail.textContent = info.detail;
     if (design) design.textContent = info.design ?? "";
+    if (hint) hint.textContent = info.hint;
     el.style.display = "block";
-    el.style.transform = `translate(${x + 16}px, ${y + 18}px)`;
+    // to the left of the mouse on the right half, so that the side panel does not cover it
+    const left = x > (box?.width ?? Infinity) / 2 ? x - el.offsetWidth - 12 : x + 16;
+    el.style.transform = `translate(${left}px, ${y + 18}px)`;
   }, []);
 
   // Screen-space labels (projected from 3D each frame by <LabelProjector/>).
@@ -481,7 +506,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} streets={streets} streetNames={streetNames} pickedStreet={pickedStreet} streetLayer={streetLayer} onPickStreet={setStreetPick} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -500,6 +525,7 @@ export default function CityStudio(props: CityStudioProps) {
           </div>
         </div>
       )}
+      <div ref={streetLayer} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {labels.map((l) => (
           <div
@@ -519,7 +545,7 @@ export default function CityStudio(props: CityStudioProps) {
         <p className="text-sm font-semibold text-white" />
         <p className="text-xs text-neutral-300" />
         <p className="text-xs text-neutral-400" />
-        <p className="mt-1 text-[11px] text-orange-300">Click to rotate around this building</p>
+        <p className="mt-1 text-[11px] text-orange-300" />
       </div>
       {showHeights && (
         <div data-keep-clear className={`pointer-events-none absolute right-3 bottom-[23.75rem] z-10 rounded-2xl bg-neutral-900/85 px-3 py-1.5 text-xs text-neutral-300 shadow-lg ring-1 ring-white/10 backdrop-blur transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[15.25rem] ${waiting ? "max-md:hidden" : ""}`}>
@@ -545,7 +571,35 @@ export default function CityStudio(props: CityStudioProps) {
           </span>
         </div>
       )}
+      {pickedStreet && (
+        <div className="pointer-events-none absolute inset-x-0 top-[11rem] z-10 flex justify-center px-3 md:right-[var(--panel,400px)]">
+          <span data-keep-clear className="pointer-events-auto flex max-w-full items-center gap-2 rounded-2xl bg-neutral-900/90 py-1.5 pr-1.5 pl-4 text-sm text-white shadow-xl ring-1 ring-orange-400/50 backdrop-blur" role="status">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-orange-500" />
+            <span className="min-w-0">
+              <span className="block truncate font-semibold">{pickedStreet.name}</span>
+              {(pickedStreet.also ?? pickedStreet.formerly) && (
+                <span className="block truncate text-xs text-neutral-300">{pickedStreet.also ? `Also called ${pickedStreet.also}` : `Formerly ${pickedStreet.formerly}`}</span>
+              )}
+            </span>
+            <button type="button" onClick={() => setStreetPick(null)} className="rounded-full px-2 py-0.5 text-neutral-300 hover:bg-white/10 hover:text-white" aria-label="Stop lighting up this street">
+              ✕
+            </button>
+          </span>
+        </div>
+      )}
       <div className="pointer-events-none absolute right-3 bottom-[20.5rem] z-10 flex gap-2 [&>*]:pointer-events-auto transition-[right] duration-300 ease-out md:right-[calc(var(--panel,400px)+16px)] md:bottom-[12rem]">
+        {look !== "real" && area !== "All" && (
+          <button
+            type="button"
+            data-keep-clear
+            aria-pressed={streetNames}
+            onClick={() => setStreetNames((on) => !on)}
+            title="Write the names on the streets"
+            className={`rounded-full px-3 py-2 text-sm font-medium shadow-lg ring-1 ring-white/10 backdrop-blur ${streetNames ? "bg-orange-500 text-white" : "bg-neutral-900/85 text-neutral-300 hover:bg-neutral-800"}`}
+          >
+            Street names
+          </button>
+        )}
         {look !== "real" && (
           <button
             type="button"
@@ -588,8 +642,8 @@ export default function CityStudio(props: CityStudioProps) {
           <span className="max-w-xl rounded-2xl bg-neutral-900/85 px-4 py-2 text-center text-sm text-rose-300 ring-1 ring-rose-400/30 backdrop-blur-xl">{load.message}. Showing your towers only.</span>
         </div>
       )}
-      <p className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">
-        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Land from above & open ground: modified Copernicus Sentinel data 2026 · Ground heights: Copernicus DEM © DLR/Airbus, provided by the EU and ESA"}
+      <p data-credits className="pointer-events-none absolute bottom-1 left-2 max-w-[60%] text-[10px] text-white/80 drop-shadow">
+        {look === "real" ? `3D imagery © Google${googleAttribution ? ` · ${googleAttribution}` : ""} · Footprints © OpenStreetMap contributors` : "Buildings & streets © OpenStreetMap contributors · Bay, rivers & skyline: Overture Maps Foundation, ESA WorldCover · Land from above & open ground: modified Copernicus Sentinel data 2026 · Ground heights: Copernicus DEM © DLR/Airbus, provided by the EU and ESA"}
       </p>
     </div>
   );
@@ -649,6 +703,12 @@ interface SceneProps extends CityStudioProps {
   modelUrl: string | null;
   onModelReady: (url: string) => void;
   extras: SceneExtras | null;
+  /** The named streets of the open district (null while loading). */
+  streets: Street[] | null;
+  streetNames: boolean;
+  pickedStreet: Street | null;
+  streetLayer: RefObject<HTMLDivElement | null>;
+  onPickStreet: (s: Street) => void;
   city: CityData | null;
   center: { lat: number; lng: number };
   radius: number;
@@ -873,7 +933,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, streets, streetNames, pickedStreet, streetLayer, onPickStreet, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -1088,6 +1148,11 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
         </ModelBoundary>
       ) : (
         procedural
+      )}
+      {look !== "real" && !isAll && streets && districtItems && ground && (
+        <group position={districtAt}>
+          <Streets streets={streets} ground={ground} buildings={districtItems} names={streetNames} picked={pickedStreet} layer={streetLayer} labelEls={labelEls} onHover={onBuildingHover} onPick={onPickStreet} />
+        </group>
       )}
 
       {towers.map((t) => (

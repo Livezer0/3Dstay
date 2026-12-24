@@ -43,8 +43,10 @@ function isSeen(v: unknown): v is Seen {
 export interface HoverInfo {
   title: string;
   detail: string;
-  /** How sure the design is, for tall buildings. */
+  /** How sure the design is, for tall buildings; a street's other names. */
   design?: string;
+  /** What a click does. */
+  hint: string;
 }
 
 const CELL = 60;
@@ -160,6 +162,12 @@ export class FootprintRaster {
     }
   }
 
+  /** Index of the building at exactly this point; -1 for none. */
+  at(x: number, z: number): number {
+    const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;
+    return i < 0 || j < 0 || i >= this.w || j >= this.h ? -1 : this.cells[j * this.w + i] - 1;
+  }
+
   /** Index of the building at the point, or the nearest one within 4 m (canopies, signs); -1 for none. */
   find(x: number, z: number): number {
     const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;
@@ -204,6 +212,7 @@ export function describeBuilding(b: NamedFootprint): HoverInfo {
     title: b.name ?? kind,
     detail: `${tag}${b.name ? `${kind} · ` : ""}${known ? "" : "~"}${floors} floor${floors === 1 ? "" : "s"} · ${Math.round(b.h)} m`,
     design: b.seen && DESIGN[b.seen],
+    hint: "Click to rotate around this building",
   };
 }
 

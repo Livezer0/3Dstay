@@ -15,6 +15,7 @@ Options:
     --out DIR                         output folder (default public/models)
     --overpass URL                    try this Overpass server first (on top of the built-in list)
     --no-draco                        do not Draco-compress (bigger file, faster to build)
+    --streets-only                    only renew <name>.streets.json (street names), not the model
 
 Data: (c) OpenStreetMap contributors, ODbL. Buildings are styled by type (condo, office, house,
 shop...), so they look like Metro Manila, but they are not exact copies of each building.
@@ -42,6 +43,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ground_cover  # noqa: E402 - sits next to this script
 import lite  # noqa: E402
+import streets  # noqa: E402
 
 # ------------------------------------------------------------------------------------------------
 # Settings
@@ -133,7 +135,7 @@ def log(*a):
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opts = {"district": "makati", "bbox": None, "name": None, "input": None, "out": "public/models", "draco": True, "styles": None}
+    opts = {"district": "makati", "bbox": None, "name": None, "input": None, "out": "public/models", "draco": True, "styles": None, "streets_only": False}
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -145,6 +147,9 @@ def parse_args():
             i += 2
         elif a == "--no-draco":
             opts["draco"] = False
+            i += 1
+        elif a == "--streets-only":  # renew only <slug>.streets.json, the names of the streets
+            opts["streets_only"] = True
             i += 1
         else:
             raise SystemExit(f"Unknown option {a}")
@@ -3133,7 +3138,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
 
     counts = {"buildings": 0, "roads": 0, "rails": 0, "water": 0, "parks": 0, "trees": 0}
     parks, street_roads, tree_nodes, house_spots, ground_roads = [], [], [], [], []
-    promenades, lots, aisles, drives, cemeteries = [], [], [], [], []
+    promenades, lots, aisles, drives, cemeteries, walks = [], [], [], [], [], []
     grid = ground_cover.Grid(x0, y0, x1, y1)  # what covers the ground, to find the lots left blank
     records = []  # one per building, for the hover names and the building list
 
@@ -3437,6 +3442,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     ribbon(street_mb, pts, width, 0.16, mats.pavers, v_len=6.0)
                     grid.line(pts, width)
                     promenades.append((pts, width))
+                    walks.append((pts, width, "pedestrian", t, None))
                     counts["promenade_m"] = counts.get("promenade_m", 0) + round(arc_lengths(pts)[-1])
                 else:  # a bike lane
                     ribbon(street_mb, pts, 2.0, 0.21, mats.bike_lane, v_len=12.0)
@@ -3644,7 +3650,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions))
 
     objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, furn_mb)]
-    return [o for o in objs if o], counts, records, {"trees": tree_list, "roads": lanes}
+    return [o for o in objs if o], counts, records, {"trees": tree_list, "roads": lanes, "walks": walks}
 
 
 def building_name(t):
@@ -3862,6 +3868,11 @@ def main():
         cover_path = None
     objs, counts, records, scene = build(data, opts["bounds"], mats, styles, cover_path)
     log("built", counts, "objects:", [o.name for o in objs])
+    n = streets.write_streets(scene["roads"] + scene["walks"], os.path.join(out_dir, f"{opts['name']}.streets.json"),
+                              "Map data (c) OpenStreetMap contributors")
+    log(f"named streets: {n}")
+    if opts["streets_only"]:
+        return
 
     glb = os.path.join(out_dir, f"{opts['name']}.glb")
     kwargs = dict(filepath=glb, export_format="GLB", export_yup=True, export_apply=True,
