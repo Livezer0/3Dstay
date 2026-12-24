@@ -1653,13 +1653,33 @@
   "way/1061369099": {
    "name": "GT Tower International",
    "facade": "glass",
-   "wall": "#6f8197",
-   "glass": "#3f5876",
+   "wall": "#8f9ba8",
+   "glass": "#2b3846",
+   "finish": "mirror",
    "pattern": "curtain",
    "seen": "full",
    "crown": "peaks",
    "crown_h": 32,
-   "crown_color": "#5d7188"
+   "crown_color": "#5d7188",
+   "belts": 5,
+   "belt_color": "#9aa3ab",
+   "parts": {
+    "580255692": {
+     "rim": "#c3c8cc",
+     "front": [
+      {"from": 0, "to": 0.1, "color": "#c3c8cc"},
+      {"from": 0.1, "to": 0.27, "glass": "#1c242d", "drop": 1.6},
+      {"from": 0.27, "to": 0.31, "color": "#c3c8cc"}
+     ]
+    },
+    "1061369098": {
+     "rim": "#c3c8cc",
+     "front": [
+      {"from": 0, "to": 0.3, "glass": "#1c242d", "drop": 3},
+      {"from": 0.3, "to": 0.38, "color": "#c3c8cc"}
+     ]
+    }
+   }
   },
   "way/22788808": {
    "name": "Philamlife Tower",

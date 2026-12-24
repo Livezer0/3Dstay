@@ -1136,7 +1136,8 @@ class Materials:
         return color
 
     def facade_for(self, style):
-        """Material for a photo-derived style; named facade_office_s*/facade_condo_s*."""
+        """Material for a photo-derived style; named facade_office_s*/facade_condo_s*, or facade_mirror_s* for glass
+        that mirrors the towers around it (the site draws those reflections)."""
         glass = style.get("facade") == "glass"
         pattern = style.get("pattern") or ("curtain" if glass else "punched")
         glass_c = style.get("glass") or (style.get("wall") if glass else None) or "#3a4650"
@@ -1144,10 +1145,11 @@ class Materials:
         band = style.get("accent") if style.get("accent_as") == "bands" else None
         glass_c = self.shared("glass", glass_c, 6 if glass else 9)
         wall = self.shared("wall", wall, 3.5)
-        key = (glass, wall, glass_c, pattern, band)
+        mirror = glass and style.get("finish") == "mirror"
+        key = (glass, wall, glass_c, pattern, band, mirror)
         if key not in self.styled:
             i = len(self.styled)
-            name = f"facade_office_s{i}" if glass else f"facade_condo_s{i}"
+            name = f"facade_mirror_s{i}" if mirror else f"facade_office_s{i}" if glass else f"facade_condo_s{i}"
             base, lit = tex_styled(wall, glass_c, pattern, 700 + i, band)
             self.styled[key] = material(name, image=make_image(f"styled_{i}", base), emit=make_image(f"styled_{i}_lit", lit),
                                         rough=0.25 if glass else 0.7, metal=0.12 if glass else 0.0)
@@ -1577,6 +1579,9 @@ COMPASS = {"N": 0, "NNE": 22.5, "NE": 45, "ENE": 67.5, "E": 90, "ESE": 112.5, "S
 def roof_direction(t):
     """roof:direction as a unit vector pointing down the slope (x east, y north), or None."""
     v = str(t.get("roof:direction", "")).strip().upper()
+    for word in ("NORTH", "SOUTH", "EAST", "WEST"):  # some mappers write "east" or "north-west" in full
+        v = v.replace(word, word[0])
+    v = v.replace("-", "").replace(" ", "") if v.strip("NESW -") == "" else v
     try:
         deg = float(v)
     except ValueError:
@@ -1750,7 +1755,7 @@ def sloped_top(mb, roofs, ring, z0, top_of, facade, tile, uoff, mat):
     roofs.face([(x, y, z) for (x, y), z in zip(ring, tops)], [(x / 10, y / 10) for x, y in ring], mat)
 
 
-COMPASS = {"n": (0, 1), "s": (0, -1), "e": (1, 0), "w": (-1, 0)}
+SIDES = {"n": (0, 1), "s": (0, -1), "e": (1, 0), "w": (-1, 0)}
 
 
 def end_walls(mb, mats, ring, z0, z1, style):
@@ -1776,7 +1781,7 @@ def end_walls(mb, mats, ring, z0, z1, style):
                 continue
         else:
             ox, oy = (y2 - y1) / L, -(x2 - x1) / L  # the way this wall faces
-            if not any(ox * COMPASS[w][0] + oy * COMPASS[w][1] > 0.8 for w in sides):
+            if not any(ox * SIDES[w][0] + oy * SIDES[w][1] > 0.8 for w in sides):
                 continue
         nx, ny = (y2 - y1) / L * d, -(x2 - x1) / L * d
         th = 2 * FLOOR_M
@@ -1960,9 +1965,85 @@ def tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pa
     return straight
 
 
-def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, parapet=True):
+def fin_front(mb, mats, ring, base, h, t, style, down, centre):
+    """The strips a photo shows on the outer face of a sloped glass fin, and the thin line on every few floors.
+    `front` lists them from the high end down the slope: from/to (0-1 along the face), and `color` (metal) or
+    `glass` (a dark recess); `drop` ends one that many metres under the slope. `rim` is the slope's metal edge."""
+    n = len(ring)
+    c = centroid(ring)
+    out = (c[0] - centre[0], c[1] - centre[1])
+    faces = []
+    for i in range(n):
+        (x1, y1), (x2, y2) = ring[i], ring[(i + 1) % n]
+        if (y2 - y1) * out[0] - (x2 - x1) * out[1] > 0:
+            faces.append((math.dist(ring[i], ring[(i + 1) % n]), i))
+    d = roof_direction(t) or down
+    if not faces or d is None:
+        return
+    length, i = max(faces)
+    a, b = ring[i], ring[(i + 1) % n]
+    normal = ((b[1] - a[1]) / length, -(b[0] - a[0]) / length)
+    proj = [x * d[0] + y * d[1] for x, y in ring]
+    lo, span = min(proj), (max(proj) - min(proj)) or 1.0
+    rise = roof_rise(t, h, "skillion")
+    flip = a[0] * d[0] + a[1] * d[1] > b[0] * d[0] + b[1] * d[1]  # f = 0 is always the high end
+
+    def at(f, off):
+        k = 1 - f if flip else f
+        return a[0] + (b[0] - a[0]) * k + normal[0] * off, a[1] + (b[1] - a[1]) * k + normal[1] * off
+
+    def roof(f):
+        x, y = at(f, 0.0)
+        return h - rise * (x * d[0] + y * d[1] - lo) / span
+
+    def panel(f0, f1, low, high, off, mat):
+        """A strip standing `off` metres proud of the face; low and high give its edges at a place along the face."""
+        if flip:
+            f0, f1 = f1, f0
+        p, q, P, Q = at(f0, 0.0), at(f1, 0.0), at(f0, off), at(f1, off)
+        uv = [(f * length / 8.0, z / (2 * FLOOR_M)) for f, z in ((f0, low(f0)), (f1, low(f1)), (f1, high(f1)), (f0, high(f0)))]
+        mb.quad((*P, low(f0)), (*Q, low(f1)), (*Q, high(f1)), (*P, high(f0)), mat, uv)
+        mb.quad((*p, low(f0)), (*P, low(f0)), (*P, high(f0)), (*p, high(f0)), mat)
+        mb.quad((*Q, low(f1)), (*q, low(f1)), (*q, high(f1)), (*Q, high(f1)), mat)
+        mb.quad((*P, high(f0)), (*Q, high(f1)), (*q, high(f1)), (*p, high(f0)), mat)
+        mb.quad((*p, low(f0)), (*q, low(f1)), (*Q, low(f1)), (*P, low(f0)), mat)
+
+    for s in style["front"]:
+        glass = s.get("glass")
+        mat = mats.facade_for({**style, "glass": glass, "wall": glass, "pattern": "curtain", "finish": None}) if glass else mats.relief_mat("slab", s["color"])
+        drop = float(s.get("drop") or 0)
+        panel(s["from"], s["to"], lambda f: base, lambda f, drop=drop: roof(f) - drop, 0.5 if glass else 0.9, mat)
+    if style.get("rim"):
+        panel(0.0, 1.0, lambda f: roof(f) - 1.6, roof, 0.95, mats.relief_mat("slab", style["rim"]))
+    if style.get("belts"):
+        start = max([s["to"] for s in style["front"]], default=0.0)
+        mat = mats.relief_mat("slab", style.get("belt_color") or style["wall"])
+        z = base + style["belts"] * FLOOR_M
+        while start < 1 and z < roof(start) - 3:
+            end = 1.0 if roof(1.0) >= z else start + (1 - start) * (roof(start) - z) / (roof(start) - roof(1.0))
+            panel(start, end, lambda f, z=z: z - 0.3, lambda f, z=z: z, 0.6, mat)
+            z += style["belts"] * FLOOR_M
+
+
+def belt_lines(mb, mats, ring, base, h, style):
+    """The thin pale line round a glass tower on every few floors (`belts`)."""
+    mat = mats.relief_mat("slab", style.get("belt_color") or style["wall"])
+    outer = offset_ring(ring, 0.6)
+    n = len(ring)
+    z = base + style["belts"] * FLOOR_M
+    while z < h - 3:
+        for i in range(n):
+            j = (i + 1) % n
+            mb.quad((*outer[i], z - 0.3), (*outer[j], z - 0.3), (*outer[j], z), (*outer[i], z), mat)
+            mb.quad((*ring[i], z), (*outer[i], z), (*outer[j], z), (*ring[j], z), mat)
+            mb.quad((*ring[i], z - 0.3), (*ring[j], z - 0.3), (*outer[j], z - 0.3), (*outer[i], z - 0.3), mat)
+        z += style["belts"] * FLOOR_M
+
+
+def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, parapet=True, centre=None):
     """One mapped 3D building part (a tower, a podium wing, a crown), in its building's facade.
-    parapet: a rim round its roof, left out where a fin stands on the edge (the rim would show through it)."""
+    parapet: a rim round its roof, left out where a fin stands on the edge (the rim would show through it).
+    centre: the middle of the whole building, which tells the outer face of a fin from the inner one."""
     rng = random.Random(seed)
     uoff = random.Random(seed + 1).random() * 20
     floating = base > 0.5
@@ -1976,7 +2057,11 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, par
     wall_top = shaped_roof(mb, roofs, mats, ring, base, h, shape, t, facade, tile, uoff, down)
     if wall_top is not None:
         relief(mb, mats, ring, base, wall_top, pattern, frame)
+        if style and style.get("front") and centre and shape == "skillion":
+            fin_front(mb, mats, ring, base, h, t, style, down, centre)
         return
+    if style and style.get("belts"):
+        belt_lines(mb, mats, ring, base, h, style)
     if top:
         z = tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pattern, frame, rng, bottom=floating)
     else:
@@ -3168,7 +3253,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
             if looks.get(str(p["oid"])):
                 look = {**(style or {}), **looks[str(p["oid"])]}
             add_part(b_mb, r_mb, mats, p["ring"], base, ph, tags, oid, look,
-                     top=ph >= tallest - 1.0 or str(p["oid"]) in looks, down=down, parapet=not fin_on_edge(p, ph, mine))
+                     top=ph >= tallest - 1.0 or str(p["oid"]) in looks, down=down, parapet=not fin_on_edge(p, ph, mine), centre=centroid(ring))
             counts["parts_built"] = counts.get("parts_built", 0) + 1
         counts["buildings_with_parts"] = counts.get("buildings_with_parts", 0) + 1
         return max(tallest, outline_h if cover >= 0.8 else podium_h)

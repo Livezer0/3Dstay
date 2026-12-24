@@ -1075,7 +1075,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
           <Suspense fallback={procedural}>
             {ground && (
               <group position-y={-terrain.datum}>
-                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} lightKey={Math.round(hour * 2)} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
               </group>
             )}
             {extras && ground && (

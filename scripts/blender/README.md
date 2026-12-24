@@ -129,6 +129,9 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 | `towers` | several like towers that the map draws as one outline: `[count, share of its length each fills]` |
 | `wide` | the wide or drone photos it was read from: names in `docs/photo-credits.csv` |
 | `parts` | another look or `h` for single `building:part` shapes, by id |
+| `finish` | `mirror` for glass in which a photo shows the towers around it: the site draws those reflections (`components/studio/mirrorGlass.ts`). For now one building per district |
+| `belts`, `belt_color` | a thin line round the glass on every so many floors, and its colour |
+| `front`, `rim` | for a sloped glass fin, inside `parts`: the strips on its outer face from the high end down (`from`, `to`, and `color` or `glass`, `drop`), and the metal edge along the slope |
 | `tower`, `podium_floors` | how much of the outline the tower fills (1 = all) and how many floors its podium has |
 | `seen` | what the photos show: `full`, `front`, `sister`, `base` or `none` |
 

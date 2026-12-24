@@ -9,6 +9,8 @@ import type { Area } from "@/lib/types";
 import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover } from "./CityStudio";
 import type { Ground } from "./ground";
+import { glassFacade } from "./glass";
+import { isMirror, useNeighbourReflections } from "./mirrorGlass";
 import { reportProgress } from "./modelProgress";
 import { lanesOf, makeWater, wear } from "./surfaces";
 
@@ -67,6 +69,8 @@ interface DistrictProps {
   ground: Ground;
   center: { lat: number; lng: number };
   windows: number;
+  /** Changes when the light does (every half hour of the slider), so that the mirror glass looks again. */
+  lightKey: number;
   /** Building outlines from <slug>.buildings.json, in the model's own coordinates (null while loading). */
   buildings: NamedFootprint[] | null;
   names: FootprintIndex | null;
@@ -204,6 +208,7 @@ function LaidModel({
   meta,
   center,
   windows,
+  lightKey,
   names,
   onBuildingHover,
   onBuildingPick,
@@ -228,7 +233,7 @@ function LaidModel({
       o.castShadow = !name.startsWith("land") && !name.startsWith("water") && !name.startsWith("roads");
       o.receiveShadow = true;
       for (const m of materialsOf(o)) {
-        if (m.name.startsWith("facade") && m.map) glassFacade(m);
+        if (m.name.startsWith("facade") && m.map) glassFacade(m, isMirror(m));
         if (m.name.startsWith("water")) makeWater(m, "river");
         else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt") });
         else if (WORN.test(m.name)) wear(m, {});
@@ -253,6 +258,8 @@ function LaidModel({
       }
     });
   }, [scene, windows]);
+
+  useNeighbourReflections(scene, lightKey);
 
   const hoverBuilding = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
@@ -288,66 +295,6 @@ function LaidModel({
 function localXZ(scene: THREE.Object3D, world: THREE.Vector3): [number, number] {
   const p = scene.worldToLocal(world.clone());
   return [p.x, p.z];
-}
-
-/**
- * Facade textures paint the windows as dark panes on a lighter wall. Make those panes read as glass:
- * near-mirror smooth, so they pick up the sky and the neighbouring towers, as in photos of the CBD, and
- * use the texture as a bump map, so window reveals and balcony edges catch the light.
- */
-function glassFacade(m: THREE.MeshStandardMaterial) {
-  if (m.userData.glass) return;
-  m.userData.glass = true;
-  m.bumpMap = m.map;
-  m.bumpScale = 2;
-  m.onBeforeCompile = (shader) => {
-    // A point just inside the wall, so each window-sized cell (3 m wide, one 3.4 m storey high) keeps
-    // one hash even where a wall lies on a cell boundary.
-    shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vCellPos;")
-      .replace(
-        "#include <project_vertex>",
-        `#include <project_vertex>
-        vCellPos = (modelMatrix * vec4(transformed, 1.0)).xyz - normalize(mat3(modelMatrix) * objectNormal) * 0.6;`,
-      );
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <common>",
-        `#include <common>
-        varying vec3 vCellPos;
-        float cellHash(vec3 p) {
-          p = fract(p * vec3(0.1031, 0.1030, 0.0973));
-          p += dot(p, p.yxz + 33.33);
-          return fract((p.x + p.y) * p.z);
-        }`,
-      )
-      .replace(
-        "#include <emissivemap_fragment>",
-        `#include <emissivemap_fragment>
-        // at night only some flats and offices have their lights on, some warm, some cool
-        float cell = cellHash(floor(vCellPos / vec3(3.0, 3.4, 3.0)));
-        totalEmissiveRadiance *= step(0.42, cell) * mix(0.55, 1.15, fract(cell * 7.3));
-        totalEmissiveRadiance *= mix(vec3(1.0), vec3(0.82, 0.9, 1.08), step(0.86, fract(cell * 13.7)));`,
-      )
-      .replace(
-        "#include <roughnessmap_fragment>",
-        `#include <roughnessmap_fragment>
-        float glassLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-        float glassMask = 1.0 - smoothstep(0.04, 0.14, glassLum);
-        roughnessFactor = mix(roughnessFactor, 0.05, glassMask);
-        diffuseColor.rgb *= mix(1.0, 0.7, glassMask);`,
-      )
-      // the sky in the glass: stronger reflections than the soft ambient light the rest of the city gets
-      .replace(
-        "#include <lights_fragment_maps>",
-        `#include <lights_fragment_maps>
-        #if defined( RE_IndirectSpecular )
-          radiance *= mix(1.0, 1.7, glassMask);
-        #endif`,
-      );
-  };
-  m.customProgramCacheKey = () => "facade-glass";
-  m.needsUpdate = true;
 }
 
 const FOLIAGE_NOISE = `
