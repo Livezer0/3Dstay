@@ -1960,8 +1960,9 @@ def tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pa
     return straight
 
 
-def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None):
-    """One mapped 3D building part (a tower, a podium wing, a crown), in its building's facade."""
+def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, parapet=True):
+    """One mapped 3D building part (a tower, a podium wing, a crown), in its building's facade.
+    parapet: a rim round its roof, left out where a fin stands on the edge (the rim would show through it)."""
     rng = random.Random(seed)
     uoff = random.Random(seed + 1).random() * 20
     floating = base > 0.5
@@ -1981,7 +1982,7 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None):
     else:
         z = h
         tower_section(mb, mats, ring, base, h, facade, tile, uoff, pattern, frame, bottom=floating)
-        roof_details(roofs, mats, ring, h, rng, items=False, parapet=True)
+        roof_details(roofs, mats, ring, h, rng, items=False, parapet=parapet)
     accent_panels(mb, mats, ring, base, z, style)
     if style and style.get("ends"):
         end_walls(mb, mats, ring, base, z, style)
@@ -3083,6 +3084,19 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                         found.append(parts[i])
         return found
 
+    def fin_on_edge(p, ph, mine):
+        """Does a thin, taller part (a glass fin) stand on the edge of this one's roof?"""
+        for q in mine:
+            if q is p or q["area"] > 0.15 * p["area"] or not q["h"] or q["h"] < ph + 5:
+                continue
+            x0, y0, L, W = (min_rect(q["ring"]) or (0, 0, 0, 0))[:4]
+            if L < 4 * W:
+                continue
+            near = sum(1 for v in q["ring"] if min(seg_dist(v, a, b) for a, b in zip(p["ring"], p["ring"][1:] + p["ring"][:1])) < 1.5)
+            if near == len(q["ring"]):
+                return True
+        return False
+
     def build_parts(mine, t, ring, outline_h, oid, otype, style):
         """The building as its mapped parts (plus a podium where they leave the outline uncovered).
         Returns the height to list it at."""
@@ -3142,6 +3156,8 @@ def build(data, bounds, mats, styles=None, cover_path=None):
         for p in mine:
             p["used"] = True
             ph = p["h"] or outline_h
+            if fin_on_edge(p, ph, mine):
+                log("  no parapet behind the fin:", building_name(t) or f"{otype}/{oid}")
             base = max(p["min"], podium_h if p["min"] < podium_h else 0.0)
             if ph - base < 1.0:
                 continue
@@ -3152,7 +3168,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
             if looks.get(str(p["oid"])):
                 look = {**(style or {}), **looks[str(p["oid"])]}
             add_part(b_mb, r_mb, mats, p["ring"], base, ph, tags, oid, look,
-                     top=ph >= tallest - 1.0 or str(p["oid"]) in looks, down=down)
+                     top=ph >= tallest - 1.0 or str(p["oid"]) in looks, down=down, parapet=not fin_on_edge(p, ph, mine))
             counts["parts_built"] = counts.get("parts_built", 0) + 1
         counts["buildings_with_parts"] = counts.get("buildings_with_parts", 0) + 1
         return max(tallest, outline_h if cover >= 0.8 else podium_h)
