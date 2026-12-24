@@ -294,17 +294,18 @@ function towerGeometry(d: LiteDistrict, land: Ground, hidden: ((x: number, z: nu
     }
     if (pts.length < 3 || hidden?.(pts[0].x, pts[0].y)) continue;
     if (THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
-    const p = t[2] ? parts.glass : parts.wall;
+    const p = t[2] % 2 ? parts.glass : parts.wall;
+    const base = Math.floor(t[2] / 2) / 10; // a block that stands on another one (a tower on its podium)
     const c = colors[t[1]] ?? colors[0];
     const [cx, cz] = pts.reduce(([a, b], q) => [a + q.x / pts.length, b + q.y / pts.length], [0, 0]);
-    const foot = land.height(cx, cz), low = foot - 3, top = foot + h; // walls go into the slope
+    const foot = land.height(cx, cz), low = foot + (base || -3), top = foot + h; // walls go into the slope
     const own = ownOf(cx, cz);
     let run = 0;
     for (let i = 0; i < pts.length; i++) {
       const a = pts[(i + 1) % pts.length], b = pts[i]; // (x, z) counter-clockwise is clockwise from above
       const len = a.distanceTo(b);
       p.pos.push(a.x, low, a.y, b.x, low, b.y, b.x, top, b.y, a.x, low, a.y, b.x, top, b.y, a.x, top, a.y);
-      p.uv.push(run, -3, run + len, -3, run + len, h, run, -3, run + len, h, run, h);
+      p.uv.push(run, low - foot, run + len, low - foot, run + len, h, run, low - foot, run + len, h, run, h);
       for (let k = 0; k < 6; k++) {
         p.col.push(c.r, c.g, c.b);
         p.own.push(own);

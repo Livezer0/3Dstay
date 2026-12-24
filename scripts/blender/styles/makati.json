@@ -1341,12 +1341,17 @@
    "h": 25
   },
   "way/36776825": {
+   "photo": "metro_manila/makati/321_erechem.jpg",
    "name": "Erechem",
    "facade": "concrete",
-   "pattern": "fins",
-   "wall": "#e5e5e1",
-   "photo": "metro_manila/makati/321_erechem.jpg",
-   "seen": "none"
+   "wall": "#7d2b2b",
+   "glass": "#b98f5c",
+   "pattern": "ribbon",
+   "roof": "#c9c8c4",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
   },
   "way/36782189": {
    "name": "Golden Rock Building",
@@ -2936,6 +2941,217 @@
    "wide": [
     "Makati_009",
     "Makati_011"
+   ]
+  },
+  "way/36784673": {
+   "name": "S & L Building",
+   "facade": "concrete",
+   "wall": "#8a8378",
+   "glass": "#35332f",
+   "pattern": "ribbon",
+   "roof": "#8f8b84",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/36782814": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#5a5650",
+   "glass": "#2b2b2a",
+   "pattern": "punched",
+   "roof": "#6a6661",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/262823351": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#d8cfb0",
+   "glass": "#4a463d",
+   "pattern": "punched",
+   "roof": "#cfc8b4",
+   "seen": "full",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/36776392": {
+   "name": "Vernida I Condominium",
+   "facade": "concrete",
+   "wall": "#d9d8d3",
+   "glass": "#4a4a48",
+   "pattern": "punched",
+   "roof": "#6b2a2d",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35583595": {
+   "name": "La Paz Centre",
+   "facade": "concrete",
+   "wall": "#c9bd93",
+   "glass": "#2f4a45",
+   "pattern": "ribbon",
+   "roof": "#41574f",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35583596": {
+   "name": "The Renaissance",
+   "facade": "concrete",
+   "wall": "#cfc39c",
+   "glass": "#4a463c",
+   "pattern": "ribbon",
+   "roof": "#cdbf94",
+   "seen": "full",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35583597": {
+   "name": "ODC International Plaza",
+   "facade": "concrete",
+   "wall": "#d6d8d8",
+   "glass": "#4d5254",
+   "pattern": "ribbon",
+   "roof": "#d5d7d8",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/368147016": {
+   "name": "Philippine Veterans Bank",
+   "facade": "concrete",
+   "wall": "#d9d6d0",
+   "glass": "#2c3033",
+   "pattern": "ribbon",
+   "roof": "#dfe1e1",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35583979": {
+   "name": "YL Holdings",
+   "facade": "concrete",
+   "wall": "#8c8f8f",
+   "glass": "#3d4143",
+   "pattern": "ribbon",
+   "roof": "#8a8d8c",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/262817700": {
+   "name": "WL Market House",
+   "facade": "concrete",
+   "wall": "#a9b4bf",
+   "glass": "#444c53",
+   "pattern": "punched",
+   "roof": "#7d8488",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/36524243": {
+   "name": "HRC Center",
+   "facade": "concrete",
+   "wall": "#cfccc4",
+   "glass": "#26282a",
+   "pattern": "ribbon",
+   "roof": "#bdbbb5",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35569368": {
+   "name": "Montepino",
+   "facade": "concrete",
+   "wall": "#d3d2cd",
+   "glass": "#4c4c49",
+   "pattern": "punched",
+   "roof": "#c9cbcb",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35569371": {
+   "name": "142 Amorsolo Building",
+   "facade": "concrete",
+   "wall": "#c4c5c3",
+   "glass": "#54585a",
+   "pattern": "blank",
+   "roof": "#a3a29d",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "way/35587091": {
+   "name": "First Global Building",
+   "facade": "concrete",
+   "wall": "#dededb",
+   "glass": "#4f5557",
+   "pattern": "ribbon",
+   "seen": "front",
+   "wide": [
+    "Makati_008"
+   ]
+  },
+  "relation/15907852": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#b5b1a8",
+   "glass": "#5c5f60",
+   "pattern": "balcony",
+   "seen": "front",
+   "wide": [
+    "Makati_012"
+   ]
+  },
+  "way/757917377": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#b9bdbb",
+   "glass": "#4a5356",
+   "pattern": "ribbon",
+   "seen": "front",
+   "wide": [
+    "Makati_012"
+   ]
+  },
+  "way/32946579": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#c3c4c0",
+   "glass": "#596066",
+   "pattern": "punched",
+   "seen": "front",
+   "wide": [
+    "Makati_012"
+   ]
+  },
+  "relation/16244046": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#b0aca3",
+   "glass": "#5b5d5d",
+   "pattern": "balcony",
+   "seen": "front",
+   "wide": [
+    "Makati_012"
    ]
   }
  }

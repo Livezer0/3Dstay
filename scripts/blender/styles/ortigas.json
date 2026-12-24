@@ -161,14 +161,19 @@
       ]
     },
     "way/30176802": {
-      "name": "One San Miguel Avenue",
-      "facade": "concrete",
-      "pattern": "ribbon",
-      "wall": "#cfd0cc",
-      "glass": "#4a5254",
       "podium": "#a9aba8",
       "photo": "metro_manila/pasig/013_one-san-miguel-avenue.jpg",
-      "seen": "base"
+      "name": "One San Miguel Avenue",
+      "facade": "concrete",
+      "wall": "#aeb2b3",
+      "glass": "#2f3b3b",
+      "pattern": "ribbon",
+      "cap_glass": "#2f3f40",
+      "cap_h": 14,
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
     },
     "way/61876290": {
       "name": "Joy-Nostalg Centre",
@@ -975,13 +980,16 @@
       "seen": "sister"
     },
     "way/72656236": {
+      "photo": "metro_manila/mandaluyong/128_grand-central-residences.jpg",
       "name": "Grand Central Residences",
       "facade": "concrete",
-      "pattern": "balcony",
-      "wall": "#d8c3a0",
-      "glass": "#6a6c6c",
-      "photo": "metro_manila/mandaluyong/128_grand-central-residences.jpg",
-      "seen": "base"
+      "wall": "#b8a994",
+      "glass": "#4b4540",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
     },
     "way/30177229": {
       "name": "Robinsons Galleria",
@@ -992,7 +1000,7 @@
       "photo": "metro_manila/quezon-city/233_robinsons-galleria.jpg",
       "seen": "full",
       "h": 30.0,
-      "roof": "#dfe2e2",
+      "roof": "#55585a",
       "crown": "flat",
       "wide": [
         "QuezonCity_037",
@@ -1342,8 +1350,8 @@
       "facade": "glass",
       "photo": "metro_manila/mandaluyong/001_the-mega-tower.jpg",
       "h": 212.0,
-      "wall": "#4a5a5a",
-      "glass": "#2f3f42",
+      "wall": "#3c4c4c",
+      "glass": "#1f2e32",
       "pattern": "ribbon",
       "crown": "plant",
       "seen": "front",
@@ -1375,10 +1383,10 @@
       "facade": "concrete",
       "h": 172.0,
       "wall": "#dcd5c0",
-      "glass": "#3a3c40",
-      "pattern": "punched",
-      "accent": "#3a3c40",
-      "accent_as": "strips",
+      "glass": "#1f2c33",
+      "pattern": "balcony",
+      "accent": "#e0d9c6",
+      "accent_as": "edges",
       "podium": "#dcd8cc",
       "podium_h": 30,
       "crown": "spire",
@@ -1399,7 +1407,7 @@
       "facade": "glass",
       "h": 211.0,
       "wall": "#3a4c52",
-      "glass": "#23343a",
+      "glass": "#16262c",
       "pattern": "curtain",
       "crown": "plant",
       "crown_h": 5,
@@ -1493,21 +1501,6 @@
       "wide": [
         "Mandaluyong_002",
         "QuezonCity_039"
-      ]
-    },
-    "relation/6454916": {
-      "name": "",
-      "facade": "concrete",
-      "h": 34.0,
-      "wall": "#a8a094",
-      "glass": "#4a4844",
-      "pattern": "ribbon",
-      "roof": "#8f8f8c",
-      "crown": "flat",
-      "seen": "full",
-      "wide": [
-        "Mandaluyong_002",
-        "QuezonCity_086"
       ]
     },
     "way/128835108": {
@@ -1697,6 +1690,179 @@
       "wide": [
         "Mandaluyong_005",
         "QuezonCity_039"
+      ]
+    },
+    "way/43885477": {
+      "name": "The Podium",
+      "facade": "glass",
+      "wall": "#54666c",
+      "glass": "#1b3038",
+      "pattern": "curtain",
+      "podium": "#a9a7a1",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/419618367": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#c8bfb5",
+      "glass": "#6e4238",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/278762328": {
+      "name": "South Tower",
+      "facade": "concrete",
+      "wall": "#c9cac8",
+      "glass": "#565b5e",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/153739781": {
+      "name": "One Sierra",
+      "facade": "concrete",
+      "wall": "#b5a994",
+      "glass": "#4b4a46",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/1066848834": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#9aa3a8",
+      "glass": "#46555f",
+      "pattern": "ribbon",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/130741428": {
+      "name": "EDSA Shangri-La Hotel",
+      "facade": "concrete",
+      "wall": "#a79f92",
+      "glass": "#4a4a48",
+      "pattern": "punched",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/31858869": {
+      "name": "Starmall EDSA",
+      "facade": "concrete",
+      "wall": "#c9b5ac",
+      "glass": "#5a4f4b",
+      "pattern": "blank",
+      "roof": "#8a3a38",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/130223836": {
+      "name": "SM Megamall Building B",
+      "facade": "concrete",
+      "wall": "#c6c6c2",
+      "glass": "#4b5054",
+      "pattern": "blank",
+      "roof": "#cfd1cf",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/130223834": {
+      "name": "The Atrium",
+      "facade": "concrete",
+      "wall": "#c6c6c2",
+      "glass": "#4b5054",
+      "pattern": "blank",
+      "roof": "#cfd1cf",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/137055697": {
+      "name": "SM Megamall Bridgeway",
+      "facade": "concrete",
+      "wall": "#c6c6c2",
+      "glass": "#4b5054",
+      "pattern": "blank",
+      "roof": "#cfd1cf",
+      "seen": "front",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/531970175": {
+      "name": "Asian Development Bank, main block",
+      "facade": "concrete",
+      "h": 34.0,
+      "wall": "#a39c8e",
+      "glass": "#3f4b48",
+      "pattern": "ribbon",
+      "roof": "#4a4844",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Mandaluyong_002",
+        "QuezonCity_086"
+      ]
+    },
+    "way/9000000201": {
+      "name": "Asian Development Bank, front building",
+      "facade": "concrete",
+      "pattern": "blank",
+      "wall": "#8f887b",
+      "glass": "#3f4245",
+      "h": 15.0,
+      "roof": "#3d4048",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/9000000202": {
+      "name": "Asian Development Bank, hall",
+      "facade": "concrete",
+      "pattern": "blank",
+      "wall": "#a39c8e",
+      "glass": "#3f4b48",
+      "h": 8.0,
+      "roof": "#8a9290",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Mandaluyong_002"
+      ]
+    },
+    "way/9000000203": {
+      "name": "Asian Development Bank, covered walk",
+      "facade": "concrete",
+      "pattern": "blank",
+      "wall": "#a39c8e",
+      "glass": "#3f4b48",
+      "h": 5.0,
+      "roof": "#c9cbc9",
+      "crown": "flat",
+      "seen": "full",
+      "wide": [
+        "Mandaluyong_002"
       ]
     }
   }

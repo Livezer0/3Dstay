@@ -195,7 +195,7 @@ export default function Surroundings({ ground, center, preset, main, others, win
           vec2 picUv = vPlan / ${(PICTURE_HALF * 2).toFixed(1)} + 0.5;
           vec3 pic = texture2D( uPicture, picUv ).rgb;
           float inPic = uHasPicture * smoothstep( 0.0, 0.03, min( min( picUv.x, 1.0 - picUv.x ), min( picUv.y, 1.0 - picUv.y ) ) );
-          float green = smoothstep( 0.0, 0.03, pic.g - max( pic.r, pic.b ) );
+          float green = smoothstep( 0.018, 0.045, pic.g - max( pic.r, pic.b ) ); // plain houses are 0.01 to 0.02 green in this picture
           // the picture's pixels are 14 m wide: near the camera, roofs and streets give it detail
           float away = length( vViewPosition );
           float close = 1.0 - smoothstep( 500.0, 3500.0, away );
@@ -213,6 +213,15 @@ export default function Surroundings({ ground, center, preset, main, others, win
           float inZone = uZoneKind < -0.5 ? 0.0 : uZoneKind < 0.5
             ? step( uZone.x, vPlan.x ) * step( vPlan.x, uZone.y ) * step( uZone.z, vPlan.y ) * step( vPlan.y, uZone.w )
             : step( length( vPlan - uZone.xy ), uZone.z );
+          // round the open district stand houses (Outskirts.tsx): between them it is streets and yards, not a roof picture
+          vec2 past = max( vec2( uZone.x, uZone.z ) - vPlan, vPlan - vec2( uZone.y, uZone.w ) );
+          float edge = uZoneKind < 0.5 ? length( max( past, 0.0 ) ) : length( vPlan - uZone.xy ) - uZone.z;
+          float yards = uZoneKind < -0.5 ? 0.0 : ( 1.0 - smoothstep( 640.0, 850.0, edge ) ) * vUrban;
+          #ifdef USE_MAP
+          yards *= 1.0 - max( green * inPic, open_ * inPic );
+          vec4 grit = texture2D( uNoise, vPlan / 23.0 );
+          diffuseColor.rgb = mix( diffuseColor.rgb, mix( vec3( 0.085, 0.087, 0.088 ), vec3( 0.21, 0.21, 0.2 ), grit.r ) * mix( 0.8, 1.15, texture2D( uNoise, vPlan / 5.0 ).g ), yards * 0.9 );
+          #endif
           diffuseColor.rgb = mix( diffuseColor.rgb, uZoneColor, inZone );`.replace("TINT_", "diffuse"),
         )
         .replace(

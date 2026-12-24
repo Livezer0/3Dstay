@@ -31,7 +31,7 @@
     "parts_built": 2,
     "open_lots": 1373,
     "open_lots_m2": 1109172,
-    "lot_trees": 700,
+    "lot_trees": 4000,
     "car_parks": 50,
     "parked_cars": 1392,
     "tombs": 2199,
@@ -43,7 +43,7 @@
     "median_km": 0.6,
     "shrubs": 135
   },
-  "sizeBytes": 3828540,
-  "generatedAt": "2026-12-24T10:43:26Z",
+  "sizeBytes": 3800016,
+  "generatedAt": "2026-12-24T13:16:12Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

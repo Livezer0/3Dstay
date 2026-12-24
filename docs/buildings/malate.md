@@ -44,8 +44,8 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 14 | Sunview Palace | hotel | 130 | ~42 | measured in an aerial photo | [way/90305613](https://www.openstreetmap.org/way/90305613) |
 | 15 | Manila Executive Regency | residential | 126 | ~41 | measured in an aerial photo | [way/89830977](https://www.openstreetmap.org/way/89830977) |
 | 16 | Royal Plaza | residential | 125 | 8 | OSM floors | [way/38744402](https://www.openstreetmap.org/way/38744402) |
-| 17 | Three Adriatico Place |  | 125 | 5 | OSM floors | [way/130532100](https://www.openstreetmap.org/way/130532100) |
-| 18 | 2 Torre Lorenzo | residential | 122 | 35 | OSM height | [way/291478095](https://www.openstreetmap.org/way/291478095) |
+| 17 | 2 Torre Lorenzo | residential | 122 | 35 | OSM height | [way/291478095](https://www.openstreetmap.org/way/291478095) |
+| 18 | Three Adriatico Place |  | 121 | ~39 | measured in an aerial photo | [way/130532100](https://www.openstreetmap.org/way/130532100) |
 | 19 | Mayfair Tower |  | 110 | ~35 | measured in an aerial photo | [way/86401784](https://www.openstreetmap.org/way/86401784) |
 | 20 | W.H. Taft Residences | residential | 107 | 30 | OSM height | [way/291478090](https://www.openstreetmap.org/way/291478090) |
 | 21 | La Nobleza Terrazas | residential | 106 | ~34 | measured in an aerial photo | [way/823295207](https://www.openstreetmap.org/way/823295207) |

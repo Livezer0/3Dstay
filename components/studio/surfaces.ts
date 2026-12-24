@@ -50,10 +50,10 @@ const WORLD_VERT = (shader: { vertexShader: string }) => {
     .replace("#include <project_vertex>", "#include <project_vertex>\nvWPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;");
 };
 
-/** Water colours by body: the green-brown Pasig and esteros, the greener lake, the bluer bay. */
+/** Water colours by body: the green-brown Pasig and esteros, the greener lake, the silty grey-brown bay (measured in drone photos). */
 export type WaterKind = "sea" | "lake" | "river";
 const WATER: Record<WaterKind, { deep: string; murk: string; chop: number; mirror: number }> = {
-  sea: { deep: "#1f3f4c", murk: "#35525a", chop: 1, mirror: 0.86 },
+  sea: { deep: "#3b443f", murk: "#5b5a4c", chop: 0.45, mirror: 0.8 },
   lake: { deep: "#4a6457", murk: "#6d7d66", chop: 0.7, mirror: 0.75 },
   river: { deep: "#4a4f38", murk: "#6b684a", chop: 0.4, mirror: 0.62 },
 };
@@ -124,6 +124,7 @@ export function makeWater(m: THREE.MeshStandardMaterial, kind: WaterKind) {
         waterR = normalize( waterR );
         float waterF = 0.03 + 0.97 * pow( 1.0 - max( dot( waterN, waterV ), 0.0 ), 4.2 );
         vec3 mirrored = skyGradient( waterR );
+        mirrored = mix( mirrored, vec3( dot( mirrored, vec3( 0.2126, 0.7152, 0.0722 ) ) ), 0.45 ); // silt takes the blue out
         mirrored += vec3( 1.0, 0.62, 0.3 ) * uNight * pow( 1.0 - waterR.y, 9.0 ) * 0.16; // the lit city along the shore
         float glint = max( dot( waterR, uSunDir ), 0.0 );
         mirrored += uSunCol * ( pow( glint, 900.0 ) * 14.0 + pow( glint, 90.0 ) * 0.5 ) * ( 1.0 - uNight * 0.7 );

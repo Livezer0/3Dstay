@@ -580,6 +580,46 @@
    "wide": [
     "Mandaluyong_004"
    ]
+  },
+  "relation/15907852": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#b5b1a8",
+   "glass": "#5c5f60",
+   "pattern": "balcony",
+   "seen": "front",
+   "wide": [
+    "Makati_012"
+   ]
+  },
+  "way/531942632": {
+   "name": "",
+   "facade": "concrete",
+   "wall": "#a9adb0",
+   "glass": "#4b565e",
+   "pattern": "ribbon",
+   "crown": "setback",
+   "steps": [
+    [
+     0.72,
+     0.94
+    ]
+   ],
+   "seen": "front",
+   "wide": [
+    "Makati_012"
+   ]
+  },
+  "relation/15905165": {
+   "name": "Bauhinia Tower",
+   "facade": "concrete",
+   "wall": "#b0aca3",
+   "glass": "#5b5d5d",
+   "pattern": "balcony",
+   "seen": "front",
+   "wide": [
+    "Makati_012"
+   ]
   }
  }
 }

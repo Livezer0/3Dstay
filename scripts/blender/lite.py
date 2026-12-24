@@ -10,7 +10,8 @@ build_district.py does this by itself at the end of a build. Plain Python, no Bl
 Format (all lengths in decimetres, x east, z south, from the metro origin):
   bounds   [south, west, north, east] in degrees
   colors   wall colours
-  towers   for each building of 9 m and up: [height, colour index, 1 if glass, x, z, dx, dz, dx, dz, ...]
+  towers   for each building of 9 m and up: [height, colour index, 1 if glass + 2 * bottom, x, z, dx, dz, dx, dz, ...]
+           a tower on a podium, or with setbacks, has one line per block (shapes/<slug>.json, from the build)
 <slug>.houses.json holds the lower buildings as boxes: a flat list of (x, z, length, width, angle in 0.01 rad, height)
 """
 
@@ -55,6 +56,11 @@ def write_lite(slug, models=MODELS):
     if os.path.exists(path):
         with open(path) as f:
             styles = json.load(f).get("buildings", {})
+    shapes = {}
+    path = os.path.join(HERE, "shapes", f"{slug}.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            shapes = json.load(f)
     colors, towers, houses = [], [], []
     dm = lambda v: int(round(v * 10))  # noqa: E731
     for i, b in enumerate(buildings):
@@ -77,11 +83,12 @@ def write_lite(slug, models=MODELS):
             color = (GLASS if glass else WALLS)[pick % len(GLASS if glass else WALLS)]
         if color not in colors:
             colors.append(color)
-        q = [dm(v) for v in p]
-        row = [dm(h), colors.index(color), int(glass), q[0], q[1]]
-        for k in range(2, len(q), 2):
-            row += [q[k] - q[k - 2], q[k + 1] - q[k - 1]]
-        towers.append(row)
+        for low, top, *p in shapes.get(b.get("id")) or [[0, h, *p]]:
+            q = [dm(v) for v in p]
+            row = [dm(top), colors.index(color), int(glass) + 2 * dm(low), q[0], q[1]]
+            for k in range(2, len(q), 2):
+                row += [q[k] - q[k - 2], q[k + 1] - q[k - 1]]
+            towers.append(row)
     out = os.path.join(models, f"{slug}.lite.json")
     with open(out, "w") as f:
         json.dump({"bounds": bounds, "colors": colors, "towers": towers}, f, separators=(",", ":"))

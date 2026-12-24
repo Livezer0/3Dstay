@@ -68,6 +68,11 @@ export function mirrorNeighbours(shader: THREE.WebGLProgramParametersWithUniform
         // coated glass greys the colours a little, and no two panes are quite as bright
         mirrored = mix( mirrored, vec3( dot( mirrored, vec3( 0.2126, 0.7152, 0.0722 ) ) ), 0.35 ) * mix( 0.86, 0.6, uNight );
         mirrored *= 1.0 + ( cellHash( pane + 7.0 ) - 0.5 ) * 0.22 * far;
+        // dark body-tinted glass (teal, bronze, black office blocks) swallows most of the day; only the one
+        // coated tower per district (uMirror 1) is a true mirror
+        vec3 body = diffuseColor.rgb / max( 0.02, max( diffuseColor.r, max( diffuseColor.g, diffuseColor.b ) ) );
+        float tint = ( 1.0 - smoothstep( 0.02, 0.12, glassLum ) ) * ( 1.0 - step( 0.95, uMirror ) );
+        mirrored *= mix( vec3( 1.0 ), 0.5 * mix( vec3( 1.0 ), body, 0.6 ), tint * ( 1.0 - 0.6 * uNight ) );
         float mirF = 0.62 + 0.38 * pow( 1.0 - clamp( dot( - mirV, mirN ), 0.0, 1.0 ), 3.0 );
         outgoingLight = mix( outgoingLight, mirrored + totalEmissiveRadiance, mirF * glassMask * uMirror );
       }

@@ -516,10 +516,10 @@
       "facade": "concrete",
       "photo": "metro_manila/manila/225_1322-golden-empire-tower.jpg",
       "h": 165.0,
-      "wall": "#cdb58c",
-      "glass": "#3f3a33",
+      "wall": "#c0b49f",
+      "glass": "#35322f",
       "pattern": "balcony",
-      "accent": "#d3bd96",
+      "accent": "#b3986a",
       "accent_as": "strips",
       "crown": "blade",
       "crown_h": 12,
@@ -1232,6 +1232,62 @@
       "wide": [
         "Manila_157",
         "Manila_030"
+      ]
+    },
+    "way/103494322": {
+      "name": "Ermita Center",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#a9ada0",
+      "glass": "#62746e",
+      "crown": "flat",
+      "seen": "front",
+      "wide": [
+        "Manila_090"
+      ]
+    },
+    "way/130532100": {
+      "name": "Three Adriatico Place",
+      "facade": "concrete",
+      "h": 121.0,
+      "pattern": "punched",
+      "wall": "#d6c7ac",
+      "glass": "#4b433a",
+      "accent": "#6b4e38",
+      "accent_as": "strips",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Manila_090"
+      ]
+    },
+    "way/130532101": {
+      "name": "",
+      "facade": "concrete",
+      "pattern": "punched",
+      "wall": "#a89f92",
+      "glass": "#46423e",
+      "accent": "#c4baa8",
+      "accent_as": "strips",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Manila_090"
+      ]
+    },
+    "way/23593541": {
+      "name": "",
+      "facade": "concrete",
+      "h": 110.0,
+      "pattern": "punched",
+      "wall": "#c2ad8c",
+      "glass": "#5b584d",
+      "accent": "#d6c29f",
+      "accent_as": "edges",
+      "crown": "plant",
+      "seen": "front",
+      "wide": [
+        "Manila_090"
       ]
     }
   }

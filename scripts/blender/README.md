@@ -116,8 +116,9 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 
 | Key | What it does |
 |---|---|
-| `crown` | `flat`, `plant` (default), `mast`, `cornice`, `mansard`, `pergola`, `frame`, `setback`, `slant`, `peaks`, `barrel`, `canopy`, `blade`, `pyramid`, `spire` or `dome` |
-| `crown_h`, `crown_color`, `crown_dir` | height (m), colour, and the compass side a slanted roof falls towards |
+| `crown` | `flat`, `plant` (default), `mast`, `cornice`, `mansard`, `pergola`, `frame`, `setback`, `slant`, `peaks`, `barrel`, `cradle` (a curved slatted frame), `canopy`, `blade`, `pyramid`, `spire` or `dome` |
+| `crown_h`, `crown_color`, `crown_dir` | height (m), colour, and the compass side a slanted roof falls towards (or a `barrel` or `cradle` runs along) |
+| `crown_trim` | colour of the painted rim of a `barrel` roof |
 | `steps` | setbacks as `[scale, share of the height]`, e.g. `[[0.86, 0.8], [0.7, 0.9]]` |
 | `mast` | length of a mast (m) |
 | `cap_glass`, `cap_h`, `cap_color` | another glass for the last floors and how deep; a painted band round the last floor |
@@ -141,7 +142,9 @@ are used: no photo goes into the model. The result still isn't a photo-exact cop
 **Aerial photos.** One drone or rooftop photo covers dozens of buildings, roofs included. `photo_camera.py` works out
 where the camera was, draws the building outlines over the photo so each tower can be matched to its lot, and measures
 roof heights (its help text has the steps). Against 8 Makati towers whose height was already right it was within about
-1 m. Never commit the photo itself.
+1 m. Never commit the photo itself. `photo_read.py` goes on from there: it lays all outlines on the photo's own edges to
+refine the camera, then measures the colour of every roof it can see (`measured-roofs.json`) and cuts out the towers
+that still need a design. Check a camera by drawing the site from it: outlines can seem to fit in the wrong place.
 
 **Measured wall colours.** `measured-walls.json` holds the wall colour of tall buildings that show up in a wide photo but
 too small to read their design. The colour replaces the generic one (`measured_walls` in the log); windows and roof stay a

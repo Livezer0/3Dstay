@@ -12,6 +12,9 @@ folder gets the same data from an OpenStreetMap file instead, for every district
    `blender -b -P scripts/blender/build_district.py -- --district marikina --input .cache/osm/marikina.json`
 5. Renew its picture for the All view: `node scripts/surroundings/plan_pictures.mjs marikina`
 
+6. Renew the houses just outside it: `python3 scripts/osm/neighbours.py .cache/philippines.osm.pbf marikina`
+   (also after changing a district's edges, for that district and those next to it; needs `pip install numpy`)
+
 **Done when** step 3 prints one line per district and step 4 ends with `wrote ...glb`.
 
 The eleven districts added on 22 December 2026, and Pasay MOA, were built this way from OpenStreetMap's own

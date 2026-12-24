@@ -631,5 +631,88 @@
    ],
    "note": "The purple tower beside Anchor Skysuites. The map does not have it; placed from two drone photos to about 5 m."
   }
+ ],
+ "ortigas": [
+  {
+   "id": 9000000201,
+   "tags": {
+    "building": "office",
+    "height": "15"
+   },
+   "ring": [
+    [
+     14.5884127,
+     121.0580895
+    ],
+    [
+     14.5888922,
+     121.0580895
+    ],
+    [
+     14.5888831,
+     121.0595003
+    ],
+    [
+     14.5884037,
+     121.059491
+    ]
+   ],
+   "replaces": [
+    "relation/6454916"
+   ],
+   "note": "Asian Development Bank headquarters, which the map draws as one solid block: read from the drone photo Mandaluyong_002. Low front building with solar panels on the roof."
+  },
+  {
+   "id": 9000000202,
+   "tags": {
+    "building": "office",
+    "height": "8"
+   },
+   "ring": [
+    [
+     14.5879242,
+     121.0580153
+    ],
+    [
+     14.5884037,
+     121.0580153
+    ],
+    [
+     14.5884037,
+     121.0585814
+    ],
+    [
+     14.5879242,
+     121.0585814
+    ]
+   ],
+   "note": "Asian Development Bank headquarters, which the map draws as one solid block: read from the drone photo Mandaluyong_002. Low hall beside the garden."
+  },
+  {
+   "id": 9000000203,
+   "tags": {
+    "building": "office",
+    "height": "5"
+   },
+   "ring": [
+    [
+     14.5879242,
+     121.0589898
+    ],
+    [
+     14.5883991,
+     121.0589898
+    ],
+    [
+     14.5883991,
+     121.0591012
+    ],
+    [
+     14.5879242,
+     121.0591012
+    ]
+   ],
+   "note": "Asian Development Bank headquarters, which the map draws as one solid block: read from the drone photo Mandaluyong_002. Covered walk between the garden and the fountain court."
+  }
  ]
 }

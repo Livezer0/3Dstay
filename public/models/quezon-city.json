@@ -17,7 +17,7 @@
     "rails": 45,
     "water": 26,
     "parks": 86,
-    "trees": 12254,
+    "trees": 13207,
     "flyovers": 9,
     "street_bridges": 6,
     "building_parts": 57,
@@ -33,7 +33,7 @@
     "bike_lane_m": 2205,
     "open_lots": 1382,
     "open_lots_m2": 1118184,
-    "lot_trees": 700,
+    "lot_trees": 4000,
     "car_parks": 65,
     "parked_cars": 3409,
     "roof_items": 3638,
@@ -44,7 +44,7 @@
     "median_km": 23.2,
     "shrubs": 5016
   },
-  "sizeBytes": 5062128,
-  "generatedAt": "2026-12-24T10:43:44Z",
+  "sizeBytes": 5053948,
+  "generatedAt": "2026-12-24T13:16:30Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

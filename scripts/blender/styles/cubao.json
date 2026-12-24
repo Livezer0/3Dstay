@@ -111,37 +111,39 @@
       "name": "Tower 1",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e0d8c8",
+      "wall": "#e4dfd4",
       "glass": "#5f5a54",
-      "accent": "#cdb67a",
+      "accent": "#d8cfb8",
       "accent_as": "strips",
       "photo": "metro_manila/quezon-city/036_tower-1.jpg",
       "seen": "full",
-      "crown": "barrel",
-      "crown_h": 6,
-      "crown_color": "#c98a55",
+      "crown": "cradle",
+      "crown_h": 7,
+      "crown_color": "#b98a63",
       "wide": [
-        "QuezonCity_004",
-        "QuezonCity_132"
-      ]
+        "NCR_QuezonCity_070",
+        "NCR_QuezonCity_070"
+      ],
+      "crown_dir": "NNW"
     },
     "way/533523930": {
       "name": "Tower 2",
       "facade": "concrete",
       "pattern": "punched",
-      "wall": "#e0d8c8",
+      "wall": "#e4dfd4",
       "glass": "#5f5a54",
       "photo": "metro_manila/quezon-city/037_tower-2.jpg",
       "seen": "full",
-      "accent": "#cdb67a",
+      "accent": "#d8cfb8",
       "accent_as": "strips",
-      "crown": "barrel",
-      "crown_h": 6,
-      "crown_color": "#c98a55",
+      "crown": "cradle",
+      "crown_h": 7,
+      "crown_color": "#cbbf86",
       "wide": [
-        "QuezonCity_004",
-        "QuezonCity_132"
-      ]
+        "NCR_QuezonCity_070",
+        "NCR_QuezonCity_070"
+      ],
+      "crown_dir": "NNW"
     },
     "way/311074620": {
       "name": "Winland Tower 5",
@@ -682,19 +684,20 @@
       "name": "Tower 3",
       "facade": "concrete",
       "photo": "metro_manila/quezon-city/038_tower-3.jpg",
-      "wall": "#e0d8c8",
+      "wall": "#e4dfd4",
       "glass": "#5f5a54",
       "pattern": "punched",
-      "accent": "#cdb67a",
+      "accent": "#d8cfb8",
       "accent_as": "strips",
-      "crown": "barrel",
-      "crown_h": 6,
+      "crown": "cradle",
+      "crown_h": 7,
       "seen": "full",
-      "crown_color": "#8fa0a8",
+      "crown_color": "#c4c8c6",
       "wide": [
-        "QuezonCity_004",
-        "QuezonCity_132"
-      ]
+        "NCR_QuezonCity_070",
+        "NCR_QuezonCity_070"
+      ],
+      "crown_dir": "NNW"
     },
     "way/323123057": {
       "name": "PhilamLife Building",
@@ -817,6 +820,121 @@
       "wide": [
         "QuezonCity_004",
         "Mandaluyong_013"
+      ]
+    },
+    "way/4935803": {
+      "name": "Smart Araneta Coliseum",
+      "facade": "concrete",
+      "wall": "#d9dad6",
+      "glass": "#2b6a57",
+      "pattern": "ribbon",
+      "roof": "#b7b8b2",
+      "crown_color": "#b7b8b2",
+      "seen": "full",
+      "wide": [
+        "NCR_QuezonCity_070"
+      ]
+    },
+    "way/30146167": {
+      "name": "Gateway Mall 1",
+      "facade": "concrete",
+      "wall": "#8d9391",
+      "glass": "#1f6d58",
+      "pattern": "ribbon",
+      "podium": "#dfe1dd",
+      "helipad": true,
+      "roof": "#c9ccca",
+      "seen": "full",
+      "wide": [
+        "NCR_QuezonCity_070"
+      ]
+    },
+    "way/84542510": {
+      "name": "Manhattan Parkview",
+      "facade": "concrete",
+      "wall": "#e6e2dd",
+      "glass": "#4a4a4c",
+      "pattern": "balcony",
+      "accent": "#d6bfb3",
+      "accent_as": "strips",
+      "podium": "#cfccc6",
+      "crown": "barrel",
+      "crown_h": 6,
+      "crown_color": "#c3c7c8",
+      "parts": {
+        "263584109": {
+          "crown_trim": "#2f86cf"
+        },
+        "263584111": {
+          "crown_trim": "#c23a44"
+        },
+        "263584112": {
+          "crown_trim": "#8d9294"
+        }
+      },
+      "seen": "full",
+      "wide": [
+        "NCR_QuezonCity_070"
+      ],
+      "crown_dir": "WSW"
+    },
+    "way/46304155": {
+      "name": "Gateway Mall 2",
+      "facade": "concrete",
+      "wall": "#d9d8d3",
+      "glass": "#4c5a55",
+      "pattern": "blank",
+      "roof": "#3f5a50",
+      "seen": "front",
+      "wide": [
+        "NCR_QuezonCity_070"
+      ]
+    },
+    "way/1549440715": {
+      "name": "",
+      "facade": "concrete",
+      "h": 139.0,
+      "wall": "#e6e7e5",
+      "glass": "#4e5a58",
+      "pattern": "punched",
+      "accent": "#4f8c7a",
+      "accent_as": "slot",
+      "crown": "plant",
+      "tower": 1,
+      "seen": "full",
+      "wide": [
+        "NCR_QuezonCity_070"
+      ]
+    },
+    "way/485462047": {
+      "name": "",
+      "facade": "concrete",
+      "h": 145.0,
+      "wall": "#c9ccd0",
+      "glass": "#4a4f55",
+      "pattern": "punched",
+      "accent": "#d9a377",
+      "accent_as": "strips",
+      "crown": "flat",
+      "tower": 1,
+      "seen": "full",
+      "note": "the orange strips climb from the left corner only",
+      "wide": [
+        "NCR_QuezonCity_070"
+      ]
+    },
+    "way/1061022365": {
+      "name": "",
+      "facade": "concrete",
+      "wall": "#d4d6d8",
+      "glass": "#5a6168",
+      "pattern": "punched",
+      "podium": "#a3a5a3",
+      "crown": "plant",
+      "seen": "front",
+      "note": "part of it was still being built in February 2026",
+      "wide": [
+        "NCR_QuezonCity_070"
       ]
     }
   }

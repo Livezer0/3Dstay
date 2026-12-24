@@ -437,6 +437,7 @@ class MeshBuilder:
         self.faces = 0
         self.nv = 0
         self.normals = {}  # vertex index -> custom normal (leaf clusters)
+        self.log = None  # while a building is drawn: its straight pieces, for the light version and photo_read.py
 
     def slot(self, mat):
         if mat not in self.mats:
@@ -465,6 +466,8 @@ class MeshBuilder:
 
     def prism(self, ring, z0, z1, wall_mat, roof_mat, tile=(4.0, 3.0), u_off=0.0, bottom=False):
         """Extruded polygon (ring must be counter-clockwise) with walls UV-mapped in meters."""
+        if self.log is not None:
+            self.log.append((ring, z0, z1))
         tw, th = tile
         run = u_off
         n = len(ring)
@@ -842,7 +845,7 @@ def tex_pavers(seed):
 def tex_dirt(seed, grass=0.0):
     """Bare earth of a building site (or a vacant lot going to grass), 8 m tile."""
     H = W = 128
-    a = np.ones((H, W, 3), np.float32) * srgb("#7d766b")  # grey-brown earth (warmer tones read orange in the sun)
+    a = np.ones((H, W, 3), np.float32) * srgb("#645f56")  # grey-brown earth (warmer tones read orange in the sun)
     a *= (0.82 + 0.3 * tile_noise(H, W, 20, seed))[..., None]
     a += noise(H, W, 0.05, seed + 1)
     if grass:
@@ -854,7 +857,7 @@ def tex_dirt(seed, grass=0.0):
 def tex_yard(seed):
     """A concrete yard: 4 m slabs with dark joints, each a slightly different tone, and old oil stains; 8 m tile."""
     H = W = 160
-    a = np.ones((H, W, 3), np.float32) * srgb("#a19e96")
+    a = np.ones((H, W, 3), np.float32) * srgb("#8f8c85")
     a *= (0.88 + 0.2 * tile_noise(H, W, 32, seed))[..., None]
     rng = np.random.default_rng(seed)
     for i in range(2):
@@ -872,7 +875,7 @@ def tex_grass(seed):
     """Unmown grass with dry patches and some bare earth showing, 8 m tile."""
     H = W = 128
     dry = np.clip((tile_noise(H, W, 18, seed) - 0.45) * 2.2, 0, 1)[..., None]
-    a = srgb("#5d7a4c") * (1 - dry) + srgb("#7f8a5c") * dry
+    a = srgb("#56703f") * (1 - dry) + srgb("#75804f") * dry
     bare = np.clip((tile_noise(H, W, 10, seed + 1) - 0.8) * 6, 0, 1)[..., None]
     a = (a * (1 - bare) + srgb("#857b69") * bare).astype(np.float32)
     return (a + noise(H, W, 0.08, seed + 2))[::-1]
@@ -1080,13 +1083,16 @@ class Materials:
         self.tank_blue = material("roof_tank_blue", color="#3f6f9e", rough=0.5)
         self.tank_steel = material("roof_tank_steel", color="#a3a8ab", rough=0.45, metal=0.5)
         self.aircon = material("roof_aircon", color="#dcdcd6", rough=0.6)
-        self.roof_metal = [material(f"roof_metal_{i}", color=c, rough=0.55, metal=0.3)
-                           for i, c in enumerate(["#9b5a4c", "#8a4e3c", "#6f7f86", "#9fa4a6", "#c4c6c4", "#5f7a78"])]
+        self.roof_metal = material("roof_metal", color="#8f9190", rough=0.55, metal=0.25)  # the site gives each roof its colour
+        self.roofs_seen = {}
         self.road_concrete = material("road_concrete", image=make_image("road_concrete", tex_concrete_road(2)), rough=0.9)
         self.concrete = material("concrete", color="#c2c3c1", rough=0.85)
         self.rail = material("rail_guideway", color="#9c9a95", rough=0.8)
+        self.track = material("rail_track", color="#55514c", rough=0.95)
         self.ground = material("ground", image=make_image("ground", tex_ground("#8f918d", 3)), rough=1.0)
-        self.park = material("park", image=make_image("park", tex_ground("#5f7d55", 4, 0.08)), rough=1.0)
+        self.sand = material("ground_sand", image=make_image("ground_sand", tex_ground("#a3967f", 4, 0.06)), rough=1.0)
+        self.dolomite = material("ground_dolomite", image=make_image("ground_dolomite", tex_ground("#cdc3b0", 4, 0.05)), rough=1.0)
+        self.park = material("park", image=make_image("park", tex_ground("#58753f", 4, 0.08)), rough=1.0)
         self.water = material("water", color="#5a7479", rough=0.08, metal=0.2)  # the Pasig: grey-green
         self.water_estero = material("water_estero", color="#647b72", rough=0.12, metal=0.15)  # murky grey-green creeks
         self.channel_wall = material("channel_wall", color="#8d8b82", rough=0.95)  # weathered concrete banks
@@ -1182,6 +1188,18 @@ class Materials:
             i = len(self.painted)
             self.painted[color] = material(f"roof_paint_{i}", image=make_image(f"roof_paint_{i}", tex_roof(color, 60 + i)), rough=0.8)
         return self.painted[color]
+
+    def seen_roof(self, oid):
+        """The roof of a low building whose colour was measured in a drone photo (measured-roofs.json), else None.
+        The nearest of a few common colours: every material is a draw call."""
+        color = MEASURED_ROOFS.get(str(oid))
+        if not color:
+            return None
+        lab = colour_lab(color)
+        best = min(ROOF_COLOURS, key=lambda c: math.dist(colour_lab(c), lab))
+        if best not in self.roofs_seen:
+            self.roofs_seen[best] = material(f"roof_seen_{ROOF_COLOURS.index(best)}", color=best, rough=0.75)
+        return self.roofs_seen[best]
 
     def podium_for(self, color):
         return self.facade_for({"facade": "concrete", "wall": color, "glass": "#2f3a40", "pattern": "ribbon"})
@@ -1382,6 +1400,12 @@ RELIEF = {
 
 
 MEASURED = {}  # OSM id -> wall colour measured in photos (measured-walls.json), for buildings without a style of their own
+
+
+MEASURED_ROOFS = {}  # OSM number -> colour of a low roof, measured in drone photos with photo_read.py
+# What the measured roofs come in: sheets from new white to dark grey, maroon, rust, dark green and blue.
+ROOF_COLOURS = ("#dcdcd8", "#c2c3c0", "#a6a8a7", "#8b8f90", "#707577", "#565b5d", "#3b3f41", "#7e4a4a", "#5f3535", "#9b5b48",
+                "#7b6857", "#b3a78f", "#4e6a5c", "#33493f", "#7f978f", "#5b7f99", "#3d5f80")
 
 
 def measured_look(key, h, oid):
@@ -1905,8 +1929,10 @@ def tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pa
                 low_h = z1 + rise * (0.0 if side == 1 else 0.12)
                 sloped_top(mb, roofs, half, z1, lambda x, y: low_h + (h - (0 if side == 1 else rise * 0.2) - low_h) * ((x * ux + y * uy) * side - lo) / span,
                            facade, tile, uoff, metal)
-        elif crown == "barrel":  # a vault running along the building
+        elif crown == "barrel":  # a vault running along the building, or towards crown_dir
             section(ring, base, z1, low=bottom)
+            if style.get("crown_dir") and abs(ux * d[0] + uy * d[1]) < 0.7:
+                ux, uy, hl, hs = -uy, ux, hs, hl
             hw = hs * 0.98
             n = 10
             arc = [(-hw * math.cos(math.pi * k / n), rise * math.sin(math.pi * k / n)) for k in range(n + 1)]
@@ -1924,6 +1950,12 @@ def tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pa
                 pts = [at(L * s, v, w) for v, w in (arc if s == 1 else arc[::-1])]
                 pts = pts[::-1]
                 mb.face(pts, [(p[2] / 8, p[0] / 8) for p in pts], trim)
+            if style.get("crown_trim"):  # a painted edge round the sheet
+                rim = mats.relief_mat("slab", style["crown_trim"])
+                for s in (1, -1):
+                    for (v1, w1), (v2, w2) in zip(arc, arc[1:]):
+                        beam(mb, at(L * s, v1, w1), at(L * s, v2, w2), 0.9, rim)
+                    beam(mb, at(-L, hw * s, 0.4), at(L, hw * s, 0.4), 0.9, rim)
         elif crown == "mansard":
             section(ring, base, z1, roof=False, low=bottom)
             low, up = offset_ring(simplify_ring(ring, 0.6), 0.6), scale_ring(simplify_ring(ring, 0.6), 1 - min(0.35, rise * 0.55 / max(hs, 1)))
@@ -1967,6 +1999,33 @@ def tower_with_top(mb, roofs, mats, ring, base, h, style, facade, tile, uoff, pa
             beam(mb, (rx + u * c + rs * s, ry + u * s - rs * c, z), (rx + u * c - rs * s, ry + u * s + rs * c, z), 0.55, trim)
         for v in (-rs, 0.0, rs):
             beam(mb, (rx - rl * c - v * s, ry - rl * s + v * c, z), (rx + rl * c - v * s, ry + rl * s + v * c, z), 0.75, trim)
+    elif crown == "cradle":  # slats on curved ribs that rise towards the two long sides, open to the sky
+        rx, ry, rl, rs, ra, _ = min_rect(simplify_ring(top, 1.0)) or (cx, cy, 8, 8, 0, 0)
+        if style.get("crown_dir"):  # the ribs rise towards this side and the one opposite
+            dx, dy = roof_direction({"roof:direction": style["crown_dir"]})
+            if abs(-math.sin(ra) * dx + math.cos(ra) * dy) < 0.7:
+                ra, rl, rs = ra + math.pi / 2, rs, rl
+        c, s = math.cos(ra), math.sin(ra)
+        rise, rl, rs = size or 6.0, rl * 1.04, rs * 1.04
+
+        def hold(u, v):
+            return (rx + u * c - v * s, ry + u * s + v * c, h + 2.0 + rise * (v / rs) ** 2)
+
+        across = [rs * (k / 5 - 1) for k in range(11)]
+        for k in range(5):
+            u = rl * (k / 2 - 1)
+            for v1, v2 in zip(across, across[1:]):
+                beam(mb, hold(u, v1), hold(u, v2), 0.6, mats.crown_metal)
+            for v in (across[1], across[-2]):
+                x, y, z = hold(u, v)
+                beam(mb, (x, y, h), (x, y, z), 0.6, mats.concrete)
+        for i, v in enumerate(across):
+            edge = i in (0, 1, 9, 10)  # the outer strips are closed with coloured sheets
+            beam(mb, hold(-rl, v), hold(rl, v), 0.8 if edge else 0.45, trim if edge else mats.crown_metal)
+        for v1, v2 in ((across[0], across[2]), (across[-3], across[-1])):
+            a, b, d, e = hold(-rl, v1), hold(rl, v1), hold(rl, v2), hold(-rl, v2)
+            mb.quad(a, b, d, e, trim)
+            mb.quad(*[(x, y, z - 0.15) for x, y, z in (e, d, b, a)], trim)
     elif crown == "frame":
         post_frame(mb, scale_ring(top, 0.98), h, size or 6.0, trim)
     elif crown == "canopy":  # a rim that flares out from the last floor
@@ -2116,6 +2175,8 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, par
         return
     facade, tile, pattern, frame = tower_look(t, rng, h, style, mats)
     shape = str(t.get("roof:shape", "")).lower()
+    if shape and style and style.get("crown_color"):  # the photo knows the roof's colour better than the map
+        t = {**t, "roof:colour": style["crown_color"]}
     if style and style.get("lattice"):  # an open steel pyramid on a flat roof, which the map draws as a solid one
         shape = ""
         lattice_crown(roofs, mats, centroid(ring), h, *style["lattice"])
@@ -2224,7 +2285,7 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
         box = [P(-hl, -hs), P(hl, -hs), P(hl, hs), P(-hl, hs)]
         mb.prism(box, minh, eave, facade, None, tile=(5.0, 3.0), u_off=rng.random() * 5)
         o = 0.45  # eave overhang
-        roofm = mats.roof_metal[rng.randrange(len(mats.roof_metal))]
+        roofm = mats.seen_roof(oid) or mats.roof_metal
         if rng.random() < 0.55:  # gabled
             a1, a2, b1, b2 = P(-hl - o, -hs - o), P(hl + o, -hs - o), P(hl + o, hs + o), P(-hl - o, hs + o)
             r1, r2 = P(-hl - o, 0), P(hl + o, 0)
@@ -2247,9 +2308,9 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
         return (cx, cy, hl, hs, ang)
     flat = area > 300 or rng.random() < 0.5
     if flat:  # most flat roofs are bare concrete; about 1 in 4 is painted with waterproofing
-        roofm = rng.choice(mats.roof_coats) if rng.random() < 0.25 else mats.roof_flat
+        roofm = mats.seen_roof(oid) or (rng.choice(mats.roof_coats) if rng.random() < 0.25 else mats.roof_flat)
     else:
-        roofm = mats.roof_metal[rng.randrange(len(mats.roof_metal))]
+        roofm = mats.seen_roof(oid) or mats.roof_metal
     # Shophouses (Poblacion, side streets): a painted shopfront at street level, muted plastered floors above.
     shophouse = minh < 1 and h >= 5.5 and area < 900 and (
         kind in SHOP_KINDS or "shop" in t or t.get("amenity") in ("restaurant", "cafe", "fast_food", "pharmacy", "bank", "bar")
@@ -2334,6 +2395,13 @@ def pillars(mb, pts, z_top, mat, every=30.0, size=1.6):
                 mb.box(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 0, size, size, z - 1.0, mat)
             nxt += every
         run += seg
+
+
+def rail_raised(t):
+    """Whether a railway runs on a viaduct. City lines do unless the map says they are in a cutting or below."""
+    if t.get("bridge") not in (None, "no") or road_layer(t) >= 1:
+        return True
+    return t.get("railway") in ("light_rail", "subway", "monorail") and t.get("cutting") != "yes" and road_layer(t) == 0
 
 
 def resample(pts, step):
@@ -2571,7 +2639,7 @@ class Site:
 
 
 MAX_PARKED = 3500  # parked cars in the open-air car parks (about 15 triangles' worth of boxes each)
-MAX_LOT_TREES = 700  # trees on open lots
+MAX_LOT_TREES = 4000  # trees on open lots
 MAX_TOMBS = 2200
 SIDEWALK_KINDS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"}
 AVENUE_KINDS = {"trunk", "primary", "secondary", "tertiary"}
@@ -2811,7 +2879,7 @@ def add_open_lots(land_mb, tree_list, mats, grid, cover, aisles, drives, rng, bu
         n["open_lots_m2"] += round(area)
         if parking:
             continue
-        per_tree = {ground_cover.TREES: 110, ground_cover.GRASS: 420, ground_cover.SOIL: 1500}.get(lot["kind"], 900)
+        per_tree = {ground_cover.TREES: 80, ground_cover.GRASS: 150, ground_cover.SOIL: 1300}.get(lot["kind"], 600)
         want = min(int(area / per_tree + rng.random()), budget - n["lot_trees"])
         placed = []
         for k in rng.sample(range(len(spots)), min(len(spots), want * 4)):
@@ -3177,6 +3245,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     promenades, lots, aisles, drives, cemeteries = [], [], [], [], []
     grid = ground_cover.Grid(x0, y0, x1, y1)  # what covers the ground, to find the lots left blank
     records = []  # one per building, for the hover names and the building list
+    shapes = {}  # the blocks each tower is made of, where it is more than its outline pulled up
 
     sea = load_sea(x0, y0, x1, y1)
     if sea:
@@ -3338,6 +3407,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                 t = {**t, "name": named}
             if "building" in t:
                 ring = clean_ring(pts)
+                b_mb.log = []
                 mine = parts_in(ring, f"{otype}/{oid}") if ring and parts else []
                 if ring and mine:
                     h = building_height(t)
@@ -3355,6 +3425,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     counts["buildings"] += 1
                     records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
                     records[-1]["parts"] = 1  # its shape is mapped in 3D
+                    note_shape(shapes, f"{otype}/{oid}", b_mb.log, ring, total)
                 elif ring:
                     h = building_height(t)
                     known = landmark_height(t)
@@ -3385,6 +3456,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                         house_spots.append(spot)
                     counts["buildings"] += 1
                     records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
+                    note_shape(shapes, f"{otype}/{oid}", b_mb.log, ring, total)
             elif t.get("highway") in ROAD_WIDTH:
                 kind = t["highway"]
                 width = road_width(t)
@@ -3442,18 +3514,22 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                         street_roads.append((pts, width, kind, t))
                 counts["roads"] += 1
             elif t.get("railway") in ("rail", "light_rail", "subway", "monorail"):
-                try:
-                    layer = int(t.get("layer", "0"))
-                except ValueError:
-                    layer = 0
                 if t.get("tunnel") == "yes":
                     return
-                if t.get("bridge") not in (None, "no") or layer >= 1 or t["railway"] in ("light_rail", "subway", "monorail"):
-                    z = 12.0
-                    ribbon(rail_mb, pts, 8.5, z, mats.rail, sides=1.8)
-                    pillars(rail_mb, pts, z, mats.concrete, every=32, size=2.2)
+                if rail_raised(t):
+                    # A viaduct, 12 m up; it comes down where the line goes on in a cutting (MRT-3 on EDSA).
+                    dense = resample(pts, 12.0)
+                    cum = arc_lengths(dense)
+                    ends = [node_key(pts[0]) in rail_low, node_key(pts[-1]) in rail_low]
+                    zs = [max(0.3, 12.0 * min(1.0, d / 260 if ends[0] else 1.0, (cum[-1] - d) / 260 if ends[1] else 1.0))
+                          for d in cum]
+                    ribbon(rail_mb, dense, 8.5, zs, mats.rail, sides=1.8)
+                    # The track bed, dark with brake dust. The map has a line per track, 4 m apart, so the decks
+                    # overlap: the bed lies clear of the other track's deck.
+                    ribbon(rail_mb, dense, 3.2, [z + 0.4 for z in zs], mats.track, sides=0.4)
+                    pillars(rail_mb, dense, zs, mats.concrete, every=32, size=2.2)
                 else:
-                    ribbon(rail_mb, pts, 4.0, 0.1, mats.rail)
+                    ribbon(rail_mb, pts, 4.0, 0.06, mats.track)  # crossing streets lie over it
                     grid.line(pts, 5.0)
                 counts["rails"] += 1
             elif t.get("highway") in ("pedestrian", "cycleway"):
@@ -3527,6 +3603,12 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                                    v_len=3, sides=1.1)
                     counts["channel_m"] = counts.get("channel_m", 0) + round(arc_lengths(piece)[-1])
                 counts["water"] += 1
+            elif t.get("natural") in ("beach", "sand"):
+                ring = clean_ring(pts)
+                if ring:  # the crushed dolomite of Manila Baywalk is nearly white
+                    land_mb.flat(ring, 0.03, mats.dolomite if t.get("material") == "dolomite" else mats.sand, scale=8.0)
+                    grid.fill(ring)
+                    counts["beaches"] = counts.get("beaches", 0) + 1
             elif t.get("leisure") or t.get("landuse") or t.get("natural") or t.get("amenity") == "grave_yard":
                 ring = clean_ring(pts)
                 if ring:
@@ -3539,6 +3621,12 @@ def build(data, bounds, mats, styles=None, cover_path=None):
         except Exception as ex:  # noqa: BLE001 - one bad way must not stop the city
             log("skipped way", oid, ex)
 
+    rail_low = set()  # where city lines are down at street level or below it: the viaducts next to them come down
+    for el in elements:
+        t = el.get("tags", {}) or {}
+        if t.get("railway") in ("light_rail", "subway", "monorail") and t.get("tunnel") != "yes" and not rail_raised(t):
+            for shape in element_shapes(el):
+                rail_low.update(node_key(local(*shape[k])) for k in (0, -1))
     for el in elements:
         t = el.get("tags", {}) or {}
         if el.get("type") == "node":
@@ -3580,14 +3668,16 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     for ring, kind in parks:
         if trees >= cap:
             break
-        step = {"forest": 9, "wood": 9, "cemetery": 14, "golf_course": 28, "pitch": 999}.get(kind, 15)
+        step = {"forest": 9, "wood": 9, "cemetery": 14, "golf_course": 12, "pitch": 999}.get(kind, 15)
         xs, ys = [p[0] for p in ring], [p[1] for p in ring]
         gx = min(xs)
         while gx < max(xs) and trees < cap:
             gy = min(ys)
             while gy < max(ys) and trees < cap:
                 px, py = gx + rng.uniform(-step / 3, step / 3), gy + rng.uniform(-step / 3, step / 3)
-                if point_in((px, py), ring) and not in_building(px, py):
+                # A golf course: thick belts of trees with the fairways open between them.
+                fairway = kind == "golf_course" and math.sin(px / 31 + 1.6 * math.sin(py / 97)) * math.cos(py / 120) > -0.05
+                if not fairway and point_in((px, py), ring) and not in_building(px, py):
                     add_tree(tree_list, px, py, rng, pick_tree(rng, "park"))
                     trees += 1
                 gy += step
@@ -3685,7 +3775,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
     counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions, tree_list))
 
     objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, furn_mb)]
-    return [o for o in objs if o], counts, records, {"trees": tree_list, "roads": lanes}
+    return [o for o in objs if o], counts, records, {"trees": tree_list, "roads": lanes}, shapes
 
 
 def building_name(t):
@@ -3738,6 +3828,27 @@ def apply_heights(data):
         elements.append(el)
     log(f"heights and floors corrected: {done} buildings")
     return {**data, "elements": elements}
+
+
+def note_shape(shapes, key, log, ring, h):
+    """Keeps the blocks a tower was built from (podium, body, setbacks): [bottom, top, x, z, x, z, ...] in metres.
+    lite.py draws the far view from them, and photo_read.py looks for them in photos."""
+    if h < 24 or not log:
+        return
+    whole = abs(ring_area(ring))
+    blocks = []
+    for r, z0, z1 in log:
+        r = simplify_ring(r, 0.8) if len(r) > 6 else r
+        if len(r) < 3 or z1 - z0 < 2.5 or abs(ring_area(r)) < min(120.0, max(25.0, 0.05 * whole)):
+            continue  # a sill, a band, a fin, the plant room of a small roof
+        p = [round(v, 1) for x, y in r for v in (x, -y)]
+        same = next((b for b in blocks if b[2:] == p and z0 <= b[1] + 0.6 and z1 >= b[0] - 0.6), None)
+        if same:
+            same[0], same[1] = min(same[0], round(z0, 1)), max(same[1], round(z1, 1))
+        else:
+            blocks.append([round(z0, 1), round(z1, 1), *p])
+    if len(blocks) > 1 or (blocks and blocks[0][1] < 0.9 * h) or (blocks and abs(abs(ring_area(list(zip(blocks[0][2::2], blocks[0][3::2])))) - whole) > 0.08 * whole):
+        shapes[key] = sorted(blocks, key=lambda b: (b[0], b[1]))
 
 
 def building_record(t, ring, h, oid, otype, style=None):
@@ -3896,6 +4007,8 @@ def main():
 
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measured-walls.json")) as f:
         MEASURED.update(json.load(f)["walls"])
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measured-roofs.json")) as f:
+        MEASURED_ROOFS.update({key.split("/")[-1]: color for key, color in json.load(f)["roofs"].items()})
 
     STREETS.clear()
     STREETS.update(DISTRICT_STREETS.get(opts["name"], {"roads": "asphalt"}))
@@ -3906,7 +4019,7 @@ def main():
     if not os.path.exists(cover_path):
         log("no landcover file for this district: open lots keep the plain ground")
         cover_path = None
-    objs, counts, records, scene = build(data, opts["bounds"], mats, styles, cover_path)
+    objs, counts, records, scene, shapes = build(data, opts["bounds"], mats, styles, cover_path)
     log("built", counts, "objects:", [o.name for o in objs])
 
     glb = os.path.join(out_dir, f"{opts['name']}.glb")
@@ -3948,6 +4061,8 @@ def main():
         json.dump({"frame": "glb local meters, [x, z] pairs, z = -north", "attribution": meta["attribution"],
                    "buildings": records}, f, separators=(",", ":"))
     write_scene(scene, os.path.join(out_dir, f"{opts['name']}.scene.json"), meta["attribution"])
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shapes", f"{opts['name']}.json"), "w") as f:
+        f.write("{\n" + ",\n".join(f'"{k}":' + json.dumps(v, separators=(",", ":")) for k, v in sorted(shapes.items())) + "\n}\n")
     lite.write_lite(opts["name"], out_dir)
     md = os.path.join(root, "docs", "buildings", f"{opts['name']}.md")
     title = {"bgc": "BGC", "pasay-moa": "Pasay MOA", "paranaque": "Parañaque", "las-pinas": "Las Piñas"}.get(opts["name"], opts["name"].replace("-", " ").title())

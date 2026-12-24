@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { atmosphere, LAMP_LIGHT_GLSL } from "./atmosphere";
 import { mirrorNeighbours } from "./mirrorGlass";
+import { ROOF_COLOUR_GLSL } from "./roofColours";
 
 /**
  * Facade and roof materials. Thousands of buildings share a few dozen textures, so what makes each one its own is
@@ -191,19 +192,19 @@ export function plainFacade(m: THREE.MeshStandardMaterial) {
 }
 
 /**
- * Roofs. Bare concrete is what the script draws where no photo shows the roof; over Makati about half of the lower
- * ones are painted or sheeted (green, red, blue, white), which is what makes the city from the air. Everything gets
- * rain marks, and metal roofs their ribs and rust.
+ * Roofs. Bare concrete is what the script draws where no photo shows the roof; about half of the lower ones are
+ * painted or sheeted, which is what makes the city from the air: those, and all metal roofs without a measured colour,
+ * take one from the photos' mix (roofColours.ts). Everything gets rain marks, and metal roofs their ribs and rust.
  */
 export function wornRoof(m: THREE.MeshStandardMaterial) {
   if (m.userData.glass) return;
   m.userData.glass = true;
-  const own = { uPainted: { value: m.name === "roof_concrete" ? 1 : 0 }, uMetal: { value: m.name.startsWith("roof_metal") ? 1 : 0 } };
+  const own = { uPainted: { value: m.name === "roof_concrete" ? 1 : 0 }, uMetal: { value: m.name === "roof_metal" ? 1 : 0 } };
   m.onBeforeCompile = (shader) => {
     shared(shader, m);
     Object.assign(shader.uniforms, own);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `${WALL_COMMON}\nuniform float uPainted;\nuniform float uMetal;`)
+      .replace("#include <common>", `${WALL_COMMON}\nuniform float uPainted;\nuniform float uMetal;\n${ROOF_COLOUR_GLSL}`)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
@@ -213,11 +214,12 @@ export function wornRoof(m: THREE.MeshStandardMaterial) {
         float level = texture2D( uNoise, vCellPos.xz / 47.0 + vOwn ).r;
         float fine = texture2D( uNoise, vCellPos.xz / 8.0 + vOwn ).g;
         if ( uPainted > 0.5 && vUp < 60.0 ) {
-          vec3 coat = pick < 0.13 ? vec3( 0.1, 0.19, 0.14 ) : pick < 0.21 ? vec3( 0.27, 0.075, 0.05 ) : pick < 0.27 ? vec3( 0.1, 0.175, 0.26 ) : pick < 0.4 ? vec3( 0.55, 0.55, 0.53 ) : pick < 0.45 ? vec3( 0.42, 0.33, 0.2 ) : vec3( 0.0 );
+          vec3 coat = pick < 0.5 ? roofColour( pick * 2.0 ) : vec3( 0.0 );
           float worn = smoothstep( 0.62, 0.85, fine * 0.5 + level * 0.6 );
-          if ( coat.r + coat.g + coat.b > 0.0 ) diffuseColor.rgb = mix( coat * ( 0.55 + bare ), diffuseColor.rgb, worn * 0.8 );
+          if ( coat.r + coat.g + coat.b > 0.0 ) diffuseColor.rgb = mix( coat * ( 0.6 + bare ), diffuseColor.rgb, worn * 0.7 );
         }
-        diffuseColor.rgb *= mix( 0.6, 1.05, own( 7.0 ) ) * mix( 1.12, 0.62, smoothstep( 0.3, 0.8, level ) * 0.75 ) * mix( 1.08, 0.86, fine );
+        if ( uMetal > 0.5 ) diffuseColor.rgb = roofColour( pick );
+        diffuseColor.rgb *= mix( 0.7, 1.1, own( 7.0 ) ) * mix( 1.12, 0.62, smoothstep( 0.3, 0.8, level ) * 0.75 ) * mix( 1.08, 0.86, fine );
         if ( uMetal > 0.5 ) {
           // sheets with a rib every half metre, running down the slope, rust from the fixings
           vec2 down = length( wallN.xz ) > 0.05 ? normalize( vec2( - wallN.z, wallN.x ) ) : vec2( 1.0, 0.0 );

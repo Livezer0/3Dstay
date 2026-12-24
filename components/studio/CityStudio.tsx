@@ -1050,7 +1050,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
         {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
         {showSurroundings && ground && lite.length > 0 && <LiteDistricts districts={lite} ground={ground} center={center} preset={lightPreset} windows={light.windows} hidden={inMain} />}
         {showSurroundings && ground && standIn && <LiteDistricts key={standIn.slug} districts={[standIn]} ground={ground} center={center} preset={lightPreset} windows={light.windows} hidden={null} />}
-        {showSurroundings && ground && surroundings && mainZone && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} />}
+        {showSurroundings && ground && surroundings && mainZone && area !== "All" && <Outskirts data={surroundings} ground={ground} center={center} main={mainZone} others={liteZones} slug={DISTRICT_SLUG[area]} />}
       </group>
       <hemisphereLight args={[light.hemiColor, "#4a4540", light.hemi]} />
       <directionalLight
