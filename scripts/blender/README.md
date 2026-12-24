@@ -56,7 +56,9 @@ The script saves `public/models/<district>.glb` plus a `.json` file. When those 
 vacant floors glow on top of the building.
 
 Two more files go with it. `<district>.scene.json` lists the trees and the road lanes: the website draws the
-trees (leafy ones near the camera) and the moving traffic itself, so they are not in the `.glb`.
+trees (leafy ones near the camera) and the moving traffic itself, so they are not in the `.glb`. Each road also has its sidewalk width (`s`) and whether a
+planted median lies on its left (`m`), which is where the website puts people, parked cars and shop signs.
+Towers without a photo reading get a typical condominium or office look (`typical_style`): a guess, not a record.
 `<district>.lite.json` is a light version shown when another district, or **All**, is open; its low houses are
 in `<district>.houses.json`, fetched only when the camera is near
 (`python3 scripts/blender/lite.py` writes it again without Blender, e.g. after a change to `styles/`).

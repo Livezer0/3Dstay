@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { FAR_PAINT, ownOf } from "./farTower";
 import type { Ground } from "./ground";
 
 /**
@@ -231,6 +232,8 @@ export function towersGeometry(towers: SurroundingsData["towers"], ground: Groun
   const pos: number[] = [];
   const uv: number[] = [];
   const roofPos: number[] = [];
+  const own: number[] = [], col: number[] = [];
+  const paints = FAR_PAINT.map((c) => new THREE.Color(c));
   for (const { h, p } of towers) {
     const m = p.length / 2;
     if (m < 3) continue;
@@ -240,23 +243,34 @@ export function towersGeometry(towers: SurroundingsData["towers"], ground: Groun
       cy += p[i * 2 + 1];
     }
     if (hide(cx / m, cy / m)) continue;
-    let run = 0;
-    const foot = ground.height(cx / m, -cy / m), low = foot - 4, top = foot + h; // walls go into the slope
-    for (let i = 0; i < m; i++) {
-      const x0 = p[i * 2], y0 = p[i * 2 + 1];
-      const x1 = p[((i + 1) % m) * 2], y1 = p[((i + 1) % m) * 2 + 1];
-      const len = Math.hypot(x1 - x0, y1 - y0);
-      const u0 = run, u1 = run + len;
-      run = u1;
-      // counter-clockwise ring seen from above: the wall faces outward
-      pos.push(x0, low, -y0, x1, low, -y1, x1, top, -y1, x0, low, -y0, x1, top, -y1, x0, top, -y0);
-      uv.push(u0, -4, u1, -4, u1, h, u0, -4, u1, h, u0, h);
-    }
-    const contour: THREE.Vector2[] = [];
-    for (let i = 0; i < m; i++) contour.push(new THREE.Vector2(p[i * 2], p[i * 2 + 1]));
-    for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contour, [])) {
-      for (const k of [a, b, c]) roofPos.push(contour[k].x, top, -contour[k].y);
-    }
+    const foot = ground.height(cx / m, -cy / m);
+    const seed = ownOf(cx / m, cy / m);
+    const paint = paints[Math.floor(((seed * 41.7) % 1) * paints.length)];
+    const block = (ring: number[], from: number, to: number, street: number) => {
+      let run = 0;
+      for (let i = 0; i < m; i++) {
+        const x0 = ring[i * 2], y0 = ring[i * 2 + 1];
+        const x1 = ring[((i + 1) % m) * 2], y1 = ring[((i + 1) % m) * 2 + 1];
+        const len = Math.hypot(x1 - x0, y1 - y0);
+        const u0 = run, u1 = run + len;
+        run = u1;
+        // counter-clockwise ring seen from above: the wall faces outward
+        pos.push(x0, from, -y0, x1, from, -y1, x1, to, -y1, x0, from, -y0, x1, to, -y1, x0, to, -y0);
+        uv.push(u0, from - street, u1, from - street, u1, to - street, u0, from - street, u1, to - street, u0, to - street);
+        for (let k = 0; k < 6; k++) {
+          own.push(seed);
+          col.push(paint.r, paint.g, paint.b);
+        }
+      }
+      const contour: THREE.Vector2[] = [];
+      for (let i = 0; i < m; i++) contour.push(new THREE.Vector2(ring[i * 2], ring[i * 2 + 1]));
+      for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contour, [])) {
+        for (const k of [a, b, c]) roofPos.push(contour[k].x, to, -contour[k].y);
+      }
+    };
+    block(p, foot - 4, foot + h, foot); // walls go into the slope
+    // the lift's machine room
+    if (h > 28) block(p.map((v, i) => { const mid = (i % 2 ? cy : cx) / m; return mid + (v - mid) * 0.42; }), foot + h, foot + h + 4.2, foot);
   }
   if (!pos.length) return null;
   const wallCount = pos.length / 3;
@@ -265,6 +279,8 @@ export function towersGeometry(towers: SurroundingsData["towers"], ground: Groun
   const allUv = uv.concat(new Array((roofPos.length / 3) * 2).fill(0));
   g.setAttribute("position", new THREE.Float32BufferAttribute(all, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(allUv, 2));
+  g.setAttribute("own", new THREE.Float32BufferAttribute(own.concat(new Array<number>(roofPos.length / 3).fill(0)), 1));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col.concat(new Array<number>(roofPos.length).fill(1)), 3));
   g.addGroup(0, wallCount, 0);
   g.addGroup(wallCount, roofPos.length / 3, 1);
   g.computeVertexNormals();

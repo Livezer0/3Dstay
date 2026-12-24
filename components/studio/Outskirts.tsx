@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
+import { atmosphere, LAMP_LIGHT_GLSL } from "./atmosphere";
 import type { Ground } from "./ground";
 import { zoneShape, type Zone } from "./Surroundings";
 import type { Poly, SurroundingsData } from "./surroundingsGeometry";
@@ -77,10 +78,18 @@ export default function Outskirts({ data, ground, center, main, others }: { data
 function houseMaterial() {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.9 });
   m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vRoof;\nvarying float vUp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvRoof = step( 0.5, normal.y );\nvUp = position.y;");
+    Object.assign(sh.uniforms, { uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vRoof;\nvarying float vUp;\nvarying vec3 vAt;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvRoof = step( 0.5, normal.y );\nvUp = position.y;\nvAt = vec3( instanceMatrix[ 3 ].x + position.x * 6.0, position.y * length( instanceMatrix[ 1 ].xyz ) - 1.6, instanceMatrix[ 3 ].z + position.z * 9.0 );");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vRoof;\nvarying float vUp;")
-      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat pale = dot( diffuseColor.rgb, vec3( 0.33 ) );\ndiffuseColor.rgb = mix( mix( vec3( pale ), diffuseColor.rgb, 0.4 ) * vec3( 1.2, 1.14, 1.02 ) * mix( 0.6, 1.0, vUp ), diffuseColor.rgb, vRoof );");
+      .replace("#include <common>", "#include <common>\nvarying float vRoof;\nvarying float vUp;\nvarying vec3 vAt;\nuniform float uNight;\nuniform sampler2D uNoise;\n" + LAMP_LIGHT_GLSL)
+      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat pale = dot( diffuseColor.rgb, vec3( 0.33 ) );\ndiffuseColor.rgb = mix( mix( vec3( pale ), diffuseColor.rgb, 0.4 ) * vec3( 1.2, 1.14, 1.02 ) * mix( 0.6, 1.0, vUp ), diffuseColor.rgb, vRoof );")
+      // street lamps on the walls after dark, a little of it on the roofs
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        float lamps = smoothstep( 0.2, 0.75, texture2D( uNoise, vAt.xz / 170.0 ).r ) * mix( exp( - max( vAt.y, 0.0 ) / 4.5 ), 0.16, vRoof );
+        totalEmissiveRadiance += diffuseColor.rgb * lampLight( vAt.xz, uNoise ) * lamps * 1.5 * uNight;`,
+      );
   };
   m.customProgramCacheKey = () => "outskirts";
   return m;

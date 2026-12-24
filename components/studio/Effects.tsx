@@ -1,7 +1,8 @@
 "use client";
 
-import { useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useCallback, useEffect, useMemo, useRef, type RefObject } from "react";
+import * as THREE from "three";
 import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { type BloomEffect, type HueSaturationEffect, ToneMappingMode } from "postprocessing";
 import type { Ground } from "./ground";
@@ -11,9 +12,24 @@ import { HeightColours } from "./heightColours";
  * N8AO notices transparent materials (clouds, stars, sea) and then renders the whole scene twice more
  * every frame to keep AO off them. The city's AO is on opaque buildings and streets, so skip that.
  */
-function opaqueOnly(pass: unknown) {
-  const p = pass as { configuration?: { transparencyAware: boolean } } | null;
-  if (p?.configuration) p.configuration.transparencyAware = false;
+interface AoPass {
+  configuration: { transparencyAware: boolean; aoRadius: number; intensity: number };
+}
+
+function opaqueOnly(pass: AoPass | null) {
+  if (pass?.configuration) pass.configuration.transparencyAware = false;
+}
+
+/** Contact shadows as wide as the view asks for: whole street canyons from the air, doorways and kerbs down in the street. */
+function AoScale({ pass }: { pass: RefObject<AoPass | null> }) {
+  useFrame(({ camera }) => reach(pass.current, THREE.MathUtils.smoothstep(camera.position.y, 15, 220)));
+  return null;
+}
+
+function reach(pass: AoPass | null, high: number) {
+  if (!pass?.configuration) return;
+  pass.configuration.aoRadius = THREE.MathUtils.lerp(5, 24, high);
+  pass.configuration.intensity = THREE.MathUtils.lerp(2, 3, high);
 }
 
 /** What the height colours need to know about the scene. */
@@ -46,6 +62,11 @@ function Heights({ ground, center, datum }: HeightsOn) {
 export default function Effects({ windows, saturation, lowGpu = false, heights = null }: { windows: number; saturation: number; lowGpu?: boolean; heights?: HeightsOn | null }) {
   const bloom = useRef<BloomEffect>(null);
   const grade = useRef<HueSaturationEffect>(null);
+  const ao = useRef<AoPass | null>(null);
+  const takeAo = useCallback((pass: unknown) => {
+    ao.current = pass as AoPass | null;
+    opaqueOnly(ao.current);
+  }, []);
   const glow = windows > 0.05;
 
   useEffect(() => {
@@ -57,14 +78,17 @@ export default function Effects({ windows, saturation, lowGpu = false, heights =
   }, [saturation]);
 
   return (
-    <EffectComposer multisampling={lowGpu ? 2 : 4}>
-      <N8AO ref={opaqueOnly} aoRadius={24} distanceFalloff={0.6} intensity={3} halfRes quality="performance" />
-      {glow ? <Bloom ref={bloom} intensity={0.5} luminanceThreshold={0.55} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
-      <HueSaturation ref={grade} saturation={0} />
-      <BrightnessContrast contrast={0.17} />
-      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-      {heights ? <Heights {...heights} /> : <></>}
-      <Vignette offset={0.32} darkness={0.38} />
-    </EffectComposer>
+    <>
+      <AoScale pass={ao} />
+      <EffectComposer multisampling={lowGpu ? 2 : 4}>
+        <N8AO ref={takeAo} aoRadius={24} distanceFalloff={0.6} intensity={3} halfRes quality="performance" />
+        {glow ? <Bloom ref={bloom} intensity={0.5} luminanceThreshold={0.55} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
+        <HueSaturation ref={grade} saturation={0} />
+        <BrightnessContrast contrast={0.17} />
+        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+        {heights ? <Heights {...heights} /> : <></>}
+        <Vignette offset={0.32} darkness={0.38} />
+      </EffectComposer>
+    </>
   );
 }

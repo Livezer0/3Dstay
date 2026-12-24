@@ -50,7 +50,7 @@ export function mirrorNeighbours(shader: THREE.WebGLProgramParametersWithUniform
         vec3 mirV = normalize( vCellPos - cameraPosition );
         vec3 mirN = inverseTransformDirection( normalize( vNormal ), viewMatrix ) * faceDirection;
         // no two panes hang quite straight: each one shows its piece of the picture a little shifted
-        vec3 pane = floor( vCellPos / vec3( 1.5, 3.4, 1.5 ) );
+        vec3 pane = vec3( floor( roomAt * vec2( 2.0, 1.0 ) ), room.z );
         float far = smoothstep( 1500.0, 500.0, length( vViewPosition ) );
         mirN = normalize( mirN + ( vec3( cellHash( pane ), cellHash( pane + 17.0 ), cellHash( pane + 41.0 ) ) - 0.5 ) * 0.004 * far );
         vec3 mirR = reflect( mirV, mirN );

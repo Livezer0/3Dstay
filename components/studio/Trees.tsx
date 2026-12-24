@@ -47,7 +47,7 @@ export default function Trees({ trees, ground, detailed = true }: { trees: numbe
         s.set(other > 0.5 ? r : -r, h, r); // half of them mirrored, for variety
         m.compose(p, q, s).toArray(matrices, k * 16);
         // each tree its own green: some yellower, some bluer, some dusty
-        c.setRGB(0.86 + seed * 0.34, 0.9 + other * 0.2, 0.78 + ((seed * 31.7) % 1) * 0.35).toArray(colors, k * 3);
+        c.setRGB(0.46 + seed * 0.24, 0.5 + other * 0.16, 0.42 + ((seed * 31.7) % 1) * 0.26).toArray(colors, k * 3);
         at[k * 2] = x;
         at[k * 2 + 1] = z;
         const tile = `${Math.floor(x / TILE_M)},${Math.floor(z / TILE_M)}`;
@@ -146,7 +146,7 @@ const HIDE_NEAR = `
   if ( uNearAt.w > 0.0 && distance( instanceMatrix[ 3 ].xz, uNearAt.xz ) < uNearAt.w ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 );`;
 
 function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ map: leafAtlas(), vertexColors: true, roughness: 0.75, side: THREE.DoubleSide, alphaTest: 0.35, alphaToCoverage: true, envMapIntensity: 0.6 });
+  const m = new THREE.MeshStandardMaterial({ map: leafAtlas(), vertexColors: true, roughness: 0.9, side: THREE.DoubleSide, alphaTest: 0.35, alphaToCoverage: true, envMapIntensity: 0.45 });
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, own, { uTime: atmosphere.uTime, uSunDir: atmosphere.uSunDir, uSunCol: atmosphere.uSunCol, uNight: atmosphere.uNight });
     shader.vertexShader = shader.vertexShader
@@ -162,6 +162,7 @@ function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE
       .replace("#include <project_vertex>", `#include <project_vertex>\nvWPos = ( modelMatrix * instanceMatrix * vec4( transformed, 1.0 ) ).xyz;${near ? "" : HIDE_NEAR}`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nuniform vec3 uSunDir;\nuniform vec3 uSunCol;\nuniform float uNight;")
+      .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb *= vec3( 0.5, 0.66, 0.3 );") // real leaves are far darker than they seem
       // both sides of a leaf card are lit as the outside of the crown
       .replace("#include <normal_fragment_begin>", THREE.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0"))
       // sunlight shining through the leaves, strongest when looking towards the sun
@@ -169,8 +170,8 @@ function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
         float through = pow( max( dot( normalize( vWPos - cameraPosition ), uSunDir ), 0.0 ), 3.0 );
-        totalEmissiveRadiance += diffuseColor.rgb * uSunCol * ( 0.12 + 0.5 * through ) * ( 1.0 - uNight );
-        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.76, 0.48 ) * 0.14 * uNight; // street light from below`,
+        totalEmissiveRadiance += diffuseColor.rgb * uSunCol * ( 0.05 + 0.3 * through ) * ( 1.0 - uNight );
+        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.7, 0.38 ) * 0.95 * uNight; // street light from below`,
       );
   };
   m.customProgramCacheKey = () => (near ? "leaf-near" : "leaf-far");

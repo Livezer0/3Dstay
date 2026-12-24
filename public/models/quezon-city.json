@@ -42,9 +42,9 @@
     "lamps": 854,
     "poles": 1565,
     "median_km": 23.2,
-    "shrubs": 5026
+    "shrubs": 5016
   },
-  "sizeBytes": 5013320,
-  "generatedAt": "2026-12-24T06:22:35Z",
+  "sizeBytes": 5062128,
+  "generatedAt": "2026-12-24T10:43:44Z",
   "attribution": "Map data (c) OpenStreetMap contributors; ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

@@ -12,6 +12,7 @@ import { FLOOR_HEIGHT_M, type TowerResult } from "@/lib/filters";
 import { vacantFloors, type FloorVacancy } from "@/lib/floors";
 import { AREA_HEIGHT } from "@/lib/elevation";
 import { AREAS, type Area, type Tower } from "@/lib/types";
+import AutoExposure from "./AutoExposure";
 import { atmosphere, setAtmosphere } from "./atmosphere";
 import { clearSide, describeBuilding, FootprintIndex, focusFor, matchBuilding, parseBuildingsFile, withBoundsTree, type BuildingPick, type Focus, type HoverInfo, type NamedFootprint } from "./buildingIndex";
 import { buildAreas, buildCity, buildRoads, extrudeFootprint, windowTexture } from "./cityGeometry";
@@ -24,9 +25,11 @@ import { frameMetro } from "./metroView";
 import LiteDistricts, { parseLite, type LiteDistrict } from "./LiteDistricts";
 import { METRO_ORIGIN } from "./metro";
 import { placeAll, type Rect, type Shift } from "./labelLayout";
+import { shadowsStale } from "./nearInstances";
 import ModelStatus from "./ModelStatus";
 import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
+import StreetLife from "./StreetLife";
 import Surroundings, { type Zone } from "./Surroundings";
 import type { SurroundingsData } from "./surroundingsGeometry";
 import { lightAt, presetAt } from "./timeOfDay";
@@ -704,6 +707,10 @@ function StaticShadows({ version }: { version: string }) {
         pending.current = Math.max(pending.current, 2);
       }
     }
+    if (shadowsStale.value && tick.current % 10 === 0) {
+      shadowsStale.value = false;
+      pending.current = Math.max(pending.current, 1);
+    }
     if (pending.current > 0) {
       pending.current--;
       gl.shadowMap.needsUpdate = true;
@@ -1037,7 +1044,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
       )}
       {isAll && hasGround && <HighHaze density={light.haze * 0.24} />}
       <SkyDome radius={60000} />
-      {light.stars > 0.05 && <Stars radius={30000} depth={8000} count={3500} factor={900} saturation={0} fade speed={0.3} />}
+      {light.stars > 0.05 && <Stars radius={30000} depth={8000} count={320} factor={380} saturation={0} fade speed={0.3} />}
       {/* heights above the sea, lowered to the scene's own zero */}
       <group position-y={-terrain.datum}>
         {showSurroundings && ground && <Surroundings ground={ground} center={center} preset={lightPreset} main={mainZone} others={liteZones} windows={light.windows} onReady={setSurroundings} />}
@@ -1082,6 +1089,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
               <group position={districtAt}>
                 <Trees trees={extras.trees} ground={ground} />
                 <Traffic roads={extras.roads} ground={ground} />
+                {districtItems && !lowGpu && <StreetLife roads={extras.roads} buildings={districtItems} ground={ground} />}
               </group>
             )}
           </Suspense>
@@ -1116,6 +1124,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
       <Effects windows={light.windows} saturation={light.saturation} lowGpu={lowGpu} heights={heightsOn} />
       <LabelProjector labels={labels} labelEls={labelEls} messageEl={messageEl} apart={isAll} />
       <Clock />
+      {look !== "real" && !isAll && <AutoExposure />}
       <OverGround at={terrain.at} />
       <CameraControls ref={controls} makeDefault minDistance={isAll ? 900 : 40} maxDistance={isAll ? 60000 : Math.max(radius * 4, 9000)} maxPolarAngle={Math.PI / 2 - 0.03} dollySpeed={0.6} />
       {/* priority 2: draw the gizmo over the effect composer's frame. At the default (1) the gizmo's HUD

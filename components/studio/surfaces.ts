@@ -159,6 +159,13 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
         float stains = texture2D( uNoise, vWPos.xz / 95.0 ).r;
         float grain = texture2D( uNoise, vWPos.xz / 13.0 ).g;
         float worn = mix( 0.8, 1.16, stains ) * mix( 0.88, 1.12, grain );
+        // seen from the pavement: gravel, cracks and tufts, which the textures are too coarse to hold
+        float near_ = smoothstep( 90.0, 12.0, length( vViewPosition ) );
+        float pebbles = texture2D( uNoise, mat2( 0.83, 0.56, - 0.56, 0.83 ) * vWPos.xz / 3.1 ).g;
+        float grit = texture2D( uNoise, vWPos.xz / 0.9 ).g;
+        worn *= mix( 1.0, mix( 0.7, 1.26, pebbles ) * mix( 0.78, 1.2, grit ), near_ * mix( 1.0, 0.45, uAsphalt ) );
+        float crack = 1.0 - smoothstep( 0.0, 0.035, abs( texture2D( uNoise, vWPos.xz / 17.0 ).r - 0.52 ) );
+        worn *= 1.0 - crack * smoothstep( 0.45, 0.7, stains ) * 0.32 * smoothstep( 160.0, 25.0, length( vViewPosition ) );
         float wearRough = 0.0;
         #ifdef USE_MAP
         if ( uLanes > 0.5 ) {

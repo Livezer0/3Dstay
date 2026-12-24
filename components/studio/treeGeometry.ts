@@ -1,11 +1,11 @@
 import * as THREE from "three";
 
 /**
- * The six kinds of tree in a district's <slug>.scene.json, each as a leafy model for close up and a light
+ * The kinds of tree in a district's <slug>.scene.json, each as a leafy model for close up and a light
  * one for the distance. Both are normalised (crown radius 1, height 1), so one instance matrix
  * (radius, height, radius) fits either.
  */
-export const TREE_KINDS = ["rain", "narra", "talisay", "street", "royal", "coconut"] as const;
+export const TREE_KINDS = ["rain", "narra", "talisay", "street", "royal", "coconut", "shrub"] as const;
 
 const LEAF = { small: [0, 0.5], big: [0.5, 0.5], frond: [0, 0], solid: [0.5, 0] } as const;
 type Cell = keyof typeof LEAF;
@@ -182,7 +182,7 @@ function frond(b: Builder, base: V3, a: number, len: number, lift: number, droop
 const BARK = "#6b6054";
 const DARK_BARK = "#4b4138";
 
-function crownOf(kind: "rain" | "narra" | "talisay" | "street", r: () => number): Crown {
+function crownOf(kind: "rain" | "narra" | "talisay" | "street" | "shrub", r: () => number): Crown {
   const ring = (n: number, d: [number, number], y: [number, number], rad: [number, number], f: number): Clump[] => {
     const a0 = r() * 6.28;
     return Array.from({ length: n }, (_, i) => {
@@ -204,10 +204,13 @@ function crownOf(kind: "rain" | "narra" | "talisay" | "street", r: () => number)
     case "street": // slim pavement tree with a loose crown
       return { centre: [0, 4.1, 0], low: 2.7, high: 6.0, color: "#5e7f3c", leaf: "small", cards: 19, size: 1.15, lie: 0.1,
         clumps: [...ring(4, [0.95, 1.45], [3.5, 4.4], [0.95, 1.25], 0.9), ...ring(2, [0.4, 0.8], [4.7, 5.1], [0.85, 1.1], 0.9)] };
+    case "shrub": // a rounded bush, leafy down to the ground
+      return { centre: [0, 0.6, 0], low: 0.1, high: 1.2, color: "#5c7a38", leaf: "small", cards: 16, size: 0.6, lie: 0.05,
+        clumps: [...ring(3, [0.28, 0.4], [0.42, 0.55], [0.42, 0.5], 0.95), { c: [0, 0.78, 0], r: 0.42, f: 0.9 }] };
   }
 }
 
-const SIZE: Record<(typeof TREE_KINDS)[number], [number, number]> = { rain: [7, 9.4], narra: [3.6, 7.4], talisay: [3.3, 6], street: [2.4, 6], royal: [4, 13.6], coconut: [4, 9] };
+const SIZE: Record<(typeof TREE_KINDS)[number], [number, number]> = { rain: [7, 9.4], narra: [3.6, 7.4], talisay: [3.3, 6], street: [2.4, 6], royal: [4, 13.6], coconut: [4, 9], shrub: [0.8, 1.25] };
 
 export function treeGeometry(kind: (typeof TREE_KINDS)[number], near: boolean): THREE.BufferGeometry {
   const r = random(kind.length * 971 + kind.charCodeAt(1));
@@ -236,7 +239,7 @@ export function treeGeometry(kind: (typeof TREE_KINDS)[number], near: boolean): 
   const cr = crownOf(kind, r);
   const bark = rgb(kind === "rain" || kind === "narra" ? DARK_BARK : BARK);
   const fork = cr.low - (kind === "rain" ? 1.6 : 0.1);
-  const girth = { rain: 0.52, narra: 0.3, talisay: 0.2, street: 0.15 }[kind];
+  const girth = { rain: 0.52, narra: 0.3, talisay: 0.2, street: 0.15, shrub: 0.03 }[kind];
   if (!near) limb(b, [[0, 0, 0], [0, cr.centre[1], 0]], [girth, girth * 0.6], bark, 3);
   else limb(b, [[0, 0, 0], [0, 0.5, 0], [0, fork, 0], [0, cr.centre[1] + 0.4, 0]], [girth * 1.35, girth, girth * 0.8, girth * 0.45], bark, 8);
   if (near) {
@@ -254,6 +257,7 @@ export function treeGeometry(kind: (typeof TREE_KINDS)[number], near: boolean): 
       rain: [{ c: [2.7, 6.9, 1.4], r: 3.7, f: 0.6 }, { c: [-2.8, 6.8, 1.2], r: 3.6, f: 0.6 }, { c: [0, 7.2, -2.7], r: 3.8, f: 0.6 }],
       narra: [{ c: [0.8, 4.3, 0.5], r: 2.5, f: 0.82 }, { c: [-0.7, 5.2, -0.5], r: 2.4, f: 0.85 }],
       talisay: [{ c: [0, 3.1, 0], r: 3.1, f: 0.26 }, { c: [0.2, 4.4, 0.1], r: 2.3, f: 0.3 }, { c: [0, 5.4, 0], r: 1.3, f: 0.42 }],
+      shrub: [{ c: [0, 0.58, 0], r: 0.72, f: 0.85 }],
       street: [{ c: [0.35, 3.9, 0.3], r: 1.85, f: 0.8 }, { c: [-0.3, 4.7, -0.3], r: 1.5, f: 0.85 }],
     };
     for (const cl of far[kind]) {

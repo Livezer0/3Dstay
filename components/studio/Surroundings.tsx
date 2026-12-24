@@ -5,7 +5,7 @@ import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { toLocal } from "@/lib/city";
 import { atmosphere } from "./atmosphere";
-import { windowTexture } from "./cityGeometry";
+import { farFacade } from "./farTower";
 import type { Ground } from "./ground";
 import {
   BED,
@@ -135,7 +135,7 @@ export default function Surroundings({ ground, center, preset, main, others, win
   useEffect(() => () => towers?.dispose(), [towers]);
 
   const tex = useMemo(
-    () => ({ carpet: cityCarpetTexture(), wall: windowTexture(false), lit: windowTexture(true) }),
+    () => ({ carpet: cityCarpetTexture() }),
     [],
   );
   useEffect(
@@ -202,7 +202,8 @@ export default function Surroundings({ ground, center, preset, main, others, win
           // the picture is newer than the map: dark water where the map has land gets the bay's colour
           float open_ = ( 1.0 - smoothstep( 0.012, 0.04, dot( pic, vec3( 0.333 ) ) ) ) * step( pic.r, pic.b + 0.004 );
           pic = mix( pic, vec3( 0.045, 0.125, 0.18 ), open_ );
-          pic = pow( pic, vec3( 0.82 ) ) * 1.18; // lift the picture to the brightness of the model's own ground
+          pic = mix( pow( pic, vec3( 1.12 ) ) * 1.0, pow( pic, vec3( 0.82 ) ) * 1.18, close ); // near by as bright as the model's own ground, further off as deep as the city looks from the air
+          pic *= mix( vec3( 1.0 ), vec3( 0.62, 0.72, 0.6 ), green ); // trees, not lawns
           float built = vUrban * ( 1.0 - green ) * ( 1.0 - open_ );
           vec3 detail = mix( vec3( 1.0 ), roofs / 0.36, built * mix( 0.45, 1.0, 1.0 - smoothstep( 1500.0, 9000.0, away ) ) );
           detail *= mix( 1.0, mix( 0.75, 1.25, texture2D( uNoise, vPlan / 60.0 ).g ), close );
@@ -247,10 +248,10 @@ export default function Surroundings({ ground, center, preset, main, others, win
   const towerMats = useMemo(
     () =>
       [
-        new THREE.MeshStandardMaterial({ map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: farWindows, roughness: 0.55, metalness: 0.15 }),
-        new THREE.MeshStandardMaterial({ color: preset === "night" ? "#3b3f46" : "#a9a8a3", roughness: 0.9 }),
+        farFacade(new THREE.MeshStandardMaterial({ vertexColors: true, emissive: "#ffffff", emissiveIntensity: farWindows }), false),
+        new THREE.MeshStandardMaterial({ color: preset === "night" ? "#3b3f46" : "#8f8d87", roughness: 0.9 }),
       ],
-    [preset, farWindows, tex.wall, tex.lit],
+    [preset, farWindows],
   );
   useEffect(() => () => towerMats.forEach((m) => m.dispose()), [towerMats]);
 

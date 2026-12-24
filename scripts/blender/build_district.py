@@ -1147,10 +1147,11 @@ class Materials:
         glass_c = self.shared("glass", glass_c, 6 if glass else 9)
         wall = self.shared("wall", wall, 3.5)
         mirror = glass and style.get("finish") == "mirror"
-        key = (glass, wall, glass_c, pattern, band, mirror)
+        mark = "g" if style.get("guess") else "s"  # the site varies the tone of guessed looks from building to building
+        key = (glass, wall, glass_c, pattern, band, mirror, mark)
         if key not in self.styled:
             i = len(self.styled)
-            name = f"facade_mirror_s{i}" if mirror else f"facade_office_s{i}" if glass else f"facade_condo_s{i}"
+            name = f"facade_mirror_{mark}{i}" if mirror else f"facade_office_{mark}{i}" if glass else f"facade_condo_{mark}{i}"
             base, lit = tex_styled(wall, glass_c, pattern, 700 + i, band)
             self.styled[key] = material(name, image=make_image(f"styled_{i}", base), emit=make_image(f"styled_{i}_lit", lit),
                                         rough=0.25 if glass else 0.7, metal=0.12 if glass else 0.0)
@@ -1393,6 +1394,38 @@ def measured_look(key, h, oid):
         return {"facade": "glass", "wall": wall, "glass": "#33404c", "pattern": "ribbon"}
     pattern = "punched" if h < 40 else ("balcony", "punched", "ribbon")[oid % 3]
     return {"facade": "concrete", "wall": wall, "glass": "#4a5158", "pattern": pattern}
+
+
+# Towers no photo shows yet: looks that are common in the drone photos of Makati, Mandaluyong and Pasig, so that a
+# row of them does not read as copies of one box. Only paint, windows and piers; never a crown or a setback.
+TYPICAL_CONDOS = (
+    {"wall": "#e4e0d6", "glass": "#33424f", "pattern": "balcony"},
+    {"wall": "#d6cbb6", "glass": "#2f3a42", "pattern": "punched"},
+    {"wall": "#e9e8e4", "glass": "#3a4650", "pattern": "balcony", "accent": "#a39a8c", "accent_as": "strips"},
+    {"wall": "#cbb698", "glass": "#33383c", "pattern": "balcony", "accent": "#e9e4d8", "accent_as": "edges"},
+    {"wall": "#dcdddc", "glass": "#33424f", "pattern": "punched", "accent": "#7f868c", "accent_as": "pier"},
+    {"wall": "#b79c84", "glass": "#2f3336", "pattern": "punched"},
+    {"wall": "#eceae4", "glass": "#3a4650", "pattern": "punched", "accent": "#b98f74", "accent_as": "edges"},
+    {"wall": "#aeb1b1", "glass": "#2c363e", "pattern": "balcony"},
+    {"wall": "#e6dcc4", "glass": "#33424f", "pattern": "balcony", "accent": "#8d7460", "accent_as": "slot"},
+    {"wall": "#c9cbca", "glass": "#33424f", "pattern": "ribbon"},
+)
+TYPICAL_OFFICES = (
+    {"facade": "glass", "glass": "#4a6478", "wall": "#9aa3aa", "pattern": "curtain"},
+    {"facade": "glass", "glass": "#3d4d56", "wall": "#6f777d", "pattern": "curtain"},
+    {"facade": "glass", "glass": "#4d6c6a", "wall": "#a9b1b0", "pattern": "curtain"},
+    {"wall": "#cfcac0", "glass": "#2f3a42", "pattern": "ribbon"},
+    {"wall": "#b7b3aa", "glass": "#33383c", "pattern": "ribbon"},
+    {"facade": "glass", "glass": "#4b4a44", "wall": "#8f8778", "pattern": "fins"},
+    {"wall": "#d9d8d3", "glass": "#2c363e", "pattern": "fins"},
+    {"facade": "glass", "glass": "#56707f", "wall": "#d5d8d9", "pattern": "fins"},
+)
+
+
+def typical_style(t, seed):
+    """A plausible look for a tower without a photo; `guess` keeps its materials apart from the confirmed ones."""
+    rng = random.Random(seed * 7 + 3)
+    return dict(rng.choice(TYPICAL_OFFICES if is_office(t, rng, 60) else TYPICAL_CONDOS), guess=True)
 
 
 def tower_look(t, rng, h, style, mats):
@@ -2074,6 +2107,8 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, par
     rng = random.Random(seed)
     uoff = random.Random(seed + 1).random() * 20
     floating = base > 0.5
+    if h >= 24:
+        style = style or typical_style(t, seed)
     if h < 24 and not style:
         mat = rng.choice(mats.condo[:3])
         mb.prism(ring, base, h, mat, mats.roof_flat, tile=(8.0, 2 * FLOOR_M), u_off=uoff, bottom=floating)
@@ -2119,6 +2154,7 @@ def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=Fals
         roof_extras(roofs, mats, ring, h, {"roof": (style or {}).get("podium_roof")})
         return None
     if h >= 24:  # high-rise
+        style = style or typical_style(t, oid)
         facade, tile, pattern, frame = tower_look(t, rng, h, style, mats)
         uoff = rng.random() * 20
         base = minh
@@ -2789,7 +2825,7 @@ def add_open_lots(land_mb, tree_list, mats, grid, cover, aisles, drives, rng, bu
     return n, rows
 
 
-def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
+def add_streets(street_mb, furn_mb, mats, ground_roads, junctions, trees):
     """Sidewalks with raised kerbs (red on avenues, as in the street photos), zebra crossings at junctions,
     green lamp posts on avenues and concrete utility poles with wires on side streets."""
     stats = {"sidewalk_km": 0.0, "crossings": 0, "lamps": 0, "poles": 0}
@@ -2846,9 +2882,7 @@ def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
                         while d < sub_cum[-1] - 1.5:
                             (hx, hy), (ux, uy) = point_at(sub, sub_cum, d)
                             o = width / 2 + 1.45 + hr.uniform(-0.15, 0.15)
-                            r = hr.uniform(0.55, 0.75)
-                            blob(furn_mb, hx - uy * o, hy + ux * o, 0.75, r, r, r * 0.6,
-                                 mats.leaves[hr.choice((0, 1, 4))], hr, seg=5)
+                            add_tree(trees, hx - uy * o, hy + ux * o, hr, "shrub")
                             stats["shrubs"] = stats.get("shrubs", 0) + 1
                             d += hr.uniform(3.0, 6.0)
                 ribbon(street_mb, sub, 0.35, 0.2, kerb, v_len=2, sides=0.12, offset=side * (width / 2 + 0.17))
@@ -2893,6 +2927,11 @@ def add_streets(street_mb, furn_mb, mats, ground_roads, junctions):
                         mid = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, z - 0.55)  # sag
                         beam(furn_mb, p1, mid, 0.07, mats.wire)
                         beam(furn_mb, mid, p2, 0.07, mats.wire)
+                    # the thick bundle of phone and internet cables that hangs lower, as on every side street
+                    p1, p2 = (x1 + n1x * 0.2, y1 + n1y * 0.2, 6.9), (x2 + n2x * 0.2, y2 + n2y * 0.2, 6.9)
+                    mid = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, 5.95)
+                    beam(furn_mb, p1, mid, 0.09, mats.wire)
+                    beam(furn_mb, mid, p2, 0.09, mats.wire)
     stats["sidewalk_km"] = round(stats["sidewalk_km"], 1)
     if "median_km" in stats:
         stats["median_km"] = round(stats["median_km"], 1)
@@ -2974,7 +3013,7 @@ def pick_tree(rng, where):
     return mix[-1][0]
 
 
-TREE_KINDS = ("rain", "narra", "talisay", "street", "royal", "coconut")
+TREE_KINDS = ("rain", "narra", "talisay", "street", "royal", "coconut", "shrub")
 
 
 def add_tree(trees, x, y, rng, kind="street"):
@@ -2995,6 +3034,8 @@ def add_tree(trees, x, y, rng, kind="street"):
     elif kind == "talisay":
         r = rng.uniform(2.6, 3.4) * s
         radius, height = r * 1.05, rng.uniform(2.4, 3.2) * s + 2.3 * s + r * 0.3
+    elif kind == "shrub":  # rounded bushes in the planted medians
+        radius, height = rng.uniform(0.55, 0.9), rng.uniform(1.15, 1.7)
     else:
         r = rng.uniform(1.8, 2.6) * s
         radius, height = r * 1.1, rng.uniform(2.6, 3.6) + r * 1.3
@@ -3641,7 +3682,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
         trees += 1
     counts["trees"] = trees
     counts["roof_items"] = ROOF_ITEMS[0]
-    counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions))
+    counts.update(add_streets(street_mb, furn_mb, mats, ground_roads, junctions, tree_list))
 
     objs = [mb.finish(coll) for mb in (land_mb, water_mb, road_mb, street_mb, bridge_mb, rail_mb, b_mb, r_mb, furn_mb)]
     return [o for o in objs if o], counts, records, {"trees": tree_list, "roads": lanes}
@@ -3737,7 +3778,8 @@ def building_record(t, ring, h, oid, otype, style=None):
 def write_scene(scene, path, attribution):
     """What the site draws and moves itself: trees and the lanes for its traffic (decimetres, [x, z], z = -north).
     trees: flat list of (x, z, kind, crown radius, height); roads: w width, o one-way, p points in the
-    direction of travel, y deck height at each point (flyovers only)."""
+    direction of travel, y deck height at each point (flyovers only), s width of the sidewalk on each side,
+    m a planted median instead of the left one."""
     dm = lambda v: int(round(v * 10))  # noqa: E731
     roads = []
     for pts, width, kind, t, zs in scene["roads"]:
@@ -3749,6 +3791,10 @@ def write_scene(scene, path, attribution):
         road = {"w": dm(width), "o": int(one), "p": [v for x, y in pts for v in (dm(x), dm(-y))]}
         if zs:
             road["y"] = [dm(z) for z in zs]
+        elif kind in SIDEWALK_KINDS and t.get("sidewalk") not in ("no", "none"):
+            road["s"] = dm(sidewalk_width(kind, width))
+            if t.get("oneway") in ("yes", "true", "1") and kind in ("trunk", "primary", "secondary"):
+                road["m"] = 1  # a planted median on its left instead (add_streets)
         roads.append(road)
     trees = [v for x, y, kind, r, h in scene["trees"] for v in (dm(x), dm(-y), kind, dm(r), dm(h))]
     with open(path, "w") as f:

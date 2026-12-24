@@ -6,8 +6,8 @@ import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
-import { atmosphere } from "./atmosphere";
-import { windowTexture } from "./cityGeometry";
+import { atmosphere, LAMP_LIGHT_GLSL } from "./atmosphere";
+import { farFacade, ownOf } from "./farTower";
 import type { Ground } from "./ground";
 import { METRO_ORIGIN } from "./metro";
 import { CITY_LIGHTS_GLSL } from "./Surroundings";
@@ -89,22 +89,11 @@ export default function LiteDistricts({ districts, ground, center, preset, windo
   hidden: ((x: number, z: number) => boolean) | null;
 }) {
   const offset = useMemo(() => toLocal(center, METRO_ORIGIN.lat, METRO_ORIGIN.lng), [center]);
-  const tex = useMemo(() => ({ wall: windowTexture(false), lit: windowTexture(true) }), []);
-  useEffect(
-    () => () => {
-      tex.wall.dispose();
-      tex.lit.dispose();
-    },
-    [tex],
-  );
   const glow = Math.round(windows * 4) / 4.5;
   const mats = useMemo(() => {
-    const base = { vertexColors: true, map: tex.wall, emissiveMap: tex.lit, emissive: "#ffffff", emissiveIntensity: glow };
-    return {
-      wall: litUnevenly(new THREE.MeshStandardMaterial({ ...base, roughness: 0.75 })),
-      glass: litUnevenly(new THREE.MeshStandardMaterial({ ...base, roughness: 0.22, metalness: 0.35 })),
-    };
-  }, [tex, glow]);
+    const make = (glass: boolean) => farFacade(new THREE.MeshStandardMaterial({ vertexColors: true, emissive: "#ffffff", emissiveIntensity: glow }), glass);
+    return { wall: make(false), glass: make(true) };
+  }, [glow]);
   useEffect(
     () => () => {
       mats.wall.dispose();
@@ -198,7 +187,7 @@ function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: 
             #endif`,
           );
         sh.fragmentShader = sh.fragmentShader
-          .replace("#include <common>", `#include <common>\nvarying vec3 vAt;\nvarying vec3 vSeed;\nuniform sampler2D uPlan;\nuniform vec4 uBox;\n${CITY_LIGHTS_GLSL}`)
+          .replace("#include <common>", `#include <common>\nvarying vec3 vAt;\nvarying vec3 vSeed;\nuniform sampler2D uPlan;\nuniform vec4 uBox;\n${CITY_LIGHTS_GLSL}\n${LAMP_LIGHT_GLSL}`)
           .replace(
             "#include <color_fragment>",
             `#include <color_fragment>
@@ -209,9 +198,9 @@ function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: 
             wall = mix( wall, vec3( 0.55, 0.47, 0.33 ), step( 0.86, h ) ) * mix( 0.7, 1.0, smoothstep( 0.0, 5.0, vAt.y ) );
             diffuseColor.rgb *= mix( wall, fromPlan * mix( 0.72, 1.0, texture2D( uNoise, vAt.xz / 70.0 ).r ), vSeed.z );`,
           )
-          .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += cityLights( vAt.xz, length( vViewPosition ) ) * step( vAt.y, 0.5 );");
+          .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\ntotalEmissiveRadiance += cityLights( vAt.xz, length( vViewPosition ) ) * step( vAt.y, 0.5 );${house ? "\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight( vAt.xz, uNoise ) * mix( exp( - max( vAt.y, 0.0 ) / 4.5 ), 0.16, vSeed.z ) * smoothstep( 0.2, 0.75, texture2D( uNoise, vAt.xz / 170.0 ).r ) * 1.5 * uNight;" : ""}`);
       };
-      m.customProgramCacheKey = () => "plan-picture";
+      m.customProgramCacheKey = () => (house ? "plan-house" : "plan-picture");
       return m;
     };
     return { ground: make(false), house: make(true) };
@@ -289,29 +278,11 @@ function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: 
   );
 }
 
-/** At night some floors are dark and some buildings busier than others, instead of one even glow. */
-function litUnevenly(m: THREE.MeshStandardMaterial) {
-  m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAt = transformed;");
-    sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vAt;\nfloat litHash( vec3 p ) { return fract( sin( dot( p, vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 ); }")
-      .replace(
-        "#include <emissivemap_fragment>",
-        `#include <emissivemap_fragment>
-        float busy = litHash( vec3( floor( vAt.xz / 55.0 ), 1.0 ) );
-        float lit = step( 0.5, litHash( floor( vAt / vec3( 7.0, 6.4, 7.0 ) ) ) );
-        totalEmissiveRadiance *= mix( lit * 1.3, 1.1, smoothstep( 1500.0, 5000.0, length( vViewPosition ) ) ) * mix( 0.22, 1.0, busy * busy );`,
-      );
-  };
-  m.customProgramCacheKey = () => "lite-tower";
-  return m;
-}
-
 function towerGeometry(d: LiteDistrict, land: Ground, hidden: ((x: number, z: number) => boolean) | null) {
-  const parts = { wall: { pos: [] as number[], uv: [] as number[], col: [] as number[] }, glass: { pos: [] as number[], uv: [] as number[], col: [] as number[] } };
+  const part = () => ({ pos: [] as number[], uv: [] as number[], col: [] as number[], own: [] as number[] });
+  const parts = { wall: part(), glass: part() };
   const roof: number[] = [];
-  // the window texture is a light wall with grey-blue panes: scale so that the wall gets the listed colour
-  const colors = d.colors.map((c) => new THREE.Color(c).multiplyScalar(1.35));
+  const colors = d.colors.map((c) => new THREE.Color(c));
   for (const t of d.towers) {
     const h = t[0] / 10;
     const pts: THREE.Vector2[] = [];
@@ -327,13 +298,17 @@ function towerGeometry(d: LiteDistrict, land: Ground, hidden: ((x: number, z: nu
     const c = colors[t[1]] ?? colors[0];
     const [cx, cz] = pts.reduce(([a, b], q) => [a + q.x / pts.length, b + q.y / pts.length], [0, 0]);
     const foot = land.height(cx, cz), low = foot - 3, top = foot + h; // walls go into the slope
+    const own = ownOf(cx, cz);
     let run = 0;
     for (let i = 0; i < pts.length; i++) {
       const a = pts[(i + 1) % pts.length], b = pts[i]; // (x, z) counter-clockwise is clockwise from above
       const len = a.distanceTo(b);
       p.pos.push(a.x, low, a.y, b.x, low, b.y, b.x, top, b.y, a.x, low, a.y, b.x, top, b.y, a.x, top, a.y);
       p.uv.push(run, -3, run + len, -3, run + len, h, run, -3, run + len, h, run, h);
-      for (let k = 0; k < 6; k++) p.col.push(c.r, c.g, c.b);
+      for (let k = 0; k < 6; k++) {
+        p.col.push(c.r, c.g, c.b);
+        p.own.push(own);
+      }
       run += len;
     }
     try {
@@ -342,16 +317,17 @@ function towerGeometry(d: LiteDistrict, land: Ground, hidden: ((x: number, z: nu
       continue; // a footprint that crosses itself: walls only
     }
   }
-  const build = (pos: number[], uv?: number[], col?: number[]) => {
+  const build = ({ pos, uv, col, own }: { pos: number[]; uv?: number[]; col?: number[]; own?: number[] }) => {
     if (!pos.length) return null;
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     if (uv) g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
     if (col) g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    if (own) g.setAttribute("own", new THREE.Float32BufferAttribute(own, 1));
     g.computeVertexNormals();
     return g;
   };
-  const tops = build(roof);
+  const tops = build({ pos: roof });
   tops?.setAttribute("roof", new THREE.Float32BufferAttribute(new Array<number>(roof.length / 3).fill(10), 1)); // tells roofs from the ground, which has the same picture
-  return { wall: build(parts.wall.pos, parts.wall.uv, parts.wall.col), glass: build(parts.glass.pos, parts.glass.uv, parts.glass.col), roof: tops };
+  return { wall: build(parts.wall), glass: build(parts.glass), roof: tops };
 }

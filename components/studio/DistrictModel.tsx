@@ -6,12 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { centroid, toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
+import { atmosphere } from "./atmosphere";
 import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover } from "./CityStudio";
 import type { Ground } from "./ground";
-import { glassFacade, litFromStreet, NEAR_STREET_M } from "./glass";
+import { glassFacade, plainFacade, wornRoof } from "./glass";
 import { isMirror, useNeighbourReflections, type Spot } from "./mirrorGlass";
 import { reportProgress } from "./modelProgress";
+import RoofLife from "./RoofLife";
 import { lanesOf, makeWater, wear } from "./surfaces";
 
 /**
@@ -178,8 +180,8 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
   const count = index ? index.count : pos.count;
   const done = new Uint8Array(pos.count);
   const data = Float32Array.from({ length: pos.count }, (_, i) => pos.getY(i));
-  // how near each point is to the street, for the light of the lamps on the lower floors (glass.ts)
-  g.setAttribute("street", new THREE.BufferAttribute(Uint8Array.from(data, (y) => Math.round(255 * Math.min(1, Math.max(0, 1 - y / NEAR_STREET_M)))), 1, true));
+  // for the facade shaders (glass.ts): the height over the street in decimetres, and a random number per building
+  const wall = new Int16Array(pos.count * 2);
   const at = [0, 0, 0];
   for (let i = 0; i + 2 < count; i += 3) {
     for (let k = 0; k < 3; k++) at[k] = index ? index.getX(i + k) : i + k;
@@ -193,15 +195,19 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
     const len = Math.hypot(nx, uz * vx - ux * vz, nz) || 1;
     const which = plots.find(x - (nx / len) * 0.6, z - (nz / len) * 0.6);
     const foot = which < 0 ? ground.height(x, z) : feet[which];
+    const own = which < 0 ? 16384 : Math.floor(((Math.sin(which * 12.9898 + 4.1) * 43758.5453) % 1 + 1) * 16383);
     for (const k of at) {
       if (done[k]) continue;
       done[k] = 1;
       const y = pos.getY(k);
+      wall[k * 2] = Math.round(y * 10);
+      wall[k * 2 + 1] = own;
       data[k] = y > 0.05 ? foot + y : Math.min(foot, ground.height(pos.getX(k), pos.getZ(k))) - 0.3 + y;
     }
   }
   for (let i = 0; i < pos.count; i++) pos.setY(i, data[i]);
   pos.needsUpdate = true;
+  g.setAttribute("wall", new THREE.BufferAttribute(wall, 2));
   g.boundingBox = g.boundingSphere = null;
 }
 
@@ -238,10 +244,16 @@ function LaidModel({
       o.receiveShadow = true;
       for (const m of materialsOf(o)) {
         if (m.name.startsWith("facade") && m.map) glassFacade(m, isMirror(m) ? 1 : m.name.startsWith("facade_office") ? 0.8 : 0.5);
-        else if (m.name.startsWith("facade")) litFromStreet(m);
+        else if (m.name.startsWith("facade")) plainFacade(m);
+        else if (isBuildingMesh(o) && m.name.startsWith("roof_")) wornRoof(m);
         if (m.name.startsWith("water")) makeWater(m, "river");
         else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt") });
         else if (WORN.test(m.name)) wear(m, {});
+        const dull = DULL[m.name];
+        if (dull && !m.userData.dull) {
+          m.userData.dull = true;
+          m.color.set(dull);
+        }
         if (m.name.startsWith("tree_leaves") || m.name.startsWith("tree_frond") || m.name === "tree_hedge") foliage(m);
         if (/^(road_asphalt|road_concrete|water)/.test(m.name) || m.name === "park" || m.name.startsWith("ground_")) {
           m.polygonOffset = true;
@@ -302,13 +314,20 @@ function LaidModel({
   };
 
   return (
-    <primitive
-      object={scene}
-      position={[offset[0], 0, offset[1]]}
-      onClick={pickBuilding}
-      onPointerMove={hoverBuilding}
-      onPointerOut={(e: ThreeEvent<PointerEvent>) => onBuildingHover(null, e.nativeEvent.clientX, e.nativeEvent.clientY)}
-    />
+    <>
+      <primitive
+        object={scene}
+        position={[offset[0], 0, offset[1]]}
+        onClick={pickBuilding}
+        onPointerMove={hoverBuilding}
+        onPointerOut={(e: ThreeEvent<PointerEvent>) => onBuildingHover(null, e.nativeEvent.clientX, e.nativeEvent.clientY)}
+      />
+      {buildings && (
+        <group position={[offset[0], 0, offset[1]]}>
+          <RoofLife city={scene} buildings={buildings} ground={ground} />
+        </group>
+      )}
+    </>
   );
 }
 
@@ -340,30 +359,37 @@ function foliage(m: THREE.MeshStandardMaterial) {
   if (m.userData.foliage) return;
   m.userData.foliage = true;
   m.onBeforeCompile = (shader) => {
+    shader.uniforms.uNight = atmosphere.uNight;
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vFolPos;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvFolPos = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${FOLIAGE_NOISE}`)
+      .replace("#include <common>", `#include <common>\nuniform float uNight;\n${FOLIAGE_NOISE}`)
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.7, 0.38 ) * 0.34 * uNight;")
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-        float folLeaf = folNoise(vFolPos * 0.8) * 0.55 + folNoise(vFolPos * 2.7) * 0.45;
-        diffuseColor.rgb *= mix(0.55, 1.25, folLeaf);`,
+        float folNear = smoothstep(90.0, 15.0, length(vViewPosition));
+        float folLeaf = folNoise(vFolPos * 0.8) * 0.4 + folNoise(vFolPos * 2.7) * 0.35 + mix(0.5, folNoise(vFolPos * 13.0) * 0.6 + folNoise(vFolPos * 31.0) * 0.4, folNear) * 0.25;
+        diffuseColor.rgb *= mix(0.3, 1.1, folLeaf) * mix(1.0, 0.35 + 1.1 * folNoise(vFolPos * 17.0 + 3.0), folNear * 0.75);`,
       )
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
         vec3 folBump = vec3(folNoise(vFolPos * 2.2 + 5.1), folNoise(vFolPos * 2.2 + 1.7), folNoise(vFolPos * 2.2 + 9.2)) - 0.5;
-        normal = normalize(normal + folBump * 1.1);`,
+        vec3 folFine = vec3(folNoise(vFolPos * 15.0 + 5.1), folNoise(vFolPos * 15.0 + 1.7), folNoise(vFolPos * 15.0 + 9.2)) - 0.5;
+        normal = normalize(normal + folBump * 1.1 + folFine * 1.6 * folNear);`,
       );
   };
   m.customProgramCacheKey = () => "foliage";
   m.needsUpdate = true;
 }
 
+/** Tints for paint that sun and tyres have dulled, and for lawns, which are never as green as the script draws them. */
+const DULL: Record<string, string> = { kerb_red: "#a88f8a", park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4" };
+
 /** Paving, concrete, soil and grass: they get stains and grain too (roads and water have their own). */
-const WORN = /^(ground|park|sidewalk|concrete|rail_guideway|kerb_grey|channel_wall|grass_|bridge_parapet|roof_concrete)/;
+const WORN = /^(ground|park|sidewalk|concrete|rail_guideway|kerb_|channel_wall|grass_|bridge_parapet)/;
 
 /** The Blender script's "Buildings" and "Roofs" objects (a multi-material mesh is split into child meshes). */
 function isBuildingMesh(o: THREE.Object3D): boolean {

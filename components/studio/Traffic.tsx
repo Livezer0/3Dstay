@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { atmosphere } from "./atmosphere";
 import type { Ground } from "./ground";
+import { paintOf, VEHICLE_SIZE, vehicleGeometry, vehicleMaterial, VEHICLES, type Vehicle } from "./vehicles";
 
 /** A carriageway from <slug>.scene.json, in decimetres: w width, o one-way, p x/z points, y deck heights. */
 export interface SceneRoad {
@@ -12,6 +13,10 @@ export interface SceneRoad {
   o: number;
   p: number[];
   y?: number[];
+  /** Width of the sidewalk on each side; none when absent. */
+  s?: number;
+  /** 1: a planted median on the left instead of a sidewalk. */
+  m?: number;
 }
 
 interface Lane {
@@ -23,14 +28,21 @@ interface Lane {
   speed: number;
 }
 
-const MAX_CARS = 520;
+const MAX_CARS = 1200;
+/** Metres of a busy lane per vehicle, bikes included. */
+const SPACING_M = 24;
 const ROAD_Y = 0.13;
-const PAINT = ["#e9e9e6", "#d8d9d8", "#c9ccd0", "#8d9196", "#3c3f44", "#1f2124", "#7d1f1f", "#23406b", "#c9b48a", "#e9e9e6"];
+
+/** What comes along next: motorbikes and cars everywhere, buses and trucks on the wide roads, tricycles on the narrow. */
+function whatDrives(roll: number, speed: number): Vehicle {
+  if (speed > 8) return roll < 0.3 ? "bike" : roll < 0.6 ? "sedan" : roll < 0.82 ? "auv" : roll < 0.89 ? "van" : roll < 0.94 ? "jeepney" : roll < 0.97 ? "bus" : "truck";
+  if (speed > 6) return roll < 0.38 ? "bike" : roll < 0.6 ? "sedan" : roll < 0.78 ? "auv" : roll < 0.85 ? "van" : roll < 0.96 ? "jeepney" : "truck";
+  return roll < 0.42 ? "bike" : roll < 0.58 ? "tricycle" : roll < 0.78 ? "sedan" : roll < 0.95 ? "auv" : "van";
+}
 
 /**
- * Moving traffic: cars, jeepneys and buses keep right in the lanes of the district's real roads, at
- * the pace of Manila traffic, with their lights on after dark. The road shader never changes; only the
- * vehicles' instance matrices are written each frame (a few hundred).
+ * Moving traffic: it keeps right in the lanes of the district's real roads, at the pace of Manila traffic, with
+ * lights on after dark. The road shader never changes; only the vehicles' instance matrices are written each frame.
  */
 export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground: Ground }) {
   const set = useMemo(() => {
@@ -53,16 +65,16 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
     }
     const usable = lanes.filter((l) => l.len > 25);
     // cars per metre: busier on wide roads
-    const weight = usable.map((l) => l.len * (l.speed > 8 ? 1 : l.speed > 6 ? 0.55 : 0.16));
+    const weight = usable.map((l) => l.len * (l.speed > 8 ? 1 : l.speed > 6 ? 0.6 : 0.2));
     const total = weight.reduce((a, b) => a + b, 0);
-    const want = Math.min(MAX_CARS, Math.round(total / 45));
+    const want = Math.min(MAX_CARS, Math.round(total / SPACING_M));
     let s = 77;
     const rnd = () => {
       s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
       return s / 4294967296;
     };
-    const cars: { lane: number; at: number; kind: number; k: number; pace: number }[] = [];
-    const counts = [0, 0, 0];
+    const cars: { lane: number; at: number; side: number; kind: number; k: number; pace: number }[] = [];
+    const counts = VEHICLES.map(() => 0);
     let acc = 0;
     usable.forEach((l, i) => {
       acc += (weight[i] / total) * want;
@@ -71,32 +83,37 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
       const pace = 0.9 + rnd() * 0.2; // everyone in a lane goes at one pace, so no one runs into the next
       const start = rnd();
       for (let c = 0; c < n; c++) {
-        const roll = rnd();
-        const kind = l.speed > 8 && roll > 0.94 ? 2 : roll > 0.8 ? 1 : 0;
-        cars.push({ lane: i, at: ((c + start * 0.9 + rnd() * 0.35) / n) * l.len, kind, k: counts[kind]++, pace });
+        const kind = VEHICLES.indexOf(whatDrives(rnd(), l.speed));
+        // bikes ride between the lanes
+        const side = VEHICLES[kind] === "bike" ? (rnd() < 0.5 ? -1 : 1) * (0.7 + rnd() * 0.75) : (rnd() - 0.5) * 0.4;
+        cars.push({ lane: i, at: ((c + start * 0.9 + rnd() * 0.35) / n) * l.len, side, kind, k: counts[kind]++, pace });
       }
     });
-    const material = carMaterial();
+    const material = vehicleMaterial(true);
     const shadowMat = new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
     const group = new THREE.Group();
-    const meshes = [carGeometry("car"), carGeometry("jeepney"), carGeometry("bus")].map((g, kind) => {
-      const m = new THREE.InstancedMesh(g, material, Math.max(1, counts[kind]));
+    const meshes = VEHICLES.map((v, kind) => {
+      const m = new THREE.InstancedMesh(vehicleGeometry(v), material, Math.max(1, counts[kind]));
       m.count = counts[kind];
       return m;
     });
     const c = new THREE.Color();
     for (const car of cars) {
-      const color = car.kind === 0 ? PAINT[Math.floor(rnd() * PAINT.length)] : car.kind === 1 ? ["#b9bdc2", "#a92f2a", "#2c5f9e", "#d4a52a", "#3b7a4a"][Math.floor(rnd() * 5)] : ["#e8e6df", "#2f6a4f", "#d8b23c", "#e8e6df"][Math.floor(rnd() * 4)];
+      const color = paintOf(VEHICLES[car.kind], rnd());
       meshes[car.kind].setColorAt(car.k, c.set(color));
     }
+    // after dark each one throws a patch of light on the road ahead
+    const beamMat = new THREE.MeshBasicMaterial({ map: beamTexture(), color: "#ffdfae", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 });
     const plane = new THREE.PlaneGeometry(1, 1);
     plane.rotateX(-Math.PI / 2);
     const shadows = new THREE.InstancedMesh(plane, shadowMat, Math.max(1, cars.length));
     shadows.count = cars.length;
-    for (const m of [...meshes, shadows]) {
+    const beams = new THREE.InstancedMesh(plane.clone(), beamMat, Math.max(1, cars.length));
+    beams.count = cars.length;
+    for (const m of [...meshes, shadows, beams]) {
       m.frustumCulled = false;
       m.raycast = () => {};
-      m.receiveShadow = m !== shadows;
+      m.receiveShadow = m !== shadows && m !== beams;
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       group.add(m);
     }
@@ -107,6 +124,9 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
       group.visible = show;
       if (!show) return;
       const t = atmosphere.uTime.value;
+      const night = atmosphere.uNight.value;
+      beams.visible = night > 0.25;
+      beamMat.opacity = night * 0.34;
       cars.forEach((car, i) => {
         const l = usable[car.lane];
         let d = (car.at + t * l.speed * car.pace) % l.len;
@@ -122,28 +142,32 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
         tmp.p.set(P[a * 3] + (P[b * 3] - P[a * 3]) * f, P[a * 3 + 1] + (P[b * 3 + 1] - P[a * 3 + 1]) * f, P[a * 3 + 2] + (P[b * 3 + 2] - P[a * 3 + 2]) * f);
         tmp.z.set((P[b * 3] - P[a * 3]) * l.dir, (P[b * 3 + 1] - P[a * 3 + 1]) * l.dir, (P[b * 3 + 2] - P[a * 3 + 2]) * l.dir).normalize();
         tmp.x.set(tmp.z.z, 0, -tmp.z.x).normalize();
+        tmp.p.addScaledVector(tmp.x, car.side);
         tmp.y.crossVectors(tmp.z, tmp.x);
         tmp.q.setFromRotationMatrix(tmp.r.makeBasis(tmp.x, tmp.y, tmp.z));
         // shrink away at the ends of a road instead of popping
         const end = Math.min(1, Math.min(d, l.len - d) / 4);
         meshes[car.kind].setMatrixAt(car.k, tmp.m.compose(tmp.p, tmp.q, tmp.s.setScalar(Math.max(0.001, end))));
-        const [w, len] = SIZE[car.kind];
+        const [w, len] = VEHICLE_SIZE[VEHICLES[car.kind]];
         tmp.p.y += 0.03;
         shadows.setMatrixAt(i, tmp.m.compose(tmp.p, tmp.q, tmp.s.set((w + 0.35) * end, 1, (len + 0.35) * end)));
+        if (!beams.visible) return;
+        tmp.p.addScaledVector(tmp.z, len / 2 + 5.6);
+        beams.setMatrixAt(i, tmp.m.compose(tmp.p, tmp.q, tmp.s.set((w + 1.8) * end, 1, 11 * end)));
       });
       for (const m of meshes) m.instanceMatrix.needsUpdate = true;
       shadows.instanceMatrix.needsUpdate = true;
+      if (beams.visible) beams.instanceMatrix.needsUpdate = true;
     };
-    return { group, meshes, shadows, material, shadowMat, update };
+    return { group, meshes: [...meshes, shadows, beams], materials: [material, shadowMat, beamMat], update };
   }, [roads, ground]);
   useEffect(
     () => () => {
-      for (const m of [...set.meshes, set.shadows]) {
+      for (const m of set.meshes) {
         m.geometry.dispose();
         m.dispose();
       }
-      set.material.dispose();
-      set.shadowMat.dispose();
+      for (const m of set.materials) m.dispose();
     },
     [set],
   );
@@ -152,7 +176,28 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
   return <primitive object={set.group} />;
 }
 
-const SIZE = [[1.8, 4.4], [2.1, 6.6], [2.5, 11.5]] as const;
+let beam: THREE.CanvasTexture | null = null;
+/** A soft patch of light, brightest near the car (the picture's lower edge). */
+function beamTexture(): THREE.CanvasTexture {
+  if (beam) return beam;
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d");
+  if (ctx) {
+    const picture = ctx.createImageData(64, 64);
+    for (let y = 0; y < 64; y++) {
+      for (let x = 0; x < 64; x++) {
+        const far = y / 63, across = (x / 63 - 0.5) / (0.2 + far * 0.3);
+        const v = 255 * Math.exp(-across * across * 3) * Math.min(1, far * 8) * (1 - far) ** 1.6;
+        picture.data.set([v, v, v, 255], (y * 64 + x) * 4);
+      }
+    }
+    ctx.putImageData(picture, 0, 0);
+  }
+  beam = new THREE.CanvasTexture(c);
+  beam.colorSpace = THREE.SRGBColorSpace;
+  return beam;
+}
 
 /** Extra points on long stretches, so that a lane bends with the ground. */
 function closer(r: SceneRoad): SceneRoad {
@@ -170,7 +215,7 @@ function closer(r: SceneRoad): SceneRoad {
     p.push(r.p[i], r.p[i + 1]);
     if (r.y) y.push(r.y[k]);
   }
-  return { w: r.w, o: r.o, p, ...(r.y ? { y } : {}) };
+  return { w: r.w, o: r.o, p, ...(r.y ? { y } : {}), };
 }
 
 function laneAt(r: SceneRoad, ground: Ground, n: number, off: number, dir: 1 | -1, speed: number): Lane {
@@ -186,83 +231,4 @@ function laneAt(r: SceneRoad, ground: Ground, n: number, off: number, dir: 1 | -
     if (i > 0) cum[i] = cum[i - 1] + Math.hypot(pts[i * 3] - pts[i * 3 - 3], pts[i * 3 + 2] - pts[i * 3 - 1]);
   }
   return { pts, cum, len: cum[n - 1], dir, speed };
-}
-
-/** Low-poly vehicle facing +z. Vertex colour: white body (tinted per car), dark glass and tyres, lamps in blue. */
-function carGeometry(kind: "car" | "jeepney" | "bus"): THREE.BufferGeometry {
-  const pos: number[] = [], col: number[] = [], lamp: number[] = [];
-  const quad = (a: number[], b: number[], c: number[], d: number[], k: number[], l = 0) => {
-    for (const v of [a, b, c, a, c, d]) {
-      pos.push(...v);
-      col.push(...k);
-      lamp.push(l);
-    }
-  };
-  // a box that may taper towards its top: half widths and z range at the bottom and top
-  const block = (y0: number, y1: number, w0: number, w1: number, zb: [number, number], zt: [number, number], side: number[], top: number[], ends = side) => {
-    const p = (x: number, y: number, z: number) => [x, y, z];
-    const B = [p(-w0, y0, zb[0]), p(w0, y0, zb[0]), p(w0, y0, zb[1]), p(-w0, y0, zb[1])];
-    const T = [p(-w1, y1, zt[0]), p(w1, y1, zt[0]), p(w1, y1, zt[1]), p(-w1, y1, zt[1])];
-    quad(B[3], B[2], T[2], T[3], ends); // front (+z)
-    quad(B[1], B[0], T[0], T[1], ends); // back
-    quad(B[2], B[1], T[1], T[2], side); // +x
-    quad(B[0], B[3], T[3], T[0], side); // -x
-    quad(T[3], T[2], T[1], T[0], top);
-  };
-  const BODY = [1, 1, 1], GLASS = [0.03, 0.04, 0.05], DARK = [0.025, 0.025, 0.028], STEEL = [0.55, 0.55, 0.56];
-  const lamps = (z: number, y: number, x: number, w: number, h: number) => {
-    for (const s of [-1, 1]) {
-      quad([s * x - w, y, z + 0.02], [s * x + w, y, z + 0.02], [s * x + w, y + h, z + 0.02], [s * x - w, y + h, z + 0.02], [0.9, 0.9, 0.85], 1);
-      quad([s * x + w, y, -z - 0.02], [s * x - w, y, -z - 0.02], [s * x - w, y + h, -z - 0.02], [s * x + w, y + h, -z - 0.02], [0.35, 0.02, 0.02], -1);
-    }
-  };
-  const wheels = (z: number[], x: number, r: number) => {
-    for (const wz of z) for (const s of [-1, 1]) {
-      block(0, r * 1.7, 0.13, 0.13, [wz - r * 0.75, wz + r * 0.75], [wz - r * 0.55, wz + r * 0.55], DARK, DARK);
-      shift(s * x);
-    }
-  };
-  const shift = (x: number) => {
-    // move the 30 vertices just added
-    for (let i = pos.length - 90; i < pos.length; i += 3) pos[i] += x;
-  };
-  if (kind === "car") {
-    block(0.28, 0.72, 0.88, 0.9, [-2.15, 2.15], [-2.18, 2.18], BODY, BODY);
-    block(0.72, 0.92, 0.9, 0.82, [-2.18, 2.18], [-2.05, 1.95], BODY, BODY);
-    block(0.92, 1.42, 0.8, 0.62, [-1.75, 0.95], [-1.15, 0.3], GLASS, BODY);
-    wheels([-1.35, 1.35], 0.8, 0.36);
-    lamps(2.17, 0.6, 0.66, 0.17, 0.14);
-  } else if (kind === "jeepney") {
-    block(0.45, 1.15, 0.95, 0.98, [-3.2, 1.5], [-3.2, 1.5], BODY, BODY);
-    block(1.15, 1.85, 0.93, 0.93, [-3.15, 1.35], [-3.15, 1.1], GLASS, STEEL);
-    block(1.85, 2.15, 1.0, 0.94, [-3.3, 1.5], [-3.2, 1.35], BODY, STEEL);
-    block(0.45, 1.2, 0.72, 0.62, [1.5, 3.1], [1.5, 3.0], STEEL, BODY);
-    wheels([-2.1, 2.1], 0.85, 0.42);
-    lamps(3.1, 0.75, 0.5, 0.13, 0.2);
-  } else {
-    block(0.4, 1.35, 1.22, 1.24, [-5.7, 5.7], [-5.7, 5.7], BODY, BODY);
-    block(1.35, 2.5, 1.23, 1.2, [-5.65, 5.68], [-5.6, 5.55], GLASS, BODY);
-    block(2.5, 3.15, 1.24, 1.12, [-5.7, 5.62], [-5.5, 5.4], BODY, [0.8, 0.8, 0.8]);
-    wheels([-3.4, 3.7], 1.1, 0.5);
-    lamps(5.72, 0.7, 0.9, 0.2, 0.18);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  g.setAttribute("lamp", new THREE.Float32BufferAttribute(lamp, 1));
-  g.computeVertexNormals();
-  return g;
-}
-
-function carMaterial(): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.15, envMapIntensity: 1.4 });
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.uNight = atmosphere.uNight;
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float lamp;\nvarying float vLamp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvLamp = lamp;");
-    sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vLamp;\nuniform float uNight;")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += ( step( 0.5, vLamp ) * vec3( 5.0, 4.4, 3.4 ) + step( 0.5, - vLamp ) * vec3( 3.2, 0.12, 0.06 ) ) * uNight;");
-  };
-  m.customProgramCacheKey = () => "traffic";
-  return m;
 }
