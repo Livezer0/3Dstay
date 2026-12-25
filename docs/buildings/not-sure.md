@@ -4,9 +4,9 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 448 |
+| Front and roof | 450 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 500 |
+| The front, not the roof | 498 |
 | Only the lower floors | 104 |
 | Nothing usable | 1328 |
 
@@ -448,7 +448,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 304
+## Not sure about the roof only: 302
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -576,7 +576,6 @@ Without a name on the map (42):
 | Skyline Tower 2 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.614777,121.039633) |  |
 | Menarco Tower | BGC | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.553222,121.052895) |  |
 | Goldland Plaza | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.604365,121.049483) |  |
-| Riverview Mansion | Binondo | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.597806,120.979266) |  |
 | BDO Towers Valero | Makati | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.558957,121.025158) |  |
 | Cityland Shaw Tower | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.579580,121.056129) | [Commons](https://commons.wikimedia.org/wiki/Category:Cityland_Shaw_Tower) |
 | Gateway Garden Heights | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.570493,121.048719) |  |
@@ -687,7 +686,6 @@ Without a name on the map (42):
 | Broadview Towers | Binondo | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.608924,120.979596) |  |
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
-| Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
 | Gilmore Heights | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.611290,121.035753) |  |
 | Tower 1 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.610342,121.046673) |  |
 | Tower 3 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.609971,121.046935) |  |
