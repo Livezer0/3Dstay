@@ -46,3 +46,6 @@ next-env.d.ts
 
 # street photos downloaded by scripts/find_street_photos.py
 /street_photos/
+
+# python
+__pycache__/
