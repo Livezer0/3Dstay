@@ -60,7 +60,11 @@ export function mirrorNeighbours(shader: THREE.WebGLProgramParametersWithUniform
         float mirB = dot( mirP, mirR );
         float mirT = - mirB + sqrt( max( mirB * mirB - dot( mirP, mirP ) + 48400.0, 0.0 ) );
         vec3 mirD = mirP + mirR * mirT;
-        vec3 mirrored = textureCube( uMirrorMap, mirD ).rgb;
+        // the picture is taken high up. The lowest floors would really show the other side of the street, not
+        // roofs seen from above: they get it soft, and never look down into it
+        float low = 1.0 - smoothstep( 5.0, 24.0, vUp );
+        mirD.y = mix( mirD.y, max( mirD.y, length( mirD.xz ) * 0.05 ), low );
+        vec3 mirrored = textureCube( uMirrorMap, mirD, low * 3.4 ).rgb;
         // coated glass keeps a silvery sheen of open sky, also where a dark tower stands in it
         vec3 sheen = textureCube( uMirrorMap, normalize( mirR + vec3( 0.0, 1.3, 0.0 ) ), 5.0 ).rgb;
         sheen = mix( sheen, vec3( dot( sheen, vec3( 0.2126, 0.7152, 0.0722 ) ) ), 0.6 ) * 1.25;
@@ -74,6 +78,7 @@ export function mirrorNeighbours(shader: THREE.WebGLProgramParametersWithUniform
         float tint = ( 1.0 - smoothstep( 0.02, 0.12, glassLum ) ) * ( 1.0 - step( 0.95, uMirror ) );
         mirrored *= mix( vec3( 1.0 ), 0.5 * mix( vec3( 1.0 ), body, 0.6 ), tint * ( 1.0 - 0.6 * uNight ) );
         float mirF = 0.62 + 0.38 * pow( 1.0 - clamp( dot( - mirV, mirN ), 0.0, 1.0 ), 3.0 );
+        mirF *= mix( 1.0, 0.6, shop ); // plain shop windows: one sees inside
         outgoingLight = mix( outgoingLight, mirrored + totalEmissiveRadiance, mirF * glassMask * uMirror );
       }
       #include <opaque_fragment>`,

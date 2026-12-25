@@ -160,6 +160,12 @@ export class FootprintRaster {
     }
   }
 
+  /** Whether the point lies in a building. */
+  covers(x: number, z: number): boolean {
+    const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;
+    return i >= 0 && j >= 0 && i < this.w && j < this.h && this.cells[j * this.w + i] > 0;
+  }
+
   /** Index of the building at the point, or the nearest one within 4 m (canopies, signs); -1 for none. */
   find(x: number, z: number): number {
     const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;

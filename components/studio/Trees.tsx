@@ -5,10 +5,10 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { atmosphere } from "./atmosphere";
 import type { Ground } from "./ground";
-import { leafAtlas, TREE_KINDS, treeGeometry } from "./treeGeometry";
+import { leafAtlas, OLIVE, TREE_KINDS, treeGeometry } from "./treeGeometry";
 
 /** Leafy models are drawn within this distance of the camera, and for at most this many trees of a kind. */
-const NEAR_M = 240;
+const NEAR_M = 190;
 const NEAR_MAX = 450;
 /** The far trees are drawn in square tiles of this size. */
 const TILE_M = 900;
@@ -163,7 +163,7 @@ function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE
       .replace("#include <project_vertex>", `#include <project_vertex>\nvWPos = ( modelMatrix * instanceMatrix * vec4( transformed, 1.0 ) ).xyz;${near ? "" : HIDE_NEAR}`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nuniform vec3 uSunDir;\nuniform vec3 uSunCol;\nuniform float uNight;")
-      .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb *= vec3( 0.95, 0.96, 0.42 );") // olive, as measured in drone photos of Roxas Boulevard
+      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.rgb *= vec3( ${OLIVE.join(", ")} );${near ? "\ndiffuseColor.rgb = mix( diffuseColor.rgb, vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.6, 0.1 ) ) ), 0.24 );" : ""}`)
       // both sides of a leaf card are lit as the outside of the crown
       .replace("#include <normal_fragment_begin>", THREE.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0"))
       // sunlight shining through the leaves, strongest when looking towards the sun
@@ -171,8 +171,10 @@ function leafMaterial(own: Record<string, THREE.IUniform>, near: boolean): THREE
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
         float through = pow( max( dot( normalize( vWPos - cameraPosition ), uSunDir ), 0.0 ), 3.0 );
-        totalEmissiveRadiance += diffuseColor.rgb * uSunCol * ( 0.14 + 0.2 * through ) * ( 1.0 - uNight );
-        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.7, 0.38 ) * 0.95 * uNight; // street light from below`,
+        totalEmissiveRadiance += diffuseColor.rgb * uSunCol * ( 0.24 + 0.55 * through ) * ( 1.0 - uNight );
+        // leaves pass the sky's light on among themselves: a crown is never black inside
+        totalEmissiveRadiance += ( diffuseColor.rgb * 0.2 + dot( diffuseColor.rgb, vec3( 0.33 ) ) * vec3( 0.045, 0.05, 0.06 ) ) * ( 1.0 - uNight );
+        totalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.76, 0.5 ) * 0.7 * uNight; // street light from below`,
       );
   };
   m.customProgramCacheKey = () => (near ? "leaf-near" : "leaf-far");

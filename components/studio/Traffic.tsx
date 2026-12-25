@@ -4,8 +4,11 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { atmosphere } from "./atmosphere";
+import { CLOSE_M, CloseVehicles, Fleet } from "./closeVehicles";
 import type { Ground } from "./ground";
-import { paintOf, VEHICLE_SIZE, vehicleGeometry, vehicleMaterial, VEHICLES, type Vehicle } from "./vehicles";
+import { lookedAt } from "./nearInstances";
+import { StreetShadows } from "./streetShadows";
+import { paintOf, VEHICLE_SIZE, vehicleGeometry, vehicleMaterial, type Vehicle } from "./vehicles";
 
 /** A carriageway from <slug>.scene.json, in decimetres: w width, o one-way, p x/z points, y deck heights. */
 export interface SceneRoad {
@@ -26,18 +29,54 @@ interface Lane {
   /** Which way along the points, and how fast. */
   dir: 1 | -1;
   speed: number;
+  /** The circle it lies in. */
+  x: number;
+  z: number;
+  r: number;
 }
 
-const MAX_CARS = 1200;
+interface Car {
+  lane: Lane;
+  at: number;
+  side: number;
+  kind: Vehicle;
+  pace: number;
+  paint: THREE.Color;
+  /** A number of its own, 0-1: how early it comes when only some are shown, and who rides. */
+  seed: number;
+}
+
 /** Metres of a busy lane per vehicle, bikes included. */
-const SPACING_M = 24;
+const SPACING_M = 13;
+/** Down in the street everything within this distance drives by; from high up only some of the whole district's vehicles do. */
+const REACH_M = 700, MAX_CARS = 1800;
 const ROAD_Y = 0.13;
+/** Shadows are drawn this far from the camera, and for at most this many. */
+const SHADOW_M = 320, MAX_SHADOWS = 700;
 
 /** What comes along next: motorbikes and cars everywhere, buses and trucks on the wide roads, tricycles on the narrow. */
+const MIX: { from: number; of: [Vehicle, number][] }[] = [
+  { from: 8, of: [["bike", 22], ["courier", 7], ["sedan", 20], ["hatch", 9], ["auv", 14], ["suv", 12], ["van", 7], ["jeepney", 4], ["bus", 3], ["truck", 2]] },
+  { from: 6, of: [["bike", 27], ["courier", 9], ["sedan", 16], ["hatch", 9], ["auv", 13], ["suv", 8], ["van", 6], ["jeepney", 9], ["truck", 3]] },
+  { from: 0, of: [["bike", 30], ["courier", 9], ["tricycle", 17], ["sedan", 13], ["hatch", 9], ["auv", 13], ["suv", 5], ["van", 4]] },
+];
 function whatDrives(roll: number, speed: number): Vehicle {
-  if (speed > 8) return roll < 0.3 ? "bike" : roll < 0.6 ? "sedan" : roll < 0.82 ? "auv" : roll < 0.89 ? "van" : roll < 0.94 ? "jeepney" : roll < 0.97 ? "bus" : "truck";
-  if (speed > 6) return roll < 0.38 ? "bike" : roll < 0.6 ? "sedan" : roll < 0.78 ? "auv" : roll < 0.85 ? "van" : roll < 0.96 ? "jeepney" : "truck";
-  return roll < 0.42 ? "bike" : roll < 0.58 ? "tricycle" : roll < 0.78 ? "sedan" : roll < 0.95 ? "auv" : "van";
+  let left = roll * 100;
+  for (const [v, share] of MIX.find((m) => speed > m.from)?.of ?? MIX[0].of) if ((left -= share) < 0) return v;
+  return "sedan";
+}
+
+/** Where along a lane its `n` vehicles drive (0-1): in bunches, as the traffic lights let them go. */
+function bunches(n: number, len: number, rnd: () => number): number[] {
+  const gaps = Array.from({ length: n }, () => (rnd() < 0.72 ? 9 + rnd() * 4 : 22 + rnd() * 60));
+  const total = gaps.reduce((a, b) => a + b, 0);
+  // a full lane drives closer together, but never into the next one
+  const spare = Math.max(0, len - n * 9) / Math.max(1, total - n * 9);
+  let at = rnd() * len;
+  return gaps.map((g) => {
+    at += 9 + (g - 9) * spare;
+    return (at % len) / len;
+  });
 }
 
 /**
@@ -66,57 +105,52 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
     const usable = lanes.filter((l) => l.len > 25);
     // cars per metre: busier on wide roads
     const weight = usable.map((l) => l.len * (l.speed > 8 ? 1 : l.speed > 6 ? 0.6 : 0.2));
-    const total = weight.reduce((a, b) => a + b, 0);
-    const want = Math.min(MAX_CARS, Math.round(total / SPACING_M));
     let s = 77;
     const rnd = () => {
       s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
       return s / 4294967296;
     };
-    const cars: { lane: number; at: number; side: number; kind: number; k: number; pace: number }[] = [];
-    const counts = VEHICLES.map(() => 0);
+    const cars: Car[][] = [];
     let acc = 0;
     usable.forEach((l, i) => {
-      acc += (weight[i] / total) * want;
-      const n = Math.floor(acc);
-      acc -= n;
+      acc += weight[i] / SPACING_M;
+      const n = Math.min(Math.floor(acc), Math.floor(l.len / 9));
+      acc -= Math.floor(acc);
       const pace = 0.9 + rnd() * 0.2; // everyone in a lane goes at one pace, so no one runs into the next
-      const start = rnd();
-      for (let c = 0; c < n; c++) {
-        const kind = VEHICLES.indexOf(whatDrives(rnd(), l.speed));
-        // bikes ride between the lanes
-        const side = VEHICLES[kind] === "bike" ? (rnd() < 0.5 ? -1 : 1) * (0.7 + rnd() * 0.75) : (rnd() - 0.5) * 0.4;
-        cars.push({ lane: i, at: ((c + start * 0.9 + rnd() * 0.35) / n) * l.len, side, kind, k: counts[kind]++, pace });
-      }
+      cars.push(
+        bunches(n, l.len, rnd).map((at) => {
+          const kind = whatDrives(rnd(), l.speed);
+          // bikes ride between the lanes
+          const side = kind === "bike" || kind === "courier" ? (rnd() < 0.5 ? -1 : 1) * (0.7 + rnd() * 0.75) : (rnd() - 0.5) * 0.4;
+          return { lane: l, at: at * l.len, side, kind, pace, paint: new THREE.Color(paintOf(kind, rnd())), seed: rnd() };
+        }),
+      );
     });
     const material = vehicleMaterial(true);
-    const shadowMat = new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const far = new Fleet((v) => vehicleGeometry(v), material, (v) => (v === "bike" ? 900 : v === "bus" || v === "truck" ? 200 : 500));
+    const close = new CloseVehicles(true, false), shadows = new StreetShadows(MAX_SHADOWS);
     const group = new THREE.Group();
-    const meshes = VEHICLES.map((v, kind) => {
-      const m = new THREE.InstancedMesh(vehicleGeometry(v), material, Math.max(1, counts[kind]));
-      m.count = counts[kind];
-      return m;
-    });
-    const c = new THREE.Color();
-    for (const car of cars) {
-      const color = paintOf(VEHICLES[car.kind], rnd());
-      meshes[car.kind].setColorAt(car.k, c.set(color));
-    }
     // after dark each one throws a patch of light on the road ahead
     const beamMat = new THREE.MeshBasicMaterial({ map: beamTexture(), color: "#ffdfae", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 });
     const plane = new THREE.PlaneGeometry(1, 1);
     plane.rotateX(-Math.PI / 2);
-    const shadows = new THREE.InstancedMesh(plane, shadowMat, Math.max(1, cars.length));
-    shadows.count = cars.length;
-    const beams = new THREE.InstancedMesh(plane.clone(), beamMat, Math.max(1, cars.length));
-    beams.count = cars.length;
-    for (const m of [...meshes, shadows, beams]) {
-      m.frustumCulled = false;
-      m.raycast = () => {};
-      m.receiveShadow = m !== shadows && m !== beams;
-      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      group.add(m);
-    }
+    const beams = new THREE.InstancedMesh(plane, beamMat, MAX_CARS);
+    beams.frustumCulled = false;
+    beams.raycast = () => {};
+    beams.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    group.add(far.group, close.group, shadows.mesh, beams);
+    const eye = new THREE.Vector3(), around = { x: Infinity, z: Infinity, up: 0 };
+    const now = { driving: [] as Car[] };
+    /** Who is on the road round the camera; chosen again when it has moved on. */
+    const choose = (camera: THREE.Camera) => {
+      const at = lookedAt(camera, group, (x, z) => ground.height(x, z), 300);
+      if (Math.hypot(at.x - around.x, at.z - around.z) < 60 && Math.abs(at.up - around.up) < 40) return;
+      const reach = REACH_M + at.up * 4;
+      const near = cars.filter((_, i) => Math.hypot(usable[i].x - at.x, usable[i].z - at.z) < reach + usable[i].r).flat();
+      const share = Math.min(1, (MAX_CARS * 0.98) / Math.max(1, near.length));
+      now.driving = near.filter((c) => c.seed <= share);
+      Object.assign(around, at);
+    };
     const tmp = { m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(), x: new THREE.Vector3(), y: new THREE.Vector3(), z: new THREE.Vector3(), r: new THREE.Matrix4() };
     const update = (camera: THREE.Camera) => {
       // too small to see from high up
@@ -127,8 +161,13 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
       const night = atmosphere.uNight.value;
       beams.visible = night > 0.25;
       beamMat.opacity = night * 0.34;
-      cars.forEach((car, i) => {
-        const l = usable[car.lane];
+      group.worldToLocal(eye.copy(camera.position));
+      if (camera.position.y < 400) close.fetch();
+      choose(camera);
+      for (const f of [far, close, shadows]) f.begin();
+      let lights = 0;
+      for (const car of now.driving) {
+        const l = car.lane;
         let d = (car.at + t * l.speed * car.pace) % l.len;
         if (l.dir < 0) d = l.len - d;
         let a = 0, b = l.cum.length - 1;
@@ -147,27 +186,24 @@ export default function Traffic({ roads, ground }: { roads: SceneRoad[]; ground:
         tmp.q.setFromRotationMatrix(tmp.r.makeBasis(tmp.x, tmp.y, tmp.z));
         // shrink away at the ends of a road instead of popping
         const end = Math.min(1, Math.min(d, l.len - d) / 4);
-        meshes[car.kind].setMatrixAt(car.k, tmp.m.compose(tmp.p, tmp.q, tmp.s.setScalar(Math.max(0.001, end))));
-        const [w, len] = VEHICLE_SIZE[VEHICLES[car.kind]];
+        const [w, len, h] = VEHICLE_SIZE[car.kind], away = tmp.p.distanceTo(eye);
+        tmp.m.compose(tmp.p, tmp.q, tmp.s.setScalar(Math.max(0.001, end)));
+        if (away > CLOSE_M || !close.add(car.kind, tmp.m, car.paint, car.seed)) far.add(car.kind, tmp.m, car.paint, car.seed);
         tmp.p.y += 0.03;
-        shadows.setMatrixAt(i, tmp.m.compose(tmp.p, tmp.q, tmp.s.set((w + 0.35) * end, 1, (len + 0.35) * end)));
-        if (!beams.visible) return;
+        if (away < SHADOW_M && end > 0.5) shadows.add(tmp.m.compose(tmp.p, tmp.q, tmp.s.setScalar(1)), w * end, len * end, h);
+        if (!beams.visible || lights >= MAX_CARS) continue;
         tmp.p.addScaledVector(tmp.z, len / 2 + 5.6);
-        beams.setMatrixAt(i, tmp.m.compose(tmp.p, tmp.q, tmp.s.set((w + 1.8) * end, 1, 11 * end)));
-      });
-      for (const m of meshes) m.instanceMatrix.needsUpdate = true;
-      shadows.instanceMatrix.needsUpdate = true;
+        beams.setMatrixAt(lights++, tmp.m.compose(tmp.p, tmp.q, tmp.s.set((w + 1.8) * end, 1, 11 * end)));
+      }
+      for (const f of [far, close, shadows]) f.end();
+      beams.count = lights;
       if (beams.visible) beams.instanceMatrix.needsUpdate = true;
     };
-    return { group, meshes: [...meshes, shadows, beams], materials: [material, shadowMat, beamMat], update };
+    return { group, own: [far, close, shadows, beams, beams.geometry, material, beamMat], update };
   }, [roads, ground]);
   useEffect(
     () => () => {
-      for (const m of set.meshes) {
-        m.geometry.dispose();
-        m.dispose();
-      }
-      for (const m of set.materials) m.dispose();
+      for (const m of set.own) m.dispose();
     },
     [set],
   );
@@ -230,5 +266,6 @@ function laneAt(r: SceneRoad, ground: Ground, n: number, off: number, dir: 1 | -
     pts[i * 3 + 1] = ground.deck(pts[i * 3], pts[i * 3 + 2], r.y ? r.y[i] / 10 : 0) + (r.y ? 0.02 : ROAD_Y);
     if (i > 0) cum[i] = cum[i - 1] + Math.hypot(pts[i * 3] - pts[i * 3 - 3], pts[i * 3 + 2] - pts[i * 3 - 1]);
   }
-  return { pts, cum, len: cum[n - 1], dir, speed };
+  const m = Math.floor(n / 2);
+  return { pts, cum, len: cum[n - 1], dir, speed, x: pts[m * 3], z: pts[m * 3 + 2], r: cum[n - 1] };
 }

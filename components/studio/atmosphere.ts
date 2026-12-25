@@ -57,6 +57,11 @@ vec3 skyGradient( vec3 d ) {
 export const LAMP_LIGHT_GLSL = /* glsl */ `
 vec3 lampLight( vec2 at, sampler2D clouds ) {
   return mix( vec3( 1.0, 0.5, 0.16 ), vec3( 1.0, 0.8, 0.56 ), smoothstep( 0.42, 0.72, texture2D( clouds, at / 2600.0 ).r ) );
+}
+/** The same light seen from down in the street, \`away\` metres off: a phone held there exposes for it and takes out most of the orange. */
+vec3 lampSeen( vec3 lamp, float away ) {
+  float street = 1.0 - smoothstep( 60.0, 290.0, away );
+  return mix( lamp, mix( lamp, vec3( 0.95, 0.76, 0.56 ), 0.62 ) * 0.42, street );
 }`;
 
 let noise: THREE.DataTexture | null = null;

@@ -6,11 +6,14 @@ import * as THREE from "three";
 import type { Pt } from "@/lib/city";
 import { atmosphere } from "./atmosphere";
 import { FootprintRaster, type NamedFootprint } from "./buildingIndex";
+import { CLOSE_M, CloseVehicles } from "./closeVehicles";
 import type { Ground } from "./ground";
 import { dice, lookedAt, NearInstances } from "./nearInstances";
-import { FOLK, peopleMaterial, personGeometry, SHIRTS } from "./people";
+import { FOLK, peopleMaterial, SHIRTS, STRIDE_M } from "./people";
 import { Shape, type Rgb } from "./shapes";
 import { boardGeometry, IN_TOWERS, posters, signMaterial, signPicture, tallSigns, wideSigns, type Place } from "./signs";
+import { loadPeople } from "./streetModels";
+import { StreetShadows } from "./streetShadows";
 import type { SceneRoad } from "./Traffic";
 import { paintOf, VEHICLE_SIZE, vehicleGeometry, vehicleMaterial, VEHICLES, type Vehicle } from "./vehicles";
 
@@ -27,7 +30,9 @@ export default function StreetLife({ roads, buildings, ground }: { roads: SceneR
 }
 
 /** Most people drawn at once, within this distance of the place looked at (m), and metres of sidewalk per person. */
-const PEOPLE = 700, PEOPLE_M = 260, PER_PERSON_M = 13;
+const PEOPLE = 700, PEOPLE_M = 260, PER_PERSON_M = 9;
+/** Nearer to the camera than this, people are drawn in full, up to this many of a kind. */
+const FULL_M = 42, FULL_MAX = 24;
 const KERB_Y = 0.2;
 /** Roads at least this wide (m) are lined with hoardings. */
 const BIG_ROAD_M = 13;
@@ -37,7 +42,10 @@ interface Walk {
   pts: Float32Array;
   cum: Float32Array;
   len: number;
-  half: number;
+  /** Which side of the road it is on (1 or -1), and how far out from its middle people walk: from `inner` to `room` (per metre). */
+  out: number;
+  inner: number;
+  room: Float32Array;
   busy: number;
   seed: number;
   cx: number;
@@ -52,19 +60,25 @@ class Life {
   private readonly boards: NearInstances;
   private readonly awnings: NearInstances;
   private readonly frames: NearInstances;
-  private readonly people: THREE.InstancedMesh[];
-  private readonly strides: THREE.InstancedBufferAttribute[];
+  /** Two crowds of every kind of person: in full, and light for further away. Empty until their models are here. */
+  private people: Crowd[] = [];
+  private asked = false;
+  private gone = false;
+  private readonly closeParked: CloseVehicles;
+  private readonly parkedShadows = new StreetShadows(500);
+  private readonly shadows = new StreetShadows(500);
   private readonly materials: THREE.Material[];
   private near: Walk[] = [];
   private readonly at = { x: Infinity, z: Infinity };
 
   constructor(roads: SceneRoad[], buildings: NamedFootprint[], private readonly ground: Ground) {
     signPicture();
-    const paint = vehicleMaterial(false), folk = peopleMaterial(), sign = signMaterial();
+    const paint = vehicleMaterial(false), sign = signMaterial();
     const plain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
-    this.materials = [paint, folk, sign, plain];
+    this.materials = [paint, sign, plain];
+    this.closeParked = new CloseVehicles(false, true, () => (this.at.x = Infinity));
     for (const v of VEHICLES) {
-      if (v === "bus" || v === "truck") continue;
+      if (v === "bus" || v === "truck" || v === "courier") continue;
       this.parked.set(v, new NearInstances(vehicleGeometry(v === "bike" ? "parkedBike" : v), paint, v === "bike" ? 700 : 420, 520));
     }
     this.boards = new NearInstances(boardGeometry(), sign, 2600, 900, { name: "place", size: 4 });
@@ -72,26 +86,27 @@ class Life {
     this.frames = new NearInstances(hoardingFrame(), plain, 160, 1800);
     for (const n of [...this.parked.values(), this.boards, this.awnings, this.frames]) this.group.add(n.mesh);
     this.frames.mesh.castShadow = this.awnings.mesh.castShadow = true;
-    this.people = FOLK.map((k) => {
-      const mesh = new THREE.InstancedMesh(personGeometry(k), folk, PEOPLE);
-      mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(PEOPLE * 3), 3);
-      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      mesh.count = 0;
-      mesh.frustumCulled = false;
-      mesh.receiveShadow = true;
-      mesh.raycast = () => {};
-      this.group.add(mesh);
-      return mesh;
-    });
-    this.strides = this.people.map((mesh) => {
-      const a = new THREE.InstancedBufferAttribute(new Float32Array(PEOPLE * 2), 2);
-      a.setUsage(THREE.DynamicDrawUsage);
-      mesh.geometry.setAttribute("stride", a);
-      return a;
-    });
+    this.group.add(this.closeParked.group, this.parkedShadows.mesh, this.shadows.mesh);
     const plots = new FootprintRaster(buildings);
     this.layRoads(roads, plots);
     this.hangSigns(new RoadMap(roads), buildings, plots);
+  }
+
+  /** Fetches the figures, the first time a street comes near. */
+  private callPeople() {
+    if (this.asked) return;
+    this.asked = true;
+    void loadPeople().then((models) => {
+      if (!models) this.asked = false;
+      if (!models || this.gone) return;
+      const folk = peopleMaterial();
+      this.materials.push(folk);
+      this.people = FOLK.flatMap(({ name }) => {
+        const full = models.shapes.get(name), light = models.shapes.get(`${name}-far`);
+        return full && light ? [new Crowd(full, folk, FULL_MAX), new Crowd(light, folk, Math.ceil(PEOPLE / 3))] : [];
+      });
+      for (const crowd of this.people) this.group.add(crowd.mesh);
+    });
   }
 
   /** Sidewalks to walk on, and what is parked along the kerbs of the quieter streets. */
@@ -111,7 +126,7 @@ class Life {
         const len = cum[n - 1];
         if (len < 14) continue;
         const cx = pts[Math.floor(n / 2) * 2], cz = pts[Math.floor(n / 2) * 2 + 1];
-        this.walks.push({ pts, cum, len, half: sw * 0.3, busy: w >= 9 ? 1.5 : 0.8, seed: i * 2 + (side > 0 ? 1 : 0), cx, cz, r: len });
+        this.walks.push({ pts, cum, len, out: side, inner: sw * -0.3, room: roomBeside(pts, cum, side, sw, plots), busy: w >= 9 ? 1.5 : 0.8, seed: i * 2 + (side > 0 ? 1 : 0), cx, cz, r: len });
         // cars half on the sidewalk along narrow streets; motorbikes in rows
         if (w > 9 || (side < 0 && w < 6)) continue;
         for (let d = 9; d < len - 9; ) {
@@ -120,18 +135,18 @@ class Life {
             d += 5 + r() * 16;
             continue;
           }
-          const kind: Vehicle = roll < 0.62 ? "bike" : roll < 0.78 ? "sedan" : roll < 0.93 ? "auv" : roll < 0.97 ? "tricycle" : "van";
+          const kind: Vehicle = roll < 0.62 ? "bike" : roll < 0.71 ? "sedan" : roll < 0.78 ? "hatch" : roll < 0.87 ? "auv" : roll < 0.93 ? "suv" : roll < 0.97 ? "tricycle" : "van";
           const [x, z, dx, dz] = along(pts, cum, d);
           const l = VEHICLE_SIZE[kind][1];
           if (plots.find(x, z) < 0 || kind === "bike") {
             const near = this.parked.get(kind), bikes = kind === "bike" ? 2 + Math.floor(r() * 4) : 1;
             for (let b = 0; near && b < bikes; b++) {
-              const e = b * 0.85;
+              const e = b * 1.05;
               const px = x + dx * e - (-dz) * side * (sw * 0.45), pz = z + dz * e - dx * side * (sw * 0.45);
               const yaw = Math.atan2(dx, dz) + (kind === "bike" ? Math.PI / 2 + 0.25 : side > 0 ? Math.PI : 0) + (r() - 0.5) * 0.06;
               near.add(m.compose(p.set(px, this.ground.height(px, pz) + 0.12, pz), q.setFromAxisAngle(UP, yaw), s.set(1, 1, 1)), c.set(paintOf(kind, r())));
             }
-            d += (kind === "bike" ? bikes * 0.85 : l) + 1.2 + r() * 1.6;
+            d += (kind === "bike" ? bikes * 1.05 : l) + 1.2 + r() * 1.6;
           } else d += 6;
         }
       }
@@ -194,22 +209,47 @@ class Life {
     const look = lookedAt(camera, this.group, (x, z) => this.ground.height(x, z), 260);
     this.group.visible = look.up < 1500;
     if (!this.group.visible) return;
+    if (look.up < 400) {
+      this.callPeople();
+      this.closeParked.fetch();
+    }
+    this.group.worldToLocal(eye.copy(camera.position));
     if (Math.hypot(look.x - this.at.x, look.z - this.at.z) > 40) {
       Object.assign(this.at, look);
-      for (const n of [...this.parked.values(), this.boards, this.awnings, this.frames]) n.fill(look.x, look.z);
+      this.park(look);
+      for (const n of [this.boards, this.awnings, this.frames]) n.fill(look.x, look.z);
       this.near = this.walks.filter((w) => Math.hypot(w.cx - look.x, w.cz - look.z) < PEOPLE_M + w.r).sort((a, b) => Math.hypot(a.cx - look.x, a.cz - look.z) - Math.hypot(b.cx - look.x, b.cz - look.z));
     }
     this.walk(look);
   }
 
+  /** Parked vehicles: detailed ones with a shadow near the camera, plain ones beyond. */
+  private park(look: { x: number; z: number }) {
+    const { closeParked, parkedShadows } = this;
+    closeParked.begin();
+    parkedShadows.begin();
+    for (const [kind, near] of this.parked) {
+      const [w, l, h] = VEHICLE_SIZE[kind];
+      near.fill(look.x, look.z, 1, (at, color) => {
+        const away = Math.hypot(at.elements[12] - eye.x, at.elements[14] - eye.z);
+        if (away > CLOSE_M + 40) return false; // the camera may come 40 m closer before this is done again
+        parkedShadows.add(at, w, l, kind === "bike" ? 1 : h);
+        return closeParked.add(kind, at, color, hash(at.elements[12]));
+      });
+    }
+    closeParked.end();
+    parkedShadows.end();
+  }
+
   /** Everyone's place this moment follows from the clock alone, so people keep walking while out of sight. */
   private walk(look: { x: number; z: number; up: number }) {
     const t = atmosphere.uTime.value;
-    const counts = this.people.map(() => 0);
     // fewer out late
     const share = 1 - 0.45 * atmosphere.uNight.value;
     let total = 0;
-    if (look.up < 420) {
+    for (const crowd of this.people) crowd.begin();
+    this.shadows.begin();
+    if (look.up < 420 && this.people.length) {
       for (const w of this.near) {
         const n = Math.floor((w.len / PER_PERSON_M) * w.busy * share + 0.5);
         for (let i = 0; i < n && total < PEOPLE; i++) {
@@ -219,39 +259,80 @@ class Life {
           const gone = a * 997 * w.len + t * pace * dir;
           const d = ((gone % w.len) + w.len) % w.len;
           const [px, pz, dx, dz] = along(w.pts, w.cum, d);
-          const aside = (b * 2 - 1) * w.half;
+          const most = w.room[Math.min(w.room.length - 1, Math.round(d))];
+          const aside = w.out * (Math.min(w.inner, most) + b * Math.max(0, most - w.inner));
           const x = px - dz * aside, z = pz + dx * aside;
           if (Math.hypot(x - look.x, z - look.z) > PEOPLE_M) continue;
           const yaw = stands ? b * 6.28 : Math.atan2(dx * dir, dz * dir);
-          const kind = Math.floor(hash(w.seed * 2.3 + i * 3.1) * (atmosphere.uNight.value > 0.3 ? 3 : 3.35)) % FOLK.length;
-          const mesh = this.people[kind], k = counts[kind]++;
-          const size = 0.9 + e * 0.12;
-          mesh.setMatrixAt(k, m.compose(p.set(x, this.ground.height(x, z) + KERB_Y, z), q.setFromAxisAngle(UP, yaw), s.set(size, size, size)));
-          mesh.setColorAt(k, SHIRTS[Math.floor(b * 977) % SHIRTS.length]);
-          this.strides[kind].setXY(k, gone * dir, stands ? 0 : 1);
+          // no umbrellas after dark
+          const kind = Math.floor(hash(w.seed * 2.3 + i * 3.1) * (atmosphere.uNight.value > 0.3 ? FOLK.length - 1 : FOLK.length - 0.45));
+          const size = FOLK[kind].size * (0.96 + e * 0.08);
+          const away = Math.hypot(x - eye.x, z - eye.z);
+          m.compose(p.set(x, this.ground.height(x, z) + KERB_Y, z), q.setFromAxisAngle(UP, yaw), s.set(size, size, size));
+          const shirt = SHIRTS[Math.floor(b * 977) % SHIRTS.length];
+          if (away > FULL_M || !this.people[kind * 2].add(m, shirt, gone * dir, stands ? 0 : 1, a)) this.people[kind * 2 + 1].add(m, shirt, gone * dir, stands ? 0 : 1, a);
+          if (away < 140) this.shadows.add(m, 0.44, 0.3, 1.66);
           total++;
         }
       }
     }
-    this.people.forEach((mesh, k) => {
-      mesh.count = counts[k];
-      mesh.visible = counts[k] > 0;
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-      this.strides[k].needsUpdate = true;
-    });
+    for (const crowd of this.people) crowd.end();
+    this.shadows.end();
   }
 
   dispose() {
     for (const n of [...this.parked.values(), this.boards, this.awnings, this.frames]) n.dispose();
-    for (const mesh of this.people) {
-      mesh.geometry.dispose();
-      mesh.dispose();
-    }
+    this.gone = true;
+    for (const n of [...this.people, this.closeParked, this.parkedShadows, this.shadows]) n.dispose();
     for (const mat of this.materials) mat.dispose();
   }
 }
 
+/** Everyone of one build and outfit. */
+class Crowd {
+  readonly mesh: THREE.InstancedMesh;
+  private readonly stride: THREE.InstancedBufferAttribute;
+
+  constructor(shape: THREE.BufferGeometry, material: THREE.Material, private readonly most: number) {
+    const geometry = shape.clone();
+    this.stride = new THREE.InstancedBufferAttribute(new Float32Array(most * 3), 3);
+    geometry.setAttribute("stride", this.stride);
+    this.mesh = new THREE.InstancedMesh(geometry, material, most);
+    this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(most * 3), 3);
+    for (const a of [this.stride, this.mesh.instanceMatrix, this.mesh.instanceColor]) a.setUsage(THREE.DynamicDrawUsage);
+    this.mesh.count = 0;
+    this.mesh.frustumCulled = false;
+    this.mesh.receiveShadow = true;
+    this.mesh.raycast = () => {};
+  }
+
+  begin() {
+    this.mesh.count = 0;
+  }
+
+  add(at: THREE.Matrix4, shirt: THREE.Color, walked: number, walks: number, seed: number): boolean {
+    if (this.mesh.count >= this.most) return false;
+    const k = this.mesh.count++;
+    this.mesh.setMatrixAt(k, at);
+    this.mesh.setColorAt(k, shirt);
+    this.stride.setXYZ(k, walked % STRIDE_M, walks, seed);
+    return true;
+  }
+
+  end() {
+    this.mesh.visible = this.mesh.count > 0;
+    if (!this.mesh.visible) return;
+    this.mesh.instanceMatrix.needsUpdate = this.stride.needsUpdate = true;
+    if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
+  }
+
+  dispose() {
+    this.mesh.geometry.dispose();
+    this.mesh.dispose();
+  }
+}
+
+const eye = new THREE.Vector3();
 const AWNINGS = ["#2c6aa8", "#a8322a", "#2f7a4e", "#c9c4b6", "#d3a22e", "#5d6a72"];
 const UP = new THREE.Vector3(0, 1, 0);
 const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color();
@@ -265,6 +346,23 @@ function across(pts: number[], k: number): [number, number, number, number] {
   const n = pts.length / 2, a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1);
   const dx = pts[b * 2] - pts[a * 2], dz = pts[b * 2 + 1] - pts[a * 2 + 1], l = Math.hypot(dx, dz) || 1;
   return [pts[k * 2] / 10, pts[k * 2 + 1] / 10, -dz / l, dx / l];
+}
+
+/** How far out from the middle of a sidewalk one can walk, at every metre of it: some buildings of the map stand on it. */
+function roomBeside(pts: Float32Array, cum: Float32Array, side: number, sw: number, plots: FootprintRaster): Float32Array {
+  const n = Math.ceil(cum[cum.length - 1]) + 1, kerb = sw * -0.55 + 0.3;
+  const free = Float32Array.from({ length: n }, (_, d) => {
+    const [x, z, dx, dz] = along(pts, cum, Math.min(d, cum[cum.length - 1]));
+    let out = kerb;
+    while (out < sw * 0.3 && !plots.covers(x - dz * side * (out + 0.8), z + dx * side * (out + 0.8))) out += 0.4;
+    return Math.min(out, sw * 0.3);
+  });
+  // people step aside a little before a wall that juts out, not at it
+  const clear = free.map((_, d) => Math.min(...free.subarray(Math.max(0, d - 3), d + 4)));
+  return clear.map((_, d) => {
+    const near = clear.subarray(Math.max(0, d - 2), d + 3);
+    return near.reduce((a, v) => a + v, 0) / near.length;
+  });
 }
 
 /** The place `d` metres along a line, and which way it runs there. */

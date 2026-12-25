@@ -69,7 +69,11 @@ const rgb = (hex: string, k = 1): V3 => {
   return [c.r * k, c.g * k, c.b * k];
 };
 
-function limb(b: Builder, pts: V3[], radii: number[], color: V3, sides: number) {
+/** What Trees.tsx multiplies the greens by: olive, as measured in drone photos of Roxas Boulevard. */
+export const OLIVE = [0.96, 0.92, 0.5] as const;
+
+function limb(b: Builder, pts: V3[], radii: number[], bark: V3, sides: number) {
+  const color: V3 = [bark[0] / OLIVE[0], bark[1] / OLIVE[1], bark[2] / OLIVE[2]]; // bark is not olive
   const rings = pts.map((p, k) =>
     Array.from({ length: sides + 1 }, (_, i) => {
       const a = (i / sides) * Math.PI * 2;
@@ -112,13 +116,14 @@ function outward(cr: Crown, p: V3, own: V3, squash: number): V3 {
   return norm([o[0] * 0.6 + own[0] * 0.4, o[1] * 0.6 + own[1] * 0.4 + 0.22, o[2] * 0.6 + own[2] * 0.4]);
 }
 
-function leafCards(b: Builder, cr: Crown, clump: Clump, count: number, size: number, r: () => number) {
+/** `depth`: how far out from the clump's middle the cards sit (share of its radius). */
+function leafCards(b: Builder, cr: Crown, clump: Clump, count: number, size: number, r: () => number, depth = 0.72, dark = 1) {
   for (let i = 0; i < count; i++) {
     const y = 1 - ((i + 0.5) / count) * 1.55; // from the top round to a little below the middle
     const a = i * 2.39996 + r() * 0.7;
     const q = Math.sqrt(Math.max(0, 1 - y * y));
     const dir: V3 = [Math.cos(a) * q, y, Math.sin(a) * q];
-    const k = clump.r * (0.72 + r() * 0.36);
+    const k = clump.r * (depth + r() * 0.36);
     const p: V3 = [clump.c[0] + dir[0] * k, clump.c[1] + dir[1] * k * clump.f, clump.c[2] + dir[2] * k];
     const jitter: V3 = [(r() - 0.5) * 1.5, (r() - 0.5) * 1.5, (r() - 0.5) * 1.5];
     const face = norm([dir[0] * (1 - cr.lie) + jitter[0], dir[1] * (1 - cr.lie) + cr.lie * 2.4 + jitter[1] * (1 - cr.lie * 0.5), dir[2] * (1 - cr.lie) + jitter[2]]);
@@ -130,7 +135,7 @@ function leafCards(b: Builder, cr: Crown, clump: Clump, count: number, size: num
     const cu = Math.cos(roll) * h, su = Math.sin(roll) * h;
     const U: V3 = [t[0] * cu + s[0] * su, t[1] * cu + s[1] * su, t[2] * cu + s[2] * su];
     const W: V3 = [-t[0] * su + s[0] * cu, -t[1] * su + s[1] * cu, -t[2] * su + s[2] * cu];
-    const col = shade(cr, p, r);
+    const col = shade(cr, p, r).map((v) => v * dark) as V3;
     const ids = ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([x, z]) => {
       const v: V3 = [p[0] + U[0] * x + W[0] * z, p[1] + U[1] * x + W[1] * z, p[2] + U[2] * x + W[2] * z];
       return b.vertex(v, outward(cr, v, dir, clump.f), cr.leaf, (x + 1) / 2, (z + 1) / 2, col);
@@ -179,8 +184,8 @@ function frond(b: Builder, base: V3, a: number, len: number, lift: number, droop
   }
 }
 
-const BARK = "#6b6054";
-const DARK_BARK = "#4b4138";
+const BARK = "#8d8274";
+const DARK_BARK = "#75695b";
 
 function crownOf(kind: "rain" | "narra" | "talisay" | "street" | "shrub", r: () => number): Crown {
   const ring = (n: number, d: [number, number], y: [number, number], rad: [number, number], f: number): Clump[] => {
@@ -193,16 +198,16 @@ function crownOf(kind: "rain" | "narra" | "talisay" | "street" | "shrub", r: () 
   };
   switch (kind) {
     case "rain": // rain tree: a wide, domed umbrella on spreading limbs
-      return { centre: [0, 5.4, 0], low: 4.6, high: 9.4, color: "#6f8c3f", leaf: "small", cards: 26, size: 1.75, lie: 0.25,
+      return { centre: [0, 5.4, 0], low: 4.6, high: 9.4, color: "#6f8c3f", leaf: "small", cards: 42, size: 1.4, lie: 0.25,
         clumps: [...ring(7, [4.2, 5.1], [5.7, 6.5], [1.8, 2.3], 0.62), ...ring(4, [1.7, 2.5], [6.9, 7.5], [2.0, 2.5], 0.62), { c: [0.2, 7.9, -0.1], r: 2.1, f: 0.6 }] };
     case "narra": // dense and round
-      return { centre: [0, 4.6, 0], low: 2.9, high: 7.4, color: "#6a8a3a", leaf: "small", cards: 21, size: 1.4, lie: 0.1,
+      return { centre: [0, 4.6, 0], low: 2.9, high: 7.4, color: "#6a8a3a", leaf: "small", cards: 34, size: 1.12, lie: 0.1,
         clumps: [...ring(5, [1.7, 2.1], [3.9, 4.7], [1.35, 1.65], 0.85), ...ring(3, [0.9, 1.3], [5.3, 5.8], [1.3, 1.6], 0.85), { c: [0, 6.2, 0.1], r: 1.25, f: 0.85 }] };
     case "talisay": // flat tiers of big leaves
-      return { centre: [0, 3.4, 0], low: 2.6, high: 6.0, color: "#5f8438", leaf: "big", cards: 17, size: 1.35, lie: 0.75,
+      return { centre: [0, 3.4, 0], low: 2.6, high: 6.0, color: "#5f8438", leaf: "big", cards: 26, size: 1.1, lie: 0.75,
         clumps: [...ring(5, [1.9, 2.3], [3.0, 3.3], [1.05, 1.3], 0.34), ...ring(4, [1.0, 1.5], [4.2, 4.5], [0.95, 1.2], 0.36), ...ring(2, [0.3, 0.6], [5.2, 5.5], [0.8, 0.95], 0.45)] };
     case "street": // slim pavement tree with a loose crown
-      return { centre: [0, 4.1, 0], low: 2.7, high: 6.0, color: "#5e7f3c", leaf: "small", cards: 19, size: 1.15, lie: 0.1,
+      return { centre: [0, 4.1, 0], low: 2.7, high: 6.0, color: "#5e7f3c", leaf: "small", cards: 32, size: 0.92, lie: 0.1,
         clumps: [...ring(4, [0.95, 1.45], [3.5, 4.4], [0.95, 1.25], 0.9), ...ring(2, [0.4, 0.8], [4.7, 5.1], [0.85, 1.1], 0.9)] };
     case "shrub": // a rounded bush, leafy down to the ground
       return { centre: [0, 0.6, 0], low: 0.1, high: 1.2, color: "#5c7a38", leaf: "small", cards: 16, size: 0.6, lie: 0.05,
@@ -248,8 +253,9 @@ export function treeGeometry(kind: (typeof TREE_KINDS)[number], near: boolean): 
       limb(b, [[0, fork - 0.3, 0], mid, cl.c], [girth * 0.55, girth * 0.36, girth * 0.12], bark, 5);
     }
     for (const cl of cr.clumps) {
-      core(b, cr, cl, 0.7, 0, 0.5, r);
-      leafCards(b, cr, cl, cr.cards, cr.size, r);
+      core(b, cr, cl, 0.52, 0, 0.3, r);
+      leafCards(b, cr, cl, Math.round(cr.cards * 0.6), cr.size, r, 0.4, 0.62);
+      leafCards(b, cr, cl, Math.round(cr.cards * 1.25), cr.size * 0.88, r);
     }
   } else {
     // two to four big lumps with a fringe of leaf sprays to break their outline: thousands are drawn

@@ -2,23 +2,30 @@ import * as THREE from "three";
 import { atmosphere } from "./atmosphere";
 import { paintWhiteParts, Shape, type Rgb } from "./shapes";
 
-/** What drives and parks in Manila: motorbikes most of all, then sedans, AUVs, vans, jeepneys, tricycles, trucks, buses. */
-export const VEHICLES = ["sedan", "auv", "van", "jeepney", "bus", "bike", "tricycle", "truck"] as const;
+/**
+ * What drives and parks in Manila: motorbikes most of all, then cars, AUVs, vans, jeepneys, tricycles, trucks, buses.
+ * The shapes here are for the distance; close up those of vehicles.glb take over, by the same names (closeVehicles.ts).
+ */
+export const VEHICLES = ["sedan", "hatch", "auv", "suv", "van", "jeepney", "bus", "bike", "courier", "tricycle", "truck"] as const;
 export type Vehicle = (typeof VEHICLES)[number];
 
-/** Width and length in metres. */
-export const VEHICLE_SIZE: Record<Vehicle, readonly [number, number]> = {
-  sedan: [1.75, 4.4], auv: [1.85, 4.7], van: [1.9, 5.2], jeepney: [2.1, 6.6], bus: [2.5, 11.5], bike: [0.75, 1.95], tricycle: [1.6, 2.4], truck: [2.2, 7.2],
+/** Width, length and height in metres. */
+export const VEHICLE_SIZE: Record<Vehicle, readonly [number, number, number]> = {
+  sedan: [1.72, 4.4, 1.46], hatch: [1.64, 3.7, 1.5], auv: [1.8, 4.6, 1.75], suv: [1.86, 4.8, 1.8], van: [1.88, 4.85, 2.1], jeepney: [2, 6.7, 2.4], bus: [2.5, 11.2, 3.2],
+  bike: [0.55, 1.9, 1.55], courier: [0.55, 1.95, 1.55], tricycle: [1.75, 2.1, 1.65], truck: [2, 6.2, 2.9],
 };
 
 const CAR_PAINT = ["#e9e9e6", "#e9e9e6", "#dcdddc", "#c9ccd0", "#a2a6aa", "#6d7175", "#33363a", "#1f2124", "#1f2124", "#741c1c", "#22406a", "#b7a583"];
 const PAINT: Record<Vehicle, readonly string[]> = {
   sedan: CAR_PAINT,
+  hatch: ["#e9e9e6", "#a3231f", "#d8701e", "#a2a6aa", "#2f5f9a", "#1f2124", "#d7c23a", "#e9e9e6"],
   auv: CAR_PAINT,
+  suv: ["#e9e9e6", "#e9e9e6", "#1f2124", "#33363a", "#a2a6aa", "#4a3a30", "#6d7175"],
   van: ["#eceae4", "#eceae4", "#c9ccd0", "#33363a"],
   jeepney: ["#b9bdc2", "#a92f2a", "#2c5f9e", "#d4a52a", "#3b7a4a"],
   bus: ["#e8e6df", "#2f6a4f", "#d8b23c", "#e8e6df"],
   bike: ["#8e1d1d", "#1f3f7a", "#1c1d1f", "#d0d0cc", "#c4561c", "#2c7a4a"],
+  courier: ["#1c1d1f", "#8e1d1d", "#d0d0cc", "#1f3f7a"],
   tricycle: ["#2f7a46", "#a92f2a", "#2c5f9e", "#d4a52a", "#d9d9d5"],
   truck: ["#e8e6df", "#3c6aa0", "#d8b23c", "#e8e6df"],
 };
@@ -77,13 +84,35 @@ function rider(s: Shape, y: number, z: number, helmet: Rgb = [0.05, 0.05, 0.055]
   s.hull([[z - 0.12, 0.09, y + 0.62, y + 0.86], [z + 0.02, 0.13, y + 0.58, y + 0.9], [z + 0.15, 0.09, y + 0.62, y + 0.86]], helmet);
 }
 
-const BUILD: Record<Vehicle | "parkedBike", (s: Shape) => void> = {
+function motorbike(s: Shape) {
+  wheel(s, 0, -0.62, 0.28, 0.11);
+  wheel(s, 0, 0.66, 0.28, 0.1);
+  s.hull([[-0.85, 0.09, 0.55, 0.72], [-0.3, 0.13, 0.42, 0.78], [0.2, 0.11, 0.34, 0.6], [0.5, 0.15, 0.5, 0.95], [0.68, 0.1, 0.72, 0.98]], BODY);
+  s.box(-0.36, 0.98, 0.44, 0.36, 1.02, 0.49, DARK);
+  s.hull([[-0.72, 0.12, 0.72, 0.8], [-0.1, 0.13, 0.72, 0.8], [0.1, 0.08, 0.7, 0.77]], DARK);
+  s.quad([-0.07, 0.72, 0.7], [0.07, 0.72, 0.7], [0.07, 0.86, 0.7], [-0.07, 0.86, 0.7], [0.8, 0.8, 0.77], 1);
+  s.quad([0.07, 0.62, -0.87], [-0.07, 0.62, -0.87], [-0.07, 0.7, -0.87], [0.07, 0.7, -0.87], [0.3, 0.015, 0.015], -1);
+}
+
+const BUILD: Record<Vehicle, (s: Shape) => void> = {
   sedan: (s) => {
     s.hull([[-2.2, 0.72, 0.42, 0.86], [-2.05, 0.84, 0.3, 0.98], [-1.2, 0.88, 0.24, 1.0], [1.0, 0.88, 0.24, 0.96], [1.95, 0.83, 0.28, 0.82], [2.2, 0.68, 0.36, 0.68]], BODY);
     cabin(s, 0.94, [0.79, -1.75, 1.0], 1.42, [0.6, -1.02, 0.2], [0, 0.42, 1]);
     for (const z of [-1.35, 1.38]) for (const x of [-0.78, 0.78]) wheel(s, x, z, 0.32, 0.22);
     lamps(s, 2.17, -2.18, 0.56, 0.56, 0.16, 0.12);
     s.box(-0.35, 0.4, 2.14, 0.35, 0.56, 2.2, DARK).box(-0.92, 0.9, 0.62, -0.84, 1.04, 0.78, BODY).box(0.84, 0.9, 0.62, 0.92, 1.04, 0.78, BODY);
+  },
+  hatch: (s) => {
+    s.hull([[-1.86, 0.7, 0.42, 0.98], [-1.7, 0.8, 0.3, 1.02], [0.8, 0.82, 0.24, 0.96], [1.6, 0.78, 0.28, 0.82], [1.86, 0.62, 0.36, 0.66]], BODY);
+    cabin(s, 0.95, [0.75, -1.72, 0.85], 1.45, [0.58, -1.42, 0.12], [0, 0.42, 1]);
+    for (const z of [-1.27, 1.13]) for (const x of [-0.74, 0.74]) wheel(s, x, z, 0.3, 0.2);
+    lamps(s, 1.84, -1.85, 0.58, 0.52, 0.15, 0.12);
+  },
+  suv: (s) => {
+    s.hull([[-2.38, 0.8, 0.5, 1.15], [-2.25, 0.9, 0.4, 1.2], [1.0, 0.93, 0.36, 1.17], [2.1, 0.9, 0.38, 1.08], [2.39, 0.78, 0.48, 0.92]], BODY);
+    cabin(s, 1.16, [0.86, -2.25, 1.0], 1.77, [0.7, -2.02, 0.34], [0, 0.3, 0.64, 1]);
+    for (const z of [-1.33, 1.42]) for (const x of [-0.82, 0.82]) wheel(s, x, z, 0.39, 0.26);
+    lamps(s, 2.36, -2.38, 0.84, 0.6, 0.16, 0.14);
   },
   auv: (s) => {
     s.hull([[-2.32, 0.8, 0.45, 1.05], [-2.2, 0.9, 0.34, 1.12], [1.2, 0.92, 0.3, 1.1], [2.05, 0.88, 0.32, 1.02], [2.34, 0.76, 0.42, 0.86]], BODY);
@@ -119,24 +148,20 @@ const BUILD: Record<Vehicle | "parkedBike", (s: Shape) => void> = {
     s.box(-0.8, 2.66, 5.5, 0.8, 2.9, 5.62, [0.9, 0.55, 0.12], [0.9, 0.55, 0.12], 0.6);
   },
   bike: (s) => {
-    BUILD.parkedBike(s);
+    motorbike(s);
     rider(s, 0.78, -0.18);
   },
-  parkedBike: (s) => {
-    wheel(s, 0, -0.62, 0.28, 0.11);
-    wheel(s, 0, 0.66, 0.28, 0.1);
-    s.hull([[-0.85, 0.09, 0.55, 0.72], [-0.3, 0.13, 0.42, 0.78], [0.2, 0.11, 0.34, 0.6], [0.5, 0.15, 0.5, 0.95], [0.68, 0.1, 0.72, 0.98]], BODY);
-    s.box(-0.36, 0.98, 0.44, 0.36, 1.02, 0.49, DARK);
-    s.hull([[-0.72, 0.12, 0.72, 0.8], [-0.1, 0.13, 0.72, 0.8], [0.1, 0.08, 0.7, 0.77]], DARK);
-    s.quad([-0.07, 0.72, 0.7], [0.07, 0.72, 0.7], [0.07, 0.86, 0.7], [-0.07, 0.86, 0.7], [0.8, 0.8, 0.77], 1);
-    s.quad([0.07, 0.62, -0.87], [-0.07, 0.62, -0.87], [-0.07, 0.7, -0.87], [0.07, 0.7, -0.87], [0.3, 0.015, 0.015], -1);
+  courier: (s) => {
+    BUILD.bike(s);
+    s.box(-0.22, 0.92, -1.0, 0.22, 1.34, -0.55, [0.035, 0.12, 0.085]);
   },
   tricycle: (s) => {
     BUILD.bike(s);
-    s.box(0.35, 0.3, -0.75, 1.25, 0.95, 0.75, BODY).box(0.35, 0.95, -0.72, 1.25, 1.5, 0.35, GLASS).hull([[-0.85, 0.02, 1.5, 1.52], [0.8, 0.02, 1.5, 1.52]], BODY);
-    s.box(-0.3, 1.52, -0.9, 1.32, 1.6, 0.85, BODY);
-    for (const [x, z] of [[0.38, 0.7], [1.2, 0.7], [0.38, -0.7], [1.2, -0.7]]) s.box(x - 0.03, 0.9, z - 0.03, x + 0.03, 1.54, z + 0.03, STEEL);
-    wheel(s, 1.3, -0.3, 0.26, 0.1);
+    // the sidecar rides on the right, which is -x for someone facing +z
+    s.box(-1.26, 0.3, -1.05, -0.46, 0.9, 0.8, BODY).box(-1.24, 0.9, -1.0, -0.48, 1.46, 0.3, GLASS);
+    s.box(-1.34, 1.6, -1.12, 0.38, 1.68, 0.62, BODY);
+    for (const [x, z] of [[-1.22, 0.3], [-0.5, 0.3], [-1.22, -0.98], [-0.5, -0.98], [0.3, 0.5]]) s.box(x - 0.02, 0.9, z - 0.02, x + 0.02, 1.62, z + 0.02, STEEL);
+    wheel(s, -1.36, -0.45, 0.25, 0.1);
   },
   truck: (s) => {
     s.hull([[1.7, 1.0, 0.5, 2.2], [3.3, 1.0, 0.45, 2.1], [3.6, 0.95, 0.5, 1.35]], BODY);
@@ -153,7 +178,8 @@ export function vehicleGeometry(kind: Vehicle | "parkedBike"): THREE.BufferGeome
   let g = made.get(kind);
   if (!g) {
     const s = new Shape();
-    BUILD[kind](s);
+    if (kind === "parkedBike") motorbike(s);
+    else BUILD[kind](s);
     g = s.build("lamp", 0.75);
     made.set(kind, g);
   }
@@ -172,7 +198,7 @@ export function vehicleMaterial(lit: boolean): THREE.MeshStandardMaterial {
       .replace("#include <common>", "#include <common>\nvarying float vLamp;\nvarying float vHigh;\nuniform float uNight;\nuniform float uLit;")
       // road dust on the sills, and the dark under the car
       .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb *= mix( 0.55, 1.0, smoothstep( 0.15, 0.7, vHigh ) );")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += ( smoothstep( 0.4, 1.0, vLamp ) * vec3( 6.0, 5.4, 4.4 ) + step( 0.5, - vLamp ) * vec3( 3.4, 0.12, 0.06 ) ) * uNight * uLit;\ntotalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.62, 0.3 ) * 0.12 * uNight;");
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += ( smoothstep( 0.4, 1.0, vLamp ) * vec3( 6.0, 5.4, 4.4 ) + step( 0.5, - vLamp ) * vec3( 3.4, 0.12, 0.06 ) ) * uNight * uLit;\ntotalEmissiveRadiance += diffuseColor.rgb * vec3( 1.0, 0.7, 0.42 ) * 0.25 * uNight;");
   };
   m.customProgramCacheKey = () => "vehicle";
   return m;

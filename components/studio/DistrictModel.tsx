@@ -248,7 +248,7 @@ function LaidModel({
         else if (isBuildingMesh(o) && m.name.startsWith("roof_")) wornRoof(m);
         if (m.name.startsWith("water")) makeWater(m, "river");
         else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt") });
-        else if (WORN.test(m.name)) wear(m, {});
+        else if (WORN.test(m.name)) wear(m, { painted: /^kerb_(red|yellow)/.test(m.name) });
         const dull = DULL[m.name];
         if (dull && !m.userData.dull) {
           m.userData.dull = true;
@@ -385,8 +385,8 @@ function foliage(m: THREE.MeshStandardMaterial) {
   m.needsUpdate = true;
 }
 
-/** Tints for paint that sun and tyres have dulled, and for lawns, which are never as green as the script draws them. */
-const DULL: Record<string, string> = { kerb_red: "#a88f8a", park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4" };
+/** Tints for lawns, which are never as green as the script draws them. */
+const DULL: Record<string, string> = { park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4" };
 
 /** Paving, concrete, soil and grass: they get stains and grain too (roads and water have their own). */
 const WORN = /^(ground|park|sidewalk|concrete|rail_guideway|kerb_|channel_wall|grass_|bridge_parapet)/;

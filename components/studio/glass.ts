@@ -37,6 +37,53 @@ float cellHash( vec3 p ) {
 }
 // a building's own dice
 float own( float n ) { return fract( vOwn * ( 17.31 + n * 41.17 ) + n * 0.137 ); }
+/**
+ * The room behind a shop window: 5.2 m wide, lit from the ceiling, with shelves or bare walls and a counter.
+ * from: where the look enters (across, up, in; m); into: its direction in the same axes; away: the camera's distance.
+ */
+vec3 shopRoom( vec3 from, vec3 into, float d, float away ) {
+  float deep = mix( 3.5, 8.0, fract( d * 29.0 ) );
+  vec3 side = vec3( into.x > 0.0 ? 5.2 : 0.0, into.y > 0.0 ? 3.55 : 0.0, deep );
+  vec3 reach = ( side - from ) / ( into + vec3( into.x > 0.0 ? 1e-4 : - 1e-4, into.y > 0.0 ? 1e-4 : - 1e-4, 0.0 ) );
+  float t = min( reach.x, min( reach.y, reach.z ) );
+  vec3 at = from + into * t;
+  vec3 light = mix( vec3( 1.0, 0.8, 0.55 ), vec3( 0.9, 0.96, 1.0 ), step( 0.45, fract( d * 7.0 ) ) );
+  vec3 paint = mix( vec3( 0.52, 0.49, 0.43 ), 0.18 + 0.4 * vec3( fract( d * 11.0 ), fract( d * 17.0 ), fract( d * 23.0 ) ), 0.45 );
+  bool stocked = fract( d * 13.0 ) > 0.45;
+  float fine = smoothstep( 95.0, 28.0, away );
+  vec3 seen;
+  if ( t == reach.y ) {
+    float tubes = step( abs( fract( at.x / 2.6 ) - 0.5 ), 0.05 ) * step( abs( fract( at.z / 1.9 ) - 0.5 ), 0.33 );
+    float tiles = mix( 1.0, step( 0.03, fract( at.x / 0.6 ) ) * step( 0.03, fract( at.z / 0.6 ) ), 0.25 * fine );
+    seen = into.y > 0.0 ? vec3( 0.42 ) + 2.6 * tubes : mix( vec3( 0.34, 0.33, 0.31 ), paint, 0.3 ) * tiles * 0.8;
+  } else {
+    vec2 on = t == reach.z ? at.xy : vec2( at.z + 9.0, at.y );
+    seen = paint * ( 1.0 - 0.45 * step( on.y, 0.14 ) );
+    if ( stocked && on.y < 2.35 ) {
+      // shelves: a few packs of a kind side by side, gaps, the board's edge below them
+      float shelf = floor( on.y / 0.39 );
+      float kind = cellHash( vec3( floor( on.x / 0.52 ), shelf, floor( d * 977.0 ) ) );
+      float wide = mix( 0.07, 0.17, fract( kind * 5.0 ) );
+      float up = fract( on.y / 0.39 );
+      float pack = cellHash( vec3( floor( on.x / wide ), shelf, 5.0 ) );
+      float there = step( 0.09, up ) * step( up, 0.42 + 0.45 * fract( kind * 9.0 ) - 0.08 * pack ) * step( 0.1, pack ) * step( 0.08, fract( on.x / wide ) );
+      vec3 label = mix( vec3( 0.5 ), vec3( fract( kind * 3.1 ), fract( kind * 5.3 ), fract( kind * 9.7 ) ), 0.75 ) * ( 0.65 + 0.35 * step( 0.4, fract( up * 2.6 + kind ) ) );
+      vec3 rack = mix( vec3( 0.05 ), label, there );
+      rack = mix( rack, vec3( 0.4 ), step( up, 0.06 ) );
+      seen = mix( vec3( 0.2 ), rack, fine );
+    } else if ( ! stocked && t == reach.z && abs( on.x - 1.1 - 3.0 * fract( d * 41.0 ) ) < 0.75 && abs( on.y - 1.75 ) < 0.45 ) {
+      seen = mix( paint, vec3( fract( d * 53.0 ), fract( d * 59.0 ), fract( d * 61.0 ) ), 0.7 ) * 0.7; // a picture or menu
+    }
+  }
+  // the counter or a low rack across the room
+  float c = deep * mix( 0.35, 0.7, fract( d * 37.0 ) ) / into.z;
+  vec3 desk = from + into * c;
+  if ( c < t && desk.y < 1.02 && abs( desk.x - 2.6 ) < 1.5 ) {
+    seen = mix( vec3( 0.23, 0.14, 0.08 ), vec3( 0.5 ), step( 0.5, fract( d * 47.0 ) ) ) * ( desk.y > 0.95 ? 1.4 : 0.75 );
+    at = desk;
+  }
+  return seen * light * mix( 0.6, 1.15, at.y / 3.55 ) * ( 1.0 - 0.3 * at.z / deep );
+}
 /** Tone, dust and rain streaks of a wall. Looks read from a photo (uKnown) keep their own colour. */
 vec3 weathered( vec3 paint, vec3 n ) {
   float along = dot( vCellPos.xz, normalize( vec2( - n.z, n.x ) + 1e-5 ) );
@@ -52,7 +99,7 @@ vec3 weathered( vec3 paint, vec3 n ) {
 
 /** After dark the lamps and shop fronts light the first floors, fading out some ten storeys up. */
 const STREET_GLOW = `
-totalEmissiveRadiance += diffuseColor.rgb * lampLight( vCellPos.xz, uNoise ) * uNight * ( exp( - vUp / 13.0 ) * 0.75 + exp( - vUp / 3.5 ) * 1.2 ) * mix( 0.45, 1.3, texture2D( uNoise, vCellPos.xz / 310.0 ).r );`;
+totalEmissiveRadiance += diffuseColor.rgb * lampSeen( lampLight( vCellPos.xz, uNoise ), length( vViewPosition ) ) * uNight * ( exp( - vUp / 13.0 ) * 0.75 + exp( - vUp / 3.5 ) * 1.2 ) * mix( 0.45, 1.3, texture2D( uNoise, vCellPos.xz / 310.0 ).r );`;
 
 const WORLD_NORMAL = "vec3 wallN = inverseTransformDirection( normalize( vNormal ), viewMatrix ) * ( gl_FrontFacing ? 1.0 : - 1.0 );";
 
@@ -149,16 +196,12 @@ export function glassFacade(m: THREE.MeshStandardMaterial, mirror: number) {
         totalEmissiveRadiance *= tone < mix( 0.55, 0.3, uOffice ) ? vec3( 1.0, 0.78, 0.5 ) : tone < 0.72 ? vec3( 1.0, 0.95, 0.84 ) : vec3( 0.72, 0.95, 1.0 );
         ${STREET_GLOW}
         if ( shop > 0.5 ) {
-          // shops stay lit into the evening: goods on shelves, or a bare lobby, brightest under the ceiling
-          vec2 shelf = vec2( along / 0.31, vUp / 0.52 );
-          float item = cellHash( vec3( floor( shelf ), floor( bayDice * 977.0 ) ) );
-          float goods = step( fract( shelf.y ), 0.3 + 0.55 * fract( item * 7.7 ) ) * step( 0.08, fract( shelf.x ) ) * mix( 0.25, 1.0, item );
-          vec3 packs = mix( vec3( 1.0 ), 0.35 + 1.1 * vec3( fract( item * 3.1 ), fract( item * 5.3 ), fract( item * 9.7 ) ), 0.55 );
-          float stocked = step( 0.4, fract( bayDice * 13.0 ) );
-          vec3 back = mix( vec3( 0.55 ), mix( vec3( 0.38 ), packs * goods, smoothstep( 110.0, 40.0, length( vViewPosition ) ) ), stocked );
-          vec3 inside = mix( vec3( 1.0, 0.76, 0.48 ), vec3( 0.88, 0.95, 1.0 ), step( 0.6, fract( bayDice * 7.0 ) ) );
-          float ceiling = 0.35 + 0.65 * inBay.y + 1.2 * smoothstep( 0.7, 0.74, inBay.y );
-          totalEmissiveRadiance = totalEmissiveRadiance * ( 1.0 - shopGlass ) + shopGlass * inside * back * ceiling * mix( 0.05, 0.95, uNight ) * step( 0.18, fract( bayDice * 19.0 ) );
+          // shops stay lit into the evening; behind the glass there is a room, seen from wherever one stands
+          vec3 ray = normalize( vCellPos - cameraPosition );
+          vec3 into = vec3( dot( ray.xz, normalize( vec2( - wallN.z, wallN.x ) + 1e-5 ) ), ray.y, max( 0.03, - dot( ray, wallN ) ) );
+          vec3 back = shopRoom( vec3( inBay.x * 5.2, vUp, 0.0 ), into, bayDice, length( vViewPosition ) );
+          float bars = step( 0.018, abs( fract( bay * 3.0 ) - 0.5 ) ) * step( 0.03, abs( vUp - 2.45 ) );
+          totalEmissiveRadiance = totalEmissiveRadiance * ( 1.0 - shopGlass ) + shopGlass * bars * back * mix( 0.16, 0.85, uNight ) * step( 0.18, fract( bayDice * 19.0 ) );
         }`,
       )
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, 0.05, glassMask );")
@@ -231,7 +274,7 @@ export function wornRoof(m: THREE.MeshStandardMaterial) {
           diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.2, 0.085, 0.04 ), smoothstep( 0.62, 0.9, fine ) * 0.6 * own( 8.0 ) );
         }`,
       )
-      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight( vCellPos.xz, uNoise ) * uNight * exp( - vUp / 9.0 ) * 0.35;`);
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * lampSeen( lampLight( vCellPos.xz, uNoise ), length( vViewPosition ) ) * uNight * exp( - vUp / 9.0 ) * 0.35;`);
   };
   m.customProgramCacheKey = () => "roof-worn";
   m.needsUpdate = true;

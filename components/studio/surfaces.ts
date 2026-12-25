@@ -141,10 +141,10 @@ export function makeWater(m: THREE.MeshStandardMaterial, kind: WaterKind) {
  * of each lane (the road's texture runs 0-1 across it), and repair patches; everything gets broad
  * stains and fine grain, so no surface repeats its texture tile by tile.
  */
-export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false, strength = 1 }: { lanes?: number; asphalt?: boolean; strength?: number }) {
+export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false, painted = false, strength = 1 }: { lanes?: number; asphalt?: boolean; painted?: boolean; strength?: number }) {
   if (m.userData.worn) return;
   m.userData.worn = true;
-  const own = { uLanes: { value: lanes }, uAsphalt: { value: asphalt ? 1 : 0 }, uWear: { value: strength } };
+  const own = { uLanes: { value: lanes }, uAsphalt: { value: asphalt ? 1 : 0 }, uWear: { value: strength }, uPainted: { value: painted ? 1 : 0 } };
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uNoise = atmosphere.uNoise;
     shader.uniforms.uNight = atmosphere.uNight;
@@ -153,7 +153,7 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
     // height over the street, kept from before the model was laid on the hills (ground.ts)
     shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nattribute float above;\nvarying float vAbove;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAbove = above;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uNight;" + LAMP_LIGHT_GLSL)
+      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uPainted;\nuniform float uNight;" + LAMP_LIGHT_GLSL)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
@@ -185,6 +185,9 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
           worn *= 1.0 + patchy * mix( 0.1, - 0.2, uAsphalt );
         }
         #endif
+        // kerb paint is mostly gone: tyres, sun and shoes leave the concrete with some colour in it
+        float left = smoothstep( 0.3, 0.75, texture2D( uNoise, vWPos.xz / 23.0 ).r * 0.65 + texture2D( uNoise, vWPos.xz / 2.3 ).g * 0.35 );
+        diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.36, 0.35, 0.325 ), uPainted * ( 0.88 - 0.5 * left ) );
         diffuseColor.rgb *= mix( 1.0, worn, uWear );`,
       )
       // after dark: pools of warm light under the street lamps (one every 32 m along a road), a dim glow beside it
@@ -198,7 +201,7 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
           lamps = 1.0 + 3.2 * exp( - m * m / 60.0 );
         }
         #endif
-        totalEmissiveRadiance += diffuseColor.rgb * lampLight( vWPos.xz, uNoise ) * lamps * uNight * step( -0.001, vAbove ) * ( 1.0 - smoothstep( 14.0, 22.0, vAbove ) );`,
+        totalEmissiveRadiance += diffuseColor.rgb * lampSeen( lampLight( vWPos.xz, uNoise ), length( vViewPosition ) ) * lamps * uNight * step( -0.001, vAbove ) * ( 1.0 - smoothstep( 14.0, 22.0, vAbove ) );`,
       )
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp( roughnessFactor + wearRough - stains * 0.08, 0.3, 1.0 );");
   };

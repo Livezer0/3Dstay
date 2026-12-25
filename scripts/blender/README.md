@@ -254,4 +254,10 @@ download fails it falls back to the older cache). Delete the file to fetch fresh
 coastline in `public/geo/metro-manila.json` behind a low seawall, and the site draws the water. Roads,
 railways and creeks are cut 120 m past the district's edge.
 
+**People and vehicles in the streets.** They are not part of a district: `street/build_people.py` and
+`street/build_vehicles.py` write them once for all areas to `public/models/street/`. They are made up and carry
+no real brands. The bodies come from [MakeHuman](https://github.com/makehumancommunity/makehuman) (its data is
+CC0); clone it and point `MAKEHUMAN_DATA` at its `makehuman/data` folder. Both need Python with `bpy`, `numpy`,
+`pycairo` and `pillow`. Afterwards pack both files once with `street/compress.mjs` (its first lines say how).
+
 Map data © OpenStreetMap contributors (ODbL). The site credits it in the 3D Studio corner.

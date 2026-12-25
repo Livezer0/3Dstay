@@ -1,6 +1,7 @@
 import * as THREE from "three";
 
 const CELL_M = 120;
+const one = new THREE.Matrix4(), tone = new THREE.Color();
 
 /** Set when something that casts a shadow came or went; <StaticShadows/> then draws the shadow map again. */
 export const shadowsStale = { value: false };
@@ -45,8 +46,8 @@ export class NearInstances {
     else this.cells.set(key, [i]);
   }
 
-  /** Draws what lies within reach of the point, the nearest squares first. */
-  fill(x: number, z: number, scale = 1) {
+  /** Draws what lies within reach of the point, the nearest squares first, leaving out what `taken` draws in another way. */
+  fill(x: number, z: number, scale = 1, taken?: (m: THREE.Matrix4, color: THREE.Color) => boolean) {
     const reach = this.reach * scale;
     const near: [number, number[]][] = [];
     const cx = Math.floor(x / CELL_M), cz = Math.floor(z / CELL_M), n = Math.ceil(reach / CELL_M);
@@ -64,6 +65,7 @@ export class NearInstances {
     for (const [, cell] of near) {
       for (const i of cell) {
         if (k >= this.max) break;
+        if (taken?.(one.fromArray(this.matrices, i * 16), tone.fromArray(this.colors, i * 3))) continue;
         for (let e = 0; e < 16; e++) to[k * 16 + e] = this.matrices[i * 16 + e];
         if (tint) for (let e = 0; e < 3; e++) tint[k * 3 + e] = this.colors[i * 3 + e];
         if (this.extra) for (let e = 0; e < size; e++) this.extra.array[k * size + e] = this.extras[i * size + e];
