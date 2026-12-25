@@ -34,15 +34,15 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 15 | The Medical City, doctors' tower |  | 75 | 18 | measured in an aerial photo | [way/486013791](https://www.openstreetmap.org/way/486013791) |
 | 16 | Christ Commision Fellowship | commercial | 66 | 21 | OSM floors | [way/840455849](https://www.openstreetmap.org/way/840455849) |
 | 17 | Zeta Tower | office | 65 | 7 | OSM height | [way/1162292395](https://www.openstreetmap.org/way/1162292395) |
-| 18 | Rockwell Tower 3 | commercial | 60 | 15 | measured in an aerial photo | [way/130570075](https://www.openstreetmap.org/way/130570075) |
+| 18 | Rockwell Tower 3 | commercial | 62 | 14 | measured in an aerial photo | [way/130570075](https://www.openstreetmap.org/way/130570075) |
 
 ## Mid-rises (24 to 60 m): 7
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | One Paseo | commercial | 54 | 17 | OSM floors | [way/285472077](https://www.openstreetmap.org/way/285472077) |
-| 2 | Rockwell Tower 1 | commercial | 48 | 15 | OSM floors | [way/156578258](https://www.openstreetmap.org/way/156578258) |
-| 3 | Rockwell Tower 2 | commercial | 48 | 15 | OSM floors | [way/156578259](https://www.openstreetmap.org/way/156578259) |
+| 1 | Rockwell Tower 2 | commercial | 55 | 14 | measured in an aerial photo | [way/156578259](https://www.openstreetmap.org/way/156578259) |
+| 2 | One Paseo | commercial | 54 | 17 | OSM floors | [way/285472077](https://www.openstreetmap.org/way/285472077) |
+| 3 | Rockwell Tower 1 | commercial | 50 | 12 | measured in an aerial photo | [way/156578258](https://www.openstreetmap.org/way/156578258) |
 | 4 | 2151 Pointe | commercial | 33 | ~11 | satellite, rough | [way/1286178276](https://www.openstreetmap.org/way/1286178276) |
 | 5 | Opus Mall | commercial | 31 | 5 | OSM height | [way/1110151516](https://www.openstreetmap.org/way/1110151516) |
 | 6 | Armal Plaza |  | 30 | ~10 | satellite, rough | [way/692810389](https://www.openstreetmap.org/way/692810389) |

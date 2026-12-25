@@ -4,9 +4,9 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 446 |
+| Front and roof | 441 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 505 |
+| The front, not the roof | 510 |
 | Only the lower floors | 104 |
 | Nothing usable | 1325 |
 
@@ -448,7 +448,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 306
+## Not sure about the roof only: 309
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -586,6 +586,7 @@ Without a name on the map (42):
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |
+| Galleria Corporate Center | Ortigas | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.591469,121.058456) |  |
 | Cyber Omega | Ortigas | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.579601,121.060048) |  |
 | Cork  Elite | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.553395,121.048806) |  |
 | Four Seasons Riviera Tower 1-2 | Binondo | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.596444,120.973140) |  |
@@ -749,12 +750,13 @@ Without a name on the map (42):
 | Tower E | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.514518,120.995064) |  |
 | MRJ Corporate Center | Makati | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.567557,121.031836) |  |
 | Willow Tower | Mandaluyong | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.575295,121.044119) |  |
+| Rockwell Tower 3 | Pasig | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.589508,121.068271) |  |
 | 3 Forty Fifth Residences | Alabang | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.423867,121.040333) |  |
 | Bellagio Residences | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.612863,120.990240) |  |
 | Garden Island Condoville 2 | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.611395,121.037191) |  |
 
-Without a name on the map (6):
+Without a name on the map (7):
 
-[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229)
+[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229), [Pasig 76 m](https://www.google.com/maps/search/?api=1&query=14.583678,121.067415)
 
 _Names, positions and heights © OpenStreetMap contributors (ODbL). Links open the map only; no Google imagery is used in the model._

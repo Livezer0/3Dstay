@@ -93,42 +93,42 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 36 | Tycoon Centre |  | 116 | 33 | published floors | [way/35677506](https://www.openstreetmap.org/way/35677506) |
 | 37 | Robinsons Cyberscape Gamma | commercial | 116 | 37 | OSM floors | [way/61876280](https://www.openstreetmap.org/way/61876280) |
 | 38 | Robinsons Cyberscape Beta | commercial | 116 | 37 | OSM floors | [way/383572986](https://www.openstreetmap.org/way/383572986) |
-| 39 | Cyber Omega | commercial | 114 | 30 | measured in an aerial photo | [way/129813200](https://www.openstreetmap.org/way/129813200) |
-| 40 | Horizon Condominium | apartments | 113 | 36 | OSM floors | [way/32836094](https://www.openstreetmap.org/way/32836094) |
-| 41 | The Pearl Place | residential | 113 | ~36 | estimate | [way/369915046](https://www.openstreetmap.org/way/369915046) |
-| 42 | Sora Tower | residential | 113 | 36 | OSM floors | [way/1481757996](https://www.openstreetmap.org/way/1481757996) |
-| 43 | AIC Gold Tower |  | 112 | 30 | measured in an aerial photo | [way/32804337](https://www.openstreetmap.org/way/32804337) |
-| 44 | One Sierra | construction | 111 | 30 | OSM height | [way/153739781](https://www.openstreetmap.org/way/153739781) |
-| 45 | Wack Wack Twin Towers Tower A | apartments | 111 | 30 | OSM height | [way/460117681](https://www.openstreetmap.org/way/460117681) |
-| 46 | Skyway Twin Towers | apartments | 110 | ~35 | estimate | [way/414815532](https://www.openstreetmap.org/way/414815532) |
-| 47 | Citadines Millennium Ortigas Manila | commercial | 108 | 34 | measured in an aerial photo | [way/533523927](https://www.openstreetmap.org/way/533523927) |
-| 48 | Ortigas Residences | residential | 107 | 29 | OSM height | [way/532029136](https://www.openstreetmap.org/way/532029136) |
-| 49 | Spectrum Ortigas | construction | 106 | 34 | OSM floors | [way/1150598894](https://www.openstreetmap.org/way/1150598894) |
-| 50 | Holiday Inn Manila Galleria | hotel | 104 | 29 | measured in an aerial photo | [way/410987043](https://www.openstreetmap.org/way/410987043) |
-| 51 | Pioneer Pointe | residential | 104 | 5 | OSM height | [way/103488652](https://www.openstreetmap.org/way/103488652) |
-| 52 | Robinsons Cybergate Tower 3 | office | 104 | 28 | OSM height | [way/130017646](https://www.openstreetmap.org/way/130017646) |
-| 53 | One Gateway Place | apartments | 104 | 28 | OSM height | [way/130017647](https://www.openstreetmap.org/way/130017647) |
-| 54 | Crowne Plaza Manila Galleria |  | 103 | 33 | OSM floors | [way/30177235](https://www.openstreetmap.org/way/30177235) |
-| 55 | Robinsons Gateway Regency | apartments | 102 | 33 | OSM height | [way/453255657](https://www.openstreetmap.org/way/453255657) |
-| 56 | The Currency |  | 100 | 32 | OSM floors | [way/67302562](https://www.openstreetmap.org/way/67302562) |
-| 57 | The Linden Suites Tower I | hotel | 100 | ~32 | OSM height | [way/60011589](https://www.openstreetmap.org/way/60011589) |
-| 58 | The Malayan Plaza |  | 100 | ~32 | OSM height | [way/60238670](https://www.openstreetmap.org/way/60238670) |
-| 59 | Robinsons Cybergate Tower 2 | office | 100 | 27 | OSM height | [way/96494340](https://www.openstreetmap.org/way/96494340) |
-| 60 | Parc Royale |  | 99 | 32 | published floors | [way/60193943](https://www.openstreetmap.org/way/60193943) |
-| 61 | Renaissance Academy Tower |  | 98 | 30 | published floors | [way/117034303](https://www.openstreetmap.org/way/117034303) |
-| 62 | Renaissance 3000 Tower |  | 98 | 30 | measured in an aerial photo | [way/117034304](https://www.openstreetmap.org/way/117034304) |
-| 63 | Renaissance 2000 Tower |  | 98 | 30 | published floors | [way/117034305](https://www.openstreetmap.org/way/117034305) |
-| 64 | Pines Peak Tower 1 | apartments | 97 | 27 | measured in an aerial photo | [way/266114830](https://www.openstreetmap.org/way/266114830) |
-| 65 | Sonata Private Residences | residential | 96 | 29 | measured in an aerial photo | [way/532029135](https://www.openstreetmap.org/way/532029135) |
-| 66 | Pioneer Heights 1 | apartments | 96 | 25 | measured in an aerial photo | [way/954072750](https://www.openstreetmap.org/way/954072750) |
-| 67 | Pines Peak Tower 2 | apartments | 95 | 27 | OSM height | [way/674434574](https://www.openstreetmap.org/way/674434574) |
-| 68 | Privato Hotel | hotel | 94 | 25 | OSM height | [way/304361766](https://www.openstreetmap.org/way/304361766) |
-| 69 | City & Land Mega Plaza |  | 94 | 30 | OSM floors | [way/27788084](https://www.openstreetmap.org/way/27788084) |
-| 70 | Pacific Place Condominium |  | 94 | 30 | OSM floors | [way/35677538](https://www.openstreetmap.org/way/35677538) |
-| 71 | Raffles Corporate Center |  | 94 | 30 | OSM floors | [way/67302451](https://www.openstreetmap.org/way/67302451) |
-| 72 | Prestige Tower | commercial | 94 | 30 | OSM floors | [way/67302487](https://www.openstreetmap.org/way/67302487) |
-| 73 | Suntree Tower | commercial | 94 | 30 | OSM floors | [way/67306323](https://www.openstreetmap.org/way/67306323) |
-| 74 | Galleria Corporate Center | commercial | 93 | 30 | measured in an aerial photo | [way/30679620](https://www.openstreetmap.org/way/30679620) |
+| 39 | Galleria Corporate Center | commercial | 115 | 29 | published | [way/30679620](https://www.openstreetmap.org/way/30679620) |
+| 40 | Cyber Omega | commercial | 114 | 30 | measured in an aerial photo | [way/129813200](https://www.openstreetmap.org/way/129813200) |
+| 41 | Horizon Condominium | apartments | 113 | 36 | OSM floors | [way/32836094](https://www.openstreetmap.org/way/32836094) |
+| 42 | The Pearl Place | residential | 113 | ~36 | estimate | [way/369915046](https://www.openstreetmap.org/way/369915046) |
+| 43 | Sora Tower | residential | 113 | 36 | OSM floors | [way/1481757996](https://www.openstreetmap.org/way/1481757996) |
+| 44 | AIC Gold Tower |  | 112 | 30 | measured in an aerial photo | [way/32804337](https://www.openstreetmap.org/way/32804337) |
+| 45 | One Sierra | construction | 111 | 30 | OSM height | [way/153739781](https://www.openstreetmap.org/way/153739781) |
+| 46 | Wack Wack Twin Towers Tower A | apartments | 111 | 30 | OSM height | [way/460117681](https://www.openstreetmap.org/way/460117681) |
+| 47 | Skyway Twin Towers | apartments | 110 | ~35 | estimate | [way/414815532](https://www.openstreetmap.org/way/414815532) |
+| 48 | Citadines Millennium Ortigas Manila | commercial | 108 | 34 | measured in an aerial photo | [way/533523927](https://www.openstreetmap.org/way/533523927) |
+| 49 | Ortigas Residences | residential | 107 | 29 | OSM height | [way/532029136](https://www.openstreetmap.org/way/532029136) |
+| 50 | Spectrum Ortigas | construction | 106 | 34 | OSM floors | [way/1150598894](https://www.openstreetmap.org/way/1150598894) |
+| 51 | Holiday Inn Manila Galleria | hotel | 104 | 29 | measured in an aerial photo | [way/410987043](https://www.openstreetmap.org/way/410987043) |
+| 52 | Pioneer Pointe | residential | 104 | 5 | OSM height | [way/103488652](https://www.openstreetmap.org/way/103488652) |
+| 53 | Robinsons Cybergate Tower 3 | office | 104 | 28 | OSM height | [way/130017646](https://www.openstreetmap.org/way/130017646) |
+| 54 | One Gateway Place | apartments | 104 | 28 | OSM height | [way/130017647](https://www.openstreetmap.org/way/130017647) |
+| 55 | Crowne Plaza Manila Galleria |  | 103 | 33 | OSM floors | [way/30177235](https://www.openstreetmap.org/way/30177235) |
+| 56 | Robinsons Gateway Regency | apartments | 102 | 33 | OSM height | [way/453255657](https://www.openstreetmap.org/way/453255657) |
+| 57 | The Currency |  | 100 | 32 | OSM floors | [way/67302562](https://www.openstreetmap.org/way/67302562) |
+| 58 | The Linden Suites Tower I | hotel | 100 | ~32 | OSM height | [way/60011589](https://www.openstreetmap.org/way/60011589) |
+| 59 | The Malayan Plaza |  | 100 | ~32 | OSM height | [way/60238670](https://www.openstreetmap.org/way/60238670) |
+| 60 | Robinsons Cybergate Tower 2 | office | 100 | 27 | OSM height | [way/96494340](https://www.openstreetmap.org/way/96494340) |
+| 61 | Parc Royale |  | 99 | 32 | published floors | [way/60193943](https://www.openstreetmap.org/way/60193943) |
+| 62 | Renaissance Academy Tower |  | 98 | 30 | published floors | [way/117034303](https://www.openstreetmap.org/way/117034303) |
+| 63 | Renaissance 3000 Tower |  | 98 | 30 | measured in an aerial photo | [way/117034304](https://www.openstreetmap.org/way/117034304) |
+| 64 | Renaissance 2000 Tower |  | 98 | 30 | published floors | [way/117034305](https://www.openstreetmap.org/way/117034305) |
+| 65 | Pines Peak Tower 1 | apartments | 97 | 27 | measured in an aerial photo | [way/266114830](https://www.openstreetmap.org/way/266114830) |
+| 66 | Sonata Private Residences | residential | 96 | 29 | measured in an aerial photo | [way/532029135](https://www.openstreetmap.org/way/532029135) |
+| 67 | Pioneer Heights 1 | apartments | 96 | 25 | measured in an aerial photo | [way/954072750](https://www.openstreetmap.org/way/954072750) |
+| 68 | Pines Peak Tower 2 | apartments | 95 | 27 | OSM height | [way/674434574](https://www.openstreetmap.org/way/674434574) |
+| 69 | Privato Hotel | hotel | 94 | 25 | OSM height | [way/304361766](https://www.openstreetmap.org/way/304361766) |
+| 70 | City & Land Mega Plaza |  | 94 | 30 | OSM floors | [way/27788084](https://www.openstreetmap.org/way/27788084) |
+| 71 | Pacific Place Condominium |  | 94 | 30 | OSM floors | [way/35677538](https://www.openstreetmap.org/way/35677538) |
+| 72 | Raffles Corporate Center |  | 94 | 30 | OSM floors | [way/67302451](https://www.openstreetmap.org/way/67302451) |
+| 73 | Prestige Tower | commercial | 94 | 30 | OSM floors | [way/67302487](https://www.openstreetmap.org/way/67302487) |
+| 74 | Suntree Tower | commercial | 94 | 30 | OSM floors | [way/67306323](https://www.openstreetmap.org/way/67306323) |
 | 75 | The IBP Tower | commercial | 92 | 27 | measured in an aerial photo | [way/60063100](https://www.openstreetmap.org/way/60063100) |
 | 76 | Astoria Plaza |  | 90 | ~29 | OSM height | [way/30176990](https://www.openstreetmap.org/way/30176990) |
 | 77 | Goldland Millenia Suites |  | 90 | ~29 | satellite, rough | [way/60120714](https://www.openstreetmap.org/way/60120714) |
@@ -212,17 +212,17 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 37 | One Libertad Place | residential | 44 | 12 | OSM height | [way/687015752](https://www.openstreetmap.org/way/687015752) |
 | 38 | Asian Development Bank, main block |  | 43 | 10 | measured in an aerial photo | [way/531970175](https://www.openstreetmap.org/way/531970175) |
 | 39 | Residences at the Galleon | construction | 43 | ~14 | satellite, rough | [way/1254106712](https://www.openstreetmap.org/way/1254106712) |
-| 40 | Asian Development Bank, west wing |  | 42 | ~14 | measured in an aerial photo | [way/794397598](https://www.openstreetmap.org/way/794397598) |
-| 41 | Greenrich Mansion |  | 41 | ~13 | satellite, rough | [way/30177137](https://www.openstreetmap.org/way/30177137) |
-| 42 | Richville Hotel |  | 41 | ~13 | satellite, rough | [way/153739786](https://www.openstreetmap.org/way/153739786) |
-| 43 | Asian Development Bank, link |  | 40 | ~13 | measured in an aerial photo | [way/1151432054](https://www.openstreetmap.org/way/1151432054) |
-| 44 | Noble Land Ventures |  | 40 | ~13 | satellite, rough | [way/60193945](https://www.openstreetmap.org/way/60193945) |
-| 45 | Anson's |  | 40 | ~13 | OSM height | [way/60238666](https://www.openstreetmap.org/way/60238666) |
-| 46 | Dolmar Building |  | 39 | ~13 | satellite, rough | [way/53198066](https://www.openstreetmap.org/way/53198066) |
-| 47 | The SM Store | retail | 39 | ~13 | satellite, rough | [way/566350869](https://www.openstreetmap.org/way/566350869) |
-| 48 | Agustin I. Building | commercial | 38 | 12 | OSM floors | [way/60034307](https://www.openstreetmap.org/way/60034307) |
-| 49 | Hop Inn | hotel | 38 | 12 | OSM floors | [way/532029138](https://www.openstreetmap.org/way/532029138) |
-| 50 | State Center II |  | 38 | 12 | measured in an aerial photo | [way/128835108](https://www.openstreetmap.org/way/128835108) |
+| 40 | State Center II |  | 42 | 12 | measured in an aerial photo | [way/128835108](https://www.openstreetmap.org/way/128835108) |
+| 41 | Asian Development Bank, west wing |  | 42 | ~14 | measured in an aerial photo | [way/794397598](https://www.openstreetmap.org/way/794397598) |
+| 42 | Greenrich Mansion |  | 41 | ~13 | satellite, rough | [way/30177137](https://www.openstreetmap.org/way/30177137) |
+| 43 | Richville Hotel |  | 41 | ~13 | satellite, rough | [way/153739786](https://www.openstreetmap.org/way/153739786) |
+| 44 | Asian Development Bank, link |  | 40 | ~13 | measured in an aerial photo | [way/1151432054](https://www.openstreetmap.org/way/1151432054) |
+| 45 | Noble Land Ventures |  | 40 | ~13 | satellite, rough | [way/60193945](https://www.openstreetmap.org/way/60193945) |
+| 46 | Anson's |  | 40 | ~13 | OSM height | [way/60238666](https://www.openstreetmap.org/way/60238666) |
+| 47 | Dolmar Building |  | 39 | ~13 | satellite, rough | [way/53198066](https://www.openstreetmap.org/way/53198066) |
+| 48 | The SM Store | retail | 39 | ~13 | satellite, rough | [way/566350869](https://www.openstreetmap.org/way/566350869) |
+| 49 | Agustin I. Building | commercial | 38 | 12 | OSM floors | [way/60034307](https://www.openstreetmap.org/way/60034307) |
+| 50 | Hop Inn | hotel | 38 | 12 | OSM floors | [way/532029138](https://www.openstreetmap.org/way/532029138) |
 | 51 | One Capitol Condominium | residential | 38 | 10 | OSM height | [way/942810944](https://www.openstreetmap.org/way/942810944) |
 | 52 | Burbank Tower 1 | apartments | 37 | 10 | OSM height | [way/264250478](https://www.openstreetmap.org/way/264250478) |
 | 53 | Anaheim Tower 4 | apartments | 37 | 10 | OSM height | [way/264250481](https://www.openstreetmap.org/way/264250481) |
@@ -254,14 +254,14 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 79 | Westdale Residences |  | 27 | ~9 | satellite, rough | [way/264892334](https://www.openstreetmap.org/way/264892334) |
 | 80 | ICS Worship Center |  | 27 | ~9 | satellite, rough | [way/153732147](https://www.openstreetmap.org/way/153732147) |
 | 81 | Nice Hotel | hotel | 26 | ~9 | satellite, rough | [way/153732135](https://www.openstreetmap.org/way/153732135) |
-| 82 | Citystate Centre |  | 26 | 8 | OSM floors | [way/27241522](https://www.openstreetmap.org/way/27241522) |
-| 83 | OAC Building |  | 26 | 8 | OSM floors | [way/60120702](https://www.openstreetmap.org/way/60120702) |
-| 84 | Sunshine Garden Condominium | residential | 26 | 8 | OSM floors | [way/279273363](https://www.openstreetmap.org/way/279273363) |
-| 85 | The 5th at Rafael | residential | 26 | 7 | OSM floors | [way/309932064](https://www.openstreetmap.org/way/309932064) |
-| 86 | Ortigas Technopointe One | commercial | 26 | 8 | OSM floors | [way/589128431](https://www.openstreetmap.org/way/589128431) |
-| 87 | Shaw Boulevard |  | 25 | 4 | OSM height | [way/112315687](https://www.openstreetmap.org/way/112315687) |
-| 88 | Westar Building | office | 25 | ~8 | satellite, rough | [way/289352333](https://www.openstreetmap.org/way/289352333) |
-| 89 | Blas F. Ople Building | office | 24 | 8 | measured in an aerial photo | [way/27190233](https://www.openstreetmap.org/way/27190233) |
+| 82 | Blas F. Ople Building | office | 26 | 8 | measured in an aerial photo | [way/27190233](https://www.openstreetmap.org/way/27190233) |
+| 83 | Citystate Centre |  | 26 | 8 | OSM floors | [way/27241522](https://www.openstreetmap.org/way/27241522) |
+| 84 | OAC Building |  | 26 | 8 | OSM floors | [way/60120702](https://www.openstreetmap.org/way/60120702) |
+| 85 | Sunshine Garden Condominium | residential | 26 | 8 | OSM floors | [way/279273363](https://www.openstreetmap.org/way/279273363) |
+| 86 | The 5th at Rafael | residential | 26 | 7 | OSM floors | [way/309932064](https://www.openstreetmap.org/way/309932064) |
+| 87 | Ortigas Technopointe One | commercial | 26 | 8 | OSM floors | [way/589128431](https://www.openstreetmap.org/way/589128431) |
+| 88 | Shaw Boulevard |  | 25 | 4 | OSM height | [way/112315687](https://www.openstreetmap.org/way/112315687) |
+| 89 | Westar Building | office | 25 | ~8 | satellite, rough | [way/289352333](https://www.openstreetmap.org/way/289352333) |
 
 ## Other named buildings: 334
 
