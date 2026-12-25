@@ -88,9 +88,9 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 1 | Adriatico Gardens | residential | 60 | 2 | OSM floors | [way/222612870](https://www.openstreetmap.org/way/222612870) |
 | 2 | G.E. Antonino Building | office | 60 | 16 | measured in an aerial photo | [way/89846391](https://www.openstreetmap.org/way/89846391) |
 | 3 | Maritime Plaza | commercial | 59 | 15 | measured in an aerial photo | [way/575422165](https://www.openstreetmap.org/way/575422165) |
-| 4 | Ambassador Hotel | hotel | 57 | 16 | OSM height | [way/308673920](https://www.openstreetmap.org/way/308673920) |
-| 5 | Marbella Tower |  | 57 | 2 | OSM floors | [way/308674283](https://www.openstreetmap.org/way/308674283) |
-| 6 | Plaza Towers |  | 57 | 15 | measured in an aerial photo | [way/377696638](https://www.openstreetmap.org/way/377696638) |
+| 4 | Plaza Towers |  | 57 | 15 | measured in an aerial photo | [way/377696638](https://www.openstreetmap.org/way/377696638) |
+| 5 | Ambassador Hotel | hotel | 57 | 16 | OSM height | [way/308673920](https://www.openstreetmap.org/way/308673920) |
+| 6 | Marbella Tower |  | 57 | 2 | OSM floors | [way/308674283](https://www.openstreetmap.org/way/308674283) |
 | 7 | Astral Tower | residential | 54 | 19 | measured in an aerial photo | [way/277977986](https://www.openstreetmap.org/way/277977986) |
 | 8 | Metropolitan Tower |  | 54 | 2 | OSM floors | [way/267171153](https://www.openstreetmap.org/way/267171153) |
 | 9 | Maple Tower | apartments | 54 | 15 | OSM height | [way/567079368](https://www.openstreetmap.org/way/567079368) |

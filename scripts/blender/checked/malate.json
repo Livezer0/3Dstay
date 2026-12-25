@@ -7879,7 +7879,7 @@
    "name": "Plaza Towers",
    "seen": "full",
    "h": 51.4,
-   "top": 57.0,
+   "top": 57.4,
    "src": "photo",
    "floors": 15,
    "plain": "#a9adad",
@@ -8982,27 +8982,42 @@
    "roof": [
     {
      "box": [
-      1.6,
-      -29.4,
-      15,
-      5.6,
-      3.4
+      -0.68,
+      -25.8,
+      7.9,
+      6.8,
+      3.8
      ],
      "az": 159,
      "color": "#dcdad2",
+     "top": "#a39d92",
      "z": 51.4
     },
     {
      "box": [
-      3.2,
-      -33.6,
-      6,
-      5,
-      2.2
+      -1.4,
+      -26.96,
+      4.4,
+      4.0,
+      1.5
      ],
      "az": 159,
-     "color": "#dcdad2",
-     "z": 54.8
+     "color": "#8f8d86",
+     "top": "#8f8d86",
+     "z": 55.2
+    },
+    {
+     "box": [
+      -1.58,
+      -26.84,
+      5.2,
+      5.1,
+      0.7
+     ],
+     "az": 159,
+     "color": "#e3e2dc",
+     "top": "#c9cac6",
+     "z": 56.7
     }
    ],
    "refs": [
@@ -9010,7 +9025,7 @@
     "Manila_045",
     "Manila_047"
    ],
-   "blocker": "S wall: no photo, drawn plain. W wall: only its first 4 m, a splayed bay with one window per storey, are seen; the rest is drawn plain. The W glass lean-to roof is seen for its first 11 m only and is drawn that long. Storeys: 15 counted in the photo, no published number found.",
+   "blocker": "S wall: no photo, drawn plain. W wall: only its first 4 m, a splayed bay with one window per storey, are seen; the rest is drawn plain. The W glass lean-to roof is seen for its first 11 m only and is drawn that long. The back walls of the roof house are not seen, and the railing on it is left out; the open E part of the house is drawn closed. Storeys: 15 counted in the photo, no published number found.",
    "at": [
     14.5785393,
     120.9796175
