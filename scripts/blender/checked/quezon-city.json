@@ -13446,7 +13446,7 @@
    "name": "Ardenhills Suite",
    "seen": "full",
    "h": 55.8,
-   "top": 57,
+   "top": 57.4,
    "src": "photo",
    "at": [
     14.640933,
@@ -15928,10 +15928,10 @@
       -9.61,
       20.6,
       0.4,
-      1.5
+      1.9
      ],
      "az": 326.9,
-     "color": "#c3d8e4",
+     "color": "#55555a",
      "top": "#ffffff",
      "z": 55.5
     }
@@ -18723,13 +18723,12 @@
    ],
    "roof": [
     {
-     "tank": [
-      -21.99,
-      22.12,
-      3.6,
-      3.4
+     "drum": [
+      -21.33,
+      23.49,
+      3.2,
+      3.5
      ],
-     "az": 327.2,
      "color": "#e4e6e4",
      "z": 45.5
     }
@@ -18743,7 +18742,7 @@
     "https://www.tectonium.com/?p=3044",
     "https://www.officepro.ph/buildings/sunnymede-it-center"
    ],
-   "blocker": "NW and SW sides: no photo, plain. The tall roof is L-shaped. The map shows a full rectangle; nothing that high is seen in its W corner and the published floor size (1,106 m2) fits the L-shape, but a lower part behind the roof edge would be hidden, so none is drawn. Published height 38 m (tectonium.com) against 42.6 m to the roof edge in four photos: ten storeys of the 4.0 m read on the wall make 40 m, so the photos are kept. Foot of the building and the SE side below about 9 m: hidden, plain. The depth of the open stair on the NE side is not measured (drawn as a dark strip). Number of air-conditioning units on the SE wall is simplified.",
+   "blocker": "NW and SW sides: no photo, plain. The tall roof is L-shaped. The map shows a full rectangle; nothing that high is seen in its W corner and the published floor size (1,106 m2) fits the L-shape, but a lower part behind the roof edge would be hidden, so none is drawn. Published height 38 m (tectonium.com) against 42.6 m to the roof edge in four photos: ten storeys of the 4.0 m read on the wall make 40 m, so the photos are kept. Foot of the building and the SE side below about 9 m: hidden, plain. The depth of the open stair on the NE side is not measured (drawn as a dark strip). Number of air-conditioning units on the SE wall is simplified. The NE wall stands up to 0.9 m inside the map outline of the low neighbour way/182812088 (12 m2 overlap); that neighbour is not checked yet, so it is left as it is.",
    "outline": [
     [
      14.641683,
@@ -19286,7 +19285,7 @@
    "name": "The Ignacia Place",
    "seen": "full",
    "h": 25.2,
-   "top": 28.9,
+   "top": 29.7,
    "src": "photo",
    "floors": 10,
    "at": [
@@ -19328,6 +19327,12 @@
      "facade": "glass",
      "wall": "#1f2426",
      "glass": "#22292d",
+     "pattern": "plain"
+    },
+    "slate": {
+     "facade": "concrete",
+     "wall": "#4d5661",
+     "glass": "#30383b",
      "pattern": "plain"
     }
    },
@@ -20461,8 +20466,64 @@
      },
      "bottom": 27.9,
      "roof": "#8c8e8a",
-     "parapet": 0.3,
+     "parapet": 0.15,
      "rim": "#cfd1cd"
+    },
+    {
+     "top": 29.7,
+     "ring": [
+      [
+       -1.59,
+       4.97
+      ],
+      [
+       -10.23,
+       17.6
+      ],
+      [
+       -11.51,
+       16.72
+      ],
+      [
+       -2.87,
+       4.1
+      ]
+     ],
+     "look": "slate",
+     "sides": {
+      "SE": "slate",
+      "NE": "slate"
+     },
+     "bottom": 0,
+     "roof": "#3d434b"
+    },
+    {
+     "top": 29.5,
+     "ring": [
+      [
+       -10.23,
+       17.6
+      ],
+      [
+       -10.8,
+       18.42
+      ],
+      [
+       -17.48,
+       13.85
+      ],
+      [
+       -16.91,
+       13.02
+      ]
+     ],
+     "look": "slate",
+     "sides": {
+      "SE": "slate",
+      "NE": "slate"
+     },
+     "bottom": 0,
+     "roof": "#4a525c"
     }
    ],
    "roof": [
@@ -20621,7 +20682,7 @@
     "Quezon_City_014",
     "https://santosknightfrank.com/?p=6177"
    ],
-   "blocker": "NW side (rear) and SW side behind the rounded corner: no photo, plain. NE side: seen at a flat angle, plain light tiles; small air-conditioning units are not drawn. Ground floor: only its dark front is seen. The rear depth comes from the map. Published: 10 storeys, 7 of them offices; no published height found. Plants, tables and the lettering are not drawn.",
+   "blocker": "NW side (rear) and SW side behind the rounded corner: no photo, plain. NE side: only the front 5 m has light tiles; its small air-conditioning units are not drawn. Behind them stands a dark slate part, 1.5 m or more farther out: its SE face shows from top to podium in two photos taken from nearly the same direction, so its height is good to about 1 m and where it starts to about 2 m. How far it reaches NE (La Breza Hotel hides the rest) and how deep it goes are not seen: drawn 1.5 m out and back to the dark rear wall that shows above the roof house. Its NE face is plain. Ground floor: only its dark front is seen. The rear depth comes from the map. Published: 10 storeys, 7 of them offices; no published height found. Plants, tables and the lettering are not drawn.",
    "outline": [
     [
      14.641246,

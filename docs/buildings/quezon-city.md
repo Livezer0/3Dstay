@@ -65,8 +65,8 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Rosemont Tower |  | 58 | ~19 | measured in an aerial photo | [way/75032727](https://www.openstreetmap.org/way/75032727) |
-| 2 | West Trade Center | office | 57 | 18 | measured in an aerial photo | [way/109696363](https://www.openstreetmap.org/way/109696363) |
-| 3 | Ardenhills Suite | apartments | 57 | ~18 | measured in an aerial photo | [way/696300632](https://www.openstreetmap.org/way/696300632) |
+| 2 | Ardenhills Suite | apartments | 57 | ~19 | measured in an aerial photo | [way/696300632](https://www.openstreetmap.org/way/696300632) |
+| 3 | West Trade Center | office | 57 | 18 | measured in an aerial photo | [way/109696363](https://www.openstreetmap.org/way/109696363) |
 | 4 | West Avenue Suites | hotel | 56 | 15 | OSM height | [way/524465184](https://www.openstreetmap.org/way/524465184) |
 | 5 | Corporate 145 | commercial | 56 | 14 | measured in an aerial photo | [way/177930634](https://www.openstreetmap.org/way/177930634) |
 | 6 | Hexagon Corporate Center | office | 56 | 15 | measured in an aerial photo | [way/354590717](https://www.openstreetmap.org/way/354590717) |
@@ -112,8 +112,8 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 46 | № 96 Nordstrum Place |  | 32 | 10 | OSM floors | [way/582794919](https://www.openstreetmap.org/way/582794919) |
 | 47 | Aberdeen Court |  | 30 | 8 | OSM height | [way/261031076](https://www.openstreetmap.org/way/261031076) |
 | 48 | Universal Tower | commercial | 30 | 10 | OSM height | [way/695762188](https://www.openstreetmap.org/way/695762188) |
-| 49 | National Irrigation Administration | office | 29 | ~9 | satellite, rough | [way/27786028](https://www.openstreetmap.org/way/27786028) |
-| 50 | The Ignacia Place | commercial | 29 | 10 | measured in an aerial photo | [way/107508751](https://www.openstreetmap.org/way/107508751) |
+| 49 | The Ignacia Place | commercial | 30 | 10 | measured in an aerial photo | [way/107508751](https://www.openstreetmap.org/way/107508751) |
+| 50 | National Irrigation Administration | office | 29 | ~9 | satellite, rough | [way/27786028](https://www.openstreetmap.org/way/27786028) |
 | 51 | SJB Condominium | residential | 29 | ~9 | satellite, rough | [way/261045000](https://www.openstreetmap.org/way/261045000) |
 | 52 | Pacific Corporate Center |  | 29 | ~9 | satellite, rough | [way/98320455](https://www.openstreetmap.org/way/98320455) |
 | 53 | CBT Condominium | residential | 26 | 7 | OSM height | [way/109688448](https://www.openstreetmap.org/way/109688448) |
