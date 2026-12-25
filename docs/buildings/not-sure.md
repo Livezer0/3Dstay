@@ -744,19 +744,19 @@ Without a name on the map (42):
 | Zeta Tower | Pasig | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.591036,121.081471) |  |
 | Mango Tower | Malate | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.586181,120.997476) |  |
 | W Tower Residences | BGC | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.558808,121.057037) |  |
+| Rockwell Tower 3 | Pasig | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.589508,121.068271) |  |
 | Hennessy Tower 3 | Ortigas | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.579243,121.046065) |  |
 | Crowne Bay Tower | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.526554,120.994109) |  |
 | Tower D | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.514463,120.995515) |  |
 | Tower E | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.514518,120.995064) |  |
 | MRJ Corporate Center | Makati | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.567557,121.031836) |  |
 | Willow Tower | Mandaluyong | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.575295,121.044119) |  |
-| Rockwell Tower 3 | Pasig | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.589508,121.068271) |  |
 | 3 Forty Fifth Residences | Alabang | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.423867,121.040333) |  |
 | Bellagio Residences | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.612863,120.990240) |  |
 | Garden Island Condoville 2 | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.611395,121.037191) |  |
 
 Without a name on the map (7):
 
-[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229), [Pasig 76 m](https://www.google.com/maps/search/?api=1&query=14.583678,121.067415)
+[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229), [Pasig 80 m](https://www.google.com/maps/search/?api=1&query=14.583678,121.067415)
 
 _Names, positions and heights © OpenStreetMap contributors (ODbL). Links open the map only; no Google imagery is used in the model._

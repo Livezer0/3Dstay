@@ -1460,8 +1460,8 @@
    "batch": "ORT-T002",
    "name": "Rockwell Tower 3",
    "seen": "front",
-   "h": 53.3,
-   "top": 61.9,
+   "h": 55.3,
+   "top": 63.9,
    "src": "photo",
    "floors": 14,
    "at": [
@@ -1470,7 +1470,7 @@
    ],
    "tiers": [
     {
-     "top": 0.94,
+     "top": 2.94,
      "look": "wall",
      "ring": [
       [
@@ -1526,10 +1526,61 @@
        ]
       },
       "S": null
-     }
+     },
+     "bottom": 2,
+     "lines": [
+      {
+       "side": "E",
+       "fill": true,
+       "pts": [
+        [
+         6.0,
+         2
+        ],
+        [
+         11.7,
+         2
+        ],
+        [
+         11.7,
+         2.8
+        ],
+        [
+         6.0,
+         2.8
+        ]
+       ],
+       "color": "#2a2f36",
+       "out": 0.05
+      },
+      {
+       "side": "E",
+       "fill": true,
+       "pts": [
+        [
+         13.7,
+         2
+        ],
+        [
+         15.3,
+         2
+        ],
+        [
+         15.3,
+         2.8
+        ],
+        [
+         13.7,
+         2.8
+        ]
+       ],
+       "color": "#2a2f36",
+       "out": 0.05
+      }
+     ]
     },
     {
-     "top": 15.42,
+     "top": 17.42,
      "look": "wall",
      "ring": [
       [
@@ -1573,18 +1624,23 @@
        34.1
       ]
      ],
-     "bottom": 0.94,
+     "bottom": 2.94,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.1573,
+         0.0428,
+         "wall"
+        ],
+        [
+         0.0428,
+         0.1934,
          "rib"
         ],
         [
-         0.1573,
+         0.1934,
          1,
          "wall"
         ]
@@ -1594,7 +1650,7 @@
      }
     },
     {
-     "top": 21.52,
+     "top": 23.52,
      "look": "wall",
      "ring": [
       [
@@ -1638,28 +1694,33 @@
        34.1
       ]
      ],
-     "bottom": 15.42,
+     "bottom": 17.42,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.0265,
+         0.0428,
+         "wall"
+        ],
+        [
+         0.0428,
+         0.0682,
          "blue"
         ],
         [
-         0.0265,
-         0.0397,
+         0.0682,
+         0.0808,
          "wall"
         ],
         [
-         0.0397,
-         0.1573,
+         0.0808,
+         0.1934,
          "blue"
         ],
         [
-         0.1573,
+         0.1934,
          1,
          "wall"
         ]
@@ -1669,7 +1730,7 @@
      }
     },
     {
-     "top": 22.66,
+     "top": 24.66,
      "look": "wall",
      "ring": [
       [
@@ -1713,7 +1774,7 @@
        34.1
       ]
      ],
-     "bottom": 21.52,
+     "bottom": 23.52,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -1729,7 +1790,7 @@
      }
     },
     {
-     "top": 26.28,
+     "top": 28.28,
      "look": "wall",
      "ring": [
       [
@@ -1773,18 +1834,23 @@
        34.1
       ]
      ],
-     "bottom": 22.66,
+     "bottom": 24.66,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.1573,
+         0.0428,
+         "wall"
+        ],
+        [
+         0.0428,
+         0.1934,
          "rib"
         ],
         [
-         0.1573,
+         0.1934,
          1,
          "wall"
         ]
@@ -1794,7 +1860,7 @@
      }
     },
     {
-     "top": 29.9,
+     "top": 31.9,
      "look": "wall",
      "ring": [
       [
@@ -1838,38 +1904,43 @@
        34.1
       ]
      ],
-     "bottom": 26.28,
+     "bottom": 28.28,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.1573,
-         "rib"
-        ],
-        [
-         0.1573,
-         0.8413,
+         0.0428,
          "wall"
         ],
         [
-         0.8413,
-         0.9588,
+         0.0428,
+         0.1934,
          "rib"
         ],
         [
-         0.9588,
-         0.9738,
+         0.1934,
+         0.8481,
          "wall"
         ],
         [
-         0.9738,
-         0.9986,
+         0.8481,
+         0.9606,
          "rib"
         ],
         [
-         0.9986,
+         0.9606,
+         0.9749,
+         "wall"
+        ],
+        [
+         0.9749,
+         0.9987,
+         "rib"
+        ],
+        [
+         0.9987,
          1,
          "wall"
         ]
@@ -1879,7 +1950,7 @@
      }
     },
     {
-     "top": 36.2,
+     "top": 38.2,
      "look": "wall",
      "ring": [
       [
@@ -1923,48 +1994,53 @@
        34.1
       ]
      ],
-     "bottom": 29.9,
+     "bottom": 31.9,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.0265,
+         0.0428,
+         "wall"
+        ],
+        [
+         0.0428,
+         0.0682,
          "blue"
         ],
         [
-         0.0265,
-         0.0397,
+         0.0682,
+         0.0808,
          "wall"
         ],
         [
-         0.0397,
-         0.1573,
+         0.0808,
+         0.1934,
          "blue"
         ],
         [
-         0.1573,
-         0.8413,
+         0.1934,
+         0.8481,
          "wall"
         ],
         [
-         0.8413,
-         0.9588,
+         0.8481,
+         0.9606,
          "rib"
         ],
         [
-         0.9588,
-         0.9738,
+         0.9606,
+         0.9749,
          "wall"
         ],
         [
-         0.9738,
-         0.9986,
+         0.9749,
+         0.9987,
          "rib"
         ],
         [
-         0.9986,
+         0.9987,
          1,
          "wall"
         ]
@@ -1974,7 +2050,7 @@
      }
     },
     {
-     "top": 37.14,
+     "top": 39.14,
      "look": "wall",
      "ring": [
       [
@@ -2018,7 +2094,7 @@
        34.1
       ]
      ],
-     "bottom": 36.2,
+     "bottom": 38.2,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -2034,7 +2110,7 @@
      }
     },
     {
-     "top": 40.76,
+     "top": 42.76,
      "look": "wall",
      "ring": [
       [
@@ -2078,48 +2154,53 @@
        34.1
       ]
      ],
-     "bottom": 37.14,
+     "bottom": 39.14,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.1573,
-         "rib"
-        ],
-        [
-         0.1573,
-         0.3047,
+         0.0428,
          "wall"
         ],
         [
-         0.3047,
-         0.4256,
+         0.0428,
+         0.1934,
+         "rib"
+        ],
+        [
+         0.1934,
+         0.3345,
+         "wall"
+        ],
+        [
+         0.3345,
+         0.4502,
          "blue"
         ],
         [
-         0.4256,
-         0.8413,
+         0.4502,
+         0.8481,
          "wall"
         ],
         [
-         0.8413,
-         0.9588,
+         0.8481,
+         0.9606,
          "rib"
         ],
         [
-         0.9588,
-         0.9738,
+         0.9606,
+         0.9749,
          "wall"
         ],
         [
-         0.9738,
-         0.9986,
+         0.9749,
+         0.9987,
          "rib"
         ],
         [
-         0.9986,
+         0.9987,
          1,
          "wall"
         ]
@@ -2129,7 +2210,7 @@
      }
     },
     {
-     "top": 48.0,
+     "top": 50.0,
      "look": "wall",
      "ring": [
       [
@@ -2173,68 +2254,73 @@
        34.1
       ]
      ],
-     "bottom": 40.76,
+     "bottom": 42.76,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.1573,
-         "rib"
-        ],
-        [
-         0.1573,
-         0.3047,
+         0.0428,
          "wall"
         ],
         [
-         0.3047,
-         0.4256,
+         0.0428,
+         0.1934,
+         "rib"
+        ],
+        [
+         0.1934,
+         0.3345,
+         "wall"
+        ],
+        [
+         0.3345,
+         0.4502,
          "blue"
         ],
         [
-         0.4256,
-         0.5713,
+         0.4502,
+         0.5897,
          "wall"
         ],
         [
-         0.5713,
-         0.6939,
+         0.5897,
+         0.707,
          "rib"
         ],
         [
-         0.6939,
-         0.7071,
+         0.707,
+         0.7197,
          "wall"
         ],
         [
-         0.7071,
-         0.828,
+         0.7197,
+         0.8354,
          "rib"
         ],
         [
-         0.828,
-         0.8413,
+         0.8354,
+         0.8481,
          "wall"
         ],
         [
-         0.8413,
-         0.9588,
+         0.8481,
+         0.9606,
          "rib"
         ],
         [
-         0.9588,
-         0.9738,
+         0.9606,
+         0.9749,
          "wall"
         ],
         [
-         0.9738,
-         0.9986,
+         0.9749,
+         0.9987,
          "rib"
         ],
         [
-         0.9986,
+         0.9987,
          1,
          "wall"
         ]
@@ -2244,7 +2330,7 @@
      }
     },
     {
-     "top": 51.62,
+     "top": 53.62,
      "look": "wall",
      "ring": [
       [
@@ -2288,28 +2374,33 @@
        34.1
       ]
      ],
-     "bottom": 48.0,
+     "bottom": 50.0,
      "floor_m": 3.62,
      "sides": {
       "E": {
        "strips": [
         [
          0.0,
-         0.1573,
-         "rib"
-        ],
-        [
-         0.1573,
-         0.3047,
+         0.0428,
          "wall"
         ],
         [
-         0.3047,
-         0.9986,
+         0.0428,
+         0.1934,
          "rib"
         ],
         [
-         0.9986,
+         0.1934,
+         0.3345,
+         "wall"
+        ],
+        [
+         0.3345,
+         0.9987,
+         "rib"
+        ],
+        [
+         0.9987,
          1,
          "wall"
         ]
@@ -2319,7 +2410,7 @@
      }
     },
     {
-     "top": 52.4,
+     "top": 54.4,
      "look": "wall",
      "ring": [
       [
@@ -2363,7 +2454,7 @@
        34.1
       ]
      ],
-     "bottom": 51.62,
+     "bottom": 53.62,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -2382,7 +2473,7 @@
      "rim": "#d3d5d6"
     },
     {
-     "top": 56.2,
+     "top": 58.2,
      "look": "wall",
      "ring": [
       [
@@ -2422,7 +2513,7 @@
        24.5
       ]
      ],
-     "bottom": 52.4,
+     "bottom": 54.4,
      "floor_m": 3.0,
      "sides": {
       "E": {
@@ -2449,6 +2540,107 @@
      "roof": "#b3bac1",
      "parapet": 0.8,
      "rim": "#dfe1e2"
+    },
+    {
+     "top": 2,
+     "look": "wall",
+     "ring": [
+      [
+       -14.3,
+       31.7
+      ],
+      [
+       -16.1,
+       23.7
+      ],
+      [
+       -17.5,
+       14.7
+      ],
+      [
+       -18.2,
+       -3.1
+      ],
+      [
+       -15.9,
+       -7.4
+      ],
+      [
+       -14.5,
+       -29.1
+      ],
+      [
+       -3.2,
+       -29.4
+      ],
+      [
+       -3.3,
+       -26.7
+      ],
+      [
+       18,
+       -26.2
+      ],
+      [
+       14.8,
+       34.1
+      ]
+     ],
+     "bottom": 0,
+     "sides": {
+      "E": "wall",
+      "S": null
+     },
+     "lines": [
+      {
+       "side": "E",
+       "fill": true,
+       "pts": [
+        [
+         6.0,
+         1.0
+        ],
+        [
+         11.7,
+         1.0
+        ],
+        [
+         11.7,
+         2.0
+        ],
+        [
+         6.0,
+         2.0
+        ]
+       ],
+       "color": "#2a2f36",
+       "out": 0.05
+      },
+      {
+       "side": "E",
+       "fill": true,
+       "pts": [
+        [
+         13.7,
+         0.1
+        ],
+        [
+         15.3,
+         0.1
+        ],
+        [
+         15.3,
+         2.0
+        ],
+        [
+         13.7,
+         2.0
+        ]
+       ],
+       "color": "#2a2f36",
+       "out": 0.05
+      }
+     ]
     }
    ],
    "roof": [
@@ -2461,7 +2653,7 @@
       8.5
      ],
      "az": 90,
-     "z": 53.3,
+     "z": 55.3,
      "color": "#dd7a58"
     },
     {
@@ -2473,7 +2665,7 @@
       5.6
      ],
      "az": 90,
-     "z": 56.2,
+     "z": 58.2,
      "color": "#d3d5d6"
     },
     {
@@ -2482,7 +2674,7 @@
       -28,
       0.3,
       2.8,
-      61.8
+      63.8
      ],
      "az": 90,
      "z": 0,
@@ -2497,7 +2689,7 @@
       4.7
      ],
      "az": 90,
-     "z": 56.2,
+     "z": 58.2,
      "color": "#d3d5d6",
      "top": "#6d6f70"
     },
@@ -2505,10 +2697,10 @@
      "bar": [
       -9.7,
       -9.4,
-      61.2,
+      63.2,
       0.4,
       -9.4,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2517,10 +2709,10 @@
      "bar": [
       0.4,
       -9.4,
-      61.2,
+      63.2,
       0.4,
       15.7,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2529,10 +2721,10 @@
      "bar": [
       0.4,
       15.7,
-      61.2,
+      63.2,
       -9.7,
       15.7,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2541,10 +2733,10 @@
      "bar": [
       -9.7,
       15.7,
-      61.2,
+      63.2,
       -9.7,
       -9.4,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2553,10 +2745,10 @@
      "bar": [
       -9.7,
       -5.6,
-      61.2,
+      63.2,
       0.4,
       -5.6,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2565,10 +2757,10 @@
      "bar": [
       -9.7,
       -1.8,
-      61.2,
+      63.2,
       0.4,
       -1.8,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2577,10 +2769,10 @@
      "bar": [
       -9.7,
       6.5,
-      61.2,
+      63.2,
       0.4,
       6.5,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2589,10 +2781,10 @@
      "bar": [
       -9.7,
       10.8,
-      61.2,
+      63.2,
       0.4,
       10.8,
-      61.2
+      63.2
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -2606,7 +2798,7 @@
       1.7
      ],
      "az": 90,
-     "z": 56.2,
+     "z": 58.2,
      "color": "#8a9095",
      "top": "#9aa0a4"
     }
@@ -2655,14 +2847,14 @@
     "https://web.prsparchitects.com/ob-rockwell-business-center-ortigas (architect: Tower 1 has 12 office floors, Towers 2 and 3 have 14)",
     "https://savillsph.com/building/rockwell-business-center-tower-2/ (15 floors)"
    ],
-   "blocker": "Only the E side and the roof are seen. S side: seen edge-on, W and N sides: no photo; all three drawn as plain walls. BLOCKED proposal: a second side needs a photo (from the S on Ortigas Avenue, or from the W). The part of the E side between 17 and 50 m from its S end is hidden below 37 m by the Medical City and left plain. The photo shows 14 rows of windows and a set-back storey above them, the architect says 14 floors, Savills 15 for Tower 2; the published 14 is kept. The street in the photo is about 6 m higher than the site's ground there; heights are measured from the foot of the E wall."
+   "blocker": "Only the E side and the roof are seen. S side: seen edge-on, W and N sides: no photo; all three drawn as plain walls. BLOCKED proposal: a second side needs a photo (from the S on Ortigas Avenue, or from the W). The part of the E side between 17 and 50 m from its S end is hidden below 39 m by the Medical City and left plain. The photo shows 14 rows of windows and a set-back storey above them, the architect says 14 floors, Savills 15 for Tower 2; the published 14 is kept. The ground storey under the E wall (columns and dark openings, 2.8 m to the white band) is half hidden by a hedge: its height is good to about 1 m, and so are all heights. The street in the photo is about 4 m higher than the site's ground there."
   },
   "way/156578259": {
    "batch": "ORT-T002",
    "name": "Rockwell Tower 2",
    "seen": "front",
-   "h": 47.3,
-   "top": 55.4,
+   "h": 49.3,
+   "top": 57.4,
    "src": "photo",
    "floors": 14,
    "at": [
@@ -2671,7 +2863,7 @@
    ],
    "tiers": [
     {
-     "top": 5.7,
+     "top": 7.7,
      "look": "wall",
      "ring": [
       [
@@ -2735,10 +2927,11 @@
         ]
        ]
       }
-     }
+     },
+     "bottom": 2
     },
     {
-     "top": 16.56,
+     "top": 18.56,
      "look": "wall",
      "ring": [
       [
@@ -2782,7 +2975,7 @@
        11.6
       ]
      ],
-     "bottom": 5.7,
+     "bottom": 7.7,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -2816,7 +3009,7 @@
      }
     },
     {
-     "top": 34.66,
+     "top": 36.66,
      "look": "wall",
      "ring": [
       [
@@ -2860,7 +3053,7 @@
        11.6
       ]
      ],
-     "bottom": 16.56,
+     "bottom": 18.56,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -2944,7 +3137,7 @@
      }
     },
     {
-     "top": 38.28,
+     "top": 40.28,
      "look": "wall",
      "ring": [
       [
@@ -2988,7 +3181,7 @@
        11.6
       ]
      ],
-     "bottom": 34.66,
+     "bottom": 36.66,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -3082,7 +3275,7 @@
      }
     },
     {
-     "top": 41.9,
+     "top": 43.9,
      "look": "wall",
      "ring": [
       [
@@ -3126,7 +3319,7 @@
        11.6
       ]
      ],
-     "bottom": 38.28,
+     "bottom": 40.28,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -3230,7 +3423,7 @@
      }
     },
     {
-     "top": 45.52,
+     "top": 47.52,
      "look": "wall",
      "ring": [
       [
@@ -3274,7 +3467,7 @@
        11.6
       ]
      ],
-     "bottom": 41.9,
+     "bottom": 43.9,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -3348,19 +3541,19 @@
        "pts": [
         [
          14.1,
-         42.0
+         44.0
         ],
         [
          20.7,
-         42.0
+         44.0
         ],
         [
          20.7,
-         44.65
+         46.65
         ],
         [
          14.1,
-         44.65
+         46.65
         ]
        ],
        "color": "#a59e98",
@@ -3372,19 +3565,19 @@
        "pts": [
         [
          14.1,
-         38.38
+         40.38
         ],
         [
          20.7,
-         38.38
+         40.38
         ],
         [
          20.7,
-         41.03
+         43.03
         ],
         [
          14.1,
-         41.03
+         43.03
         ]
        ],
        "color": "#a59e98",
@@ -3396,19 +3589,19 @@
        "pts": [
         [
          14.1,
-         34.76
+         36.76
         ],
         [
          20.7,
-         34.76
+         36.76
         ],
         [
          20.7,
-         37.41
+         39.41
         ],
         [
          14.1,
-         37.41
+         39.41
         ]
        ],
        "color": "#a59e98",
@@ -3420,19 +3613,19 @@
        "pts": [
         [
          14.1,
-         31.14
+         33.14
         ],
         [
          20.7,
-         31.14
+         33.14
         ],
         [
          20.7,
-         33.79
+         35.79
         ],
         [
          14.1,
-         33.79
+         35.79
         ]
        ],
        "color": "#a59e98",
@@ -3444,19 +3637,19 @@
        "pts": [
         [
          14.1,
-         27.52
+         29.52
         ],
         [
          20.7,
-         27.52
+         29.52
         ],
         [
          20.7,
-         30.169999999999998
+         32.17
         ],
         [
          14.1,
-         30.169999999999998
+         32.17
         ]
        ],
        "color": "#a59e98",
@@ -3468,19 +3661,19 @@
        "pts": [
         [
          14.1,
-         23.9
+         25.9
         ],
         [
          20.7,
-         23.9
+         25.9
         ],
         [
          20.7,
-         26.549999999999997
+         28.55
         ],
         [
          14.1,
-         26.549999999999997
+         28.55
         ]
        ],
        "color": "#a59e98",
@@ -3492,19 +3685,19 @@
        "pts": [
         [
          14.1,
-         20.28
+         22.28
         ],
         [
          20.7,
-         20.28
+         22.28
         ],
         [
          20.7,
-         22.93
+         24.93
         ],
         [
          14.1,
-         22.93
+         24.93
         ]
        ],
        "color": "#a59e98",
@@ -3516,19 +3709,19 @@
        "pts": [
         [
          14.1,
-         16.66
+         18.66
         ],
         [
          20.7,
-         16.66
+         18.66
         ],
         [
          20.7,
-         19.31
+         21.31
         ],
         [
          14.1,
-         19.31
+         21.31
         ]
        ],
        "color": "#a59e98",
@@ -3540,19 +3733,19 @@
        "pts": [
         [
          14.1,
-         13.039999999999997
+         15.04
         ],
         [
          20.7,
-         13.039999999999997
+         15.04
         ],
         [
          20.7,
-         15.689999999999998
+         17.69
         ],
         [
          14.1,
-         15.689999999999998
+         17.69
         ]
        ],
        "color": "#a59e98",
@@ -3564,19 +3757,19 @@
        "pts": [
         [
          14.1,
-         9.42
+         11.42
         ],
         [
          20.7,
-         9.42
+         11.42
         ],
         [
          20.7,
-         12.07
+         14.07
         ],
         [
          14.1,
-         12.07
+         14.07
         ]
        ],
        "color": "#a59e98",
@@ -3588,19 +3781,19 @@
        "pts": [
         [
          14.1,
-         5.799999999999995
+         7.8
         ],
         [
          20.7,
-         5.799999999999995
+         7.8
         ],
         [
          20.7,
-         8.449999999999996
+         10.45
         ],
         [
          14.1,
-         8.449999999999996
+         10.45
         ]
        ],
        "color": "#a59e98",
@@ -3612,19 +3805,19 @@
        "pts": [
         [
          20.9,
-         5.7
+         7.7
         ],
         [
          22.4,
-         5.7
+         7.7
         ],
         [
          22.4,
-         47.9
+         49.9
         ],
         [
          20.9,
-         47.9
+         49.9
         ]
        ],
        "color": "#dd7a58",
@@ -3633,7 +3826,7 @@
      ]
     },
     {
-     "top": 46.4,
+     "top": 48.4,
      "look": "wall",
      "ring": [
       [
@@ -3677,7 +3870,7 @@
        11.6
       ]
      ],
-     "bottom": 45.52,
+     "bottom": 47.52,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -3704,7 +3897,7 @@
      "rim": "#d3d5d6"
     },
     {
-     "top": 50.2,
+     "top": 52.2,
      "look": "wall",
      "ring": [
       [
@@ -3744,7 +3937,7 @@
        10.9
       ]
      ],
-     "bottom": 46.4,
+     "bottom": 48.4,
      "floor_m": 3.1,
      "sides": {
       "E": {
@@ -3791,7 +3984,7 @@
      "rim": "#dfe1e2"
     },
     {
-     "top": 50.9,
+     "top": 52.9,
      "look": "wall",
      "ring": [
       [
@@ -3815,11 +4008,59 @@
        12.6
       ]
      ],
-     "bottom": 50.2,
+     "bottom": 52.2,
      "sides": {},
      "roof": "#b3bac1",
      "parapet": 3.3,
      "rim": "#d3d5d6"
+    },
+    {
+     "top": 2,
+     "look": "wall",
+     "ring": [
+      [
+       -29.6,
+       -16.1
+      ],
+      [
+       30.9,
+       -13.9
+      ],
+      [
+       29.1,
+       15.2
+      ],
+      [
+       19.6,
+       17.2
+      ],
+      [
+       10.8,
+       18.1
+      ],
+      [
+       2.6,
+       18.5
+      ],
+      [
+       -7.1,
+       17.9
+      ],
+      [
+       -15.5,
+       16.2
+      ],
+      [
+       -22.8,
+       14.5
+      ],
+      [
+       -31.4,
+       11.6
+      ]
+     ],
+     "bottom": 0,
+     "sides": {}
     }
    ],
    "roof": [
@@ -3832,7 +4073,7 @@
       4.6
      ],
      "az": 90,
-     "z": 50.2,
+     "z": 52.2,
      "color": "#d3d5d6",
      "top": "#6d6f70"
     },
@@ -3840,10 +4081,10 @@
      "bar": [
       -15.1,
       -1.8,
-      55.0,
+      57.0,
       11.7,
       -1.8,
-      55.0
+      57.0
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3852,10 +4093,10 @@
      "bar": [
       11.7,
       -1.8,
-      55.0,
+      57.0,
       11.7,
       7.9,
-      55.0
+      57.0
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3864,10 +4105,10 @@
      "bar": [
       11.7,
       7.9,
-      55.0,
+      57.0,
       -15.1,
       7.9,
-      55.0
+      57.0
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3876,10 +4117,10 @@
      "bar": [
       -15.1,
       7.9,
-      55.0,
+      57.0,
       -15.1,
       -1.8,
-      55.0
+      57.0
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3888,10 +4129,10 @@
      "bar": [
       -10.5,
       -1.8,
-      55,
+      57,
       -10.5,
       7.9,
-      55
+      57
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3900,10 +4141,10 @@
      "bar": [
       -8,
       -1.8,
-      55,
+      57,
       -8,
       7.9,
-      55
+      57
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3912,10 +4153,10 @@
      "bar": [
       2,
       -1.8,
-      55,
+      57,
       2,
       7.9,
-      55
+      57
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3924,10 +4165,10 @@
      "bar": [
       7,
       -1.8,
-      55,
+      57,
       7,
       7.9,
-      55
+      57
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -3977,14 +4218,14 @@
     "https://web.prsparchitects.com/ob-rockwell-business-center-ortigas (architect: Tower 1 has 12 office floors, Towers 2 and 3 have 14)",
     "https://savillsph.com/building/rockwell-business-center-tower-2/ (15 floors)"
    ],
-   "blocker": "N and W sides: no photo, plain walls. The foot is hidden by the Medical City: the lowest visible windows are 5.7 m over the street, everything below is plain; the foot is taken level with Tower 3, whose foot is seen (52 m, 7 m away). S side seen at a very flat angle: columns of windows good to about 1 m, the W third is hidden by Tower 3 below 17 m. The N part of the E side is hidden by the doctors' tower below 34 m. A small orange piece behind the roof house, at the W end, is seen only in part and left out. The 7 m depth of the terrace on the E side is good to about 2 m. Floors: 14 (architect) or 15 (Savills)."
+   "blocker": "N and W sides: no photo, plain walls. The foot is hidden by the Medical City: the lowest visible windows are 7.7 m over the street, everything below is plain; the foot is taken level with Tower 3, whose foot is seen (52 m, 7 m away). S side seen at a very flat angle: columns of windows good to about 1 m, the W third is hidden by Tower 3 below 19 m. The N part of the E side is hidden by the doctors' tower below 36 m. A small orange piece behind the roof house, at the W end, is seen only in part and left out. The 7 m depth of the terrace on the E side is good to about 2 m. Floors: 14 (architect) or 15 (Savills)."
   },
   "way/156578258": {
    "batch": "ORT-T002",
    "name": "Rockwell Tower 1",
    "seen": "sister",
-   "h": 41.8,
-   "top": 50.4,
+   "h": 43.8,
+   "top": 52.4,
    "src": "photo",
    "floors": 12,
    "at": [
@@ -3993,7 +4234,7 @@
    ],
    "tiers": [
     {
-     "top": 36.4,
+     "top": 38.4,
      "look": "wall",
      "ring": [
       [
@@ -4057,10 +4298,11 @@
        -28.8
       ]
      ],
-     "sides": {}
+     "sides": {},
+     "bottom": 2
     },
     {
-     "top": 40.02,
+     "top": 42.02,
      "look": "wall",
      "ring": [
       [
@@ -4124,7 +4366,7 @@
        -28.8
       ]
      ],
-     "bottom": 36.4,
+     "bottom": 38.4,
      "floor_m": 3.62,
      "sides": {
       "E": {
@@ -4149,7 +4391,7 @@
      }
     },
     {
-     "top": 40.9,
+     "top": 42.9,
      "look": "wall",
      "ring": [
       [
@@ -4213,14 +4455,14 @@
        -28.8
       ]
      ],
-     "bottom": 40.02,
+     "bottom": 42.02,
      "sides": {},
      "roof": "#a9adb0",
      "parapet": 0.9,
      "rim": "#d3d5d6"
     },
     {
-     "top": 45.4,
+     "top": 47.4,
      "look": "wall",
      "ring": [
       [
@@ -4260,7 +4502,7 @@
        -26.6
       ]
      ],
-     "bottom": 40.9,
+     "bottom": 42.9,
      "floor_m": 3.1,
      "sides": {
       "E": {
@@ -4286,6 +4528,74 @@
      "roof": "#b3bac1",
      "parapet": 0.8,
      "rim": "#dfe1e2"
+    },
+    {
+     "top": 2,
+     "look": "wall",
+     "ring": [
+      [
+       16.4,
+       -6.2
+      ],
+      [
+       15.9,
+       2.2
+      ],
+      [
+       15.4,
+       14.5
+      ],
+      [
+       13.9,
+       32.7
+      ],
+      [
+       0.5,
+       32.4
+      ],
+      [
+       -14.7,
+       31.6
+      ],
+      [
+       -16.8,
+       22.1
+      ],
+      [
+       -17.9,
+       14.8
+      ],
+      [
+       -18.1,
+       5.4
+      ],
+      [
+       -17.7,
+       -0.6
+      ],
+      [
+       -16.2,
+       -9.9
+      ],
+      [
+       -15.1,
+       -33.3
+      ],
+      [
+       -3.5,
+       -32.7
+      ],
+      [
+       -3.8,
+       -29.5
+      ],
+      [
+       17.5,
+       -28.8
+      ]
+     ],
+     "bottom": 0,
+     "sides": {}
     }
    ],
    "roof": [
@@ -4298,7 +4608,7 @@
       5
      ],
      "az": 90,
-     "z": 45.4,
+     "z": 47.4,
      "color": "#dd7a58"
     },
     {
@@ -4310,7 +4620,7 @@
       4.9
      ],
      "az": 90,
-     "z": 45.4,
+     "z": 47.4,
      "color": "#d3d5d6"
     },
     {
@@ -4322,7 +4632,7 @@
       4.0
      ],
      "az": 90,
-     "z": 45.4,
+     "z": 47.4,
      "color": "#d3d5d6",
      "top": "#6d6f70"
     },
@@ -4330,10 +4640,10 @@
      "bar": [
       -4.7,
       -4.5,
-      49.7,
+      51.7,
       5.5,
       -4.5,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4342,10 +4652,10 @@
      "bar": [
       5.5,
       -4.5,
-      49.7,
+      51.7,
       5.5,
       19.9,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4354,10 +4664,10 @@
      "bar": [
       5.5,
       19.9,
-      49.7,
+      51.7,
       -4.7,
       19.9,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4366,10 +4676,10 @@
      "bar": [
       -4.7,
       19.9,
-      49.7,
+      51.7,
       -4.7,
       -4.5,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4378,10 +4688,10 @@
      "bar": [
       -4.7,
       -0.5,
-      49.7,
+      51.7,
       5.5,
       -0.5,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4390,10 +4700,10 @@
      "bar": [
       -4.7,
       3,
-      49.7,
+      51.7,
       5.5,
       3,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4402,10 +4712,10 @@
      "bar": [
       -4.7,
       11.5,
-      49.7,
+      51.7,
       5.5,
       11.5,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4414,10 +4724,10 @@
      "bar": [
       -4.7,
       15.5,
-      49.7,
+      51.7,
       5.5,
       15.5,
-      49.7
+      51.7
      ],
      "size": 0.55,
      "color": "#d9dbdb"
@@ -4466,13 +4776,13 @@
     "Pasig_018 (from E, camera solved again for this batch, corrections/ORT-T002/Pasig_018-camera.json)",
     "https://web.prsparchitects.com/ob-rockwell-business-center-ortigas (architect: Tower 1 has 12 office floors, Towers 2 and 3 have 14)"
    ],
-   "blocker": "BLOCKED proposal: Tower 3 stands in front of it. Only the roof, the top storey and the N end of the E side above 34 m are seen; the other walls, the whole foot and the S, W and N sides are in no photo and drawn plain. Its foot is taken level with Tower 3. Height 41.8 m to the main roof edge follows from the visible storeys and from the same build as Tower 3 (the edge itself is hidden); it fits the published 12 floors. A photo from the S (Ortigas Avenue) or W is needed."
+   "blocker": "BLOCKED proposal: Tower 3 stands in front of it. Only the roof, the top storey and the N end of the E side above 36 m are seen; the other walls, the whole foot and the S, W and N sides are in no photo and drawn plain. Its foot is taken level with Tower 3. Height 43.8 m to the main roof edge follows from the visible storeys and from the same build as Tower 3 (the edge itself is hidden); it fits the published 12 floors. A photo from the S (Ortigas Avenue) or W is needed."
   },
   "way/924281704": {
    "batch": "ORT-T002",
    "seen": "front",
-   "h": 73.6,
-   "top": 75.6,
+   "h": 78.5,
+   "top": 80.5,
    "src": "photo",
    "at": [
     14.5837212,
@@ -4480,7 +4790,7 @@
    ],
    "tiers": [
     {
-     "top": 9.6,
+     "top": 14.5,
      "look": "goldp",
      "ring": [
       [
@@ -4567,10 +4877,45 @@
        ],
        "bays": 28
       }
-     }
+     },
+     "lines": [
+      {
+       "side": "E",
+       "pts": [
+        [
+         0,
+         5.15
+        ],
+        [
+         32.1,
+         5.15
+        ]
+       ],
+       "width": 0.5,
+       "color": "#dcdee1",
+       "out": 0.3
+      },
+      {
+       "side": "N",
+       "pts": [
+        [
+         0,
+         5.15
+        ],
+        [
+         37.3,
+         5.15
+        ]
+       ],
+       "width": 0.5,
+       "color": "#dcdee1",
+       "out": 0.3
+      }
+     ],
+     "bottom": 4.9
     },
     {
-     "top": 72.6,
+     "top": 77.5,
      "look": "wall",
      "ring": [
       [
@@ -4590,7 +4935,7 @@
        20.6
       ]
      ],
-     "bottom": 9.6,
+     "bottom": 14.5,
      "sides": {
       "E": "wall",
       "N": "wall"
@@ -4602,19 +4947,19 @@
        "pts": [
         [
          0,
-         67.6
+         72.5
         ],
         [
          37.3,
-         67.6
+         72.5
         ],
         [
          37.3,
-         68.94999999999999
+         73.85
         ],
         [
          0,
-         68.94999999999999
+         73.85
         ]
        ],
        "color": "#14181d",
@@ -4626,15 +4971,15 @@
        "pts": [
         [
          22.6,
-         68.94999999999999
+         73.85
         ],
         [
          28.400000000000002,
-         68.94999999999999
+         73.85
         ],
         [
          24.8,
-         70.35
+         75.25
         ]
        ],
        "color": "#50545c",
@@ -4646,19 +4991,19 @@
        "pts": [
         [
          0,
-         63.96999999999999
+         68.87
         ],
         [
          37.3,
-         63.96999999999999
+         68.87
         ],
         [
          37.3,
-         65.32
+         70.22
         ],
         [
          0,
-         65.32
+         70.22
         ]
        ],
        "color": "#14181d",
@@ -4670,15 +5015,15 @@
        "pts": [
         [
          0.9000000000000004,
-         65.32
+         70.22
         ],
         [
          7.800000000000001,
-         65.32
+         70.22
         ],
         [
          4.9,
-         66.97
+         71.87
         ]
        ],
        "color": "#50545c",
@@ -4690,15 +5035,15 @@
        "pts": [
         [
          22.500000000000004,
-         65.32
+         70.22
         ],
         [
          28.300000000000004,
-         65.32
+         70.22
         ],
         [
          24.700000000000003,
-         66.72
+         71.62
         ]
        ],
        "color": "#50545c",
@@ -4710,19 +5055,19 @@
        "pts": [
         [
          0,
-         60.339999999999996
+         65.24
         ],
         [
          37.3,
-         60.339999999999996
+         65.24
         ],
         [
          37.3,
-         61.69
+         66.59
         ],
         [
          0,
-         61.69
+         66.59
         ]
        ],
        "color": "#14181d",
@@ -4734,19 +5079,19 @@
        "pts": [
         [
          0,
-         60.339999999999996
+         65.24
         ],
         [
          32.1,
-         60.339999999999996
+         65.24
         ],
         [
          32.1,
-         61.69
+         66.59
         ],
         [
          0,
-         61.69
+         66.59
         ]
        ],
        "color": "#14181d",
@@ -4758,15 +5103,15 @@
        "pts": [
         [
          0.9000000000000004,
-         61.69
+         66.59
         ],
         [
          7.800000000000001,
-         61.69
+         66.59
         ],
         [
          4.9,
-         63.339999999999996
+         68.24
         ]
        ],
        "color": "#50545c",
@@ -4778,15 +5123,15 @@
        "pts": [
         [
          22.8,
-         61.69
+         66.59
         ],
         [
          28.6,
-         61.69
+         66.59
         ],
         [
          25.0,
-         63.089999999999996
+         67.99
         ]
        ],
        "color": "#50545c",
@@ -4798,19 +5143,19 @@
        "pts": [
         [
          0,
-         56.709999999999994
+         61.61
         ],
         [
          37.3,
-         56.709999999999994
+         61.61
         ],
         [
          37.3,
-         58.059999999999995
+         62.96
         ],
         [
          0,
-         58.059999999999995
+         62.96
         ]
        ],
        "color": "#14181d",
@@ -4822,19 +5167,19 @@
        "pts": [
         [
          0,
-         56.709999999999994
+         61.61
         ],
         [
          32.1,
-         56.709999999999994
+         61.61
         ],
         [
          32.1,
-         58.059999999999995
+         62.96
         ],
         [
          0,
-         58.059999999999995
+         62.96
         ]
        ],
        "color": "#14181d",
@@ -4846,15 +5191,15 @@
        "pts": [
         [
          1.2000000000000002,
-         58.059999999999995
+         62.96
         ],
         [
          8.1,
-         58.059999999999995
+         62.96
         ],
         [
          5.2,
-         59.709999999999994
+         64.61
         ]
        ],
        "color": "#50545c",
@@ -4866,15 +5211,15 @@
        "pts": [
         [
          23.000000000000004,
-         58.059999999999995
+         62.96
         ],
         [
          28.800000000000004,
-         58.059999999999995
+         62.96
         ],
         [
          25.200000000000003,
-         59.459999999999994
+         64.36
         ]
        ],
        "color": "#50545c",
@@ -4886,19 +5231,19 @@
        "pts": [
         [
          0,
-         53.08
+         57.98
         ],
         [
          37.3,
-         53.08
+         57.98
         ],
         [
          37.3,
-         54.43
+         59.33
         ],
         [
          0,
-         54.43
+         59.33
         ]
        ],
        "color": "#14181d",
@@ -4910,19 +5255,19 @@
        "pts": [
         [
          0,
-         53.08
+         57.98
         ],
         [
          32.1,
-         53.08
+         57.98
         ],
         [
          32.1,
-         54.43
+         59.33
         ],
         [
          0,
-         54.43
+         59.33
         ]
        ],
        "color": "#14181d",
@@ -4934,15 +5279,15 @@
        "pts": [
         [
          1.5999999999999996,
-         54.43
+         59.33
         ],
         [
          8.5,
-         54.43
+         59.33
         ],
         [
          5.6,
-         56.08
+         60.98
         ]
        ],
        "color": "#50545c",
@@ -4954,15 +5299,15 @@
        "pts": [
         [
          23.000000000000004,
-         54.43
+         59.33
         ],
         [
          28.800000000000004,
-         54.43
+         59.33
         ],
         [
          25.200000000000003,
-         55.83
+         60.73
         ]
        ],
        "color": "#50545c",
@@ -4974,19 +5319,19 @@
        "pts": [
         [
          0,
-         49.449999999999996
+         54.35
         ],
         [
          37.3,
-         49.449999999999996
+         54.35
         ],
         [
          37.3,
-         50.8
+         55.7
         ],
         [
          0,
-         50.8
+         55.7
         ]
        ],
        "color": "#14181d",
@@ -4998,19 +5343,19 @@
        "pts": [
         [
          0,
-         49.449999999999996
+         54.35
         ],
         [
          32.1,
-         49.449999999999996
+         54.35
         ],
         [
          32.1,
-         50.8
+         55.7
         ],
         [
          0,
-         50.8
+         55.7
         ]
        ],
        "color": "#14181d",
@@ -5022,15 +5367,15 @@
        "pts": [
         [
          2.3,
-         50.8
+         55.7
         ],
         [
          9.2,
-         50.8
+         55.7
         ],
         [
          6.3,
-         52.449999999999996
+         57.35
         ]
        ],
        "color": "#50545c",
@@ -5042,15 +5387,15 @@
        "pts": [
         [
          22.3,
-         50.8
+         55.7
         ],
         [
          28.1,
-         50.8
+         55.7
         ],
         [
          24.5,
-         52.199999999999996
+         57.1
         ]
        ],
        "color": "#50545c",
@@ -5062,19 +5407,19 @@
        "pts": [
         [
          0,
-         45.81999999999999
+         50.72
         ],
         [
          37.3,
-         45.81999999999999
+         50.72
         ],
         [
          37.3,
-         47.169999999999995
+         52.07
         ],
         [
          0,
-         47.169999999999995
+         52.07
         ]
        ],
        "color": "#14181d",
@@ -5086,19 +5431,19 @@
        "pts": [
         [
          0,
-         45.81999999999999
+         50.72
         ],
         [
          32.1,
-         45.81999999999999
+         50.72
         ],
         [
          32.1,
-         47.169999999999995
+         52.07
         ],
         [
          0,
-         47.169999999999995
+         52.07
         ]
        ],
        "color": "#14181d",
@@ -5110,15 +5455,15 @@
        "pts": [
         [
          2.7,
-         47.169999999999995
+         52.07
         ],
         [
          9.6,
-         47.169999999999995
+         52.07
         ],
         [
          6.7,
-         48.81999999999999
+         53.72
         ]
        ],
        "color": "#50545c",
@@ -5130,15 +5475,15 @@
        "pts": [
         [
          22.000000000000004,
-         47.169999999999995
+         52.07
         ],
         [
          27.800000000000004,
-         47.169999999999995
+         52.07
         ],
         [
          24.200000000000003,
-         48.56999999999999
+         53.47
         ]
        ],
        "color": "#50545c",
@@ -5150,19 +5495,19 @@
        "pts": [
         [
          0,
-         42.19
+         47.09
         ],
         [
          37.3,
-         42.19
+         47.09
         ],
         [
          37.3,
-         43.54
+         48.44
         ],
         [
          0,
-         43.54
+         48.44
         ]
        ],
        "color": "#14181d",
@@ -5174,19 +5519,19 @@
        "pts": [
         [
          0,
-         42.19
+         47.09
         ],
         [
          32.1,
-         42.19
+         47.09
         ],
         [
          32.1,
-         43.54
+         48.44
         ],
         [
          0,
-         43.54
+         48.44
         ]
        ],
        "color": "#14181d",
@@ -5198,15 +5543,15 @@
        "pts": [
         [
          3.7,
-         43.54
+         48.44
         ],
         [
          10.6,
-         43.54
+         48.44
         ],
         [
          7.7,
-         45.19
+         50.09
         ]
        ],
        "color": "#50545c",
@@ -5218,15 +5563,15 @@
        "pts": [
         [
          21.500000000000004,
-         43.54
+         48.44
         ],
         [
          27.300000000000004,
-         43.54
+         48.44
         ],
         [
          23.700000000000003,
-         44.94
+         49.84
         ]
        ],
        "color": "#50545c",
@@ -5238,19 +5583,19 @@
        "pts": [
         [
          0,
-         38.559999999999995
+         43.46
         ],
         [
          37.3,
-         38.559999999999995
+         43.46
         ],
         [
          37.3,
-         39.91
+         44.81
         ],
         [
          0,
-         39.91
+         44.81
         ]
        ],
        "color": "#14181d",
@@ -5262,19 +5607,19 @@
        "pts": [
         [
          0,
-         38.559999999999995
+         43.46
         ],
         [
          32.1,
-         38.559999999999995
+         43.46
         ],
         [
          32.1,
-         39.91
+         44.81
         ],
         [
          0,
-         39.91
+         44.81
         ]
        ],
        "color": "#14181d",
@@ -5286,15 +5631,15 @@
        "pts": [
         [
          4.5,
-         39.91
+         44.81
         ],
         [
          11.4,
-         39.91
+         44.81
         ],
         [
          8.5,
-         41.559999999999995
+         46.46
         ]
        ],
        "color": "#50545c",
@@ -5306,15 +5651,15 @@
        "pts": [
         [
          20.900000000000002,
-         39.91
+         44.81
         ],
         [
          26.700000000000003,
-         39.91
+         44.81
         ],
         [
          23.1,
-         41.309999999999995
+         46.21
         ]
        ],
        "color": "#50545c",
@@ -5326,19 +5671,19 @@
        "pts": [
         [
          0,
-         34.92999999999999
+         39.83
         ],
         [
          37.3,
-         34.92999999999999
+         39.83
         ],
         [
          37.3,
-         36.279999999999994
+         41.18
         ],
         [
          0,
-         36.279999999999994
+         41.18
         ]
        ],
        "color": "#14181d",
@@ -5350,19 +5695,19 @@
        "pts": [
         [
          0,
-         34.92999999999999
+         39.83
         ],
         [
          32.1,
-         34.92999999999999
+         39.83
         ],
         [
          32.1,
-         36.279999999999994
+         41.18
         ],
         [
          0,
-         36.279999999999994
+         41.18
         ]
        ],
        "color": "#14181d",
@@ -5374,15 +5719,15 @@
        "pts": [
         [
          5.800000000000001,
-         36.279999999999994
+         41.18
         ],
         [
          12.700000000000001,
-         36.279999999999994
+         41.18
         ],
         [
          9.8,
-         37.92999999999999
+         42.83
         ]
        ],
        "color": "#50545c",
@@ -5394,15 +5739,15 @@
        "pts": [
         [
          20.200000000000003,
-         36.279999999999994
+         41.18
         ],
         [
          26.000000000000004,
-         36.279999999999994
+         41.18
         ],
         [
          22.400000000000002,
-         37.67999999999999
+         42.58
         ]
        ],
        "color": "#50545c",
@@ -5414,19 +5759,19 @@
        "pts": [
         [
          0,
-         31.299999999999997
+         36.2
         ],
         [
          37.3,
-         31.299999999999997
+         36.2
         ],
         [
          37.3,
-         32.65
+         37.55
         ],
         [
          0,
-         32.65
+         37.55
         ]
        ],
        "color": "#14181d",
@@ -5438,19 +5783,19 @@
        "pts": [
         [
          0,
-         31.299999999999997
+         36.2
         ],
         [
          32.1,
-         31.299999999999997
+         36.2
         ],
         [
          32.1,
-         32.65
+         37.55
         ],
         [
          0,
-         32.65
+         37.55
         ]
        ],
        "color": "#14181d",
@@ -5462,15 +5807,15 @@
        "pts": [
         [
          6.6,
-         32.65
+         37.55
         ],
         [
          13.5,
-         32.65
+         37.55
         ],
         [
          10.6,
-         34.3
+         39.2
         ]
        ],
        "color": "#50545c",
@@ -5482,15 +5827,15 @@
        "pts": [
         [
          19.3,
-         32.65
+         37.55
         ],
         [
          25.1,
-         32.65
+         37.55
         ],
         [
          21.5,
-         34.05
+         38.95
         ]
        ],
        "color": "#50545c",
@@ -5502,19 +5847,19 @@
        "pts": [
         [
          0,
-         27.669999999999995
+         32.57
         ],
         [
          37.3,
-         27.669999999999995
+         32.57
         ],
         [
          37.3,
-         29.019999999999996
+         33.92
         ],
         [
          0,
-         29.019999999999996
+         33.92
         ]
        ],
        "color": "#14181d",
@@ -5526,19 +5871,19 @@
        "pts": [
         [
          0,
-         27.669999999999995
+         32.57
         ],
         [
          32.1,
-         27.669999999999995
+         32.57
         ],
         [
          32.1,
-         29.019999999999996
+         33.92
         ],
         [
          0,
-         29.019999999999996
+         33.92
         ]
        ],
        "color": "#14181d",
@@ -5550,15 +5895,15 @@
        "pts": [
         [
          8.0,
-         29.019999999999996
+         33.92
         ],
         [
          14.9,
-         29.019999999999996
+         33.92
         ],
         [
          12,
-         30.669999999999995
+         35.57
         ]
        ],
        "color": "#50545c",
@@ -5570,15 +5915,15 @@
        "pts": [
         [
          18.000000000000004,
-         29.019999999999996
+         33.92
         ],
         [
          23.800000000000004,
-         29.019999999999996
+         33.92
         ],
         [
          20.200000000000003,
-         30.419999999999995
+         35.32
         ]
        ],
        "color": "#50545c",
@@ -5590,19 +5935,19 @@
        "pts": [
         [
          0,
-         24.039999999999992
+         28.94
         ],
         [
          37.3,
-         24.039999999999992
+         28.94
         ],
         [
          37.3,
-         25.389999999999993
+         30.29
         ],
         [
          0,
-         25.389999999999993
+         30.29
         ]
        ],
        "color": "#14181d",
@@ -5614,19 +5959,19 @@
        "pts": [
         [
          0,
-         24.039999999999992
+         28.94
         ],
         [
          32.1,
-         24.039999999999992
+         28.94
         ],
         [
          32.1,
-         25.389999999999993
+         30.29
         ],
         [
          0,
-         25.389999999999993
+         30.29
         ]
        ],
        "color": "#14181d",
@@ -5638,15 +5983,15 @@
        "pts": [
         [
          10.0,
-         25.389999999999993
+         30.29
         ],
         [
          16.9,
-         25.389999999999993
+         30.29
         ],
         [
          14,
-         27.039999999999992
+         31.94
         ]
        ],
        "color": "#50545c",
@@ -5658,15 +6003,15 @@
        "pts": [
         [
          17.1,
-         25.389999999999993
+         30.29
         ],
         [
          22.900000000000002,
-         25.389999999999993
+         30.29
         ],
         [
          19.3,
-         26.789999999999992
+         31.69
         ]
        ],
        "color": "#50545c",
@@ -5678,19 +6023,19 @@
        "pts": [
         [
          0,
-         20.409999999999997
+         25.31
         ],
         [
          37.3,
-         20.409999999999997
+         25.31
         ],
         [
          37.3,
-         21.759999999999998
+         26.66
         ],
         [
          0,
-         21.759999999999998
+         26.66
         ]
        ],
        "color": "#14181d",
@@ -5702,19 +6047,19 @@
        "pts": [
         [
          0,
-         20.409999999999997
+         25.31
         ],
         [
          32.1,
-         20.409999999999997
+         25.31
         ],
         [
          32.1,
-         21.759999999999998
+         26.66
         ],
         [
          0,
-         21.759999999999998
+         26.66
         ]
        ],
        "color": "#14181d",
@@ -5726,15 +6071,15 @@
        "pts": [
         [
          11.4,
-         21.759999999999998
+         26.66
         ],
         [
          18.3,
-         21.759999999999998
+         26.66
         ],
         [
          15.4,
-         23.409999999999997
+         28.31
         ]
        ],
        "color": "#50545c",
@@ -5746,15 +6091,15 @@
        "pts": [
         [
          15.500000000000004,
-         21.759999999999998
+         26.66
         ],
         [
          21.300000000000004,
-         21.759999999999998
+         26.66
         ],
         [
          17.700000000000003,
-         23.159999999999997
+         28.06
         ]
        ],
        "color": "#50545c",
@@ -5766,19 +6111,19 @@
        "pts": [
         [
          0,
-         16.779999999999994
+         21.68
         ],
         [
          37.3,
-         16.779999999999994
+         21.68
         ],
         [
          37.3,
-         18.129999999999995
+         23.03
         ],
         [
          0,
-         18.129999999999995
+         23.03
         ]
        ],
        "color": "#14181d",
@@ -5790,19 +6135,19 @@
        "pts": [
         [
          0,
-         16.779999999999994
+         21.68
         ],
         [
          32.1,
-         16.779999999999994
+         21.68
         ],
         [
          32.1,
-         18.129999999999995
+         23.03
         ],
         [
          0,
-         18.129999999999995
+         23.03
         ]
        ],
        "color": "#14181d",
@@ -5814,15 +6159,15 @@
        "pts": [
         [
          13.2,
-         18.129999999999995
+         23.03
         ],
         [
          20.099999999999998,
-         18.129999999999995
+         23.03
         ],
         [
          17.2,
-         19.779999999999994
+         24.68
         ]
        ],
        "color": "#50545c",
@@ -5834,15 +6179,15 @@
        "pts": [
         [
          13.500000000000004,
-         18.129999999999995
+         23.03
         ],
         [
          19.300000000000004,
-         18.129999999999995
+         23.03
         ],
         [
          15.700000000000003,
-         19.529999999999994
+         24.43
         ]
        ],
        "color": "#50545c",
@@ -5854,19 +6199,19 @@
        "pts": [
         [
          0,
-         13.149999999999999
+         18.05
         ],
         [
          37.3,
-         13.149999999999999
+         18.05
         ],
         [
          37.3,
-         14.499999999999998
+         19.4
         ],
         [
          0,
-         14.499999999999998
+         19.4
         ]
        ],
        "color": "#14181d",
@@ -5878,19 +6223,19 @@
        "pts": [
         [
          0,
-         13.149999999999999
+         18.05
         ],
         [
          32.1,
-         13.149999999999999
+         18.05
         ],
         [
          32.1,
-         14.499999999999998
+         19.4
         ],
         [
          0,
-         14.499999999999998
+         19.4
         ]
        ],
        "color": "#14181d",
@@ -5902,15 +6247,15 @@
        "pts": [
         [
          15.0,
-         14.499999999999998
+         19.4
         ],
         [
          21.9,
-         14.499999999999998
+         19.4
         ],
         [
          19,
-         16.15
+         21.05
         ]
        ],
        "color": "#50545c",
@@ -5922,15 +6267,15 @@
        "pts": [
         [
          11.900000000000002,
-         14.499999999999998
+         19.4
         ],
         [
          17.700000000000003,
-         14.499999999999998
+         19.4
         ],
         [
          14.100000000000001,
-         15.899999999999999
+         20.8
         ]
        ],
        "color": "#50545c",
@@ -5942,19 +6287,19 @@
        "pts": [
         [
          0,
-         9.519999999999996
+         14.42
         ],
         [
          37.3,
-         9.519999999999996
+         14.42
         ],
         [
          37.3,
-         10.869999999999996
+         15.77
         ],
         [
          0,
-         10.869999999999996
+         15.77
         ]
        ],
        "color": "#14181d",
@@ -5966,15 +6311,15 @@
        "pts": [
         [
          17.3,
-         10.869999999999996
+         15.77
         ],
         [
          24.2,
-         10.869999999999996
+         15.77
         ],
         [
          21.3,
-         12.519999999999996
+         17.42
         ]
        ],
        "color": "#50545c",
@@ -5986,15 +6331,15 @@
        "pts": [
         [
          10.000000000000004,
-         10.869999999999996
+         15.77
         ],
         [
          15.800000000000002,
-         10.869999999999996
+         15.77
         ],
         [
          12.200000000000003,
-         12.269999999999996
+         17.17
         ]
        ],
        "color": "#50545c",
@@ -6006,19 +6351,19 @@
        "pts": [
         [
          3.2,
-         10.35
+         15.25
         ],
         [
          12,
-         10.35
+         15.25
         ],
         [
          12,
-         11.45
+         16.35
         ],
         [
          3.2,
-         11.45
+         16.35
         ]
        ],
        "color": "#4b5c66",
@@ -6030,19 +6375,19 @@
        "pts": [
         [
          15.2,
-         10.35
+         15.25
         ],
         [
          18,
-         10.35
+         15.25
         ],
         [
          18,
-         11.45
+         16.35
         ],
         [
          15.2,
-         11.45
+         16.35
         ]
        ],
        "color": "#14181d",
@@ -6054,19 +6399,19 @@
        "pts": [
         [
          20.6,
-         10.35
+         15.25
         ],
         [
          23.5,
-         10.35
+         15.25
         ],
         [
          23.5,
-         11.45
+         16.35
         ],
         [
          20.6,
-         11.45
+         16.35
         ]
        ],
        "color": "#14181d",
@@ -6078,19 +6423,19 @@
        "pts": [
         [
          26.4,
-         10.35
+         15.25
         ],
         [
          32.1,
-         10.35
+         15.25
         ],
         [
          32.1,
-         11.45
+         16.35
         ],
         [
          26.4,
-         11.45
+         16.35
         ]
        ],
        "color": "#14181d",
@@ -6101,11 +6446,11 @@
        "pts": [
         [
          0,
-         9.75
+         14.65
         ],
         [
          32.1,
-         9.75
+         14.65
         ]
        ],
        "width": 0.5,
@@ -6117,11 +6462,11 @@
        "pts": [
         [
          0,
-         9.75
+         14.65
         ],
         [
          37.3,
-         9.75
+         14.65
         ]
        ],
        "width": 0.5,
@@ -6134,7 +6479,101 @@
      "rim": "#ced0d5"
     },
     {
-     "top": 13.6,
+     "top": 18.5,
+     "look": "white",
+     "ring": [
+      [
+       11,
+       -19
+      ],
+      [
+       18.3,
+       -19
+      ],
+      [
+       18.3,
+       -12
+      ],
+      [
+       11,
+       -12
+      ]
+     ],
+     "bottom": 4.9,
+     "sides": {
+      "E": "white"
+     },
+     "roof": "#c5c8ca"
+    },
+    {
+     "top": 21.5,
+     "look": "white",
+     "ring": [
+      [
+       11,
+       -15.5
+      ],
+      [
+       18.3,
+       -15.5
+      ],
+      [
+       18.3,
+       -12
+      ],
+      [
+       11,
+       -12
+      ]
+     ],
+     "bottom": 18.5,
+     "sides": {
+      "E": "white"
+     },
+     "roof": "#c5c8ca"
+    },
+    {
+     "top": 4.9,
+     "look": "white",
+     "ring": [
+      [
+       -18.6,
+       -11.8
+      ],
+      [
+       18.3,
+       -12
+      ],
+      [
+       18.7,
+       20.1
+      ],
+      [
+       -18.6,
+       20.6
+      ]
+     ],
+     "bottom": 0,
+     "sides": {
+      "E": null,
+      "N": {
+       "strips": [
+        [
+         0,
+         0.96,
+         "open"
+        ],
+        [
+         0.96,
+         1,
+         "dark"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "top": 4.9,
      "look": "white",
      "ring": [
       [
@@ -6156,36 +6595,38 @@
      ],
      "bottom": 0,
      "sides": {
-      "E": "white"
-     },
-     "roof": "#c5c8ca"
+      "E": null
+     }
     },
     {
-     "top": 16.6,
-     "look": "white",
+     "top": 4.9,
+     "look": "white2",
      "ring": [
       [
-       11,
-       -15.5
+       -10.5,
+       20.3
       ],
       [
-       18.3,
-       -15.5
+       -10.5,
+       27.4
       ],
       [
-       18.3,
-       -12
+       2.7,
+       27.4
       ],
       [
-       11,
-       -12
+       6.3,
+       20.1
       ]
      ],
-     "bottom": 13.6,
+     "bottom": 3.6,
      "sides": {
-      "E": "white"
+      "N": "white2",
+      "E": "white2",
+      "W": "white2",
+      "NE": "white2"
      },
-     "roof": "#c5c8ca"
+     "roof": "#b9bec0"
     }
    ],
    "roof": [
@@ -6198,17 +6639,17 @@
       0.6
      ],
      "az": 90,
-     "z": 74.9,
+     "z": 79.8,
      "color": "#dfe2da"
     },
     {
      "bar": [
       -14.5,
       -6,
-      72.6,
+      77.5,
       -14.5,
       -6,
-      74.9
+      79.8
      ],
      "size": 0.4,
      "color": "#c9ccca"
@@ -6217,10 +6658,10 @@
      "bar": [
       8,
       -6,
-      72.6,
+      77.5,
       8,
       -6,
-      74.9
+      79.8
      ],
      "size": 0.4,
      "color": "#c9ccca"
@@ -6229,10 +6670,10 @@
      "bar": [
       -14.5,
       12.5,
-      72.6,
+      77.5,
       -14.5,
       12.5,
-      74.9
+      79.8
      ],
      "size": 0.4,
      "color": "#c9ccca"
@@ -6241,10 +6682,10 @@
      "bar": [
       8,
       12.5,
-      72.6,
+      77.5,
       8,
       12.5,
-      74.9
+      79.8
      ],
      "size": 0.4,
      "color": "#c9ccca"
@@ -6281,6 +6722,18 @@
      "wall": "#dcdee1",
      "glass": "#14181d",
      "pattern": "plain"
+    },
+    "open": {
+     "facade": "concrete",
+     "wall": "#23282e",
+     "glass": "#23282e",
+     "pattern": "plain"
+    },
+    "white2": {
+     "facade": "concrete",
+     "wall": "#d2d4d2",
+     "glass": "#d2d4d2",
+     "pattern": "plain"
     }
    },
    "outline": [
@@ -6316,7 +6769,7 @@
    "refs": [
     "Pasig_018 (from E, camera solved again for this batch, corrections/ORT-T002/Pasig_018-camera.json)"
    ],
-   "blocker": "S and W sides: no photo, plain walls. No published name, height or floor count found; 17 rows of ribbon windows are counted on the N side over a base of gold-coloured glass 9.6 m high. The map outline runs 13.6 m farther S than the tower; the photo shows only a white lower part there, 13.6 to 16.6 m high and 7 m wide, whose depth (drawn 7 m) is not visible. Equipment under the light roof canopy is seen only in part and left out; the canopy's height over the roof (2.3 m) is good to about 1 m."
+   "blocker": "S and W sides: no photo, plain walls. No published name, height or floor count found; 17 rows of ribbon windows are counted on the N side over a base of gold-coloured glass 9.6 m high, which stands on an open ground storey: 4.9 m high at the column on the NW corner, good to about 1 m, and so are all heights. How deep the open storey is cannot be seen, so it is drawn as a dark wall; on the E side trees hide it. The W end of the entrance canopy is hidden by a lamp and the column. The map outline runs 13.6 m farther S than the tower; the photo shows only a white lower part there, 18.5 to 21.5 m high and 7 m wide, whose depth (drawn 7 m) is not visible. Equipment under the light roof canopy is seen only in part and left out; the canopy's height over the roof (2.3 m) is good to about 1 m."
   }
  }
 }
