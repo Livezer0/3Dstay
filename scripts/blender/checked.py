@@ -19,6 +19,7 @@ checked/<slug>.json: {"buildings": {"way/123": {
   "roof":    [{"box": [east, north, length, width, height], "az": 45, "color": "#...", "top": colour of its roof, "z": its foot, the last tier's top if left out},
               {"drum": [east, north, diameter, height], ...}, {"tank": [east, north, length, diameter], "az": lying along, ...},
               {"mast": [east, north, height], "size": 0.8},
+              {"bar": [east, north, z, east, north, z], "size": 0.5, "color"}: one bar of an open frame, heights over the street,
               {"arc": [east, north, outer radius, inner radius], "span": [from, to] in compass degrees, "color"}: paint on a flat roof]
   "refs":    the photos and sources used; "blocker": what no photo or source shows
 }}}
@@ -355,6 +356,11 @@ def draw(bd, mb, roofs, mats, outline, spec):
         if "mast" in item:
             e, n, h = item["mast"]
             bd.beam(roofs, (cx + e, cy + n, low - 0.2), (cx + e, cy + n, low + h), item.get("size", 0.8), mats.crown_metal)
+            continue
+        if "bar" in item:
+            e1, n1, z1, e2, n2, z2 = item["bar"]
+            bar = mats.relief_mat("slab", item["color"]) if item.get("color") else mats.crown_metal
+            bd.beam(roofs, (cx + e1, cy + n1, z1), (cx + e2, cy + n2, z2), item.get("size", 0.5), bar)
             continue
         z = float(item.get("z", low))
         a = math.pi / 2 - math.radians(item["az"]) if "az" in item else main

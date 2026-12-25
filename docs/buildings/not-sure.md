@@ -6,15 +6,15 @@ Of the 2,408 buildings of 24 m and up in the model:
 |---|---|
 | Front and roof | 448 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 500 |
+| The front, not the roof | 502 |
 | Only the lower floors | 104 |
-| Nothing usable | 1328 |
+| Nothing usable | 1326 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 403
+## Not sure about anything: 402
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -24,7 +24,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Discovery Primea | Makati | 239 m | [open](https://www.google.com/maps/search/?api=1&query=14.553550,121.026781) |  |
 | Corporate Finance Plaza | Ortigas | 226 m | [open](https://www.google.com/maps/search/?api=1&query=14.585681,121.060741) |  |
 | BPI Headquarters | Makati | 224 m | [open](https://www.google.com/maps/search/?api=1&query=14.556408,121.020520) |  |
-| Petron Megaplaza | Makati | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.561690,121.025824) | [Commons](https://commons.wikimedia.org/wiki/Category:Petron_Megaplaza) |
 | The Rise Makati | Makati | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.562242,121.013839) |  |
 | Angela Apartments 安吉拉公馆 | Malate | 208 m | [open](https://www.google.com/maps/search/?api=1&query=14.565845,120.985412) |  |
 | Two Central | Makati | 200 m | [open](https://www.google.com/maps/search/?api=1&query=14.559981,121.018025) |  |
@@ -448,7 +447,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 304
+## Not sure about the roof only: 303
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -606,7 +605,6 @@ Without a name on the map (42):
 | Ortigas Residences | Ortigas | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.581052,121.058223) |  |
 | Seibu Tower | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.547242,121.047572) |  |
 | Fort Palm Springs | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553993,121.044109) |  |
-| Bank of the Philippine Islands | Makati | 106 m | [open](https://www.google.com/maps/search/?api=1&query=14.561548,121.026455) |  |
 | Entrata | Alabang | 105 m | [open](https://www.google.com/maps/search/?api=1&query=14.419463,121.042739) |  |
 | Giga Tower | Pasig | 105 m | [open](https://www.google.com/maps/search/?api=1&query=14.592024,121.080385) |  |
 | Citadel Inn | Makati | 105 m | [open](https://www.google.com/maps/search/?api=1&query=14.563056,121.029239) |  |
