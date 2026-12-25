@@ -4,9 +4,9 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 448 |
+| Front and roof | 449 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 500 |
+| The front, not the roof | 499 |
 | Only the lower floors | 104 |
 | Nothing usable | 1328 |
 
@@ -448,7 +448,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 304
+## Not sure about the roof only: 303
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -501,7 +501,6 @@ Without a name on the map (42):
 | One Uptown Residence | BGC | 163 m | [open](https://www.google.com/maps/search/?api=1&query=14.556842,121.052985) |  |
 | UnionBank Plaza | Ortigas | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.587121,121.063466) | [Commons](https://commons.wikimedia.org/wiki/Category:UnionBank_Plaza) |
 | Victoria Sports Tower B | Quezon City | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.635667,121.041927) | [Commons](https://commons.wikimedia.org/wiki/Category:Victoria_Sports_Tower%2C_Station_2_%28EDSA%2C_South_Triangle%2C_Diliman%2C_Quezon_City%29) |
-| Pearl of the Orient | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.577018,120.979665) |  |
 | Birch Tower | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.574078,120.984981) | [Commons](https://commons.wikimedia.org/wiki/Category:Birch_Tower) |
 | Torre de Manila | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.585274,120.984607) |  |
 | The Exchange Regency | Ortigas | 158 m | [open](https://www.google.com/maps/search/?api=1&query=14.583187,121.063392) |  |
