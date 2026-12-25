@@ -22,6 +22,8 @@ export interface NamedFootprint {
   levels?: number;
   /** How much of the model's look was read from a photo (buildings of 24 m and up in a Blender district). */
   seen?: Seen;
+  /** Rebuilt from reference photos only: nothing made up may be added to it. */
+  checked?: boolean;
   pts: Pt[];
 }
 
@@ -220,7 +222,7 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
   const out: NamedFootprint[] = [];
   for (const raw of list) {
     if (typeof raw !== "object" || raw === null) continue;
-    const r = raw as { id?: unknown; n?: unknown; k?: unknown; h?: unknown; l?: unknown; p?: unknown; seen?: unknown };
+    const r = raw as { id?: unknown; n?: unknown; k?: unknown; h?: unknown; l?: unknown; p?: unknown; seen?: unknown; chk?: unknown };
     if (typeof r.h !== "number" || !Array.isArray(r.p) || r.p.length < 6) continue;
     const pts: Pt[] = [];
     for (let i = 0; i + 1 < r.p.length; i += 2) {
@@ -235,6 +237,7 @@ export function parseBuildingsFile(v: unknown): NamedFootprint[] {
       h: r.h,
       levels: typeof r.l === "number" ? r.l : undefined,
       seen: isSeen(r.seen) ? r.seen : undefined,
+      ...(r.chk ? { checked: true } : {}),
       pts,
     });
   }

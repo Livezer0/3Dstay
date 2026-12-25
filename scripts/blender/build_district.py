@@ -40,7 +40,8 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ground_cover  # noqa: E402 - sits next to this script
+import checked  # noqa: E402 - sits next to this script
+import ground_cover  # noqa: E402
 import lite  # noqa: E402
 
 # ------------------------------------------------------------------------------------------------
@@ -639,7 +640,9 @@ def tex_styled(wall, glass, pattern, seed, band=None):
         if band and fl == 1:
             frame = srgb(band)
             a[y0:y0 + 128] = frame + noise(128, W, 0.025, seed + 9)
-        if pattern == "blank":  # a mall's windowless cladding: panel joints only
+        if pattern == "plain":  # a side no photo shows (checked.py)
+            continue
+        elif pattern == "blank":  # a mall's windowless cladding: panel joints only
             a[y0:y0 + 3] = frame * 0.8
             for x in range(0, W, 64):
                 a[y0:y0 + 128, x:x + 2] = frame * 0.86
@@ -1154,10 +1157,11 @@ class Materials:
         wall = self.shared("wall", wall, 3.5)
         mirror = glass and style.get("finish") == "mirror"
         mark = "g" if style.get("guess") else "s"  # the site varies the tone of guessed looks from building to building
-        key = (glass, wall, glass_c, pattern, band, mirror, mark)
+        end = "x" if style.get("checked") else ""  # and adds no made-up shops at the foot of a checked one
+        key = (glass, wall, glass_c, pattern, band, mirror, mark, end)
         if key not in self.styled:
             i = len(self.styled)
-            name = f"facade_mirror_{mark}{i}" if mirror else f"facade_office_{mark}{i}" if glass else f"facade_condo_{mark}{i}"
+            name = f"facade_{'mirror' if mirror else 'office' if glass else 'condo'}_{mark}{i}{end}"
             base, lit = tex_styled(wall, glass_c, pattern, 700 + i, band)
             self.styled[key] = material(name, image=make_image(f"styled_{i}", base), emit=make_image(f"styled_{i}_lit", lit),
                                         rough=0.25 if glass else 0.7, metal=0.12 if glass else 0.0)
@@ -1399,6 +1403,7 @@ RELIEF = {
 }
 
 
+CHECKED = {}  # OSM id -> a building rebuilt from reference photos only (checked/<slug>.json, checked.py)
 MEASURED = {}  # OSM id -> wall colour measured in photos (measured-walls.json), for buildings without a style of their own
 
 
@@ -3421,6 +3426,18 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                 ring = clean_ring(pts)
                 b_mb.log = []
                 mine = parts_in(ring, f"{otype}/{oid}") if ring and parts else []
+                spec = CHECKED.get(f"{otype}/{oid}")
+                if ring and spec:  # nothing but what the reference photos show
+                    for part in mine:
+                        part["used"] = True
+                    if spec.get("outline"):
+                        ring = clean_ring([local(lat, lon) for lat, lon in spec["outline"]])
+                    total = checked.draw(sys.modules[__name__], b_mb, r_mb, mats, ring, spec)
+                    counts["buildings"] += 1
+                    counts["checked"] = counts.get("checked", 0) + 1
+                    records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
+                    note_shape(shapes, f"{otype}/{oid}", b_mb.log, ring, total)
+                    return
                 if ring and mine:
                     h = building_height(t)
                     style = styles.get(f"{otype}/{oid}")
@@ -3881,6 +3898,11 @@ def building_record(t, ring, h, oid, otype, style=None):
             rec["l"] = lv
     except (ValueError, IndexError):
         pass
+    if (style or {}).get("checked"):  # rebuilt from reference photos only (checked.py): the site adds nothing made up to it
+        rec.update(src=style["src"], seen=style["seen"], chk=style["checked"])
+        if style.get("floors"):
+            rec["l"] = int(style["floors"])
+        return rec
     if (style or {}).get("h"):
         rec["src"] = "photo"  # measured in an aerial photo
         if "l" in rec and rec["l"] * 5 < h and not t.get("_src"):
@@ -4018,6 +4040,7 @@ def main():
     elif opts["styles"]:
         raise SystemExit(f"Styles file not found: {styles_path}")
 
+    CHECKED.update(checked.read())
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measured-walls.json")) as f:
         MEASURED.update(json.load(f)["walls"])
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measured-roofs.json")) as f:

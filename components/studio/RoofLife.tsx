@@ -13,7 +13,7 @@ import { Shape, type Rgb } from "./shapes";
  * What stands on Manila's flat roofs, as the drone photos show it: air-con units in rows, cooling towers, water
  * tanks, stair houses, ducts, phone antennas, solar panels, washing lines. It is laid out in the browser: rays
  * down onto the model's roofs find the level places, so it follows whatever top a building has. None of it stands
- * for real equipment, and nothing goes on roofs known from a photo except small units.
+ * for real equipment, and nothing goes on roofs known from a photo except small units, and nothing at all on checked buildings.
  */
 export default function RoofLife({ city, buildings, ground }: { city: THREE.Object3D; buildings: NamedFootprint[]; ground: Ground }) {
   const set = useMemo(() => new Roofs(city, buildings, ground), [city, buildings, ground]);
@@ -120,7 +120,7 @@ class Roofs {
       this.findRoofs();
       // the buildings in view come first
       const away = this.buildings.map((b) => (b.pts[0][0] - look.x) ** 2 + (b.pts[0][1] - look.z) ** 2);
-      this.todo = this.buildings.map((_, i) => i).filter((i) => this.buildings[i].h >= 6.5 && this.buildings[i].kind !== "roof").sort((a, b) => away[b] - away[a]);
+      this.todo = this.buildings.map((_, i) => i).filter((i) => this.buildings[i].h >= 6.5 && !this.buildings[i].checked && this.buildings[i].kind !== "roof").sort((a, b) => away[b] - away[a]);
     }
     if (this.todo.length > 0) {
       const until = performance.now() + SLICE_MS;

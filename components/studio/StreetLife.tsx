@@ -157,7 +157,7 @@ class Life {
   private hangSigns(map: RoadMap, buildings: NamedFootprint[], plots: FootprintRaster) {
     const homes = new Set(["house", "detached", "church", "school", "roof", "shed", "garage", "cathedral", "chapel"]);
     buildings.forEach((b, i) => {
-      if (b.h < 3.5 || homes.has(b.kind ?? "")) return;
+      if (b.h < 3.5 || b.checked || homes.has(b.kind ?? "")) return;
       const r = dice(i * 17 + 3);
       let turn = 0;
       for (let k = 0, j = b.pts.length - 1; k < b.pts.length; j = k++) turn += b.pts[j][0] * b.pts[k][1] - b.pts[k][0] * b.pts[j][1];

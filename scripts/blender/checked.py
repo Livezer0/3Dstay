@@ -1,0 +1,268 @@
+"""Buildings rebuilt block by block from reference photos, with nothing guessed (Hilton's batches T001, T002, ...).
+
+The other buildings follow a style (styles/<slug>.json) and rules of thumb for what no photo shows. A building listed in
+checked/<slug>.json follows only what is written there: every block, every side, every thing on the roof. A side without
+a photo stays a plain wall, a roof without a photo stays a plain flat roof, and `blocker` says so.
+
+checked/<slug>.json: {"buildings": {"way/123": {
+  "batch":   "T001",
+  "name":    optional, when the map has none or a wrong one
+  "seen":    full | front | sister | base | none, as in styles/
+  "h":       main roof over the street in metres; "top": the highest point, when something stands on the roof
+  "src":     where the height comes from: photo | published | osm-height | satellite
+  "floors":  published or counted number of storeys
+  "outline": [[lat, lon], ...], only when the map's outline is wrong
+  "looks":   {"tower": {facade, wall, glass, pattern, accent, accent_as: bands}, ...}, keys as in styles/
+  "tiers":   from the ground up, see below
+  "roof":    [{"box": [east, north, length, width, height], "az": 45, "color": "#..."}, {"mast": [east, north, height], "size": 0.8}]
+  "refs":    the photos and sources used; "blocker": what no photo or source shows
+}}}
+A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
+  "inset": metres inside the outline, or per side {"NE": 6, "NW": 2}; or "ring": [[east, north], ...] from the outline's middle
+  "floors" or "floor_m": storeys in this tier, or the height of one
+  "sides": {"NE": "tower", "SE": {"strips": [[0, 0.1, "pier"], [0.1, 1, "tower"]], "bays": 12}, "SW": null}
+           a wall takes the side it faces; shares run from left to right as seen from outside; null, or a side that is
+           not listed, is a plain wall. Without "sides" the look goes all round: only when all sides are seen.
+  "panels": [{"side": "NE", "u": [0.4, 0.6], "z": [10, 60], "look": "core", "out": 0.4}]  standing out from the wall
+  "roof": colour, "parapet": metres, "slope": {"down": "NE", "drop": 6}}
+"""
+
+import json
+import math
+import os
+
+FACING = 50.0  # a wall belongs to a named side when it faces within this many degrees of it
+
+
+def read(folder=None):
+    """Every checked building of all districts: one on a border stands in two models and must look the same in both."""
+    folder = folder or os.path.join(os.path.dirname(os.path.abspath(__file__)), "checked")
+    out = {}
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".json"):
+            with open(os.path.join(folder, name), encoding="utf8") as f:
+                out.update(json.load(f)["buildings"])
+    return out
+
+
+def as_style(spec):
+    """What the rest of the build and the far version read of a building: its main look and its height."""
+    look = spec["looks"][spec["tiers"][-1].get("look") or next(iter(spec["looks"]))]
+    return {**look, "h": spec["h"], "seen": spec.get("seen", "none"), **({"name": spec["name"]} if spec.get("name") else {}),
+            **({"floors": spec["floors"]} if spec.get("floors") else {}), "checked": spec["batch"], "src": spec.get("src", "photo")}
+
+
+def toward(bd, side):
+    a = math.radians(bd.COMPASS[side] if side in bd.COMPASS else float(side))
+    return math.sin(a), math.cos(a)
+
+
+def turn(a, b):
+    return abs((a - b + 180) % 360 - 180)
+
+
+def tier_ring(bd, outline, tier):
+    if tier.get("ring"):
+        cx, cy = bd.centroid(outline)
+        return bd.clean_ring([(cx + e, cy + n) for e, n in tier["ring"]])
+    inset = tier.get("inset") or 0
+    if not isinstance(inset, dict):
+        return bd.offset_ring(outline, -float(inset)) if inset else outline
+    ring = outline
+    for side, m in inset.items():
+        dx, dy = toward(bd, side)
+        edge = max(x * dx + y * dy for x, y in outline) - m
+        ring = bd.clip_half(ring, dx * edge, dy * edge, -dx, -dy)
+    return ring
+
+
+def side_of(bd, sides, facing):
+    """The named side a wall belongs to, or None."""
+    best = min(sides, key=lambda s: turn(bd.COMPASS[s] if s in bd.COMPASS else float(s), facing), default=None)
+    return best if best is not None and turn(bd.COMPASS[best] if best in bd.COMPASS else float(best), facing) <= FACING else None
+
+
+class Walls:
+    """The walls of one tier, each in the look of the side it faces."""
+
+    def __init__(self, bd, mb, mats, spec, ring, tier, z0, z1):
+        self.bd, self.mb, self.mats, self.spec, self.ring = bd, mb, mats, spec, ring
+        self.z0, self.z1 = z0, z1
+        self.floor = float(tier.get("floor_m") or ((z1 - z0) / tier["floors"] if tier.get("floors") else bd.FLOOR_M))
+        self.tier = tier
+        slope = tier.get("slope")
+        if slope:
+            d = toward(bd, slope["down"])
+            run = [x * d[0] + y * d[1] for x, y in ring]
+            lo, span = min(run), (max(run) - min(run)) or 1.0
+            self.tops = [z1 - slope["drop"] * (r - lo) / span for r in run]
+        else:
+            self.tops = [z1] * len(ring)
+        n = len(ring)
+        self.walls = []
+        for i in range(n):
+            (x1, y1), (x2, y2) = ring[i], ring[(i + 1) % n]
+            length = math.hypot(x2 - x1, y2 - y1)
+            if length < 0.01:
+                continue
+            u = ((x2 - x1) / length, (y2 - y1) / length)
+            self.walls.append({"i": i, "a": (x1, y1), "u": u, "n": (u[1], -u[0]), "len": length,
+                               "az": math.degrees(math.atan2(u[1], -u[0])) % 360, "tops": (self.tops[i], self.tops[(i + 1) % n])})
+
+    def look(self, name):
+        if name is None:  # no photo of this side
+            main = self.spec["looks"][self.tier.get("look") or next(iter(self.spec["looks"]))]
+            return {"facade": "concrete", "pattern": "plain", "wall": self.spec.get("plain") or main.get("wall") or "#b9b8b3", "checked": 1}
+        return {**self.spec["looks"][name], "checked": 1}
+
+    def face(self, w, s0, s1, z0, z1, name, bays=None, out=0.0):
+        """A piece of wall from s0 to s1 metres along it. The windows are fitted to the piece: none is cut at its end."""
+        look = self.look(name)
+        mat = self.mats.facade_for(look)
+        width, (tw, per) = s1 - s0, (8.0, {"punched": 4, "balcony": 2}.get(look.get("pattern"), 8))
+        reps = bays / per if bays else max(1, round(width / tw * per)) / per
+        th = 2 * self.floor
+
+        def top(s):
+            a, b = w["tops"]
+            return min(z1, a + (b - a) * s / w["len"])
+
+        p = [(w["a"][0] + w["u"][0] * s + w["n"][0] * out, w["a"][1] + w["u"][1] * s + w["n"][1] * out) for s in (s0, s1)]
+        za, zb = top(s0), top(s1)
+        self.mb.quad((*p[0], z0), (*p[1], z0), (*p[1], zb), (*p[0], za), mat,
+                     ((0, (z0 - self.z0) / th), (reps, (z0 - self.z0) / th), (reps, (zb - self.z0) / th), (0, (za - self.z0) / th)))
+        self.relief(w, s0, s1, z0, min(za, zb), look, out, reps * per)
+
+    def relief(self, w, s0, s1, z0, z1, look, out, bays):
+        """Slab edges and bands at every storey, or the mullions between the bays, standing out from the wall."""
+        pattern = look.get("pattern") or ("curtain" if look.get("facade") == "glass" else "punched")
+        kind = self.bd.RELIEF.get(pattern)
+        if not kind or z1 - z0 < 1.5 * self.floor:
+            return
+        kind, depth, size, _ = kind
+        colour = look.get("wall") or "#c4c9cc"
+        (ax, ay), u, n = w["a"], w["u"], w["n"]
+
+        def at(s, o, z):
+            return (ax + u[0] * s + n[0] * (out + o), ay + u[1] * s + n[1] * (out + o), z)
+
+        if kind == "band":
+            colours = (colour, look["accent"]) if look.get("accent") and look.get("accent_as") == "bands" else (colour,)
+            slabs = [self.mats.relief_mat("slab", c) for c in colours]
+            first = math.ceil((z0 - self.z0) / self.floor + 0.5)
+            for k in range(first, int((z1 - self.z0) / self.floor - 0.4) + 1):
+                zt = self.z0 + k * self.floor + 0.05
+                zb, mat = zt - size, slabs[(k - 1) % len(slabs)]
+                self.mb.quad(at(s0, depth, zb), at(s1, depth, zb), at(s1, depth, zt), at(s0, depth, zt), mat)
+                self.mb.quad(at(s0, 0, zt), at(s0, depth, zt), at(s1, depth, zt), at(s1, 0, zt), mat)
+                self.mb.quad(at(s0, 0, zb), at(s1, 0, zb), at(s1, depth, zb), at(s0, depth, zb), mat)
+                self.mb.quad(at(s0, 0, zb), at(s0, depth, zb), at(s0, depth, zt), at(s0, 0, zt), mat)
+                self.mb.quad(at(s1, depth, zb), at(s1, 0, zb), at(s1, 0, zt), at(s1, depth, zt), mat)
+            return
+        mat = self.mats.relief_mat("fin", colour)
+        count = max(1, round(bays / 2)) if pattern == "curtain" else max(1, round(bays))
+        for k in range(1, count):
+            s = s0 + (s1 - s0) * k / count
+            a, b = s - size / 2, s + size / 2
+            self.mb.quad(at(a, 0, z0), at(a, depth, z0), at(a, depth, z1), at(a, 0, z1), mat)
+            self.mb.quad(at(a, depth, z0), at(b, depth, z0), at(b, depth, z1), at(a, depth, z1), mat)
+            self.mb.quad(at(b, depth, z0), at(b, 0, z0), at(b, 0, z1), at(b, depth, z1), mat)
+
+    def draw(self):
+        sides = self.tier.get("sides")
+        for w in self.walls:
+            if sides is None:
+                self.face(w, 0, w["len"], self.z0, self.z1, self.tier.get("look") or next(iter(self.spec["looks"])))
+                continue
+            w["side"] = side_of(self.bd, sides, w["az"])
+        if sides is None:
+            for w in self.walls:
+                w["side"] = side_of(self.bd, {p["side"] for p in self.tier.get("panels", [])}, w["az"])
+        else:
+            for name in {w["side"] for w in self.walls}:
+                run = self.along(name)
+                total = sum(w["len"] for w, _ in run)
+                plan = sides.get(name) if name else None
+                plan = plan if isinstance(plan, dict) else {"strips": [[0, 1, plan]]}
+                strips = plan.get("strips") or [[0, 1, plan.get("look")]]
+                for a, b, look in strips:
+                    for w, s0, s1 in self.cut(run, a * total, b * total):
+                        share = (s1 - s0) / ((b - a) * total)
+                        self.face(w, s0, s1, self.z0, self.z1, look, plan["bays"] * (b - a) * share if plan.get("bays") else None)
+        for p in self.tier.get("panels", []):
+            run = self.along(p["side"])
+            total = sum(w["len"] for w, _ in run)
+            z0, z1 = p.get("z") or (self.z0, self.z1)
+            for w, s0, s1 in self.cut(run, p["u"][0] * total, p["u"][1] * total):
+                self.panel(w, s0, s1, z0, z1, p)
+
+    def along(self, side):
+        """The walls of one side from left to right as seen from outside, with where each begins."""
+        mine = [w for w in self.walls if w.get("side") == side]
+        if side is not None and len(mine) > 1:
+            d = toward(self.bd, side)
+            right = (-d[1], d[0])  # seen from outside, looking against d
+            mine.sort(key=lambda w: w["a"][0] * right[0] + w["a"][1] * right[1])
+        out, at = [], 0.0
+        for w in mine:
+            out.append((w, at))
+            at += w["len"]
+        return out
+
+    @staticmethod
+    def cut(run, a, b):
+        for w, at in run:
+            s0, s1 = max(0.0, a - at), min(w["len"], b - at)
+            if s1 - s0 > 0.05:
+                yield w, s0, s1
+
+    def panel(self, w, s0, s1, z0, z1, p):
+        out = p.get("out", 0.3)
+        self.face(w, s0, s1, z0, z1, p["look"], p.get("bays"), out)
+        rim = self.mats.relief_mat("slab", self.look(p["look"]).get("wall") or "#c4c9cc")
+        (ax, ay), u, n = w["a"], w["u"], w["n"]
+
+        def at(s, o, z):
+            return (ax + u[0] * s + n[0] * o, ay + u[1] * s + n[1] * o, z)
+
+        self.mb.quad(at(s0, 0, z0), at(s0, out, z0), at(s0, out, z1), at(s0, 0, z1), rim)
+        self.mb.quad(at(s1, out, z0), at(s1, 0, z0), at(s1, 0, z1), at(s1, out, z1), rim)
+        self.mb.quad(at(s0, out, z1), at(s1, out, z1), at(s1, 0, z1), at(s0, 0, z1), rim)
+        self.mb.quad(at(s0, 0, z0), at(s1, 0, z0), at(s1, out, z0), at(s0, out, z0), rim)
+
+
+def draw(bd, mb, roofs, mats, outline, spec):
+    """bd: the build_district module, for its geometry helpers. Returns the height to list the building at."""
+    low = 0.0
+    main = min(((r[4], r) for r in [bd.min_rect(outline)] if r), default=(0.0, None))[0]
+    for tier in spec["tiers"]:
+        ring = tier_ring(bd, outline, tier)
+        z0, z1 = float(tier.get("bottom", low)), float(tier["top"])
+        if len(ring) < 3 or z1 <= z0:
+            raise ValueError(f"checked/{spec['batch']}: a tier of {spec.get('name')} is empty ({z0}-{z1} m)")
+        walls = Walls(bd, mb, mats, spec, ring, tier, z0, z1)
+        walls.draw()
+        if mb.log is not None:
+            mb.log.append((ring, z0, z1))
+        paint = mats.roof_paint(tier["roof"]) if tier.get("roof") else mats.roof_flat
+        roofs.face([(x, y, z) for (x, y), z in zip(ring, walls.tops)], [(x / 10, y / 10) for x, y in ring], paint)
+        if z0 > 0.5 and tier.get("bottom") is not None:  # a block that hangs over open air
+            mb.face([(x, y, z0) for x, y in reversed(ring)], [(x / 10, y / 10) for x, y in reversed(ring)], mats.concrete)
+        if tier.get("parapet"):
+            colour = walls.look(tier.get("look") or next(iter(spec["looks"]))).get("wall") or "#c4c9cc"
+            roofs.prism(ring, z1, z1 + tier["parapet"], mats.relief_mat("slab", colour), None)
+        low = z1
+    cx, cy = bd.centroid(outline)
+    for item in spec.get("roof", []):
+        if "mast" in item:
+            e, n, h = item["mast"]
+            bd.beam(roofs, (cx + e, cy + n, low - 0.2), (cx + e, cy + n, low + h), item.get("size", 0.8), mats.crown_metal)
+            continue
+        e, n, length, width, h = item["box"]
+        a = math.pi / 2 - math.radians(item["az"]) if "az" in item else main
+        c, s = math.cos(a), math.sin(a)
+        z = float(item.get("z", low))
+        box = [(cx + e + p * length / 2 * c - q * width / 2 * s, cy + n + p * length / 2 * s + q * width / 2 * c)
+               for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        roofs.prism(box, z, z + h, mats.relief_mat("slab", item["color"]) if item.get("color") else mats.concrete, mats.roof_flat)
+    return float(spec.get("top") or spec["h"])

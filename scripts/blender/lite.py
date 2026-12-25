@@ -20,6 +20,9 @@ import math
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import checked  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = os.path.join(HERE, "..", "..", "public", "models")
 LOW_M = 9.0
@@ -58,6 +61,7 @@ def read_styles(path):
                 for key, style in json.load(f).get("buildings", {}).items():
                     if key not in out or style.get("h") or not out[key].get("h"):
                         out[key] = style
+    out.update({key: checked.as_style(spec) for key, spec in checked.read().items()})
     return out
 
 

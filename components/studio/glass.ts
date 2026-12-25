@@ -106,8 +106,8 @@ const WORLD_NORMAL = "vec3 wallN = inverseTransformDirection( normalize( vNormal
 function shared(shader: THREE.WebGLProgramParametersWithUniforms, m: THREE.Material) {
   shader.uniforms.uNight = atmosphere.uNight;
   shader.uniforms.uNoise = atmosphere.uNoise;
-  // styles read from a photo are named facade_office_s12, facade_condo_s7, facade_mirror_s3; guessed ones _g4 (build_district.py)
-  shader.uniforms.uKnown = { value: /_s\d+$/.test(m.name) ? 0.75 : 0 };
+  // styles read from a photo are named facade_office_s12, facade_condo_s7, facade_mirror_s3; guessed ones _g4 (build_district.py); an x at the end: rebuilt from photos only (checked.py)
+  shader.uniforms.uKnown = { value: /_s\d+x?$/.test(m.name) ? 0.75 : 0 };
   WALL_VERT(shader);
 }
 
@@ -135,7 +135,7 @@ export function glassFacade(m: THREE.MeshStandardMaterial, mirror: number) {
     uOffice: { value: m.name.startsWith("facade_office") || m.name.startsWith("facade_mirror") ? 1 : 0 },
     uMirror: { value: mirror },
     uRooms: { value: new THREE.Vector2(...roomsOf(m.name)) },
-    uShops: { value: small || m.name.startsWith("facade_mirror") ? 0 : 1 },
+    uShops: { value: small || m.name.startsWith("facade_mirror") || m.name.endsWith("x") ? 0 : 1 },
   };
   m.onBeforeCompile = (shader) => {
     shared(shader, m);
