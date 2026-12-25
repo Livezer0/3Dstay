@@ -30,9 +30,12 @@ A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
   "sides": {"NE": "tower", "SE": {"strips": [[0, 0.1, "pier"], [0.1, 1, "tower"]], "bays": 12}, "SW": null}
            a wall takes the side it faces; shares run from left to right as seen from outside; null, or a side that is
            not listed, is a plain wall. Without "sides" the look goes all round: only when all sides are seen.
+           A strip may end in the number of windows side by side in it: [0.1, 0.6, "tower", 3]
   "panels": [{"side": "NE", "u": [0.4, 0.6], "z": [10, 60], "look": "core", "out": 0.4}]  standing out from the wall
   "lines": [{"side": "NE", "pts": [[metres along the side, height], ...], "width": 1.1, "color": "#...", "out": 0.35}]
            bands of cladding across a wall, slanting ones too; with "fill": true a plate with these corners
+  "balconies": [{"side": "270", "at": [[from, to], ...] in metres along the side, "depth": 0.9, "edge": depth at their ends,
+           "rail": 1.0, "color": slab, "rail_color": "#..."}]  one with a rounded front at every storey of the tier
   "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle}
 """
 
@@ -193,7 +196,7 @@ class Walls:
             w["side"] = side_of(self.bd, sides, w["az"])
         if sides is None:
             for w in self.walls:
-                w["side"] = side_of(self.bd, {p["side"] for p in self.tier.get("panels", []) + self.tier.get("lines", [])}, w["az"])
+                w["side"] = side_of(self.bd, {p["side"] for k in ("panels", "lines", "balconies") for p in self.tier.get(k, [])}, w["az"])
         else:
             for name in {w["side"] for w in self.walls}:
                 run = self.along(name)
@@ -201,10 +204,11 @@ class Walls:
                 plan = sides.get(name) if name else None
                 plan = plan if isinstance(plan, dict) else {"strips": [[0, 1, plan]]}
                 strips = plan.get("strips") or [[0, 1, plan.get("look")]]
-                for a, b, look in strips:
+                for a, b, look, *own in strips:
                     for w, s0, s1 in self.cut(run, a * total, b * total):
                         share = (s1 - s0) / ((b - a) * total)
-                        self.face(w, s0, s1, self.z0, self.z1, look, plan["bays"] * (b - a) * share if plan.get("bays") else None)
+                        bays = own[0] * share if own else plan["bays"] * (b - a) * share if plan.get("bays") else None
+                        self.face(w, s0, s1, self.z0, self.z1, look, bays)
         for p in self.tier.get("panels", []):
             run = self.along(p["side"])
             total = sum(w["len"] for w, _ in run)
@@ -213,6 +217,8 @@ class Walls:
                 self.panel(w, s0, s1, z0, z1, p)
         for band in self.tier.get("lines", []):
             self.bands(band)
+        for row in self.tier.get("balconies", []):
+            self.balconies(row)
 
     def bands(self, band):
         """Strips of cladding from corner to corner of a line drawn on one side, or a plate with these corners."""
@@ -240,6 +246,35 @@ class Walls:
             ds, dz = (s1 - s0) / length * half, (z1 - z0) / length * half
             s0, z0, s1, z1 = s0 - ds, z0 - dz, s1 + ds, z1 + dz  # overlapping, so that the corners close
             put([(s0 + dz, z0 - ds), (s1 + dz, z1 - ds), (s1 - dz, z1 + ds), (s0 - dz, z0 + ds)])
+
+    def balconies(self, row, steps=4):
+        """Balconies with a rounded front: a slab and a railing at every storey of the tier but its lowest line."""
+        slab = self.mats.relief_mat("slab", row["color"])
+        rail = self.mats.relief_mat("slab", row.get("rail_color") or row["color"])
+        depth, high = row.get("depth", 0.9), row.get("rail", 1.0)
+        edge = row.get("edge", 0.3 * depth)
+        run = self.along(row["side"])
+        storeys = int((self.z1 - self.z0) / self.floor + 0.2)
+        for s0, s1 in row["at"]:
+            mid = (s0 + s1) / 2
+            w, at = next(((w, at) for w, at in run if at <= mid <= at + w["len"]), run[-1])
+            (ax, ay), u, n = w["a"], w["u"], w["n"]
+            front = []
+            for k in range(steps + 1):
+                t = k / steps
+                s, o = s0 + (s1 - s0) * t - at, edge + (depth - edge) * (1 - (2 * t - 1) ** 2)
+                front.append((ax + u[0] * s + n[0] * o, ay + u[1] * s + n[1] * o))
+            back = [(ax + u[0] * (s - at), ay + u[1] * (s - at)) for s in (s1, s0)]
+            loop = [back[1], *front, back[0]]
+            for k in range(storeys):
+                z = self.z0 + k * self.floor
+                low, top, over = z - 0.2, z + 0.12, z + high
+                for p, q in zip(loop, loop[1:]):
+                    self.mb.quad((*p, low), (*q, low), (*q, top), (*p, top), slab)
+                    self.mb.quad((*p, top), (*q, top), (*q, over), (*p, over), rail)
+                plate = [*front, *back]
+                self.mb.face([(*p, top) for p in plate], [(0.5, 0.5)] * len(plate), slab)
+                self.mb.face([(*p, low) for p in plate[::-1]], [(0.5, 0.5)] * len(plate), slab)
 
     def along(self, side):
         """The walls of one side from left to right as seen from outside, with where each begins."""
