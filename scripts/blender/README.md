@@ -154,6 +154,9 @@ guess, so these buildings still count as not confirmed. A style entry always win
 `replaces` drops outdated ones. A `building:part` there can name its building in the tag `part_of`, so a tower can be shaped
 piece by piece from photos (GT Tower International). Remove an entry once OpenStreetMap has the building.
 
+**Outlines in the wrong place.** `moved-outlines.json` shifts a map outline by metres east and north, with the photo or
+source that shows it. It is for neighbours of a corrected building; a building in `checked/` has its own `outline`.
+
 **Heights the map lacks.** `measured-heights.json` corrects heights and floor counts by OpenStreetMap id: `h` (roof),
 `top` (published, to the top), `min` (where a roof on top of other buildings starts), `floors`, and `src` (`satellite`,
 `photo`, `floors` or `published`). `build_district.py` puts them into the map's tags before it builds. A height measured

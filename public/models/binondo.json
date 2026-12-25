@@ -34,9 +34,9 @@
     "sites": 34,
     "bike_lane_m": 19,
     "loose_parts": 38,
-    "open_lots": 703,
-    "open_lots_m2": 572432,
-    "lot_trees": 1929,
+    "open_lots": 702,
+    "open_lots_m2": 572292,
+    "lot_trees": 1933,
     "car_parks": 95,
     "parked_cars": 2030,
     "roof_items": 6243,
@@ -47,7 +47,7 @@
     "median_km": 20.8,
     "shrubs": 4466
   },
-  "sizeBytes": 7674872,
-  "generatedAt": "2026-12-25T18:55:04Z",
+  "sizeBytes": 7681736,
+  "generatedAt": "2026-12-25T19:15:54Z",
   "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

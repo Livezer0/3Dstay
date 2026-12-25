@@ -3882,7 +3882,23 @@ def add_from_photos(data, name):
                      "geometry": [{"lat": lat, "lon": lon} for lat, lon in e["ring"] + e["ring"][:1]]})
     if extra:
         log(f"added from photos: {len(extra)} shapes, {len(gone)} outdated ones left out")
-    return {**data, "elements": kept}
+    return {**data, "elements": move_outlines(kept)}
+
+
+def move_outlines(elements):
+    """Shift the outlines a photo shows in another place than the map does (moved-outlines.json)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "moved-outlines.json")
+    with open(path, encoding="utf8") as f:
+        moves = json.load(f)["buildings"]
+    out = []
+    for el in elements:
+        fix = moves.get(f"{el.get('type')}/{el.get('id')}")
+        if fix and el.get("geometry"):
+            east, north = fix["move"]
+            el = {**el, "geometry": [{"lat": p["lat"] + north / M_PER_DEG_LAT, "lon": p["lon"] + east / M_PER_DEG_LNG} for p in el["geometry"]]}
+            log(f"moved: way {el['id']} by {east} m E, {north} m N")
+        out.append(el)
+    return out
 
 
 def apply_heights(data):
