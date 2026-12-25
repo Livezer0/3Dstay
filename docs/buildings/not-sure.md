@@ -4,17 +4,17 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 448 |
+| Front and roof | 450 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 500 |
+| The front, not the roof | 499 |
 | Only the lower floors | 104 |
-| Nothing usable | 1328 |
+| Nothing usable | 1327 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 403
+## Not sure about anything: 402
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -321,7 +321,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Greenhills Mall | Cubao | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.602089,121.048817) |  |
 | Eduarosa Tower | Parañaque | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.518695,120.993917) |  |
 | Coro Hotel | Makati | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.564388,121.030061) |  |
-| Eugenio Lopez Jr. Communication Center | Quezon City | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.639332,121.035745) |  |
 | One Trium Tower | Alabang | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.419445,121.033870) |  |
 | Pinnacle Condominium | Ortigas | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.586763,121.048583) |  |
 | Imperial Plaza Residences | Parañaque | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.509089,120.989343) |  |
@@ -448,7 +447,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 304
+## Not sure about the roof only: 303
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -505,7 +504,6 @@ Without a name on the map (42):
 | Birch Tower | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.574078,120.984981) | [Commons](https://commons.wikimedia.org/wiki/Category:Birch_Tower) |
 | Torre de Manila | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.585274,120.984607) |  |
 | The Exchange Regency | Ortigas | 158 m | [open](https://www.google.com/maps/search/?api=1&query=14.583187,121.063392) |  |
-| Wil Tower | Quezon City | 158 m | [open](https://www.google.com/maps/search/?api=1&query=14.638399,121.037446) |  |
 | One Corporate Centre | Ortigas | 156 m | [open](https://www.google.com/maps/search/?api=1&query=14.583981,121.063328) |  |
 | Orchard Residences | Binondo | 156 m | [open](https://www.google.com/maps/search/?api=1&query=14.608929,120.978596) |  |
 | Victoria de Malate | Malate | 156 m | [open](https://www.google.com/maps/search/?api=1&query=14.574997,120.994191) |  |
