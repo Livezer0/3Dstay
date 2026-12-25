@@ -4,17 +4,17 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 450 |
+| Front and roof | 454 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 499 |
-| Only the lower floors | 104 |
-| Nothing usable | 1327 |
+| The front, not the roof | 498 |
+| Only the lower floors | 103 |
+| Nothing usable | 1325 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 402
+## Not sure about anything: 401
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -347,7 +347,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Emerald Building | Ortigas | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.585654,121.061354) |  |
 | PMI Tower | Makati | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.567160,121.011462) |  |
 | Mahogany | BGC | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.551156,121.055005) |  |
-| Ardenhills Suite | Quezon City | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.640956,121.033500) |  |
 | GMA Network Center | Quezon City | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.633358,121.043991) |  |
 | Le Tromphe | Makati | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.561456,121.019248) |  |
 | Alvion Centre | Makati | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.555495,121.018288) |  |

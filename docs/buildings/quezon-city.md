@@ -23,7 +23,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 10 | High Park Tower 2 | residential | 158 | 48 | measured in an aerial photo | [way/800231670](https://www.openstreetmap.org/way/800231670) |
 | 11 | Wil Tower | commercial | 151 | 42 | measured in an aerial photo | [way/97539344](https://www.openstreetmap.org/way/97539344) |
 
-## High-rises (60 to 150 m): 33
+## High-rises (60 to 150 m): 32
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -54,74 +54,74 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 25 | Future Point Plaza Suites | residential | 70 | 23 | measured in an aerial photo | [way/958274677](https://www.openstreetmap.org/way/958274677) |
 | 26 | Eugenio Lopez Jr. Communication Center |  | 69 | 15 | measured in an aerial photo | [way/28360628](https://www.openstreetmap.org/way/28360628) |
 | 27 | Quezon Memorial Shrine |  | 66 | 1 | OSM height | [way/5137720](https://www.openstreetmap.org/way/5137720) |
-| 28 | Ardenhills Suite | apartments | 64 | ~21 | satellite, rough | [way/696300632](https://www.openstreetmap.org/way/696300632) |
-| 29 | GMA Network Center | commercial | 64 | 4 | OSM floors | [way/362357189](https://www.openstreetmap.org/way/362357189) |
-| 30 | Triumph Square | commercial | 61 | 17 | measured in an aerial photo | [way/927868909](https://www.openstreetmap.org/way/927868909) |
-| 31 | Future Point Plaza 1 |  | 60 | 16 | OSM height | [way/38896770](https://www.openstreetmap.org/way/38896770) |
-| 32 | Landsdale Tower |  | 60 | 3 | OSM height | [way/75032779](https://www.openstreetmap.org/way/75032779) |
-| 33 | Hop Inn Hotel - North EDSA | hotel | 60 | 19 | measured in an aerial photo | [way/103493554](https://www.openstreetmap.org/way/103493554) |
+| 28 | GMA Network Center | commercial | 64 | 4 | OSM floors | [way/362357189](https://www.openstreetmap.org/way/362357189) |
+| 29 | Triumph Square | commercial | 63 | 17 | measured in an aerial photo | [way/927868909](https://www.openstreetmap.org/way/927868909) |
+| 30 | Future Point Plaza 1 |  | 60 | 16 | OSM height | [way/38896770](https://www.openstreetmap.org/way/38896770) |
+| 31 | Landsdale Tower |  | 60 | 3 | OSM height | [way/75032779](https://www.openstreetmap.org/way/75032779) |
+| 32 | Hop Inn Hotel - North EDSA | hotel | 60 | 19 | measured in an aerial photo | [way/103493554](https://www.openstreetmap.org/way/103493554) |
 
-## Mid-rises (24 to 60 m): 57
+## Mid-rises (24 to 60 m): 58
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Rosemont Tower |  | 58 | ~19 | measured in an aerial photo | [way/75032727](https://www.openstreetmap.org/way/75032727) |
 | 2 | West Trade Center | office | 57 | 18 | measured in an aerial photo | [way/109696363](https://www.openstreetmap.org/way/109696363) |
-| 3 | West Avenue Suites | hotel | 56 | 15 | OSM height | [way/524465184](https://www.openstreetmap.org/way/524465184) |
-| 4 | Corporate 145 | commercial | 56 | 14 | measured in an aerial photo | [way/177930634](https://www.openstreetmap.org/way/177930634) |
-| 5 | Hexagon Corporate Center | office | 56 | 15 | measured in an aerial photo | [way/354590717](https://www.openstreetmap.org/way/354590717) |
-| 6 | Future Point Plaza III | residential | 53 | ~17 | measured in an aerial photo | [way/524490375](https://www.openstreetmap.org/way/524490375) |
-| 7 | Bonavida Center | office | 53 | ~17 | satellite, rough | [way/408683497](https://www.openstreetmap.org/way/408683497) |
-| 8 | Jenkinsen Tower | residential | 53 | 14 | OSM height | [way/260880729](https://www.openstreetmap.org/way/260880729) |
-| 9 | The Richwell Center |  | 53 | 14 | OSM height | [way/260892280](https://www.openstreetmap.org/way/260892280) |
-| 10 | Quezon City Hall | public | 53 | 14 | OSM height | [way/25784138](https://www.openstreetmap.org/way/25784138) |
-| 11 | Great Eastern Hotel | hotel | 52 | ~17 | measured in an aerial photo | [way/261031114](https://www.openstreetmap.org/way/261031114) |
-| 12 | Bayo Condotel | apartments | 50 | ~16 | satellite, rough | [way/524503368](https://www.openstreetmap.org/way/524503368) |
-| 13 | Go Hotels Timog | hotel | 49 | 13 | OSM height | [way/260881184](https://www.openstreetmap.org/way/260881184) |
-| 14 | Bright Place Condominium | residential | 49 | 14 | measured in an aerial photo | [way/260902214](https://www.openstreetmap.org/way/260902214) |
-| 15 | Crown 88 Condominium |  | 48 | 14 | measured in an aerial photo | [way/75032758](https://www.openstreetmap.org/way/75032758) |
-| 16 | Imperial Palace Suites | hotel | 45 | 12 | OSM height | [way/29493005](https://www.openstreetmap.org/way/29493005) |
-| 17 | Triumph Building |  | 45 | 12 | OSM height | [way/261044995](https://www.openstreetmap.org/way/261044995) |
-| 18 | The Forum | office | 45 | 12 | OSM height | [way/694938155](https://www.openstreetmap.org/way/694938155) |
-| 19 | SSS Main Building | office | 45 | 12 | OSM height | [way/82699896](https://www.openstreetmap.org/way/82699896) |
-| 20 | MPire Center | office | 45 | 12 | OSM height | [way/525356139](https://www.openstreetmap.org/way/525356139) |
-| 21 | Quezon City Meetings, Incentives, Conference & Exhibitions Center |  | 45 | ~14 | satellite, rough | [way/1147263553](https://www.openstreetmap.org/way/1147263553) |
-| 22 | Medical Arts Building |  | 43 | ~14 | satellite, rough | [way/122485196](https://www.openstreetmap.org/way/122485196) |
-| 23 | Cyberpod Two | commercial | 41 | 13 | OSM floors | [way/123745123](https://www.openstreetmap.org/way/123745123) |
-| 24 | Cyberpod Three | commercial | 41 | 13 | OSM floors | [way/251261183](https://www.openstreetmap.org/way/251261183) |
-| 25 | Cyberpod One | commercial | 41 | 13 | measured in an aerial photo | [way/41246190](https://www.openstreetmap.org/way/41246190) |
-| 26 | B Hotel | hotel | 41 | 10 | OSM height | [way/408683546](https://www.openstreetmap.org/way/408683546) |
-| 27 | DN One Corporate Center | commercial | 40 | 10 | measured in an aerial photo | [way/261031555](https://www.openstreetmap.org/way/261031555) |
-| 28 | CRS Building | public | 38 | 12 | OSM floors | [way/804055394](https://www.openstreetmap.org/way/804055394) |
-| 29 | RGI Corporate Building |  | 38 | ~12 | satellite, rough | [way/260880721](https://www.openstreetmap.org/way/260880721) |
-| 30 | Sunnymede IT Center Building | office | 38 | 10 | OSM height | [way/182812094](https://www.openstreetmap.org/way/182812094) |
-| 31 | Red Planet Timog | hotel | 38 | 10 | OSM height | [way/408683429](https://www.openstreetmap.org/way/408683429) |
-| 32 | Hop Inn | hotel | 37 | ~12 | satellite, rough | [way/1060960832](https://www.openstreetmap.org/way/1060960832) |
-| 33 | A. Francisco Gold Condominium 2 |  | 36 | ~12 | satellite, rough | [way/41245951](https://www.openstreetmap.org/way/41245951) |
-| 34 | Future Point Plaza 2 | residential | 36 | 12 | measured in an aerial photo | [way/134365779](https://www.openstreetmap.org/way/134365779) |
-| 35 | Centro Plaza |  | 35 | ~11 | satellite, rough | [way/99500221](https://www.openstreetmap.org/way/99500221) |
-| 36 | TAM Building | public | 35 | 9 | OSM height | [way/560350226](https://www.openstreetmap.org/way/560350226) |
-| 37 | CVEA Building | public | 35 | 9 | OSM height | [way/560350227](https://www.openstreetmap.org/way/560350227) |
-| 38 | Hotel Sogo | hotel | 34 | 9 | OSM height | [way/524238326](https://www.openstreetmap.org/way/524238326) |
-| 39 | Hive Hotel & Convention Place | hotel | 34 | ~11 | satellite, rough | [way/524238331](https://www.openstreetmap.org/way/524238331) |
-| 40 | Victoria One Building |  | 34 | ~11 | measured in an aerial photo | [way/524491530](https://www.openstreetmap.org/way/524491530) |
-| 41 | Pacific Century Tower | office | 33 | 9 | measured in an aerial photo | [way/987560997](https://www.openstreetmap.org/way/987560997) |
-| 42 | QC Civic Center A | public | 32 | 10 | OSM floors | [way/223101348](https://www.openstreetmap.org/way/223101348) |
-| 43 | QC Civic Center B | public | 32 | 10 | OSM floors | [way/223101349](https://www.openstreetmap.org/way/223101349) |
-| 44 | Coher Center | commercial | 32 | 10 | OSM floors | [way/261031556](https://www.openstreetmap.org/way/261031556) |
-| 45 | № 96 Nordstrum Place |  | 32 | 10 | OSM floors | [way/582794919](https://www.openstreetmap.org/way/582794919) |
-| 46 | Aberdeen Court |  | 30 | 8 | OSM height | [way/261031076](https://www.openstreetmap.org/way/261031076) |
-| 47 | Universal Tower | commercial | 30 | 10 | OSM height | [way/695762188](https://www.openstreetmap.org/way/695762188) |
-| 48 | National Irrigation Administration | office | 29 | ~9 | satellite, rough | [way/27786028](https://www.openstreetmap.org/way/27786028) |
-| 49 | The Ignacia Place | commercial | 29 | 9 | OSM height | [way/107508751](https://www.openstreetmap.org/way/107508751) |
-| 50 | SJB Condominium | residential | 29 | ~9 | satellite, rough | [way/261045000](https://www.openstreetmap.org/way/261045000) |
-| 51 | Pacific Corporate Center |  | 29 | ~9 | satellite, rough | [way/98320455](https://www.openstreetmap.org/way/98320455) |
-| 52 | CBT Condominium | residential | 26 | 7 | OSM height | [way/109688448](https://www.openstreetmap.org/way/109688448) |
-| 53 | National Electrification Administration | public | 26 | 7 | OSM height | [way/177930639](https://www.openstreetmap.org/way/177930639) |
-| 54 | Sequoia Hotel | hotel | 26 | ~8 | measured in an aerial photo | [way/363338575](https://www.openstreetmap.org/way/363338575) |
-| 55 | Office of the Ombudsman Annex Building | office | 26 | 8 | measured in an aerial photo | [way/559120890](https://www.openstreetmap.org/way/559120890) |
-| 56 | DDT Sky Tower | construction | 26 | 65 | measured in an aerial photo | [way/655567674](https://www.openstreetmap.org/way/655567674) |
-| 57 | Caswynn Building | commercial | 26 | 8 | OSM floors | [way/260771998](https://www.openstreetmap.org/way/260771998) |
+| 3 | Ardenhills Suite | apartments | 57 | ~18 | measured in an aerial photo | [way/696300632](https://www.openstreetmap.org/way/696300632) |
+| 4 | West Avenue Suites | hotel | 56 | 15 | OSM height | [way/524465184](https://www.openstreetmap.org/way/524465184) |
+| 5 | Corporate 145 | commercial | 56 | 14 | measured in an aerial photo | [way/177930634](https://www.openstreetmap.org/way/177930634) |
+| 6 | Hexagon Corporate Center | office | 56 | 15 | measured in an aerial photo | [way/354590717](https://www.openstreetmap.org/way/354590717) |
+| 7 | Triumph Building |  | 53 | 12 | measured in an aerial photo | [way/261044995](https://www.openstreetmap.org/way/261044995) |
+| 8 | Future Point Plaza III | residential | 53 | ~17 | measured in an aerial photo | [way/524490375](https://www.openstreetmap.org/way/524490375) |
+| 9 | Bonavida Center | office | 53 | ~17 | satellite, rough | [way/408683497](https://www.openstreetmap.org/way/408683497) |
+| 10 | Jenkinsen Tower | residential | 53 | 14 | OSM height | [way/260880729](https://www.openstreetmap.org/way/260880729) |
+| 11 | The Richwell Center |  | 53 | 14 | OSM height | [way/260892280](https://www.openstreetmap.org/way/260892280) |
+| 12 | Quezon City Hall | public | 53 | 14 | OSM height | [way/25784138](https://www.openstreetmap.org/way/25784138) |
+| 13 | Great Eastern Hotel | hotel | 52 | ~17 | measured in an aerial photo | [way/261031114](https://www.openstreetmap.org/way/261031114) |
+| 14 | Bayo Condotel | apartments | 50 | ~16 | satellite, rough | [way/524503368](https://www.openstreetmap.org/way/524503368) |
+| 15 | Sunnymede IT Center Building | office | 49 | 10 | measured in an aerial photo | [way/182812094](https://www.openstreetmap.org/way/182812094) |
+| 16 | Go Hotels Timog | hotel | 49 | 13 | OSM height | [way/260881184](https://www.openstreetmap.org/way/260881184) |
+| 17 | Bright Place Condominium | residential | 49 | 14 | measured in an aerial photo | [way/260902214](https://www.openstreetmap.org/way/260902214) |
+| 18 | Crown 88 Condominium |  | 48 | 14 | measured in an aerial photo | [way/75032758](https://www.openstreetmap.org/way/75032758) |
+| 19 | Imperial Palace Suites | hotel | 45 | 12 | OSM height | [way/29493005](https://www.openstreetmap.org/way/29493005) |
+| 20 | The Forum | office | 45 | 12 | OSM height | [way/694938155](https://www.openstreetmap.org/way/694938155) |
+| 21 | SSS Main Building | office | 45 | 12 | OSM height | [way/82699896](https://www.openstreetmap.org/way/82699896) |
+| 22 | MPire Center | office | 45 | 12 | OSM height | [way/525356139](https://www.openstreetmap.org/way/525356139) |
+| 23 | Quezon City Meetings, Incentives, Conference & Exhibitions Center |  | 45 | ~14 | satellite, rough | [way/1147263553](https://www.openstreetmap.org/way/1147263553) |
+| 24 | Medical Arts Building |  | 43 | ~14 | satellite, rough | [way/122485196](https://www.openstreetmap.org/way/122485196) |
+| 25 | Cyberpod Two | commercial | 41 | 13 | OSM floors | [way/123745123](https://www.openstreetmap.org/way/123745123) |
+| 26 | Cyberpod Three | commercial | 41 | 13 | OSM floors | [way/251261183](https://www.openstreetmap.org/way/251261183) |
+| 27 | Cyberpod One | commercial | 41 | 13 | measured in an aerial photo | [way/41246190](https://www.openstreetmap.org/way/41246190) |
+| 28 | B Hotel | hotel | 41 | 10 | OSM height | [way/408683546](https://www.openstreetmap.org/way/408683546) |
+| 29 | DN One Corporate Center | commercial | 40 | 10 | measured in an aerial photo | [way/261031555](https://www.openstreetmap.org/way/261031555) |
+| 30 | CRS Building | public | 38 | 12 | OSM floors | [way/804055394](https://www.openstreetmap.org/way/804055394) |
+| 31 | RGI Corporate Building |  | 38 | ~12 | satellite, rough | [way/260880721](https://www.openstreetmap.org/way/260880721) |
+| 32 | Red Planet Timog | hotel | 38 | 10 | OSM height | [way/408683429](https://www.openstreetmap.org/way/408683429) |
+| 33 | Hop Inn | hotel | 37 | ~12 | satellite, rough | [way/1060960832](https://www.openstreetmap.org/way/1060960832) |
+| 34 | A. Francisco Gold Condominium 2 |  | 36 | ~12 | satellite, rough | [way/41245951](https://www.openstreetmap.org/way/41245951) |
+| 35 | Future Point Plaza 2 | residential | 36 | 12 | measured in an aerial photo | [way/134365779](https://www.openstreetmap.org/way/134365779) |
+| 36 | Centro Plaza |  | 35 | ~11 | satellite, rough | [way/99500221](https://www.openstreetmap.org/way/99500221) |
+| 37 | TAM Building | public | 35 | 9 | OSM height | [way/560350226](https://www.openstreetmap.org/way/560350226) |
+| 38 | CVEA Building | public | 35 | 9 | OSM height | [way/560350227](https://www.openstreetmap.org/way/560350227) |
+| 39 | Hotel Sogo | hotel | 34 | 9 | OSM height | [way/524238326](https://www.openstreetmap.org/way/524238326) |
+| 40 | Hive Hotel & Convention Place | hotel | 34 | ~11 | satellite, rough | [way/524238331](https://www.openstreetmap.org/way/524238331) |
+| 41 | Victoria One Building |  | 34 | ~11 | measured in an aerial photo | [way/524491530](https://www.openstreetmap.org/way/524491530) |
+| 42 | Pacific Century Tower | office | 33 | 9 | measured in an aerial photo | [way/987560997](https://www.openstreetmap.org/way/987560997) |
+| 43 | QC Civic Center A | public | 32 | 10 | OSM floors | [way/223101348](https://www.openstreetmap.org/way/223101348) |
+| 44 | QC Civic Center B | public | 32 | 10 | OSM floors | [way/223101349](https://www.openstreetmap.org/way/223101349) |
+| 45 | Coher Center | commercial | 32 | 10 | OSM floors | [way/261031556](https://www.openstreetmap.org/way/261031556) |
+| 46 | № 96 Nordstrum Place |  | 32 | 10 | OSM floors | [way/582794919](https://www.openstreetmap.org/way/582794919) |
+| 47 | Aberdeen Court |  | 30 | 8 | OSM height | [way/261031076](https://www.openstreetmap.org/way/261031076) |
+| 48 | Universal Tower | commercial | 30 | 10 | OSM height | [way/695762188](https://www.openstreetmap.org/way/695762188) |
+| 49 | National Irrigation Administration | office | 29 | ~9 | satellite, rough | [way/27786028](https://www.openstreetmap.org/way/27786028) |
+| 50 | The Ignacia Place | commercial | 29 | 10 | measured in an aerial photo | [way/107508751](https://www.openstreetmap.org/way/107508751) |
+| 51 | SJB Condominium | residential | 29 | ~9 | satellite, rough | [way/261045000](https://www.openstreetmap.org/way/261045000) |
+| 52 | Pacific Corporate Center |  | 29 | ~9 | satellite, rough | [way/98320455](https://www.openstreetmap.org/way/98320455) |
+| 53 | CBT Condominium | residential | 26 | 7 | OSM height | [way/109688448](https://www.openstreetmap.org/way/109688448) |
+| 54 | National Electrification Administration | public | 26 | 7 | OSM height | [way/177930639](https://www.openstreetmap.org/way/177930639) |
+| 55 | Sequoia Hotel | hotel | 26 | ~8 | measured in an aerial photo | [way/363338575](https://www.openstreetmap.org/way/363338575) |
+| 56 | Office of the Ombudsman Annex Building | office | 26 | 8 | measured in an aerial photo | [way/559120890](https://www.openstreetmap.org/way/559120890) |
+| 57 | DDT Sky Tower | construction | 26 | 65 | measured in an aerial photo | [way/655567674](https://www.openstreetmap.org/way/655567674) |
+| 58 | Caswynn Building | commercial | 26 | 8 | OSM floors | [way/260771998](https://www.openstreetmap.org/way/260771998) |
 
 ## Other named buildings: 330
 
