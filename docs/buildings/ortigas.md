@@ -203,14 +203,14 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 28 | PLDT |  | 48 | 15 | OSM floors | [way/67302297](https://www.openstreetmap.org/way/67302297) |
 | 29 | Crisanta Tower | apartments | 48 | 15 | OSM floors | [way/131940368](https://www.openstreetmap.org/way/131940368) |
 | 30 | Meralco Building | office | 47 | 14 | OSM floors | [way/30213089](https://www.openstreetmap.org/way/30213089) |
-| 31 | Asian Development Bank, main block |  | 45 | 10 | measured in an aerial photo | [way/531970175](https://www.openstreetmap.org/way/531970175) |
-| 32 | Robinsons Cybergate Plaza | commercial | 44 | 12 | OSM height | [way/30756148](https://www.openstreetmap.org/way/30756148) |
-| 33 | DMG Building | office | 44 | 12 | OSM height | [way/60009819](https://www.openstreetmap.org/way/60009819) |
-| 34 | SM Megamall Building C | commercial | 44 | 12 | OSM height | [way/126782556](https://www.openstreetmap.org/way/126782556) |
-| 35 | Dayton Tower 2 | apartments | 44 | 12 | OSM height | [way/389328487](https://www.openstreetmap.org/way/389328487) |
-| 36 | Carlton Tower 2 | apartments | 44 | 12 | OSM height | [way/541832087](https://www.openstreetmap.org/way/541832087) |
-| 37 | Fairfax Tower 3 | apartments | 44 | 12 | OSM height | [way/541832091](https://www.openstreetmap.org/way/541832091) |
-| 38 | One Libertad Place | residential | 44 | 12 | OSM height | [way/687015752](https://www.openstreetmap.org/way/687015752) |
+| 31 | Robinsons Cybergate Plaza | commercial | 44 | 12 | OSM height | [way/30756148](https://www.openstreetmap.org/way/30756148) |
+| 32 | DMG Building | office | 44 | 12 | OSM height | [way/60009819](https://www.openstreetmap.org/way/60009819) |
+| 33 | SM Megamall Building C | commercial | 44 | 12 | OSM height | [way/126782556](https://www.openstreetmap.org/way/126782556) |
+| 34 | Dayton Tower 2 | apartments | 44 | 12 | OSM height | [way/389328487](https://www.openstreetmap.org/way/389328487) |
+| 35 | Carlton Tower 2 | apartments | 44 | 12 | OSM height | [way/541832087](https://www.openstreetmap.org/way/541832087) |
+| 36 | Fairfax Tower 3 | apartments | 44 | 12 | OSM height | [way/541832091](https://www.openstreetmap.org/way/541832091) |
+| 37 | One Libertad Place | residential | 44 | 12 | OSM height | [way/687015752](https://www.openstreetmap.org/way/687015752) |
+| 38 | Asian Development Bank, main block |  | 43 | 10 | measured in an aerial photo | [way/531970175](https://www.openstreetmap.org/way/531970175) |
 | 39 | Asian Development Bank, west wing |  | 43 | ~14 | measured in an aerial photo | [way/794397598](https://www.openstreetmap.org/way/794397598) |
 | 40 | Residences at the Galleon | construction | 43 | ~14 | satellite, rough | [way/1254106712](https://www.openstreetmap.org/way/1254106712) |
 | 41 | Greenrich Mansion |  | 41 | ~13 | satellite, rough | [way/30177137](https://www.openstreetmap.org/way/30177137) |
