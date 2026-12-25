@@ -4,11 +4,11 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 448 |
+| Front and roof | 446 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 500 |
+| The front, not the roof | 505 |
 | Only the lower floors | 104 |
-| Nothing usable | 1328 |
+| Nothing usable | 1325 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
@@ -448,13 +448,14 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 304
+## Not sure about the roof only: 306
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
 | Trump Tower at Century City | Makati | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.565174,121.028301) |  |
 | Shangri-La at the Fort | BGC | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.552482,121.046780) |  |
 | The Suites at One Bonifacio High Street | BGC | 227 m | [open](https://www.google.com/maps/search/?api=1&query=14.551503,121.046363) |  |
+| BSA Twin Towers | Ortigas | 221 m | [open](https://www.google.com/maps/search/?api=1&query=14.585952,121.058323) | [Commons](https://commons.wikimedia.org/wiki/Category:BSA_Twin_Towers) |
 | One Shangri-La Place | Ortigas | 217 m | [open](https://www.google.com/maps/search/?api=1&query=14.581667,121.055666) | [Commons](https://commons.wikimedia.org/wiki/Category:One_Shangri-La_Place_Towers) |
 | Milano Residences | Makati | 216 m | [open](https://www.google.com/maps/search/?api=1&query=14.567064,121.027301) |  |
 | Century Spire Residence | Makati | 216 m | [open](https://www.google.com/maps/search/?api=1&query=14.566373,121.028156) |  |
@@ -484,7 +485,6 @@ Without a name on the map (42):
 | Soho Central Private Residences | Ortigas | 177 m | [open](https://www.google.com/maps/search/?api=1&query=14.579190,121.055457) |  |
 | Ayala Triangle Gardens Tower 2 | Makati | 175 m | [open](https://www.google.com/maps/search/?api=1&query=14.557636,121.025481) |  |
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
-| BSA Twin Towers | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.585952,121.058323) | [Commons](https://commons.wikimedia.org/wiki/Category:BSA_Twin_Towers) |
 | Jollibee Tower | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.587940,121.062095) |  |
 | Solaire Resort North | Quezon City | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.650012,121.034853) |  |
 | Joya Towers & Lofts Tower 1 | Mandaluyong | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.565168,121.037612) |  |
@@ -652,6 +652,7 @@ Without a name on the map (42):
 | The Columns Ayala Avenue | Makati | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
+| The Medical City | Pasig | 91 m | [open](https://www.google.com/maps/search/?api=1&query=14.589860,121.069338) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |
 | Astoria Plaza | Ortigas | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.577505,121.059559) |  |
 | South Insula | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634935,121.036481) |  |
@@ -708,6 +709,7 @@ Without a name on the map (42):
 | Vertis North Corporate Center 2 | Quezon City | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.651938,121.035655) |  |
 | Vertis North Corporate Center 3 | Quezon City | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.651902,121.036093) |  |
 | Garden Island Condoville 1 | Cubao | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.611834,121.037143) |  |
+| The Medical City, doctors' tower | Pasig | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.589592,121.069292) |  |
 | Metrobank Plaza | Makati | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.560285,121.028944) |  |
 | Citiland Condominium 10 Tower 2 | Makati | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.560607,121.017472) |  |
 | BDO Plaza | Makati | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.558629,121.025666) |  |
