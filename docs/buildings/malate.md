@@ -7,7 +7,7 @@ Heights come from OpenStreetMap's `height` tag, from its floor count, from publi
 known landmarks, or are estimates (marked `estimate`, floors marked `~`). Missing or wrong names can
 be fixed on openstreetmap.org and will show up after the next rebuild.
 
-## Skyscrapers (150 m and taller): 12
+## Skyscrapers (150 m and taller): 13
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -21,65 +21,65 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 8 | Victoria de Manila 2 | construction | 161 | 11 | OSM floors | [way/533298894](https://www.openstreetmap.org/way/533298894) |
 | 9 | Birch Tower | residential | 160 | 52 | measured in an aerial photo | [way/533298902](https://www.openstreetmap.org/way/533298902) |
 | 10 | Victoria de Malate | construction | 156 | 45 | OSM height | [way/1063921925](https://www.openstreetmap.org/way/1063921925) |
-| 11 | Vista Taft | residential | 150 | 4 | OSM floors | [way/247956522](https://www.openstreetmap.org/way/247956522) |
-| 12 | Torre Lorenzo | residential | 150 | 7 | OSM floors | [way/1061261883](https://www.openstreetmap.org/way/1061261883) |
+| 11 | Century Peak Tower | hotel | 153 | 40 | measured in an aerial photo | [way/533298898](https://www.openstreetmap.org/way/533298898) |
+| 12 | Vista Taft | residential | 150 | 4 | OSM floors | [way/247956522](https://www.openstreetmap.org/way/247956522) |
+| 13 | Torre Lorenzo | residential | 150 | 7 | OSM floors | [way/1061261883](https://www.openstreetmap.org/way/1061261883) |
 
-## High-rises (60 to 150 m): 52
+## High-rises (60 to 150 m): 51
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Sunview Palace | hotel | 143 | ~46 | measured in an aerial photo | [way/90305613](https://www.openstreetmap.org/way/90305613) |
 | 2 | University Tower | residential | 143 | 4 | OSM floors | [way/163674443](https://www.openstreetmap.org/way/163674443) |
 | 3 | One Taft Residences |  | 143 | 7 | OSM floors | [way/267170844](https://www.openstreetmap.org/way/267170844) |
-| 4 | Century Peak Tower | hotel | 142 | 40 | measured in an aerial photo | [way/533298898](https://www.openstreetmap.org/way/533298898) |
-| 5 | Malate Bayview Mansion | residential | 141 | 5 | OSM floors | [way/38744102](https://www.openstreetmap.org/way/38744102) |
-| 6 | Manila Residences | residential | 139 | 7 | OSM floors | [way/814479108](https://www.openstreetmap.org/way/814479108) |
-| 7 | Plumeria Heights | construction | 139 | 8 | OSM floors | [way/1061261885](https://www.openstreetmap.org/way/1061261885) |
-| 8 | 8 Adriatico | residential | 139 | 42 | measured in an aerial photo | [way/367262432](https://www.openstreetmap.org/way/367262432) |
-| 9 | Harvard Suites | construction | 136 | 5 | OSM floors | [way/308596436](https://www.openstreetmap.org/way/308596436) |
-| 10 | D University Place |  | 136 | 7 | OSM floors | [way/603184606](https://www.openstreetmap.org/way/603184606) |
-| 11 | Land Bank of the Philippines | commercial | 134 | ~43 | measured in an aerial photo | [way/34365411](https://www.openstreetmap.org/way/34365411) |
-| 12 | 3 Torre Lorenzo | residential | 132 | 37 | OSM height | [way/262834431](https://www.openstreetmap.org/way/262834431) |
-| 13 | Victoria de Manila | residential | 132 | 8 | OSM floors | [way/190916824](https://www.openstreetmap.org/way/190916824) |
-| 14 | Vista GL Taft | residential | 132 | ~43 | measured in an aerial photo | [way/277981586](https://www.openstreetmap.org/way/277981586) |
-| 15 | Manila Executive Regency | residential | 126 | ~41 | measured in an aerial photo | [way/89830977](https://www.openstreetmap.org/way/89830977) |
-| 16 | Royal Plaza | residential | 125 | 8 | OSM floors | [way/38744402](https://www.openstreetmap.org/way/38744402) |
-| 17 | 2 Torre Lorenzo | residential | 122 | 35 | OSM height | [way/291478095](https://www.openstreetmap.org/way/291478095) |
-| 18 | Three Adriatico Place |  | 121 | ~39 | measured in an aerial photo | [way/130532100](https://www.openstreetmap.org/way/130532100) |
-| 19 | Mayfair Tower |  | 110 | ~35 | measured in an aerial photo | [way/86401784](https://www.openstreetmap.org/way/86401784) |
+| 4 | Malate Bayview Mansion | residential | 141 | 5 | OSM floors | [way/38744102](https://www.openstreetmap.org/way/38744102) |
+| 5 | Manila Residences | residential | 139 | 7 | OSM floors | [way/814479108](https://www.openstreetmap.org/way/814479108) |
+| 6 | Plumeria Heights | construction | 139 | 8 | OSM floors | [way/1061261885](https://www.openstreetmap.org/way/1061261885) |
+| 7 | 8 Adriatico | residential | 139 | 42 | measured in an aerial photo | [way/367262432](https://www.openstreetmap.org/way/367262432) |
+| 8 | Harvard Suites | construction | 136 | 5 | OSM floors | [way/308596436](https://www.openstreetmap.org/way/308596436) |
+| 9 | D University Place |  | 136 | 7 | OSM floors | [way/603184606](https://www.openstreetmap.org/way/603184606) |
+| 10 | Land Bank of the Philippines | commercial | 134 | ~43 | measured in an aerial photo | [way/34365411](https://www.openstreetmap.org/way/34365411) |
+| 11 | 3 Torre Lorenzo | residential | 132 | 37 | OSM height | [way/262834431](https://www.openstreetmap.org/way/262834431) |
+| 12 | Victoria de Manila | residential | 132 | 8 | OSM floors | [way/190916824](https://www.openstreetmap.org/way/190916824) |
+| 13 | Vista GL Taft | residential | 132 | ~43 | measured in an aerial photo | [way/277981586](https://www.openstreetmap.org/way/277981586) |
+| 14 | Royal Plaza | residential | 125 | 8 | OSM floors | [way/38744402](https://www.openstreetmap.org/way/38744402) |
+| 15 | 2 Torre Lorenzo | residential | 122 | 35 | OSM height | [way/291478095](https://www.openstreetmap.org/way/291478095) |
+| 16 | Three Adriatico Place |  | 121 | ~39 | measured in an aerial photo | [way/130532100](https://www.openstreetmap.org/way/130532100) |
+| 17 | Manila Executive Regency | residential | 120 | ~39 | measured in an aerial photo | [way/89830977](https://www.openstreetmap.org/way/89830977) |
+| 18 | Mayfair Tower |  | 110 | ~35 | measured in an aerial photo | [way/86401784](https://www.openstreetmap.org/way/86401784) |
+| 19 | Manila Residences Bocobo | residential | 108 | ~35 | measured in an aerial photo | [way/90123959](https://www.openstreetmap.org/way/90123959) |
 | 20 | W.H. Taft Residences | residential | 107 | 30 | OSM height | [way/291478090](https://www.openstreetmap.org/way/291478090) |
 | 21 | La Nobleza Terrazas | residential | 106 | ~34 | measured in an aerial photo | [way/823295207](https://www.openstreetmap.org/way/823295207) |
 | 22 | One Archers' Place | residential | 104 | 4 | OSM floors | [way/68194577](https://www.openstreetmap.org/way/68194577) |
-| 23 | Manila Residences Bocobo | residential | 104 | ~34 | measured in an aerial photo | [way/90123959](https://www.openstreetmap.org/way/90123959) |
-| 24 | EGI Taft Tower | residential | 104 | 8 | OSM floors | [way/162097326](https://www.openstreetmap.org/way/162097326) |
-| 25 | Baywatch Tower | hotel | 104 | 29 | OSM height | [way/308673918](https://www.openstreetmap.org/way/308673918) |
-| 26 | Eton Baypark Manila |  | 102 | ~33 | measured in an aerial photo | [way/89760235](https://www.openstreetmap.org/way/89760235) |
-| 27 | Hollywood Suites | construction | 100 | 28 | OSM height | [way/308695369](https://www.openstreetmap.org/way/308695369) |
-| 28 | Space Taft | residential | 97 | 4 | OSM floors | [way/308596464](https://www.openstreetmap.org/way/308596464) |
-| 29 | Le Mirage de Malate |  | 96 | 27 | OSM height | [way/122383428](https://www.openstreetmap.org/way/122383428) |
-| 30 | Brother Andrew Gonzalez Hall | university | 90 | 20 | OSM height | [way/68194576](https://www.openstreetmap.org/way/68194576) |
-| 31 | Bay Area Suites | residential | 89 | 3 | OSM floors | [way/308531513](https://www.openstreetmap.org/way/308531513) |
-| 32 | Primark Head Office | office | 88 | 28 | OSM floors | [way/162102794](https://www.openstreetmap.org/way/162102794) |
-| 33 | Malate Adriatico Grand Residences |  | 86 | 5 | OSM floors | [way/267171295](https://www.openstreetmap.org/way/267171295) |
-| 34 | Torre Lorenzo Plaza | residential | 82 | 6 | OSM floors | [way/162104050](https://www.openstreetmap.org/way/162104050) |
-| 35 | New National Institutes of Health Building | university | 79 | ~25 | satellite, rough | [way/922806737](https://www.openstreetmap.org/way/922806737) |
-| 36 | G-Square Residences | residential | 79 | 4 | OSM floors | [way/145657665](https://www.openstreetmap.org/way/145657665) |
-| 37 | Times Plaza | commercial | 78 | ~25 | measured in an aerial photo | [way/74866702](https://www.openstreetmap.org/way/74866702) |
-| 38 | Ocean Tower |  | 75 | 5 | OSM floors | [way/128969958](https://www.openstreetmap.org/way/128969958) |
-| 39 | Providence Tower | residential | 75 | 4 | OSM floors | [way/165408105](https://www.openstreetmap.org/way/165408105) |
-| 40 | Imperial Bayfront Tower |  | 72 | ~23 | measured in an aerial photo | [way/308673843](https://www.openstreetmap.org/way/308673843) |
-| 41 | The Pearl Manila Hotel |  | 71 | ~23 | measured in an aerial photo | [way/91233254](https://www.openstreetmap.org/way/91233254) |
-| 42 | Adriatico Square | commercial | 68 | ~22 | measured in an aerial photo | [way/38744074](https://www.openstreetmap.org/way/38744074) |
-| 43 | Marc 2000 Tower | office | 68 | 19 | OSM height | [way/50834793](https://www.openstreetmap.org/way/50834793) |
-| 44 | Mahogany Tower | apartments | 68 | 19 | OSM height | [way/1068060799](https://www.openstreetmap.org/way/1068060799) |
-| 45 | Spiol Resources | apartments | 64 | 18 | OSM height | [way/277961469](https://www.openstreetmap.org/way/277961469) |
-| 46 | Narra Tower | apartments | 64 | 18 | OSM height | [way/567079367](https://www.openstreetmap.org/way/567079367) |
-| 47 | Mango Tower | apartments | 64 | 18 | OSM height | [way/601629815](https://www.openstreetmap.org/way/601629815) |
-| 48 | Standford Tower | residential | 63 | 3 | OSM floors | [way/308599234](https://www.openstreetmap.org/way/308599234) |
-| 49 | Red Planet Manila Bay |  | 62 | ~20 | measured in an aerial photo | [way/89770558](https://www.openstreetmap.org/way/89770558) |
-| 50 | Wynn Plaza |  | 61 | 3 | OSM height | [way/124694592](https://www.openstreetmap.org/way/124694592) |
-| 51 | Malate Crown Plaza | residential | 61 | 17 | OSM height | [way/308674944](https://www.openstreetmap.org/way/308674944) |
-| 52 | Mandarin Tower | apartments | 61 | 17 | OSM height | [way/567079366](https://www.openstreetmap.org/way/567079366) |
+| 23 | EGI Taft Tower | residential | 104 | 8 | OSM floors | [way/162097326](https://www.openstreetmap.org/way/162097326) |
+| 24 | Baywatch Tower | hotel | 104 | 29 | OSM height | [way/308673918](https://www.openstreetmap.org/way/308673918) |
+| 25 | Eton Baypark Manila |  | 102 | ~33 | measured in an aerial photo | [way/89760235](https://www.openstreetmap.org/way/89760235) |
+| 26 | Hollywood Suites | construction | 100 | 28 | OSM height | [way/308695369](https://www.openstreetmap.org/way/308695369) |
+| 27 | Space Taft | residential | 97 | 4 | OSM floors | [way/308596464](https://www.openstreetmap.org/way/308596464) |
+| 28 | Le Mirage de Malate |  | 96 | 27 | OSM height | [way/122383428](https://www.openstreetmap.org/way/122383428) |
+| 29 | Brother Andrew Gonzalez Hall | university | 90 | 20 | OSM height | [way/68194576](https://www.openstreetmap.org/way/68194576) |
+| 30 | Bay Area Suites | residential | 89 | 3 | OSM floors | [way/308531513](https://www.openstreetmap.org/way/308531513) |
+| 31 | Primark Head Office | office | 88 | 28 | OSM floors | [way/162102794](https://www.openstreetmap.org/way/162102794) |
+| 32 | Malate Adriatico Grand Residences |  | 86 | 5 | OSM floors | [way/267171295](https://www.openstreetmap.org/way/267171295) |
+| 33 | Torre Lorenzo Plaza | residential | 82 | 6 | OSM floors | [way/162104050](https://www.openstreetmap.org/way/162104050) |
+| 34 | New National Institutes of Health Building | university | 79 | ~25 | satellite, rough | [way/922806737](https://www.openstreetmap.org/way/922806737) |
+| 35 | G-Square Residences | residential | 79 | 4 | OSM floors | [way/145657665](https://www.openstreetmap.org/way/145657665) |
+| 36 | Times Plaza | commercial | 78 | ~25 | measured in an aerial photo | [way/74866702](https://www.openstreetmap.org/way/74866702) |
+| 37 | Ocean Tower |  | 75 | 5 | OSM floors | [way/128969958](https://www.openstreetmap.org/way/128969958) |
+| 38 | Providence Tower | residential | 75 | 4 | OSM floors | [way/165408105](https://www.openstreetmap.org/way/165408105) |
+| 39 | Imperial Bayfront Tower |  | 72 | ~23 | measured in an aerial photo | [way/308673843](https://www.openstreetmap.org/way/308673843) |
+| 40 | The Pearl Manila Hotel |  | 71 | ~23 | measured in an aerial photo | [way/91233254](https://www.openstreetmap.org/way/91233254) |
+| 41 | Adriatico Square | commercial | 68 | ~22 | measured in an aerial photo | [way/38744074](https://www.openstreetmap.org/way/38744074) |
+| 42 | Marc 2000 Tower | office | 68 | 19 | OSM height | [way/50834793](https://www.openstreetmap.org/way/50834793) |
+| 43 | Mahogany Tower | apartments | 68 | 19 | OSM height | [way/1068060799](https://www.openstreetmap.org/way/1068060799) |
+| 44 | Spiol Resources | apartments | 64 | 18 | OSM height | [way/277961469](https://www.openstreetmap.org/way/277961469) |
+| 45 | Narra Tower | apartments | 64 | 18 | OSM height | [way/567079367](https://www.openstreetmap.org/way/567079367) |
+| 46 | Mango Tower | apartments | 64 | 18 | OSM height | [way/601629815](https://www.openstreetmap.org/way/601629815) |
+| 47 | Standford Tower | residential | 63 | 3 | OSM floors | [way/308599234](https://www.openstreetmap.org/way/308599234) |
+| 48 | Red Planet Manila Bay |  | 62 | ~20 | measured in an aerial photo | [way/89770558](https://www.openstreetmap.org/way/89770558) |
+| 49 | Wynn Plaza |  | 61 | 3 | OSM height | [way/124694592](https://www.openstreetmap.org/way/124694592) |
+| 50 | Malate Crown Plaza | residential | 61 | 17 | OSM height | [way/308674944](https://www.openstreetmap.org/way/308674944) |
+| 51 | Mandarin Tower | apartments | 61 | 17 | OSM height | [way/567079366](https://www.openstreetmap.org/way/567079366) |
 
 ## Mid-rises (24 to 60 m): 97
 
@@ -154,23 +154,23 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 67 | UN Residences |  | 32 | 10 | OSM floors | [way/449823057](https://www.openstreetmap.org/way/449823057) |
 | 68 | Manila Science High School | school | 32 | 10 | OSM floors | [way/1175528040](https://www.openstreetmap.org/way/1175528040) |
 | 69 | GLC Building |  | 32 | 8 | measured in an aerial photo | [way/90128945](https://www.openstreetmap.org/way/90128945) |
-| 70 | Pacific Place Apartelle Suites |  | 31 | ~10 | measured in an aerial photo | [way/90162272](https://www.openstreetmap.org/way/90162272) |
-| 71 | Citigold Building | commercial | 30 | 10 | OSM height | [way/244384560](https://www.openstreetmap.org/way/244384560) |
-| 72 | Ferguson Park Tower |  | 29 | ~9 | measured in an aerial photo | [way/89832670](https://www.openstreetmap.org/way/89832670) |
-| 73 | Vieve Hotel |  | 29 | 8 | measured in an aerial photo | [way/308587996](https://www.openstreetmap.org/way/308587996) |
-| 74 | Atlantis Beacon Tower |  | 29 | 8 | OSM floors | [way/165407395](https://www.openstreetmap.org/way/165407395) |
-| 75 | S&L Building |  | 29 | 9 | OSM floors | [way/267171202](https://www.openstreetmap.org/way/267171202) |
-| 76 | Manila Manor Hotel |  | 29 | 9 | OSM floors | [way/297884223](https://www.openstreetmap.org/way/297884223) |
-| 77 | Primer Star Center |  | 29 | 9 | OSM floors | [way/362553439](https://www.openstreetmap.org/way/362553439) |
-| 78 | Tropicana Suites |  | 29 | 9 | OSM floors | [way/820822642](https://www.openstreetmap.org/way/820822642) |
-| 79 | Dakota Residences |  | 29 | 8 | OSM height | [way/38530469](https://www.openstreetmap.org/way/38530469) |
-| 80 | T.M. Kalaw Center |  | 28 | 9 | measured in an aerial photo | [way/90139029](https://www.openstreetmap.org/way/90139029) |
-| 81 | Asia Plaza | construction | 28 | 8 | OSM height | [way/1061988733](https://www.openstreetmap.org/way/1061988733) |
-| 82 | National Museum of Fine Arts |  | 28 | ~9 | measured in an aerial photo | [relation/61326](https://www.openstreetmap.org/relation/61326) |
-| 83 | Dr. Carlos Tiu Building |  | 27 | 8 | measured in an aerial photo | [way/1241836090](https://www.openstreetmap.org/way/1241836090) |
-| 84 | San Luis Terraces |  | 26 | 8 | measured in an aerial photo | [way/90138829](https://www.openstreetmap.org/way/90138829) |
-| 85 | Segundina Building |  | 26 | 7 | OSM floors | [way/89776539](https://www.openstreetmap.org/way/89776539) |
-| 86 | Magsaysay |  | 26 | 8 | OSM floors | [way/90160687](https://www.openstreetmap.org/way/90160687) |
+| 70 | Magsaysay |  | 31 | 8 | measured in an aerial photo | [way/90160687](https://www.openstreetmap.org/way/90160687) |
+| 71 | Pacific Place Apartelle Suites |  | 31 | ~10 | measured in an aerial photo | [way/90162272](https://www.openstreetmap.org/way/90162272) |
+| 72 | Citigold Building | commercial | 30 | 10 | OSM height | [way/244384560](https://www.openstreetmap.org/way/244384560) |
+| 73 | Ferguson Park Tower |  | 29 | ~9 | measured in an aerial photo | [way/89832670](https://www.openstreetmap.org/way/89832670) |
+| 74 | Vieve Hotel |  | 29 | 8 | measured in an aerial photo | [way/308587996](https://www.openstreetmap.org/way/308587996) |
+| 75 | Atlantis Beacon Tower |  | 29 | 8 | OSM floors | [way/165407395](https://www.openstreetmap.org/way/165407395) |
+| 76 | S&L Building |  | 29 | 9 | OSM floors | [way/267171202](https://www.openstreetmap.org/way/267171202) |
+| 77 | Manila Manor Hotel |  | 29 | 9 | OSM floors | [way/297884223](https://www.openstreetmap.org/way/297884223) |
+| 78 | Primer Star Center |  | 29 | 9 | OSM floors | [way/362553439](https://www.openstreetmap.org/way/362553439) |
+| 79 | Tropicana Suites |  | 29 | 9 | OSM floors | [way/820822642](https://www.openstreetmap.org/way/820822642) |
+| 80 | Dakota Residences |  | 29 | 8 | OSM height | [way/38530469](https://www.openstreetmap.org/way/38530469) |
+| 81 | T.M. Kalaw Center |  | 28 | 9 | measured in an aerial photo | [way/90139029](https://www.openstreetmap.org/way/90139029) |
+| 82 | Asia Plaza | construction | 28 | 8 | OSM height | [way/1061988733](https://www.openstreetmap.org/way/1061988733) |
+| 83 | National Museum of Fine Arts |  | 28 | ~9 | measured in an aerial photo | [relation/61326](https://www.openstreetmap.org/relation/61326) |
+| 84 | Dr. Carlos Tiu Building |  | 27 | 8 | measured in an aerial photo | [way/1241836090](https://www.openstreetmap.org/way/1241836090) |
+| 85 | San Luis Terraces |  | 26 | 8 | measured in an aerial photo | [way/90138829](https://www.openstreetmap.org/way/90138829) |
+| 86 | Segundina Building |  | 26 | 7 | OSM floors | [way/89776539](https://www.openstreetmap.org/way/89776539) |
 | 87 | OSM Building |  | 26 | 8 | OSM floors | [way/308673837](https://www.openstreetmap.org/way/308673837) |
 | 88 | Splendor Place |  | 26 | 8 | OSM floors | [way/308677437](https://www.openstreetmap.org/way/308677437) |
 | 89 | ELS Tower |  | 26 | 8 | OSM floors | [way/308689772](https://www.openstreetmap.org/way/308689772) |

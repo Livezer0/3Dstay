@@ -4,9 +4,9 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 449 |
+| Front and roof | 450 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 499 |
+| The front, not the roof | 498 |
 | Only the lower floors | 104 |
 | Nothing usable | 1328 |
 
@@ -448,7 +448,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 303
+## Not sure about the roof only: 302
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -539,7 +539,6 @@ Without a name on the map (42):
 | University Towers P. Noval | Binondo | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.606102,120.989695) |  |
 | South Tower | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.583648,121.049581) |  |
 | Activa Office Building | Cubao | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.622751,121.050284) |  |
-| 8 Adriatico | Malate | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.577854,120.982810) |  |
 | World Plaza | BGC | 138 m | [open](https://www.google.com/maps/search/?api=1&query=14.553259,121.047733) |  |
 | Robinsons Place Residence | Malate | 137 m | [open](https://www.google.com/maps/search/?api=1&query=14.576172,120.984057) |  |
 | Swire Elan Hotel Suites Modern | Cubao | 136 m | [open](https://www.google.com/maps/search/?api=1&query=14.603826,121.050955) |  |
