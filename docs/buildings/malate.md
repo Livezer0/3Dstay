@@ -35,7 +35,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 4 | Malate Bayview Mansion | residential | 141 | 5 | OSM floors | [way/38744102](https://www.openstreetmap.org/way/38744102) |
 | 5 | Manila Residences | residential | 139 | 7 | OSM floors | [way/814479108](https://www.openstreetmap.org/way/814479108) |
 | 6 | Plumeria Heights | construction | 139 | 8 | OSM floors | [way/1061261885](https://www.openstreetmap.org/way/1061261885) |
-| 7 | 8 Adriatico | residential | 139 | 42 | measured in an aerial photo | [way/367262432](https://www.openstreetmap.org/way/367262432) |
+| 7 | 8 Adriatico | residential | 137 | 42 | measured in an aerial photo | [way/367262432](https://www.openstreetmap.org/way/367262432) |
 | 8 | Harvard Suites | construction | 136 | 5 | OSM floors | [way/308596436](https://www.openstreetmap.org/way/308596436) |
 | 9 | D University Place |  | 136 | 7 | OSM floors | [way/603184606](https://www.openstreetmap.org/way/603184606) |
 | 10 | Land Bank of the Philippines | commercial | 134 | ~43 | measured in an aerial photo | [way/34365411](https://www.openstreetmap.org/way/34365411) |
