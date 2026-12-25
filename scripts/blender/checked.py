@@ -14,6 +14,7 @@ checked/<slug>.json: {"buildings": {"way/123": {
   "outline": [[lat, lon], ...], only when the map's outline is wrong
   "at":      [lat, lon] all metres below are measured from; without it from the middle of the outline's corners
   "looks":   {"tower": {facade, wall, glass, pattern, accent, accent_as: bands}, ...}, keys as in styles/
+  "main":    the look seen from afar, one of "looks"; without it the look of the last tier
   "tiers":   from the ground up, see below
   "roof":    [{"box": [east, north, length, width, height], "az": 45, "color": "#...", "top": colour of its roof, "z": its foot, the last tier's top if left out},
               {"drum": [east, north, diameter, height], ...}, {"tank": [east, north, length, diameter], "az": lying along, ...},
@@ -62,7 +63,7 @@ def as_style(spec, style=None):
     if spec.get("parts"):
         return {**(style or {}), "seen": spec.get("seen", "none"), "checked": spec["batch"], "src": spec.get("src", "photo"),
                 **({"floors": spec["floors"]} if spec.get("floors") else {})}
-    look = spec["looks"][spec["tiers"][-1].get("look") or next(iter(spec["looks"]))]
+    look = spec["looks"][spec.get("main") or spec["tiers"][-1].get("look") or next(iter(spec["looks"]))]
     return {**look, "h": spec["h"], "seen": spec.get("seen", "none"), **({"name": spec["name"]} if spec.get("name") else {}),
             **({"floors": spec["floors"]} if spec.get("floors") else {}), "checked": spec["batch"], "src": spec.get("src", "photo")}
 
