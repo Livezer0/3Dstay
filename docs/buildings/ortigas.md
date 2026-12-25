@@ -211,8 +211,8 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 36 | Fairfax Tower 3 | apartments | 44 | 12 | OSM height | [way/541832091](https://www.openstreetmap.org/way/541832091) |
 | 37 | One Libertad Place | residential | 44 | 12 | OSM height | [way/687015752](https://www.openstreetmap.org/way/687015752) |
 | 38 | Asian Development Bank, main block |  | 43 | 10 | measured in an aerial photo | [way/531970175](https://www.openstreetmap.org/way/531970175) |
-| 39 | Asian Development Bank, west wing |  | 43 | ~14 | measured in an aerial photo | [way/794397598](https://www.openstreetmap.org/way/794397598) |
-| 40 | Residences at the Galleon | construction | 43 | ~14 | satellite, rough | [way/1254106712](https://www.openstreetmap.org/way/1254106712) |
+| 39 | Residences at the Galleon | construction | 43 | ~14 | satellite, rough | [way/1254106712](https://www.openstreetmap.org/way/1254106712) |
+| 40 | Asian Development Bank, west wing |  | 42 | ~14 | measured in an aerial photo | [way/794397598](https://www.openstreetmap.org/way/794397598) |
 | 41 | Greenrich Mansion |  | 41 | ~13 | satellite, rough | [way/30177137](https://www.openstreetmap.org/way/30177137) |
 | 42 | Richville Hotel |  | 41 | ~13 | satellite, rough | [way/153739786](https://www.openstreetmap.org/way/153739786) |
 | 43 | Asian Development Bank, link |  | 40 | ~13 | measured in an aerial photo | [way/1151432054](https://www.openstreetmap.org/way/1151432054) |

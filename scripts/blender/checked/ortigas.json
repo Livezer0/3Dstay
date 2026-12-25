@@ -6670,7 +6670,7 @@
    "name": "Asian Development Bank, west wing",
    "seen": "front",
    "h": 35.7,
-   "top": 43.1,
+   "top": 42.1,
    "src": "photo",
    "at": [
     14.5875659,
@@ -6885,11 +6885,11 @@
     },
     {
      "box": [
-      -2.5,
-      23.25,
-      9.8,
-      11.5,
-      7.4
+      7.15,
+      19.2,
+      6.9,
+      8.4,
+      3.6
      ],
      "az": 90,
      "z": 35.7,
@@ -6898,11 +6898,24 @@
     },
     {
      "box": [
-      7.4,
-      19.0,
-      8.0,
+      -8.7,
+      19.2,
+      7.6,
+      8.4,
+      3.6
+     ],
+     "az": 90,
+     "z": 35.7,
+     "color": "#d8d8d4",
+     "top": "#d8d8d4"
+    },
+    {
+     "box": [
+      -0.6,
+      19.4,
+      8.6,
       8.8,
-      3.5
+      6.4
      ],
      "az": 90,
      "z": 35.7,
@@ -6911,11 +6924,11 @@
     },
     {
      "box": [
-      -11.2,
-      13.05,
-      7.2,
-      8.9,
-      3.5
+      -0.8,
+      11.75,
+      8.2,
+      6.5,
+      3.6
      ],
      "az": 90,
      "z": 35.7,
@@ -6924,24 +6937,11 @@
     },
     {
      "box": [
-      6.1,
-      -34.35,
-      6.6,
-      6.7,
-      4.6
-     ],
-     "az": 90,
-     "z": 35.7,
-     "color": "#d8d8d4",
-     "top": "#d8d8d4"
-    },
-    {
-     "box": [
-      -2.05,
-      -33.55,
-      9.5,
+      5.95,
+      -32.35,
+      7.5,
       8.3,
-      3.3
+      4.0
      ],
      "az": 90,
      "z": 35.7,
@@ -6950,16 +6950,55 @@
     },
     {
      "box": [
-      -10.2,
-      -35.0,
-      5.0,
-      5.4,
-      2.5
+      -2.25,
+      -26.65,
+      8.9,
+      5.7,
+      3.4
      ],
      "az": 90,
      "z": 35.7,
      "color": "#d8d8d4",
      "top": "#d8d8d4"
+    },
+    {
+     "box": [
+      -2.25,
+      -33.75,
+      8.9,
+      8.5,
+      5.7
+     ],
+     "az": 90,
+     "z": 35.7,
+     "color": "#d8d8d4",
+     "top": "#d8d8d4"
+    },
+    {
+     "box": [
+      -9.85,
+      -31.0,
+      6.3,
+      7.0,
+      4.5
+     ],
+     "az": 90,
+     "z": 35.7,
+     "color": "#a5a39d",
+     "top": "#a5a39d"
+    },
+    {
+     "box": [
+      -2.25,
+      -27.5,
+      5.1,
+      3.8,
+      0.06
+     ],
+     "az": 90,
+     "z": 39.1,
+     "color": "#34383b",
+     "top": "#34383b"
     }
    ],
    "looks": {
@@ -7047,7 +7086,7 @@
     "Mandaluyong_002 (from N, camera solved)",
     "Mandaluyong_005 (from NW, camera solved)"
    ],
-   "blocker": "S side and the W wall of the recess: no photo, drawn as plain walls. Rows of solar panels on the roof (under 2 m high) are left out. The map puts the N wall 5 m too far south and swaps the set-back with the link; the outline follows Mandaluyong_002 alone. Mandaluyong_005 is too loose there (13 px) to confirm it."
+   "blocker": "S side and the W wall of the recess: no photo, drawn as plain walls. Rows of solar panels on the roof (under 2 m high) are left out. The map puts the N wall 5 m too far south and swaps the set-back with the link; the outline follows Mandaluyong_002 alone. Mandaluyong_005 is too loose there (13 px) to confirm it. Roof houses at the S edge: Mandaluyong_002 puts them, and the S edge of the roof with them, about 4 m farther S than the map (2 px, less than the camera is good for), so they stand at their distance from the roof edge as in the photo, on the map outline. Of the low roof behind the N group only the E edge is seen; its W edge is taken in line with the block in front. What fills the gap between the tall block and the stair bay is not visible. A white frame with a dark cover on the roof near the SW corner is left out, as its height cannot be read."
   }
  }
 }
