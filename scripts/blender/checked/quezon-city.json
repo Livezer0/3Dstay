@@ -1562,24 +1562,24 @@
        17.55
       ],
       [
-       15.41,
-       25.93
+       16.2,
+       26.81
       ],
       [
-       14.47,
-       25.18
+       14.5,
+       25.46
       ],
       [
-       11.29,
-       29.17
+       9.65,
+       31.57
       ],
       [
-       13.64,
-       31.04
+       11.99,
+       33.43
       ],
       [
-       5.52,
-       42.21
+       6.19,
+       42.49
       ],
       [
        -17.7,
@@ -1596,7 +1596,39 @@
      ],
      "look": "grey",
      "sides": {
-      "SE": "grey"
+      "SE": {
+       "strips": [
+        [
+         0,
+         0.9038461538461539,
+         "grey"
+        ],
+        [
+         0.9038461538461539,
+         1,
+         "cream"
+        ]
+       ]
+      },
+      "NE": {
+       "strips": [
+        [
+         0.0,
+         0.3703,
+         "cream"
+        ],
+        [
+         0.3703,
+         0.6338,
+         null
+        ],
+        [
+         0.6338,
+         1.0,
+         "cream"
+        ]
+       ]
+      }
      },
      "bottom": 0,
      "panels": [
@@ -1758,24 +1790,24 @@
        17.55
       ],
       [
-       15.41,
-       25.93
+       16.2,
+       26.81
       ],
       [
-       14.47,
-       25.18
+       14.5,
+       25.46
       ],
       [
-       11.29,
-       29.17
+       9.65,
+       31.57
       ],
       [
-       13.64,
-       31.04
+       11.99,
+       33.43
       ],
       [
-       5.52,
-       42.21
+       6.19,
+       42.49
       ],
       [
        -17.7,
@@ -1802,7 +1834,7 @@
         [
          0.9038461538461539,
          1,
-         "blank"
+         "cream"
         ]
        ],
        "bays": 6.638297872340425
@@ -1811,16 +1843,16 @@
        "strips": [
         [
          0.0,
-         0.3254,
+         0.3703,
          "blank"
         ],
         [
-         0.3254,
-         0.503,
-         "side"
+         0.3703,
+         0.6338,
+         null
         ],
         [
-         0.503,
+         0.6338,
          1.0,
          "blank"
         ]
@@ -1998,6 +2030,438 @@
        "fill": true,
        "color": "#23282c",
        "out": 1.18
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         60.55
+        ],
+        [
+         31,
+         60.55
+        ],
+        [
+         31,
+         62.699999999999996
+        ],
+        [
+         29.1,
+         62.699999999999996
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         57.38
+        ],
+        [
+         31,
+         57.38
+        ],
+        [
+         31,
+         59.53
+        ],
+        [
+         29.1,
+         59.53
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         54.21
+        ],
+        [
+         31,
+         54.21
+        ],
+        [
+         31,
+         56.36
+        ],
+        [
+         29.1,
+         56.36
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         51.03
+        ],
+        [
+         31,
+         51.03
+        ],
+        [
+         31,
+         53.18
+        ],
+        [
+         29.1,
+         53.18
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         47.86
+        ],
+        [
+         31,
+         47.86
+        ],
+        [
+         31,
+         50.01
+        ],
+        [
+         29.1,
+         50.01
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         44.69
+        ],
+        [
+         31,
+         44.69
+        ],
+        [
+         31,
+         46.839999999999996
+        ],
+        [
+         29.1,
+         46.839999999999996
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         41.52
+        ],
+        [
+         31,
+         41.52
+        ],
+        [
+         31,
+         43.67
+        ],
+        [
+         29.1,
+         43.67
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         38.35
+        ],
+        [
+         31,
+         38.35
+        ],
+        [
+         31,
+         40.5
+        ],
+        [
+         29.1,
+         40.5
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         35.17
+        ],
+        [
+         31,
+         35.17
+        ],
+        [
+         31,
+         37.32
+        ],
+        [
+         29.1,
+         37.32
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         32.0
+        ],
+        [
+         31,
+         32.0
+        ],
+        [
+         31,
+         34.15
+        ],
+        [
+         29.1,
+         34.15
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         28.83
+        ],
+        [
+         31,
+         28.83
+        ],
+        [
+         31,
+         30.979999999999997
+        ],
+        [
+         29.1,
+         30.979999999999997
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         25.66
+        ],
+        [
+         31,
+         25.66
+        ],
+        [
+         31,
+         27.81
+        ],
+        [
+         29.1,
+         27.81
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         22.49
+        ],
+        [
+         31,
+         22.49
+        ],
+        [
+         31,
+         24.639999999999997
+        ],
+        [
+         29.1,
+         24.639999999999997
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         19.31
+        ],
+        [
+         31,
+         19.31
+        ],
+        [
+         31,
+         21.459999999999997
+        ],
+        [
+         29.1,
+         21.459999999999997
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         16.14
+        ],
+        [
+         31,
+         16.14
+        ],
+        [
+         31,
+         18.29
+        ],
+        [
+         29.1,
+         18.29
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         12.97
+        ],
+        [
+         31,
+         12.97
+        ],
+        [
+         31,
+         15.120000000000001
+        ],
+        [
+         29.1,
+         15.120000000000001
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         9.8
+        ],
+        [
+         31,
+         9.8
+        ],
+        [
+         31,
+         11.950000000000001
+        ],
+        [
+         29.1,
+         11.950000000000001
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
+      },
+      {
+       "side": "SE",
+       "pts": [
+        [
+         29.1,
+         5.7
+        ],
+        [
+         31,
+         5.7
+        ],
+        [
+         31,
+         7.85
+        ],
+        [
+         29.1,
+         7.85
+        ]
+       ],
+       "fill": true,
+       "color": "#2b2d2f",
+       "out": 0.05
       }
      ]
     },
@@ -2013,24 +2477,24 @@
        17.55
       ],
       [
-       15.41,
-       25.93
+       16.2,
+       26.81
       ],
       [
-       14.47,
-       25.18
+       14.5,
+       25.46
       ],
       [
-       11.29,
-       29.17
+       9.65,
+       31.57
       ],
       [
-       13.64,
-       31.04
+       11.99,
+       33.43
       ],
       [
-       5.52,
-       42.21
+       6.19,
+       42.49
       ],
       [
        -17.7,
@@ -2411,6 +2875,71 @@
    ],
    "roof": [
     {
+     "box": [
+      13.87,
+      29.95,
+      7.9,
+      0.4,
+      0.55
+     ],
+     "az": 327.6,
+     "color": "#efe7d8",
+     "top": "#efe7d8",
+     "z": 52.75
+    },
+    {
+     "box": [
+      13.87,
+      29.95,
+      7.9,
+      0.4,
+      0.55
+     ],
+     "az": 327.6,
+     "color": "#efe7d8",
+     "top": "#efe7d8",
+     "z": 42.95
+    },
+    {
+     "box": [
+      13.87,
+      29.95,
+      7.9,
+      0.4,
+      0.55
+     ],
+     "az": 327.6,
+     "color": "#efe7d8",
+     "top": "#efe7d8",
+     "z": 33.05
+    },
+    {
+     "box": [
+      13.87,
+      29.95,
+      7.9,
+      0.4,
+      0.55
+     ],
+     "az": 327.6,
+     "color": "#efe7d8",
+     "top": "#efe7d8",
+     "z": 23.35
+    },
+    {
+     "box": [
+      13.87,
+      29.95,
+      7.9,
+      0.4,
+      0.55
+     ],
+     "az": 327.6,
+     "color": "#efe7d8",
+     "top": "#efe7d8",
+     "z": 13.7
+    },
+    {
      "tank": [
       8.01,
       9.69,
@@ -2552,7 +3081,7 @@
     "Quezon_City_041",
     "https://stalucialand.com.ph/?p=2171"
    ],
-   "blocker": "NW side (rear): no photo, plain. Ground floor on the NE and SW sides: hidden, plain. The podium front E of the portal is partly behind a tree, so only the shopfront that shows is drawn. How far the portal stands out is not measured (drawn 1.1 m). How deep the balcony recess on the NE side goes is not measured (drawn 1.2 m). Palms and planters on the roof terrace are not drawn. The hotel's lettering is not drawn."
+   "blocker": "NW side (rear): no photo, plain. Ground floor on the NE and SW sides: hidden, plain. The podium front E of the portal is partly behind a tree, so only the shopfront that shows is drawn. How far the portal stands out is not measured (drawn 1.1 m). How deep the recess on the NE side goes is not visible (drawn 3 m); its rear wall is plain. Palms and planters on the roof terrace are not drawn. The hotel's lettering is not drawn."
   },
   "way/260902214": {
    "batch": "QC-T001",
@@ -3747,7 +4276,7 @@
     "Quezon_City_041",
     "Quezon_City_033"
    ],
-   "blocker": "W and S sides: no photo, plain. How far the green canopies and the white stair tower reach toward the west is seen only at a flat angle. The green fire stair on the N side is drawn as part of the wall. Published height or number of floors: none found."
+   "blocker": "W and S sides: no photo, plain. How far the green canopies and the white stair tower reach toward the west is seen only at a flat angle. The long wall under the roof canopies is drawn without its small openings and its open S end. The green fire stair on the N side is drawn as part of the wall. Published height or number of floors: none found."
   },
   "way/97539344": {
    "batch": "QC-T001",
