@@ -1767,6 +1767,7 @@
    "wall": "#7c858d",
    "glass": "#232d38",
    "finish": "mirror",
+   "rear": [35, 69, 118],
    "pattern": "curtain",
    "seen": "full",
    "belts": 5,
@@ -2532,7 +2533,7 @@
    "glass": "#4a4745",
    "pattern": "punched",
    "seen": "full",
-   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
+   "note": "aerial photo over Amorsolo Street, sent by the owner of the app; shape of the map, roof height from Makati_008",
    "accent": "#d9b3a6",
    "accent_as": "pier",
    "cap_color": "#7a3b38",
@@ -2540,7 +2541,8 @@
    "plant_color": "#d9d2c6",
    "podium_h": 20,
    "podium": "#8a4440",
-   "h": 108,
+   "h": 100,
+   "walls": [{"at": [14.5558769, 121.0137979], "wall": "#15181b", "line": "#b9bdba", "floor_m": 3.02}],
    "floors": 33
   },
   "way/36776400": {

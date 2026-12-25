@@ -12,19 +12,28 @@ checked/<slug>.json: {"buildings": {"way/123": {
   "src":     where the height comes from: photo | published | osm-height | satellite
   "floors":  published or counted number of storeys
   "outline": [[lat, lon], ...], only when the map's outline is wrong
+  "at":      [lat, lon] all metres below are measured from; without it from the middle of the outline's corners
   "looks":   {"tower": {facade, wall, glass, pattern, accent, accent_as: bands}, ...}, keys as in styles/
   "tiers":   from the ground up, see below
-  "roof":    [{"box": [east, north, length, width, height], "az": 45, "color": "#..."}, {"mast": [east, north, height], "size": 0.8}]
+  "roof":    [{"box": [east, north, length, width, height], "az": 45, "color": "#...", "top": colour of its roof, "z": its foot, the last tier's top if left out},
+              {"drum": [east, north, diameter, height], ...}, {"tank": [east, north, length, diameter], "az": lying along, ...},
+              {"mast": [east, north, height], "size": 0.8},
+              {"arc": [east, north, outer radius, inner radius], "span": [from, to] in compass degrees, "color"}: paint on a flat roof]
   "refs":    the photos and sources used; "blocker": what no photo or source shows
 }}}
+A building measured part by part in extra-buildings.json keeps those parts: {"batch", "parts": true, "h": main roof,
+  "top": highest point, "src", "floors", "refs", "blocker"}. Its looks stay in styles/, where `rear` of a part lists the
+  directions (degrees) of the walls no photo shows; they come out as plain glass or plain wall.
 A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
-  "inset": metres inside the outline, or per side {"NE": 6, "NW": 2}; or "ring": [[east, north], ...] from the outline's middle
+  "inset": metres inside the outline, or per side {"NE": 6, "NW": 2}; or "ring": [[east, north], ...] from "at"
   "floors" or "floor_m": storeys in this tier, or the height of one
   "sides": {"NE": "tower", "SE": {"strips": [[0, 0.1, "pier"], [0.1, 1, "tower"]], "bays": 12}, "SW": null}
            a wall takes the side it faces; shares run from left to right as seen from outside; null, or a side that is
            not listed, is a plain wall. Without "sides" the look goes all round: only when all sides are seen.
   "panels": [{"side": "NE", "u": [0.4, 0.6], "z": [10, 60], "look": "core", "out": 0.4}]  standing out from the wall
-  "roof": colour, "parapet": metres, "slope": {"down": "NE", "drop": 6}}
+  "lines": [{"side": "NE", "pts": [[metres along the side, height], ...], "width": 1.1, "color": "#...", "out": 0.35}]
+           bands of cladding across a wall, slanting ones too; with "fill": true a plate with these corners
+  "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle}
 """
 
 import json
@@ -45,8 +54,11 @@ def read(folder=None):
     return out
 
 
-def as_style(spec):
+def as_style(spec, style=None):
     """What the rest of the build and the far version read of a building: its main look and its height."""
+    if spec.get("parts"):
+        return {**(style or {}), "seen": spec.get("seen", "none"), "checked": spec["batch"], "src": spec.get("src", "photo"),
+                **({"floors": spec["floors"]} if spec.get("floors") else {})}
     look = spec["looks"][spec["tiers"][-1].get("look") or next(iter(spec["looks"]))]
     return {**look, "h": spec["h"], "seen": spec.get("seen", "none"), **({"name": spec["name"]} if spec.get("name") else {}),
             **({"floors": spec["floors"]} if spec.get("floors") else {}), "checked": spec["batch"], "src": spec.get("src", "photo")}
@@ -61,9 +73,13 @@ def turn(a, b):
     return abs((a - b + 180) % 360 - 180)
 
 
-def tier_ring(bd, outline, tier):
+def middle(bd, outline, spec):
+    return bd.local(*spec["at"]) if spec.get("at") else bd.centroid(outline)
+
+
+def tier_ring(bd, outline, tier, at):
     if tier.get("ring"):
-        cx, cy = bd.centroid(outline)
+        cx, cy = at
         return bd.clean_ring([(cx + e, cy + n) for e, n in tier["ring"]])
     inset = tier.get("inset") or 0
     if not isinstance(inset, dict):
@@ -119,7 +135,7 @@ class Walls:
         """A piece of wall from s0 to s1 metres along it. The windows are fitted to the piece: none is cut at its end."""
         look = self.look(name)
         mat = self.mats.facade_for(look)
-        width, (tw, per) = s1 - s0, (8.0, {"punched": 4, "balcony": 2}.get(look.get("pattern"), 8))
+        width, (tw, per) = s1 - s0, (8.0, {"punched": 4, "balcony": 2, "slots": 2}.get(look.get("pattern"), 8))
         reps = bays / per if bays else max(1, round(width / tw * per)) / per
         th = 2 * self.floor
 
@@ -177,7 +193,7 @@ class Walls:
             w["side"] = side_of(self.bd, sides, w["az"])
         if sides is None:
             for w in self.walls:
-                w["side"] = side_of(self.bd, {p["side"] for p in self.tier.get("panels", [])}, w["az"])
+                w["side"] = side_of(self.bd, {p["side"] for p in self.tier.get("panels", []) + self.tier.get("lines", [])}, w["az"])
         else:
             for name in {w["side"] for w in self.walls}:
                 run = self.along(name)
@@ -195,6 +211,35 @@ class Walls:
             z0, z1 = p.get("z") or (self.z0, self.z1)
             for w, s0, s1 in self.cut(run, p["u"][0] * total, p["u"][1] * total):
                 self.panel(w, s0, s1, z0, z1, p)
+        for band in self.tier.get("lines", []):
+            self.bands(band)
+
+    def bands(self, band):
+        """Strips of cladding from corner to corner of a line drawn on one side, or a plate with these corners."""
+        mat = self.mats.relief_mat("slab", band["color"])
+        out, half = band.get("out", 0.35), band.get("width", 1.0) / 2
+        run = [(w, at) for w, at in self.along(band["side"])]
+
+        def put(points):
+            mid = sum(s for s, _ in points) / len(points)
+            w, at = next(((w, at) for w, at in run if at <= mid <= at + w["len"]), run[-1])
+            (ax, ay), u, n = w["a"], w["u"], w["n"]
+            p = [[(ax + u[0] * (s - at) + n[0] * o, ay + u[1] * (s - at) + n[1] * o, z) for s, z in points] for o in (0.0, out)]
+            self.mb.face(p[1], [(s / 4, z / 3) for s, z in points], mat)
+            for i in range(len(points)):
+                j = (i + 1) % len(points)
+                self.mb.quad(p[0][i], p[0][j], p[1][j], p[1][i], mat)
+
+        pts = band["pts"]
+        if band.get("fill"):
+            area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
+            put(pts if area > 0 else pts[::-1])
+            return
+        for (s0, z0), (s1, z1) in zip(pts, pts[1:]):
+            length = math.hypot(s1 - s0, z1 - z0) or 1.0
+            ds, dz = (s1 - s0) / length * half, (z1 - z0) / length * half
+            s0, z0, s1, z1 = s0 - ds, z0 - dz, s1 + ds, z1 + dz  # overlapping, so that the corners close
+            put([(s0 + dz, z0 - ds), (s1 + dz, z1 - ds), (s1 - dz, z1 + ds), (s0 - dz, z0 + ds)])
 
     def along(self, side):
         """The walls of one side from left to right as seen from outside, with where each begins."""
@@ -231,12 +276,25 @@ class Walls:
         self.mb.quad(at(s0, 0, z0), at(s1, 0, z0), at(s1, out, z0), at(s0, out, z0), rim)
 
 
+def tank(roofs, x, y, z, a, length, d, mat):
+    """A water tank lying on its side, seen from above as one sees it on so many roofs."""
+    c, s = math.cos(a), math.sin(a)
+    ring = [(math.cos(math.radians(30 * k)) * d / 2, math.sin(math.radians(30 * k)) * d / 2 + d / 2) for k in range(12)]
+    ends = [[(x + e * length / 2 * c - q * s, y + e * length / 2 * s + q * c, z + up) for q, up in ring] for e in (-1, 1)]
+    for k in range(12):
+        j = (k + 1) % 12
+        roofs.quad(ends[0][k], ends[0][j], ends[1][j], ends[1][k], mat)
+    roofs.face(ends[1], [(q, up) for q, up in ring], mat)
+    roofs.face(ends[0][::-1], [(q, up) for q, up in ring[::-1]], mat)
+
+
 def draw(bd, mb, roofs, mats, outline, spec):
     """bd: the build_district module, for its geometry helpers. Returns the height to list the building at."""
     low = 0.0
+    cx, cy = at = middle(bd, outline, spec)
     main = min(((r[4], r) for r in [bd.min_rect(outline)] if r), default=(0.0, None))[0]
     for tier in spec["tiers"]:
-        ring = tier_ring(bd, outline, tier)
+        ring = tier_ring(bd, outline, tier, at)
         z0, z1 = float(tier.get("bottom", low)), float(tier["top"])
         if len(ring) < 3 or z1 <= z0:
             raise ValueError(f"checked/{spec['batch']}: a tier of {spec.get('name')} is empty ({z0}-{z1} m)")
@@ -245,24 +303,47 @@ def draw(bd, mb, roofs, mats, outline, spec):
         if mb.log is not None:
             mb.log.append((ring, z0, z1))
         paint = mats.roof_paint(tier["roof"]) if tier.get("roof") else mats.roof_flat
-        roofs.face([(x, y, z) for (x, y), z in zip(ring, walls.tops)], [(x / 10, y / 10) for x, y in ring], paint)
+        if tier.get("cone"):
+            mx, my = bd.centroid(ring)
+            for a, b in zip(ring, ring[1:] + ring[:1]):
+                roofs.face([(*a, z1), (*b, z1), (mx, my, z1 + tier["cone"])], [(x / 10, y / 10) for x, y in (a, b, (mx, my))], paint)
+        else:
+            roofs.face([(x, y, z) for (x, y), z in zip(ring, walls.tops)], [(x / 10, y / 10) for x, y in ring], paint)
         if z0 > 0.5 and tier.get("bottom") is not None:  # a block that hangs over open air
             mb.face([(x, y, z0) for x, y in reversed(ring)], [(x / 10, y / 10) for x, y in reversed(ring)], mats.concrete)
         if tier.get("parapet"):
-            colour = walls.look(tier.get("look") or next(iter(spec["looks"]))).get("wall") or "#c4c9cc"
+            colour = tier.get("rim") or walls.look(tier.get("look") or next(iter(spec["looks"]))).get("wall") or "#c4c9cc"
             roofs.prism(ring, z1, z1 + tier["parapet"], mats.relief_mat("slab", colour), None)
         low = z1
-    cx, cy = bd.centroid(outline)
     for item in spec.get("roof", []):
         if "mast" in item:
             e, n, h = item["mast"]
             bd.beam(roofs, (cx + e, cy + n, low - 0.2), (cx + e, cy + n, low + h), item.get("size", 0.8), mats.crown_metal)
             continue
-        e, n, length, width, h = item["box"]
-        a = math.pi / 2 - math.radians(item["az"]) if "az" in item else main
-        c, s = math.cos(a), math.sin(a)
         z = float(item.get("z", low))
+        a = math.pi / 2 - math.radians(item["az"]) if "az" in item else main
+        paint = mats.relief_mat("slab", item["color"]) if item.get("color") else mats.concrete
+        if "drum" in item:
+            e, n, d, h = item["drum"]
+            ring = [(cx + e + d / 2 * math.cos(math.radians(22.5 * k)), cy + n + d / 2 * math.sin(math.radians(22.5 * k))) for k in range(16)]
+            roofs.prism(ring, z, z + h, paint, paint)
+            continue
+        if "arc" in item:
+            e, n, r1, r0 = item["arc"]
+            a0, a1 = (math.radians(v) for v in item.get("span", (0, 360)))
+            steps = max(4, round((a1 - a0) / math.radians(20)))
+            turns = [a0 + (a1 - a0) * k / steps for k in range(steps + 1)]
+            for p, q in zip(turns, turns[1:]):
+                ring = [(cx + e + r * math.sin(t), cy + n + r * math.cos(t), z) for r, t in ((r1, q), (r1, p), (r0, p), (r0, q))]
+                roofs.face(ring if r0 else ring[:3], [(x / 10, y / 10) for x, y, _ in (ring if r0 else ring[:3])], paint)
+            continue
+        if "tank" in item:
+            e, n, length, d = item["tank"]
+            tank(roofs, cx + e, cy + n, z, a, length, d, paint)
+            continue
+        e, n, length, width, h = item["box"]
+        c, s = math.cos(a), math.sin(a)
         box = [(cx + e + p * length / 2 * c - q * width / 2 * s, cy + n + p * length / 2 * s + q * width / 2 * c)
                for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        roofs.prism(box, z, z + h, mats.relief_mat("slab", item["color"]) if item.get("color") else mats.concrete, mats.roof_flat)
+        roofs.prism(box, z, z + h, paint, mats.roof_paint(item["top"]) if item.get("top") else mats.roof_flat)
     return float(spec.get("top") or spec["h"])

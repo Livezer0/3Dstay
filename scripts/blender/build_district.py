@@ -661,6 +661,9 @@ def tex_styled(wall, glass, pattern, seed, band=None):
                 x0 = bay * 64
                 pane(y0 + 34, y0 + 108, x0 + 14, x0 + 50)
                 a[y0 + 108:y0 + 113, x0 + 10:x0 + 54] = frame * 0.82  # sill shadow
+        elif pattern == "slots":  # the wide openings of a parking floor
+            for bay in range(2):
+                pane(y0 + 36, y0 + 104, bay * 128 + 16, bay * 128 + 112)
         elif pattern == "balcony":
             for bay in range(2):
                 x0 = bay * 128
@@ -1400,6 +1403,7 @@ RELIEF = {
     "fins": ("fin", 0.7, 0.3, 2.6),       # deep vertical fins
     "punched": None,                      # punched windows: the texture and its bump map carry them
     "blank": None,                        # windowless cladding
+    "slots": None,                        # openings of a parking floor
 }
 
 
@@ -2149,6 +2153,50 @@ def lattice_crown(mb, mats, centre, z, radius, height, mast, color):
     beam(mb, (x0, y0, tip - 1), (x0, y0, tip + mast), 0.36, mat)
 
 
+def is_rear(style, a, b):
+    """Whether the wall from a to b of a counter-clockwise ring is one no photo shows (`rear`, directions in degrees)."""
+    facing = math.degrees(math.atan2(b[1] - a[1], a[0] - b[0])) % 360
+    return any(abs((facing - r + 180) % 360 - 180) <= 30 for r in style.get("rear", ()))
+
+
+def wall_sheet(mb, mats, a, b, base, h, mat):
+    """One flat sheet 0.35 m in front of the wall from a to b of a counter-clockwise ring."""
+    length = math.dist(a, b)
+    o = ((b[1] - a[1]) / length * 0.35, (a[0] - b[0]) / length * 0.35)
+    p, q = (a[0] + o[0], a[1] + o[1]), (b[0] + o[0], b[1] + o[1])
+    mb.quad((*p, base), (*q, base), (*q, h), (*p, h), mat, ((0, 0), (length / 8, 0), (length / 8, (h - base) / 7), (0, (h - base) / 7)))
+    for (x0, y0), (x1, y1) in ((a, p), (q, b)):
+        mb.quad((x0, y0, base), (x1, y1, base), (x1, y1, h), (x0, y0, h), mat)
+    mb.quad((*p, h), (*q, h), (*b, h), (*a, h), mat)
+
+
+def rear_walls(mb, mats, ring, base, h, style):
+    """The walls no photo shows, as one plain sheet over the pattern of the others: nothing is made up for them."""
+    mat = mats.facade_for({**style, "pattern": "plain", "belts": None})
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        if is_rear(style, a, b):
+            wall_sheet(mb, mats, a, b, base, h, mat)
+
+
+def own_walls(mb, mats, ring, base, h, style):
+    """Single walls that a photo shows with a look of their own (`walls`): dark with a pale line on every floor."""
+    for w in style["walls"]:
+        x, y = local(*w["at"])
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            if math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), (x, y)) > 2:
+                continue
+            wall_sheet(mb, mats, a, b, base, h, mats.facade_for({"facade": "concrete", "wall": w["wall"], "pattern": "plain"}))
+            length = math.dist(a, b)
+            n = ((b[1] - a[1]) / length, (a[0] - b[0]) / length)
+            line = mats.relief_mat("slab", w["line"])
+            p, q = ((c[0] + n[0] * 0.55, c[1] + n[1] * 0.55) for c in (a, b))
+            z = h - 0.6
+            while z > base + 1:
+                mb.quad((*p, z - 0.4), (*q, z - 0.4), (*q, z), (*p, z), line)
+                mb.quad((*p, z), (*q, z), (*b, z), (*a, z), line)
+                z -= w["floor_m"]
+
+
 def belt_lines(mb, mats, ring, base, h, style):
     """The thin pale line round a glass tower on every few floors (`belts`)."""
     mat = mats.relief_mat("slab", style.get("belt_color") or style["wall"])
@@ -2158,6 +2206,8 @@ def belt_lines(mb, mats, ring, base, h, style):
     while z < h - 3:
         for i in range(n):
             j = (i + 1) % n
+            if is_rear(style, ring[i], ring[j]):
+                continue
             mb.quad((*outer[i], z - 0.3), (*outer[j], z - 0.3), (*outer[j], z), (*outer[i], z), mat)
             mb.quad((*ring[i], z), (*outer[i], z), (*outer[j], z), (*ring[j], z), mat)
             mb.quad((*ring[i], z - 0.3), (*ring[j], z - 0.3), (*outer[j], z - 0.3), (*outer[i], z - 0.3), mat)
@@ -2202,6 +2252,10 @@ def add_part(mb, roofs, mats, ring, base, h, t, seed, style, top, down=None, par
     accent_panels(mb, mats, ring, base, z, style)
     if style and style.get("ends"):
         end_walls(mb, mats, ring, base, z, style)
+    if style and style.get("rear"):
+        rear_walls(mb, mats, ring, base, z, style)
+    if style and style.get("walls"):
+        own_walls(mb, mats, ring, base, z, style)
 
 
 def add_building(mb, roofs, mats, ring, h, minh, t, oid, style=None, podium=False):
@@ -3427,7 +3481,7 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                 b_mb.log = []
                 mine = parts_in(ring, f"{otype}/{oid}") if ring and parts else []
                 spec = CHECKED.get(f"{otype}/{oid}")
-                if ring and spec:  # nothing but what the reference photos show
+                if ring and spec and not spec.get("parts"):  # nothing but what the reference photos show
                     for part in mine:
                         part["used"] = True
                     if spec.get("outline"):
@@ -3902,6 +3956,8 @@ def building_record(t, ring, h, oid, otype, style=None):
         rec.update(src=style["src"], seen=style["seen"], chk=style["checked"])
         if style.get("floors"):
             rec["l"] = int(style["floors"])
+        elif "l" in rec and rec["l"] * 5 < h:
+            del rec["l"]  # the map counts only the floors of its base
         return rec
     if (style or {}).get("h"):
         rec["src"] = "photo"  # measured in an aerial photo

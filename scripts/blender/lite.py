@@ -61,7 +61,7 @@ def read_styles(path):
                 for key, style in json.load(f).get("buildings", {}).items():
                     if key not in out or style.get("h") or not out[key].get("h"):
                         out[key] = style
-    out.update({key: checked.as_style(spec) for key, spec in checked.read().items()})
+    out.update({key: checked.as_style(spec, out.get(key)) for key, spec in checked.read().items()})
     return out
 
 
