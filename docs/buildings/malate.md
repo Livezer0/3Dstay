@@ -28,9 +28,9 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | University Tower | residential | 143 | 4 | OSM floors | [way/163674443](https://www.openstreetmap.org/way/163674443) |
-| 2 | One Taft Residences |  | 143 | 7 | OSM floors | [way/267170844](https://www.openstreetmap.org/way/267170844) |
-| 3 | Sunview Palace | hotel | 142 | ~46 | measured in an aerial photo | [way/90305613](https://www.openstreetmap.org/way/90305613) |
+| 1 | Sunview Palace | hotel | 143 | ~46 | measured in an aerial photo | [way/90305613](https://www.openstreetmap.org/way/90305613) |
+| 2 | University Tower | residential | 143 | 4 | OSM floors | [way/163674443](https://www.openstreetmap.org/way/163674443) |
+| 3 | One Taft Residences |  | 143 | 7 | OSM floors | [way/267170844](https://www.openstreetmap.org/way/267170844) |
 | 4 | Century Peak Tower | hotel | 142 | 40 | measured in an aerial photo | [way/533298898](https://www.openstreetmap.org/way/533298898) |
 | 5 | Malate Bayview Mansion | residential | 141 | 5 | OSM floors | [way/38744102](https://www.openstreetmap.org/way/38744102) |
 | 6 | Manila Residences | residential | 139 | 7 | OSM floors | [way/814479108](https://www.openstreetmap.org/way/814479108) |

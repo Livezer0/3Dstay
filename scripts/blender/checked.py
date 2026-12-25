@@ -33,7 +33,8 @@ A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
   "panels": [{"side": "NE", "u": [0.4, 0.6], "z": [10, 60], "look": "core", "out": 0.4}]  standing out from the wall
   "lines": [{"side": "NE", "pts": [[metres along the side, height], ...], "width": 1.1, "color": "#...", "out": 0.35}]
            bands of cladding across a wall, slanting ones too; with "fill": true a plate with these corners
-  "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle}
+  "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle
+  "taper": [[east, north], ...] the corners at the tier's top, one for each in "ring": a steep mansard, all in the roof's colour}
 """
 
 import json
@@ -288,6 +289,18 @@ def tank(roofs, x, y, z, a, length, d, mat):
     roofs.face(ends[0][::-1], [(q, up) for q, up in ring[::-1]], mat)
 
 
+def mansard(roofs, low, high, z0, z1, paint):
+    """A roof whose sides lean in from one ring of corners to another."""
+    if len(low) != len(high):
+        raise ValueError("a tier's taper needs a corner for each corner of its ring")
+    for i in range(len(low)):
+        j = (i + 1) % len(low)
+        run = math.dist(low[i], low[j])
+        roofs.quad((*low[i], z0), (*low[j], z0), (*high[j], z1), (*high[i], z1), paint,
+                   ((0, 0), (run / 10, 0), (run / 10, (z1 - z0) / 10), (0, (z1 - z0) / 10)))
+    roofs.face([(x, y, z1) for x, y in high], [(x / 10, y / 10) for x, y in high], paint)
+
+
 def draw(bd, mb, roofs, mats, outline, spec):
     """bd: the build_district module, for its geometry helpers. Returns the height to list the building at."""
     low = 0.0
@@ -298,6 +311,12 @@ def draw(bd, mb, roofs, mats, outline, spec):
         z0, z1 = float(tier.get("bottom", low)), float(tier["top"])
         if len(ring) < 3 or z1 <= z0:
             raise ValueError(f"checked/{spec['batch']}: a tier of {spec.get('name')} is empty ({z0}-{z1} m)")
+        if tier.get("taper"):
+            mansard(roofs, ring, tier_ring(bd, outline, {"ring": tier["taper"]}, at), z0, z1, mats.roof_paint(tier.get("roof") or "#8a8a86"))
+            if mb.log is not None:
+                mb.log.append((ring, z0, z1))
+            low = z1
+            continue
         walls = Walls(bd, mb, mats, spec, ring, tier, z0, z1)
         walls.draw()
         if mb.log is not None:
