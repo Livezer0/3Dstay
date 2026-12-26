@@ -1457,7 +1457,7 @@
    "blocker": "Only the roof and the topmost metres are seen, behind the south tower; the walls below, and the W and N sides, are in no photo. That this block is the 18-floor building of the map is concluded from its place and height. How far it runs W is read at a grazing angle. The yellow helipad and the pit with equipment on the roof are left out."
   },
   "way/130570075": {
-   "batch": "ORT-T002",
+   "batch": "ORT-T003",
    "name": "Rockwell Tower 3",
    "seen": "front",
    "h": 55.3,
@@ -2473,75 +2473,6 @@
      "rim": "#d3d5d6"
     },
     {
-     "top": 58.2,
-     "look": "wall",
-     "ring": [
-      [
-       -15.4,
-       24
-      ],
-      [
-       -17,
-       14.7
-      ],
-      [
-       -17.7,
-       -3
-      ],
-      [
-       -15.4,
-       -7.4
-      ],
-      [
-       -14.3,
-       -23.8
-      ],
-      [
-       13.4,
-       -23.8
-      ],
-      [
-       10.8,
-       31.3
-      ],
-      [
-       -8.5,
-       30.4
-      ],
-      [
-       -6.8,
-       24.5
-      ]
-     ],
-     "bottom": 54.4,
-     "floor_m": 3.0,
-     "sides": {
-      "E": {
-       "strips": [
-        [
-         0.0,
-         0.0109,
-         "wall"
-        ],
-        [
-         0.0109,
-         0.9783,
-         "rib"
-        ],
-        [
-         0.9783,
-         1,
-         "wall"
-        ]
-       ]
-      },
-      "S": null
-     },
-     "roof": "#b3bac1",
-     "parapet": 0.8,
-     "rim": "#dfe1e2"
-    },
-    {
      "top": 2,
      "look": "wall",
      "ring": [
@@ -2641,6 +2572,165 @@
        "out": 0.05
       }
      ]
+    },
+    {
+     "bottom": 2.94,
+     "top": 39.14,
+     "look": "wall",
+     "floor_m": 3.62,
+     "ring": [
+      [
+       -14.1,
+       -29.55
+      ],
+      [
+       -3.4,
+       -29.55
+      ],
+      [
+       -3.4,
+       -27.55
+      ],
+      [
+       -14.1,
+       -27.55
+      ]
+     ],
+     "sides": {
+      "S": "blueg",
+      "E": null,
+      "N": null,
+      "W": null
+     }
+    },
+    {
+     "bottom": 2.94,
+     "top": 39.14,
+     "look": "wall",
+     "floor_m": 3.62,
+     "ring": [
+      [
+       -2.7,
+       -26.75
+      ],
+      [
+       4.6,
+       -26.75
+      ],
+      [
+       4.6,
+       -24.75
+      ],
+      [
+       -2.7,
+       -24.75
+      ]
+     ],
+     "sides": {
+      "S": "louv",
+      "E": null,
+      "N": null,
+      "W": null
+     }
+    },
+    {
+     "bottom": 2.94,
+     "top": 39.14,
+     "look": "wall",
+     "floor_m": 3.62,
+     "ring": [
+      [
+       10.9,
+       -26.75
+      ],
+      [
+       17.8,
+       -26.75
+      ],
+      [
+       17.8,
+       -24.75
+      ],
+      [
+       10.9,
+       -24.75
+      ]
+     ],
+     "sides": {
+      "S": "rib",
+      "E": null,
+      "N": null,
+      "W": null
+     }
+    },
+    {
+     "top": 58.2,
+     "look": "wall",
+     "ring": [
+      [
+       -15.4,
+       24
+      ],
+      [
+       -17,
+       14.7
+      ],
+      [
+       -17.7,
+       -3
+      ],
+      [
+       -15.4,
+       -7.4
+      ],
+      [
+       -14.3,
+       -23.8
+      ],
+      [
+       13.4,
+       -23.8
+      ],
+      [
+       10.8,
+       31.3
+      ],
+      [
+       -8.5,
+       30.4
+      ],
+      [
+       -6.8,
+       24.5
+      ]
+     ],
+     "bottom": 54.4,
+     "floor_m": 3.0,
+     "sides": {
+      "E": {
+       "strips": [
+        [
+         0.0,
+         0.0109,
+         "wall"
+        ],
+        [
+         0.0109,
+         0.9783,
+         "rib"
+        ],
+        [
+         0.9783,
+         1,
+         "wall"
+        ]
+       ]
+      },
+      "S": null
+     },
+     "roof": "#b3bac1",
+     "parapet": 0.8,
+     "rim": "#dfe1e2"
     }
    ],
    "roof": [
@@ -2840,14 +2930,27 @@
      "wall": "#39404a",
      "glass": "#1f2630",
      "pattern": "curtain"
+    },
+    "louv": {
+     "facade": "concrete",
+     "wall": "#d3d5d6",
+     "glass": "#34383c",
+     "pattern": "ribbon"
+    },
+    "blueg": {
+     "facade": "concrete",
+     "wall": "#e0e3e4",
+     "glass": "#2f5c86",
+     "pattern": "curtain"
     }
    },
    "refs": [
     "Pasig_018 (from E, camera solved again for this batch, corrections/ORT-T002/Pasig_018-camera.json)",
     "https://web.prsparchitects.com/ob-rockwell-business-center-ortigas (architect: Tower 1 has 12 office floors, Towers 2 and 3 have 14)",
-    "https://savillsph.com/building/rockwell-business-center-tower-2/ (15 floors)"
+    "https://savillsph.com/building/rockwell-business-center-tower-2/ (15 floors)",
+    "street photo metro_manila/pasig/087_rockwell-tower-3.jpg and 086_rockwell-tower-2.jpg (from Ortigas Avenue, S, 13 April 2024): S side"
    ],
-   "blocker": "Only the E side and the roof are seen. S side: seen edge-on, W and N sides: no photo; all three drawn as plain walls. BLOCKED proposal: a second side needs a photo (from the S on Ortigas Avenue, or from the W). The part of the E side between 17 and 50 m from its S end is hidden below 39 m by the Medical City and left plain. The photo shows 14 rows of windows and a set-back storey above them, the architect says 14 floors, Savills 15 for Tower 2; the published 14 is kept. The ground storey under the E wall (columns and dark openings, 2.8 m to the white band) is half hidden by a hedge: its height is good to about 1 m, and so are all heights. The street in the photo is about 4 m higher than the site's ground there."
+   "blocker": "E side, S side and roof are seen. On the S side the street photo shows the lowest 10 storeys; above them it is left plain. W side: only its S edge is seen, N side: no photo; both plain. The widths of the fields on the S side are read in a wide-angle photo and good to about 1 m. The part of the E side between 17 and 50 m from its S end is hidden below 39 m by the Medical City and left plain. The photo shows 14 rows of windows and a set-back storey above them, the architect says 14 floors, Savills 15 for Tower 2; the published 14 is kept. The ground storey under the E wall (columns and dark openings, 2.8 m to the white band) is half hidden by a hedge: its height is good to about 1 m, and so are all heights. The street in the photo is about 4 m higher than the site's ground there."
   },
   "way/156578259": {
    "batch": "ORT-T002",
