@@ -8,11 +8,14 @@ Every building OpenStreetMap has within RING_M of a district's edge, and outside
 fits its outline: written to public/geo/around/<district>.bin, 8 bytes each (int16 east and north of the
 district's middle in 0.2 m, uint8 length and width in 0.5 m, uint8 direction in 256ths of half a turn, uint8
 height in 0.5 m). Buildings of 28 m and up are left out: the skyline (metro-manila.json) draws those.
+Buildings a district model already draws (one across its edge) are left out too, or they would stand there twice.
 Heights the map lacks are a plausible one to three floors, always the same for the same building.
 
 Needs `pip install osmium numpy`. See README.md in this folder for where to get the .osm.pbf.
 """
 import ast
+import glob
+import json
 import math
 import os
 import sys
@@ -34,6 +37,15 @@ def districts():
             if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "DISTRICTS":
                 return ast.literal_eval(node.value)
     raise SystemExit("DISTRICTS not found")
+
+
+def drawn():
+    """Map numbers of the ways that stand in a district model."""
+    out = set()
+    for path in glob.glob(os.path.join(HERE, "..", "..", "public", "models", "*.buildings.json")):
+        with open(path, encoding="utf8") as f:
+            out.update(int(b["id"][4:]) for b in json.load(f)["buildings"] if b["id"].startswith("way/"))
+    return out
 
 
 def number(v):
@@ -78,10 +90,10 @@ def box(p):
 class Reader(osmium.SimpleHandler):
     def __init__(self, zones, names):
         super().__init__()
-        self.zones, self.out = zones, {n: [] for n in names}
+        self.zones, self.out, self.drawn = zones, {n: [] for n in names}, drawn()
 
     def way(self, w):
-        if "building" not in w.tags or w.tags["building"] in ("no", "roof", "construction"):
+        if "building" not in w.tags or w.tags["building"] in ("no", "roof", "construction") or w.id in self.drawn:
             return
         geo = [(n.location.lon, n.location.lat) for n in w.nodes if n.location.valid()]
         if len(geo) < 4:
