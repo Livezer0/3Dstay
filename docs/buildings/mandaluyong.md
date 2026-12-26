@@ -45,9 +45,9 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 10 | The Stratford Residences | construction | 100 | 74 | measured in an aerial photo | [way/301875277](https://www.openstreetmap.org/way/301875277) |
 | 11 | Sycamore Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120795](https://www.openstreetmap.org/way/102120795) |
 | 12 | Paloverde Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120797](https://www.openstreetmap.org/way/102120797) |
-| 13 | Edades Suite | residential | 80 | 20 | measured in an aerial photo | [way/291338344](https://www.openstreetmap.org/way/291338344) |
-| 14 | Makati City Hall |  | 78 | 22 | OSM height | [way/844522094](https://www.openstreetmap.org/way/844522094) |
-| 15 | Mandaluyong Legislative Building | construction | 78 | 17 | OSM height | [way/1579258315](https://www.openstreetmap.org/way/1579258315) |
+| 13 | Makati City Hall |  | 78 | 22 | OSM height | [way/844522094](https://www.openstreetmap.org/way/844522094) |
+| 14 | Mandaluyong Legislative Building | construction | 78 | 17 | OSM height | [way/1579258315](https://www.openstreetmap.org/way/1579258315) |
+| 15 | Edades Suite | residential | 77 | 20 | measured in an aerial photo | [way/291338344](https://www.openstreetmap.org/way/291338344) |
 | 16 | Y2 Residence Hotel |  | 70 | 21 | measured in an aerial photo | [way/309392248](https://www.openstreetmap.org/way/309392248) |
 | 17 | Amorsolo West | residential | 67 | 18 | OSM height | [way/531942633](https://www.openstreetmap.org/way/531942633) |
 | 18 | Willow Tower | apartments | 62 | 18 | measured in an aerial photo | [way/102120793](https://www.openstreetmap.org/way/102120793) |

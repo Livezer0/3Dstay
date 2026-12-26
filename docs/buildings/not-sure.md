@@ -474,7 +474,7 @@ Without a name on the map (42):
 | Primex Tower | Cubao | 186 m | [open](https://www.google.com/maps/search/?api=1&query=14.601791,121.058689) |  |
 | The Financial Centre | BGC | 185 m | [open](https://www.google.com/maps/search/?api=1&query=14.547124,121.050773) |  |
 | Eight Forbes Town Road | BGC | 184 m | [open](https://www.google.com/maps/search/?api=1&query=14.550929,121.044057) |  |
-| Kirov Tower | Mandaluyong | 184 m | [open](https://www.google.com/maps/search/?api=1&query=14.566768,121.038055) |  |
+| Kirov Tower | Mandaluyong | 184 m | [open](https://www.google.com/maps/search/?api=1&query=14.566769,121.038055) |  |
 | Uptown Arts Residence | BGC | 182 m | [open](https://www.google.com/maps/search/?api=1&query=14.559819,121.054021) |  |
 | The Residences at Paragon Centre | Cubao | 182 m | [open](https://www.google.com/maps/search/?api=1&query=14.603625,121.050499) |  |
 | Grand Riviera Suites | Malate | 182 m | [open](https://www.google.com/maps/search/?api=1&query=14.576779,120.979836) |  |
@@ -694,7 +694,6 @@ Without a name on the map (42):
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
 | Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
-| Edades Suite | Mandaluyong | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.566459,121.035193) |  |
 | Gilmore Heights | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.611290,121.035753) |  |
 | Tower 1 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.610342,121.046673) |  |
 | Tower 3 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.609971,121.046935) |  |
@@ -706,6 +705,7 @@ Without a name on the map (42):
 | Bonifacio Ridge Condominium | BGC | 78 m | [open](https://www.google.com/maps/search/?api=1&query=14.553701,121.043499) |  |
 | Dynasty Twin Towers | Binondo | 78 m | [open](https://www.google.com/maps/search/?api=1&query=14.612532,120.975847) |  |
 | Chateau de Baie | Parañaque | 77 m | [open](https://www.google.com/maps/search/?api=1&query=14.527577,120.994036) |  |
+| Edades Suite | Mandaluyong | 77 m | [open](https://www.google.com/maps/search/?api=1&query=14.566459,121.035193) |  |
 | Polaris Corporate Center | Alabang | 76 m | [open](https://www.google.com/maps/search/?api=1&query=14.420642,121.038267) |  |
 | Vector Three | Alabang | 76 m | [open](https://www.google.com/maps/search/?api=1&query=14.425426,121.037430) |  |
 | FEU Institute of Technology Building | Binondo | 76 m | [open](https://www.google.com/maps/search/?api=1&query=14.604114,120.988562) |  |
