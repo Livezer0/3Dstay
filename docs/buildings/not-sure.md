@@ -562,7 +562,7 @@ Without a name on the map (41):
 | Chimes Greenhills | Cubao | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.605715,121.055261) |  |
 | 168 Residences - Tower 1 | Binondo | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.605052,120.971552) |  |
 | Hinoki Tower | Mandaluyong | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.576379,121.044028) |  |
-| 40 Polaris Street | Makati | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.563071,121.029702) |  |
+| Makati Palace Hotel | Makati | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.563071,121.029702) |  |
 | Zitan | Ortigas | 129 m | [open](https://www.google.com/maps/search/?api=1&query=14.580423,121.053930) |  |
 | Princeview Parksuites | Binondo | 128 m | [open](https://www.google.com/maps/search/?api=1&query=14.598225,120.976077) | [Commons](https://commons.wikimedia.org/wiki/Category:Princeview_Parksuites_-_Binondo) |
 | West of Ayala | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.559927,121.012664) |  |

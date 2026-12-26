@@ -82,7 +82,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 18 | The Stratosphere | residential | 131 | 5 | OSM floors | [way/32947982](https://www.openstreetmap.org/way/32947982) |
 | 19 | Makati Executive Tower II | residential | 131 | 35 | OSM height | [way/36992594](https://www.openstreetmap.org/way/36992594) |
 | 20 | 100 West Makati | residential | 131 | 8 | OSM floors | [way/1061945403](https://www.openstreetmap.org/way/1061945403) |
-| 21 | 40 Polaris Street |  | 130 | 30 | measured in an aerial photo | [way/309396149](https://www.openstreetmap.org/way/309396149) |
+| 21 | Makati Palace Hotel |  | 130 | 30 | measured in an aerial photo | [way/309396149](https://www.openstreetmap.org/way/309396149) |
 | 22 | Senta |  | 128 | 41 | measured in an aerial photo | [way/36730842](https://www.openstreetmap.org/way/36730842) |
 | 23 | Elizabeth Place | residential | 127 | 6 | OSM floors | [way/35799045](https://www.openstreetmap.org/way/35799045) |
 | 24 | West of Ayala | office | 127 | 34 | OSM height | [way/36980160](https://www.openstreetmap.org/way/36980160) |

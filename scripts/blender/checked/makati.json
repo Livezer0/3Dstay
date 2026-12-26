@@ -77419,7 +77419,7 @@
   },
   "way/309396149": {
    "batch": "T009",
-   "name": "40 Polaris Street",
+   "name": "Makati Palace Hotel",
    "seen": "front",
    "src": "photo",
    "at": [
@@ -83816,7 +83816,7 @@
     "Drone photo Makati_007 by Patrickroque01 (CC BY-SA 4.0); camera: corrections/T009/Makati_007-camera.json",
     "OpenStreetMap: outline, address, 30 floors (112.2 m is 30 floors at a rule of thumb)"
    ],
-   "blocker": "N and W sides: no photo, plain. No name found: called by its address. The front below 30 m stands behind the white and red block, the E wing below 30 m behind a blank grey-violet building (way/309396128, still 7 m on the site), the lowest 9 m of the E side behind a white hall roof: plain. Below 30 m the building fills the map outline; whether its NW corner rises higher is not seen, so it is left at 30 m. The front reads 17.5 m wide in the photo, 24 m on the map."
+   "blocker": "N and W sides: no photo, plain. The name is from building-names.json in the repo, no sign is readable. The front below 30 m stands behind the white and red block, the E wing below 30 m behind a blank grey-violet building (way/309396128, still 7 m on the site), the lowest 9 m of the E side behind a white hall roof: plain. Below 30 m the building fills the map outline; whether its NW corner rises higher is not seen, so it is left at 30 m. The front reads 17.5 m wide in the photo, 24 m on the map."
   },
   "way/309396143": {
    "batch": "T009",
