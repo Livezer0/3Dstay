@@ -481,11 +481,11 @@ Without a name on the map (41):
 | Soho Central Private Residences | Ortigas | 177 m | [open](https://www.google.com/maps/search/?api=1&query=14.579190,121.055457) |  |
 | Ayala Triangle Gardens Tower 2 | Makati | 175 m | [open](https://www.google.com/maps/search/?api=1&query=14.557636,121.025481) |  |
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
-| Uptown Parksuites | BGC | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.558566,121.053621) |  |
 | BSA Twin Towers | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.585952,121.058323) | [Commons](https://commons.wikimedia.org/wiki/Category:BSA_Twin_Towers) |
 | Jollibee Tower | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.587940,121.062095) |  |
 | Solaire Resort North | Quezon City | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.650012,121.034853) |  |
 | Joya Towers & Lofts Tower 1 | Mandaluyong | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.565168,121.037612) |  |
+| Uptown Parksuites | BGC | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.558566,121.053621) |  |
 | Makati Commerce Tower | Makati | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.559979,121.011011) |  |
 | Brent Tower | Ortigas | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.569092,121.055179) |  |
 | Victoria de Tomas Morato | Quezon City | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.636539,121.036295) |  |
@@ -536,7 +536,7 @@ Without a name on the map (41):
 | Tower B | Cubao | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.614339,121.039193) |  |
 | Burgundy Corporate Tower | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.560077,121.012963) |  |
 | Makati Executive Tower III | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.557872,121.008692) | [Commons](https://commons.wikimedia.org/wiki/Category:Makati_Executive_Towers_%28Pio_del_Pilar%2C_Makati_City%29) |
-| Parkwest Tower | BGC | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.557652,121.051229) |  |
+| Parkwest Tower | BGC | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.557652,121.051229) |  |
 | University Towers P. Noval | Binondo | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.606102,120.989695) |  |
 | South Tower | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.583648,121.049581) |  |
 | Activa Office Building | Cubao | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.622751,121.050284) |  |

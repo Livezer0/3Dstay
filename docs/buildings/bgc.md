@@ -21,10 +21,10 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 8 | Infinity Tower | apartments | 183 | 5 | OSM height | [way/32080498](https://www.openstreetmap.org/way/32080498) |
 | 9 | Pacific Plaza North Tower | apartments | 179 | 52 | measured in an aerial photo | [way/27442841](https://www.openstreetmap.org/way/27442841) |
 | 10 | Pacific Plaza South Tower | apartments | 179 | 52 | measured in an aerial photo | [way/27442849](https://www.openstreetmap.org/way/27442849) |
-| 11 | Uptown Parksuites | apartments | 172 | 48 | measured in an aerial photo | [way/538697027](https://www.openstreetmap.org/way/538697027) |
-| 12 | East Gallery Place | apartments | 172 | 50 | measured in an aerial photo | [way/538341464](https://www.openstreetmap.org/way/538341464) |
-| 13 | The Verve Residences Two | apartments | 172 | 5 | OSM height | [way/1070584578](https://www.openstreetmap.org/way/1070584578) |
-| 14 | The Verve Residences One | apartments | 172 | 5 | OSM height | [way/1070584580](https://www.openstreetmap.org/way/1070584580) |
+| 11 | East Gallery Place | apartments | 172 | 50 | measured in an aerial photo | [way/538341464](https://www.openstreetmap.org/way/538341464) |
+| 12 | The Verve Residences Two | apartments | 172 | 5 | OSM height | [way/1070584578](https://www.openstreetmap.org/way/1070584578) |
+| 13 | The Verve Residences One | apartments | 172 | 5 | OSM height | [way/1070584580](https://www.openstreetmap.org/way/1070584580) |
+| 14 | Uptown Parksuites | apartments | 172 | 48 | measured in an aerial photo | [way/538697027](https://www.openstreetmap.org/way/538697027) |
 | 15 | West Gallery Place | apartments | 169 | 50 | OSM height | [way/1070584575](https://www.openstreetmap.org/way/1070584575) |
 | 16 | Grand Hyatt Manila Residences South | hotel | 166 | ~54 | measured in an aerial photo | [way/746423902](https://www.openstreetmap.org/way/746423902) |
 | 17 | One Uptown Residence | apartments | 163 | 45 | OSM height | [way/713418275](https://www.openstreetmap.org/way/713418275) |
@@ -49,8 +49,8 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 5 | W Sixth Building |  | 146 | 28 | OSM height | [way/1481757995](https://www.openstreetmap.org/way/1481757995) |
 | 6 | A.T. Yuchengco Centre | office | 146 | 6 | OSM height | [way/145147832](https://www.openstreetmap.org/way/145147832) |
 | 7 | The Big Apple | apartments | 143 | 43 | measured in an aerial photo | [way/533345975](https://www.openstreetmap.org/way/533345975) |
-| 8 | The Curve | office | 141 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
-| 9 | Parkwest Tower | apartments | 141 | 36 | measured in an aerial photo | [way/533345978](https://www.openstreetmap.org/way/533345978) |
+| 8 | Parkwest Tower | apartments | 142 | 36 | measured in an aerial photo | [way/533345978](https://www.openstreetmap.org/way/533345978) |
+| 9 | The Curve | office | 141 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
 | 10 | World Plaza | office | 138 | ~45 | measured in an aerial photo | [way/32487609](https://www.openstreetmap.org/way/32487609) |
 | 11 | Forbeswood Parklane | apartments | 138 | 5 | OSM height | [way/182107192](https://www.openstreetmap.org/way/182107192) |
 | 12 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
