@@ -572,6 +572,7 @@ Without a name on the map (41):
 | BPI-Philam Life Makati | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.559796,121.017305) |  |
 | City Garden Grand Hotel | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.564766,121.029146) | [Commons](https://commons.wikimedia.org/wiki/Category:City_Garden_Hotel_-_City_Garden_Grand_Hotel_%28Poblacion%2C_Makati%29) |
 | Three Adriatico Place | Malate | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.575209,120.983547) |  |
+| F1 City Center | BGC | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.553527,121.049335) |  |
 | Skyline Tower 1 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.615462,121.039241) |  |
 | Skyline Tower 2 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.614777,121.039633) |  |
 | Menarco Tower | BGC | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.553222,121.052895) |  |
@@ -583,7 +584,6 @@ Without a name on the map (41):
 | The Address | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.586377,121.049287) |  |
 | Supreme Garden Residences | Binondo | 117 m | [open](https://www.google.com/maps/search/?api=1&query=14.608365,120.976196) |  |
 | Globe Telecom Headquarters | BGC | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.553452,121.049909) |  |
-| F1 City Center | BGC | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.553527,121.049335) |  |
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |

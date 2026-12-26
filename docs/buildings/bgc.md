@@ -63,15 +63,15 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 19 | East Tower | apartments | 125 | 41 | measured in an aerial photo | [way/72861479](https://www.openstreetmap.org/way/72861479) |
 | 20 | One World Place |  | 122 | 31 | OSM height | [way/469658015](https://www.openstreetmap.org/way/469658015) |
 | 21 | Ecoprime Tower | office | 122 | 32 | OSM height | [way/763323140](https://www.openstreetmap.org/way/763323140) |
-| 22 | Menarco Tower | office | 120 | 7 | OSM height | [way/452965288](https://www.openstreetmap.org/way/452965288) |
-| 23 | Pioneer House BGC | construction | 120 | 27 | OSM height | [way/781744845](https://www.openstreetmap.org/way/781744845) |
-| 24 | Philippine Stock Exchange | office | 119 | 3 | OSM height | [way/71598335](https://www.openstreetmap.org/way/71598335) |
-| 25 | The Trade and Financial Tower | office | 118 | 4 | OSM height | [way/74687615](https://www.openstreetmap.org/way/74687615) |
-| 26 | Ascott Bonifacio Global City Manila | hotel | 118 | 5 | OSM height | [way/109565806](https://www.openstreetmap.org/way/109565806) |
-| 27 | Eco Tower | office | 118 | 31 | measured in an aerial photo | [way/69685415](https://www.openstreetmap.org/way/69685415) |
-| 28 | Arthaland Century Pacific Tower | office | 117 | 30 | measured in an aerial photo | [way/182331875](https://www.openstreetmap.org/way/182331875) |
-| 29 | Globe Telecom Headquarters | office | 116 | ~38 | measured in an aerial photo | [way/35826310](https://www.openstreetmap.org/way/35826310) |
-| 30 | F1 City Center |  | 116 | ~37 | measured in an aerial photo | [way/35826309](https://www.openstreetmap.org/way/35826309) |
+| 22 | F1 City Center |  | 121 | ~39 | measured in an aerial photo | [way/35826309](https://www.openstreetmap.org/way/35826309) |
+| 23 | Menarco Tower | office | 120 | 7 | OSM height | [way/452965288](https://www.openstreetmap.org/way/452965288) |
+| 24 | Pioneer House BGC | construction | 120 | 27 | OSM height | [way/781744845](https://www.openstreetmap.org/way/781744845) |
+| 25 | Philippine Stock Exchange | office | 119 | 3 | OSM height | [way/71598335](https://www.openstreetmap.org/way/71598335) |
+| 26 | The Trade and Financial Tower | office | 118 | 4 | OSM height | [way/74687615](https://www.openstreetmap.org/way/74687615) |
+| 27 | Ascott Bonifacio Global City Manila | hotel | 118 | 5 | OSM height | [way/109565806](https://www.openstreetmap.org/way/109565806) |
+| 28 | Eco Tower | office | 118 | 31 | measured in an aerial photo | [way/69685415](https://www.openstreetmap.org/way/69685415) |
+| 29 | Arthaland Century Pacific Tower | office | 117 | 30 | measured in an aerial photo | [way/182331875](https://www.openstreetmap.org/way/182331875) |
+| 30 | Globe Telecom Headquarters | office | 116 | ~38 | measured in an aerial photo | [way/35826310](https://www.openstreetmap.org/way/35826310) |
 | 31 | Brio Tower | apartments | 115 | 37 | measured in an aerial photo | [way/1022449215](https://www.openstreetmap.org/way/1022449215) |
 | 32 | Fort Legend Towers | office | 115 | 30 | OSM height | [way/32487698](https://www.openstreetmap.org/way/32487698) |
 | 33 | Avida Towers Turf BGC | residential | 113 | 36 | published floors | [way/538751520](https://www.openstreetmap.org/way/538751520) |
