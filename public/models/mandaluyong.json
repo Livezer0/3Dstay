@@ -22,7 +22,7 @@
     "street_bridges": 13,
     "building_parts": 20,
     "flyover_m": 1221,
-    "styled": 53,
+    "styled": 46,
     "sites": 18,
     "measured_walls": 7,
     "parts_built": 13,
@@ -30,6 +30,7 @@
     "landmarks": 1,
     "channel_m": 2822,
     "promenade_m": 1991,
+    "checked": 7,
     "plazas": 3,
     "open_lots": 755,
     "open_lots_m2": 549264,
@@ -45,7 +46,7 @@
     "median_km": 9.6,
     "shrubs": 1995
   },
-  "sizeBytes": 4731196,
-  "generatedAt": "2026-12-24T23:49:25Z",
+  "sizeBytes": 5081856,
+  "generatedAt": "2026-12-26T15:18:36Z",
   "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }
