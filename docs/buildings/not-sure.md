@@ -4,9 +4,9 @@ Of the 2,407 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 447 |
+| Front and roof | 445 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 504 |
+| The front, not the roof | 506 |
 | Only the lower floors | 103 |
 | Nothing usable | 1325 |
 
@@ -446,7 +446,7 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 305
+## Not sure about the roof only: 307
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -491,11 +491,11 @@ Without a name on the map (41):
 | Victoria de Tomas Morato | Quezon City | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.636539,121.036295) |  |
 | West Gallery Place | BGC | 169 m | [open](https://www.google.com/maps/search/?api=1&query=14.548801,121.051082) |  |
 | AvantGarde Residences | Ortigas | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.583537,121.063373) |  |
-| Grand Hyatt Manila Residences South | BGC | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.555885,121.051662) |  |
 | Tower B | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.575168,121.051757) |  |
 | Tower A | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.574562,121.051035) |  |
 | 1322 Golden Empire Tower | Malate | 165 m | [open](https://www.google.com/maps/search/?api=1&query=14.576279,120.979814) |  |
 | Bellagio 3 | BGC | 164 m | [open](https://www.google.com/maps/search/?api=1&query=14.551593,121.043802) |  |
+| Grand Hyatt Manila Residences South | BGC | 164 m | [open](https://www.google.com/maps/search/?api=1&query=14.555846,121.051620) |  |
 | One Uptown Residence | BGC | 163 m | [open](https://www.google.com/maps/search/?api=1&query=14.556842,121.052985) |  |
 | UnionBank Plaza | Ortigas | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.587121,121.063466) | [Commons](https://commons.wikimedia.org/wiki/Category:UnionBank_Plaza) |
 | Victoria Sports Tower B | Quezon City | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.635667,121.041927) | [Commons](https://commons.wikimedia.org/wiki/Category:Victoria_Sports_Tower%2C_Station_2_%28EDSA%2C_South_Triangle%2C_Diliman%2C_Quezon_City%29) |
@@ -581,19 +581,20 @@ Without a name on the map (41):
 | Cityland Shaw Tower | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.579580,121.056129) | [Commons](https://commons.wikimedia.org/wiki/Category:Cityland_Shaw_Tower) |
 | Gateway Garden Heights | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.570493,121.048719) |  |
 | The Address | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.586377,121.049287) |  |
-| F1 City Center | BGC | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.553570,121.049390) |  |
 | Supreme Garden Residences | Binondo | 117 m | [open](https://www.google.com/maps/search/?api=1&query=14.608365,120.976196) |  |
+| Globe Telecom Headquarters | BGC | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.553452,121.049909) |  |
+| F1 City Center | BGC | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.553527,121.049335) |  |
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |
 | Cyber Omega | Ortigas | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.579601,121.060048) |  |
-| Cork  Elite | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.553395,121.048806) |  |
 | Four Seasons Riviera Tower 1-2 | Binondo | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.596444,120.973140) |  |
 | Tower 1 | Makati | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.560014,121.009816) |  |
 | The Ellis | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.560655,121.018861) |  |
 | PSBank Center | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.557579,121.022407) |  |
 | BSA Suites | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.555977,121.019221) |  |
 | Bonifacio One Technology Tower | BGC | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.553958,121.045625) |  |
+| Cork  Elite | BGC | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.553423,121.048711) |  |
 | Bandong Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.597914,120.973744) |  |
 | 671 Madrid Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.599631,120.968284) |  |
 | One Sierra | Ortigas | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.578407,121.051071) |  |
@@ -672,6 +673,7 @@ Without a name on the map (41):
 | Kensington Place | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.553155,121.043915) |  |
 | Chateau Lorraine | Binondo | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.605085,120.980607) |  |
 | Rich Tower | Binondo | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.601194,120.969182) |  |
+| Avida Cityflex Towers | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.556241,121.050607) |  |
 | Asian Star Building | Alabang | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.419839,121.037913) |  |
 | Somerset Alabang Manila | Alabang | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.420129,121.037520) |  |
 | Mondrian Residences | Alabang | 83 m | [open](https://www.google.com/maps/search/?api=1&query=14.419103,121.035291) |  |
