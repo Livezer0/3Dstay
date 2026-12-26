@@ -3875,12 +3875,12 @@ def add_from_photos(data, name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra-buildings.json")
     with open(path) as f:
         extra = json.load(f).get(name, [])
-    gone = {r for e in extra for r in e.get("replaces", [])}
+    gone = {r for e in [*extra, *checked.read().values()] for r in e.get("replaces", [])}
     kept = [el for el in data.get("elements", []) if f"{el.get('type')}/{el.get('id')}" not in gone]
     for e in extra:
         kept.append({"type": "way", "id": e["id"], "tags": e["tags"],
                      "geometry": [{"lat": lat, "lon": lon} for lat, lon in e["ring"] + e["ring"][:1]]})
-    if extra:
+    if extra or gone:
         log(f"added from photos: {len(extra)} shapes, {len(gone)} outdated ones left out")
     return {**data, "elements": kept}
 

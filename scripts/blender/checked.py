@@ -11,6 +11,7 @@ checked/<slug>.json: {"buildings": {"way/123": {
   "h":       main roof over the street in metres; "top": the highest point, when something stands on the roof
   "src":     where the height comes from: photo | published | osm-height | satellite
   "floors":  published or counted number of storeys
+  "replaces": ["way/456", ...], other shapes the map has for the same building, left out of the model
   "outline": [[lat, lon], ...], only when the map's outline is wrong
   "at":      [lat, lon] all metres below are measured from; without it from the middle of the outline's corners
   "looks":   {"tower": {facade, wall, glass, pattern, accent, accent_as: bands}, ...}, keys as in styles/
