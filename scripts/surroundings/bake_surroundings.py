@@ -11,6 +11,7 @@ Sources (downloaded once into .cache/surroundings/, delete that folder to refres
 Frame: metres from METRO_ORIGIN (14.5547, 121.0244), x east and y north (the app turns y into -z).
 """
 import argparse
+import glob
 import json
 import math
 import os
@@ -106,6 +107,27 @@ def enc_poly(p):
     return [[round(v, 1) for c in r.coords[:-1] for v in c] for r in rings]
 
 
+def not_shared(towers):
+    """Leaves out skyline towers standing on a corrected building that two district models draw (Makati City
+    Hall is in makati and in mandaluyong): one of the two is outside its own district's edge, so the skyline
+    block would show inside it."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    checked, drawn = set(), {}
+    for f in glob.glob(os.path.join(root, "scripts/blender/checked/*.json")):
+        checked |= set(json.load(open(f))["buildings"])
+    for f in glob.glob(os.path.join(root, "public/models/*.buildings.json")):
+        for b in json.load(open(f))["buildings"]:
+            if b["id"] in checked:
+                drawn.setdefault(b["id"], []).append(Polygon(list(zip(b["p"][::2], [-z for z in b["p"][1::2]]))).buffer(0))
+    shared = [ps[0] for ps in drawn.values() if len(ps) > 1]
+    keep = []
+    for t in towers:
+        p = Polygon(list(zip(t["p"][::2], t["p"][1::2]))).buffer(0)
+        if not any(p.intersects(s) and p.intersection(s).area > 0.5 * p.area for s in shared):
+            keep.append(t)
+    return keep
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="public/geo/metro-manila.json")
@@ -192,6 +214,7 @@ def main():
             if not ring.is_ccw:
                 ring = LineString(list(ring.coords)[::-1])
             tw.append({"h": round(min(h, 320.0), 1), "p": [round(v, 1) for c in list(ring.coords)[:-1] for v in c]})
+    tw = not_shared(tw)
     log("towers", len(tw))
 
     out = {
