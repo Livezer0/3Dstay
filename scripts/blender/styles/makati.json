@@ -2512,19 +2512,6 @@
    "cap_color": "#cf9d98",
    "h": 101
   },
-  "way/36981845": {
-   "name": "",
-   "facade": "glass",
-   "wall": "#5a6068",
-   "glass": "#22262b",
-   "pattern": "curtain",
-   "seen": "full",
-   "note": "aerial photo over Amorsolo Street, sent by the owner of the app",
-   "ends": "n",
-   "end_color": "#7a818a",
-   "crown": "plant",
-   "h": 39.6
-  },
   "way/1068373260": {
    "name": "Red Residences",
    "facade": "concrete",

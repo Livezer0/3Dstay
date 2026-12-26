@@ -1,14 +1,14 @@
 # Buildings whose design is not confirmed
 
-Of the 2,408 buildings of 24 m and up in the model:
+Of the 2,407 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 448 |
+| Front and roof | 445 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 502 |
+| The front, not the roof | 505 |
 | Only the lower floors | 104 |
-| Nothing usable | 1326 |
+| Nothing usable | 1325 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
@@ -447,7 +447,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 303
+## Not sure about the roof only: 305
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -568,6 +568,7 @@ Without a name on the map (42):
 | Greenfield Tower | Ortigas | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.576408,121.053427) |  |
 | Royal Plaza | Malate | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.570957,120.987928) |  |
 | Insular Life Corporate Centre | Alabang | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.419111,121.038432) | [Commons](https://commons.wikimedia.org/wiki/Category:Insular_Life_Corporate_Centre) |
+| Philippine AXA Life Tower | Makati | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.561484,121.014203) |  |
 | BPI-Philam Life Makati | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.559796,121.017305) |  |
 | City Garden Grand Hotel | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.564766,121.029146) | [Commons](https://commons.wikimedia.org/wiki/Category:City_Garden_Hotel_-_City_Garden_Grand_Hotel_%28Poblacion%2C_Makati%29) |
 | Three Adriatico Place | Malate | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.575209,120.983547) |  |
@@ -596,12 +597,14 @@ Without a name on the map (42):
 | Bandong Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.597914,120.973744) |  |
 | 671 Madrid Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.599631,120.968284) |  |
 | One Sierra | Ortigas | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.578407,121.051071) |  |
+| Eton Parkview Greenbelt | Makati | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.553332,121.017082) |  |
 | New Coast Hotel Manila | Malate | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.573326,120.982522) |  |
 | Hokka Tower 2 | Binondo | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.596846,120.969994) |  |
 | The Sentinel Residences | Cubao | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.613160,121.054417) |  |
 | World Trade Exchange Building | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.597405,120.974970) |  |
 | Amaia Skies Avenida | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604806,120.981316) |  |
 | Cityplace Square | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604128,120.972854) |  |
+| The Columns Ayala Avenue | Makati | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Ortigas Residences | Ortigas | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.581052,121.058223) |  |
 | Seibu Tower | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.547242,121.047572) |  |
 | Fort Palm Springs | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553993,121.044109) |  |
@@ -646,8 +649,6 @@ Without a name on the map (42):
 | West Tower | Ortigas | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.582577,121.061333) |  |
 | Seda Vertis North | Quezon City | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.650469,121.035552) |  |
 | Chinatown Steel Towers Condo Corporation | Binondo | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.599238,120.970316) |  |
-| Philippine AXA Life Tower | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.561449,121.014188) |  |
-| The Columns Ayala Avenue | Makati | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |
@@ -731,6 +732,7 @@ Without a name on the map (42):
 | iPacific Residences | Binondo | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.600996,120.970582) |  |
 | Mahogany Tower | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.585482,120.996474) |  |
 | SEC Headquarters | Makati | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.558980,121.026142) |  |
+| Centro Escolar University | Makati | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.557600,121.016827) |  |
 | EDSA Shangri-La Hotel | Ortigas | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.581142,121.056914) |  |
 | Christ Commision Fellowship | Pasig | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.588849,121.077966) |  |
 | San Fernando Tower | Binondo | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.598908,120.973404) |  |
