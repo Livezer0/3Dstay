@@ -4,11 +4,11 @@ Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 436 |
+| Front and roof | 435 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 517 |
+| The front, not the roof | 519 |
 | Only the lower floors | 104 |
-| Nothing usable | 1324 |
+| Nothing usable | 1323 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
@@ -447,7 +447,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 314
+## Not sure about the roof only: 315
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -637,6 +637,7 @@ Without a name on the map (42):
 | Avida Towers Centera Tower 2 | Ortigas | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.576973,121.051197) |  |
 | Torre Venezia | Quezon City | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.635921,121.029222) |  |
 | Marajo Tower | BGC | 99 m | [open](https://www.google.com/maps/search/?api=1&query=14.549556,121.045913) |  |
+| Makati City Hall | Makati | 99 m | [open](https://www.google.com/maps/search/?api=1&query=14.570485,121.027221) |  |
 | Portovita North Tower | Cubao | 98 m | [open](https://www.google.com/maps/search/?api=1&query=14.619530,121.058483) |  |
 | Antel Platinum Tower | Makati | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.559193,121.024070) |  |
 | Ritz Tower 2 | Makati | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.552987,121.027410) |  |
