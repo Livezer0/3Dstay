@@ -188,12 +188,13 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
     if (done[at[0]] && done[at[1]] && done[at[2]]) continue;
     const [a, b, c] = at;
     const x = (pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3, z = (pos.getZ(a) + pos.getZ(b) + pos.getZ(c)) / 3;
-    // a point just inside the wall, so that it falls in its own building and not the neighbour's
-    const ux = pos.getX(b) - pos.getX(a), uy = data[b] - data[a], uz = pos.getZ(b) - pos.getZ(a);
-    const vx = pos.getX(c) - pos.getX(a), vy = data[c] - data[a], vz = pos.getZ(c) - pos.getZ(a);
+    // a point 1 m inside the wall: the plots are drawn in cells of 1 m, so nearer to it the cell can be the neighbour's
+    // (heights from the flat model, not `data`: with one corner already raised the triangle would seem to face inward)
+    const ux = pos.getX(b) - pos.getX(a), uy = pos.getY(b) - pos.getY(a), uz = pos.getZ(b) - pos.getZ(a);
+    const vx = pos.getX(c) - pos.getX(a), vy = pos.getY(c) - pos.getY(a), vz = pos.getZ(c) - pos.getZ(a);
     const nx = uy * vz - uz * vy, nz = ux * vy - uy * vx;
     const len = Math.hypot(nx, uz * vx - ux * vz, nz) || 1;
-    const which = plots.find(x - (nx / len) * 0.6, z - (nz / len) * 0.6);
+    const which = plots.find(x - nx / len, z - nz / len);
     const foot = which < 0 ? ground.height(x, z) : feet[which];
     const own = which < 0 ? 16384 : Math.floor(((Math.sin(which * 12.9898 + 4.1) * 43758.5453) % 1 + 1) * 16383);
     for (const k of at) {
