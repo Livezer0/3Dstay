@@ -4,17 +4,17 @@ Of the 2,407 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 444 |
+| Front and roof | 441 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 507 |
+| The front, not the roof | 514 |
 | Only the lower floors | 103 |
-| Nothing usable | 1325 |
+| Nothing usable | 1321 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 401
+## Not sure about anything: 400
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -149,7 +149,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | University Tower 2 | Binondo | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.606616,120.990181) |  |
 | Avida Towers Turf BGC | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.554636,121.052206) |  |
 | Tower 2 | Makati | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.560499,121.009690) |  |
-| JPMorgan Chase & Co. | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.559282,121.054887) |  |
 | The Pearl Place | Ortigas | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.579094,121.059654) |  |
 | Sora Tower | Ortigas | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.569702,121.049415) |  |
 | Tower C | Pasig | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.586318,121.081525) |  |
@@ -446,7 +445,7 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 308
+## Not sure about the roof only: 311
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -590,6 +589,7 @@ Without a name on the map (41):
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |
+| JPMorgan Chase & Co. | BGC | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.559273,121.054876) |  |
 | Cyber Omega | Ortigas | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.579601,121.060048) |  |
 | Four Seasons Riviera Tower 1-2 | Binondo | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.596444,120.973140) |  |
 | Tower 1 | Makati | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.560014,121.009816) |  |
@@ -688,6 +688,7 @@ Without a name on the map (41):
 | The Grand Hamptons Tower II | BGC | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.554417,121.044162) |  |
 | The Grand Hamptons Tower I | BGC | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.554285,121.044592) |  |
 | Broadview Towers | Binondo | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.608924,120.979596) |  |
+| Net Plaza | BGC | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.555348,121.043177) |  |
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
 | Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
@@ -736,6 +737,7 @@ Without a name on the map (41):
 | iPacific Residences | Binondo | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.600996,120.970582) |  |
 | Mahogany Tower | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.585482,120.996474) |  |
 | SEC Headquarters | Makati | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.558980,121.026142) |  |
+| Avida Towers 9th Avenue | BGC | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.560359,121.055004) |  |
 | EDSA Shangri-La Hotel | Ortigas | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.581142,121.056914) |  |
 | Christ Commision Fellowship | Pasig | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.588849,121.077966) |  |
 | San Fernando Tower | Binondo | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.598908,120.973404) |  |
