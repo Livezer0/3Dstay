@@ -30857,6 +30857,35 @@
    },
    "tiers": [
     {
+     "top": 11.6,
+     "ring": [
+      [
+       3.62,
+       -0.76
+      ],
+      [
+       -13.7,
+       2.86
+      ],
+      [
+       -21.27,
+       -33.36
+      ],
+      [
+       -3.94,
+       -36.97
+      ]
+     ],
+     "look": "white",
+     "sides": {
+      "N": "white",
+      "E": "white",
+      "W": "grey"
+     },
+     "bottom": 0,
+     "roof": "#a9a8a3"
+    },
+    {
      "top": 14,
      "ring": [
       [
@@ -30882,7 +30911,87 @@
       "E": "white",
       "W": "grey"
      },
-     "bottom": 0
+     "bottom": 0,
+     "panels": [
+      {
+       "side": "E",
+       "u": [
+        0.05,
+        0.1267
+       ],
+       "z": [
+        12,
+        13.7
+       ],
+       "look": "dark",
+       "out": 0.16
+      },
+      {
+       "side": "E",
+       "u": [
+        0.2167,
+        0.2933
+       ],
+       "z": [
+        12,
+        13.7
+       ],
+       "look": "dark",
+       "out": 0.16
+      },
+      {
+       "side": "E",
+       "u": [
+        0.3833,
+        0.46
+       ],
+       "z": [
+        12,
+        13.7
+       ],
+       "look": "dark",
+       "out": 0.16
+      },
+      {
+       "side": "E",
+       "u": [
+        0.55,
+        0.6267
+       ],
+       "z": [
+        12,
+        13.7
+       ],
+       "look": "dark",
+       "out": 0.16
+      },
+      {
+       "side": "E",
+       "u": [
+        0.7167,
+        0.7933
+       ],
+       "z": [
+        12,
+        13.7
+       ],
+       "look": "dark",
+       "out": 0.16
+      },
+      {
+       "side": "E",
+       "u": [
+        0.8833,
+        0.96
+       ],
+       "z": [
+        12,
+        13.7
+       ],
+       "look": "dark",
+       "out": 0.16
+      }
+     ]
     },
     {
      "top": 48.4,
@@ -32040,7 +32149,286 @@
      "roof": "#b8bbba"
     }
    ],
-   "roof": [],
+   "roof": [
+    {
+     "box": [
+      -0.31,
+      -18.84,
+      0.3,
+      37.0,
+      3.0
+     ],
+     "az": 281.8,
+     "color": "#eceeed",
+     "top": "#eceeed",
+     "z": 11.6
+    },
+    {
+     "box": [
+      1.63,
+      -0.49,
+      3.4,
+      0.3,
+      3.0
+     ],
+     "az": 281.8,
+     "color": "#eceeed",
+     "top": "#eceeed",
+     "z": 11.6
+    },
+    {
+     "box": [
+      -0.16,
+      -0.27,
+      0.2,
+      0.2,
+      3.8
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.5
+    },
+    {
+     "box": [
+      -1.12,
+      -0.07,
+      0.2,
+      0.2,
+      3.63
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.5
+    },
+    {
+     "box": [
+      -2.08,
+      0.13,
+      0.2,
+      0.2,
+      3.46
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.5
+    },
+    {
+     "box": [
+      -3.04,
+      0.33,
+      0.2,
+      0.2,
+      3.29
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.5
+    },
+    {
+     "box": [
+      -4.0,
+      0.53,
+      0.2,
+      0.2,
+      3.1199999999999997
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.5
+    },
+    {
+     "box": [
+      -4.96,
+      0.73,
+      0.2,
+      0.2,
+      2.9499999999999997
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.5
+    },
+    {
+     "box": [
+      -0.64,
+      -0.17,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 51.043
+    },
+    {
+     "box": [
+      -0.64,
+      -0.17,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 52.528999999999996
+    },
+    {
+     "box": [
+      -0.64,
+      -0.17,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 54.015
+    },
+    {
+     "box": [
+      -1.6,
+      0.03,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 51.009
+    },
+    {
+     "box": [
+      -1.6,
+      0.03,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 52.427
+    },
+    {
+     "box": [
+      -1.6,
+      0.03,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 53.845
+    },
+    {
+     "box": [
+      -2.56,
+      0.23,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.974999999999994
+    },
+    {
+     "box": [
+      -2.56,
+      0.23,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 52.324999999999996
+    },
+    {
+     "box": [
+      -2.56,
+      0.23,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 53.675
+    },
+    {
+     "box": [
+      -3.52,
+      0.43,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.940999999999995
+    },
+    {
+     "box": [
+      -3.52,
+      0.43,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 52.223
+    },
+    {
+     "box": [
+      -3.52,
+      0.43,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 53.504999999999995
+    },
+    {
+     "box": [
+      -4.48,
+      0.63,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 50.907
+    },
+    {
+     "box": [
+      -4.48,
+      0.63,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 52.120999999999995
+    },
+    {
+     "box": [
+      -4.48,
+      0.63,
+      0.98,
+      0.2,
+      0.2
+     ],
+     "az": 281.8,
+     "color": "#5d676e",
+     "z": 53.334999999999994
+    }
+   ],
    "refs": [
     "Quezon_City_041",
     "Quezon_City_011",
@@ -32048,11 +32436,11 @@
     "Quezon_City_054",
     "Quezon_City_055"
    ],
-   "blocker": "S side: no photo, plain. Below about 14 m the low houses in front hide the N and W sides, plain. The E side's slanting frames are drawn as six straight windows per floor. The raised roof block goes back an unknown distance (drawn 5 m). The billboard frame, tanks and cables on the roof are seen but not measured, so not drawn. The photos show a tower 14 m wide where the map has 18.9 m. No published height found.",
+   "blocker": "S side: no photo, plain. Below about 14 m the low houses in front hide the N and W sides, plain. The E side's slanting frames are drawn as six straight windows per floor. The raised roof block goes back an unknown distance (drawn 5 m). The billboard frame at the NE corner of the roof is drawn as a plain open grid (5 m wide, 3.8 m high at its E end, 3 m at its W end, read in 011 and 054); its depth is not seen. A second, smaller frame near the SW corner, tanks and cables are seen but not measured, so not drawn. Low part E of the tower: a white wall 3.7 m out, 14.6 m high, closed at its N end and about 37 m long (041, 054, 055), with an open gap behind it. How deep the gap goes is not seen below 11.6 m (drawn with a floor there), nor its S end and what is behind the wall. The photos show a tower 14 m wide; with the low part 17.7 m, the map has 18.9 m. No published height found.",
    "outline": [
     [
-     14.6350555,
-     121.0368161
+     14.6350486,
+     121.0368497
     ],
     [
      14.6350814,
@@ -32065,6 +32453,14 @@
     [
      14.6346862,
      121.0367369
+    ],
+    [
+     14.6347278,
+     121.0367458
+    ],
+    [
+     14.6347211,
+     121.0367795
     ]
    ]
   },
