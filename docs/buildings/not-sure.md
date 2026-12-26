@@ -4,9 +4,9 @@ Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 451 |
+| Front and roof | 452 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 498 |
+| The front, not the roof | 497 |
 | Only the lower floors | 104 |
 | Nothing usable | 1328 |
 
@@ -448,7 +448,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 302
+## Not sure about the roof only: 301
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -558,7 +558,6 @@ Without a name on the map (42):
 | 168 Residences - Tower 1 | Binondo | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.605052,120.971552) |  |
 | Hinoki Tower | Mandaluyong | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.576379,121.044028) |  |
 | Zitan | Ortigas | 129 m | [open](https://www.google.com/maps/search/?api=1&query=14.580423,121.053930) |  |
-| Princeview Parksuites | Binondo | 128 m | [open](https://www.google.com/maps/search/?api=1&query=14.598225,120.976077) | [Commons](https://commons.wikimedia.org/wiki/Category:Princeview_Parksuites_-_Binondo) |
 | West of Ayala | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.559927,121.012664) |  |
 | St Giles Hotel | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.564181,121.029511) |  |
 | Six/NEO | BGC | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.549400,121.046546) |  |
