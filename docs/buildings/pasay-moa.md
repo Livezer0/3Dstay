@@ -44,12 +44,12 @@ None recorded.
 | 17 | MAAX Building | commercial | 46 | 10 | measured in an aerial photo | [way/48954382](https://www.openstreetmap.org/way/48954382) |
 | 18 | Midas Hotel and Casino |  | 46 | 13 | OSM height | [way/24063525](https://www.openstreetmap.org/way/24063525) |
 | 19 | Reach | commercial | 46 | ~15 | satellite, rough | [way/929007745](https://www.openstreetmap.org/way/929007745) |
-| 20 | SM Mall of Asia Arena |  | 45 | ~15 | measured in an aerial photo | [way/372728665](https://www.openstreetmap.org/way/372728665) |
-| 21 | Hong Ji Gardens | residential | 44 | 14 | OSM floors | [way/241125080](https://www.openstreetmap.org/way/241125080) |
-| 22 | S Residences Tower 1 | residential | 44 | 14 | OSM floors | [way/927685939](https://www.openstreetmap.org/way/927685939) |
-| 23 | S Residences Tower 3 | residential | 44 | 14 | OSM floors | [way/927685941](https://www.openstreetmap.org/way/927685941) |
-| 24 | North Wing |  | 40 | 10 | measured in an aerial photo | [way/28734393](https://www.openstreetmap.org/way/28734393) |
-| 25 | South Wing |  | 40 | ~13 | measured in an aerial photo | [way/28734455](https://www.openstreetmap.org/way/28734455) |
+| 20 | Hong Ji Gardens | residential | 44 | 14 | OSM floors | [way/241125080](https://www.openstreetmap.org/way/241125080) |
+| 21 | S Residences Tower 1 | residential | 44 | 14 | OSM floors | [way/927685939](https://www.openstreetmap.org/way/927685939) |
+| 22 | S Residences Tower 3 | residential | 44 | 14 | OSM floors | [way/927685941](https://www.openstreetmap.org/way/927685941) |
+| 23 | SM Mall of Asia Arena |  | 44 | ~14 | measured in an aerial photo | [way/372728665](https://www.openstreetmap.org/way/372728665) |
+| 24 | North Wing |  | 42 | 10 | measured in an aerial photo | [way/28734393](https://www.openstreetmap.org/way/28734393) |
+| 25 | South Wing |  | 42 | ~14 | measured in an aerial photo | [way/28734455](https://www.openstreetmap.org/way/28734455) |
 | 26 | One Wheels Condominium | office | 40 | ~13 | satellite, rough | [way/1381656317](https://www.openstreetmap.org/way/1381656317) |
 | 27 | Hop Inn Hotel Aseana | hotel | 40 | ~13 | measured in an aerial photo | [way/699343210](https://www.openstreetmap.org/way/699343210) |
 | 28 | Copacabana Apartment Hotel | hotel | 39 | 11 | OSM height | [way/35356285](https://www.openstreetmap.org/way/35356285) |

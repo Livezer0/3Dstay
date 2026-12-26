@@ -30836,6 +30836,84 @@
     },
     {
      "top": 24,
+     "bottom": 19.5,
+     "look": "b",
+     "ring": [
+      [
+       -62.95,
+       -2.42
+      ],
+      [
+       -74.55,
+       -2.86
+      ],
+      [
+       -74.52,
+       -3.46
+      ],
+      [
+       -62.93,
+       -3.02
+      ]
+     ],
+     "sides": {
+      "357.8": "b"
+     },
+     "roof": "#8b9092",
+     "lines": [
+      {
+       "side": "357.8",
+       "pts": [
+        [
+         0.0,
+         21.0
+        ],
+        [
+         11.6,
+         21.0
+        ],
+        [
+         11.6,
+         24.0
+        ],
+        [
+         0.0,
+         24.0
+        ]
+       ],
+       "fill": true,
+       "color": "#5d6468",
+       "out": 0.25
+      }
+     ]
+    },
+    {
+     "top": 24,
+     "bottom": 19.5,
+     "look": "b",
+     "ring": [
+      [
+       -73.92,
+       -3.44
+      ],
+      [
+       -74.52,
+       -3.46
+      ],
+      [
+       -67.44,
+       -187.73
+      ],
+      [
+       -66.84,
+       -187.7
+      ]
+     ],
+     "sides": {},
+     "roof": "#8b9092"
+    },
+    {
+     "top": 24,
      "bottom": 0,
      "look": "g",
      "ring": [
@@ -30862,11 +30940,11 @@
        "strips": [
         [
          0,
-         0.36,
+         0.42,
          "g"
         ],
         [
-         0.36,
+         0.42,
          1,
          "b"
         ]
@@ -30959,6 +31037,30 @@
        "side": "357.8",
        "pts": [
         [
+         0.0,
+         21.0
+        ],
+        [
+         63.0,
+         21.0
+        ],
+        [
+         63.0,
+         24.0
+        ],
+        [
+         0.0,
+         24.0
+        ]
+       ],
+       "fill": true,
+       "color": "#5d6468",
+       "out": 0.25
+      },
+      {
+       "side": "357.8",
+       "pts": [
+        [
          1.0,
          16.8
         ],
@@ -31026,7 +31128,7 @@
     "Sentinel-2 pictures of 26 Feb 2021 and 17 Nov 2026 (roof unchanged)",
     "Google Open Buildings 2.5D (plan and height check)"
    ],
-   "blocker": "S and W sides: no photo, drawn plain. The E wall is in shade: its horizontal lines are read, single windows and doors are not. The foot of both walls is hidden by trees and by the South Wing. The W strip of the roof is lower than the main roof; how much is not measurable (drawn 4.5 m), its machines are too small to read and left out. Height: 24 m from the photo (shadow length gives 24 to 26 m); satellite layers disagree (29.5, 32.5 and 43 m).",
+   "blocker": "S and W sides: no photo, drawn plain. The E wall is in shade: its horizontal lines are read, single windows and doors are not. The foot of both walls is hidden by trees and by the South Wing. The W strip lies behind a wall as high as the main roof (read at the NW corner, taken to run along the whole W side); how deep the strip lies is not measurable (drawn 4.5 m), its machines are too small to read and left out. Height: 24 m from the photo (shadow length gives 24 to 26 m); satellite layers disagree (29.5, 32.5 and 43 m).",
    "at": [
     14.5328771,
     120.9818942
@@ -36164,6 +36266,146 @@
     },
     {
      "box": [
+      -86.54,
+      51.36,
+      26.0,
+      0.6,
+      8
+     ],
+     "az": 177.9,
+     "color": "#23282c",
+     "z": 42.8,
+     "top": "#33393c"
+    },
+    {
+     "box": [
+      -91.84,
+      51.17,
+      26.0,
+      0.6,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -88.72,
+      38.62,
+      0.7,
+      4.7,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -88.91,
+      43.72,
+      0.7,
+      4.7,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -89.1,
+      48.72,
+      0.7,
+      4.7,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -89.28,
+      53.81,
+      0.7,
+      4.7,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -89.47,
+      58.91,
+      0.7,
+      4.7,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -89.65,
+      63.91,
+      0.7,
+      4.7,
+      0.7
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 50.099999999999994,
+     "top": "#3a4145"
+    },
+    {
+     "box": [
+      -91.32,
+      38.53,
+      0.7,
+      0.7,
+      7.3
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 42.8
+    },
+    {
+     "box": [
+      -91.79,
+      51.22,
+      0.7,
+      0.7,
+      7.3
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 42.8
+    },
+    {
+     "box": [
+      -92.25,
+      63.81,
+      0.7,
+      0.7,
+      7.3
+     ],
+     "az": 177.9,
+     "color": "#2b3135",
+     "z": 42.8
+    },
+    {
+     "box": [
       -39.37,
       23.07,
       11,
@@ -36208,7 +36450,7 @@
     "Sentinel-2 pictures of 26 Feb 2021 and 17 Nov 2026 (roof unchanged)",
     "Google Open Buildings 2.5D (plan and height check)"
    ],
-   "blocker": "W and S sides: no photo, drawn plain. The W part is not proven: the NW corner lies outside the picture and a dark frame standing on its W edge is left out, because its height cannot be read; satellite layers show up to 60 or 70 m there. The street floor under the E block is dark: its columns are read, the wall behind them is drawn plain, 4 m back. The slanted fins of the N wall are seen at a narrow angle: their direction is read, their number is not. Machines on the roof are left out except the three largest.",
+   "blocker": "W and S sides: no photo, drawn plain. The W part is not proven: the NW corner lies outside the picture. The dark frame on it is drawn 26 m long and 8 m high on the 42.8 m roof, so up to 50.8 m; its ends read 7 to 9 m. Its back is not seen: the posts there are drawn plain. Satellite layers show up to 60 or 70 m there. The street floor under the E block is dark: its columns are read, the wall behind them is drawn plain, 4 m back. The slanted fins of the N wall are seen at a narrow angle: their direction is read, their number is not. Machines on the roof are left out except the three largest.",
    "at": [
     14.5374004,
     120.981857
@@ -36219,7 +36461,7 @@
    "name": "North Wing",
    "seen": "full",
    "h": 30.0,
-   "top": 40.3,
+   "top": 42.5,
    "src": "photo",
    "plain": "#a7a4a8",
    "outline": [
@@ -36232,8 +36474,16 @@
      120.9810378
     ],
     [
-     14.5362885,
-     120.9810706
+     14.5364295,
+     120.981065
+    ],
+    [
+     14.5364306,
+     120.9810947
+    ],
+    [
+     14.5362898,
+     120.9811058
     ],
     [
      14.5363612,
@@ -37416,8 +37666,16 @@
        -8.04
       ],
       [
-       -205.81,
-       -99.97
+       -206.41,
+       -84.39
+      ],
+      [
+       -203.22,
+       -84.26
+      ],
+      [
+       -202.02,
+       -99.83
       ],
       [
        3.53,
@@ -38878,11 +39136,11 @@
    "roof": [
     {
      "box": [
-      -110.92,
-      -56.3,
-      54,
-      20,
-      5.2
+      -104.56,
+      -46.05,
+      61.5,
+      18,
+      12.5
      ],
      "az": 87.8,
      "color": "#c4c3c4",
@@ -38891,16 +39149,311 @@
     },
     {
      "box": [
-      -98.43,
-      -55.82,
-      27,
-      18,
+      -89.32,
+      -45.46,
+      29.0,
+      16,
       0.15
      ],
      "az": 87.8,
      "color": "#2e3436",
-     "z": 35.2,
+     "z": 42.5,
      "top": "#33393c"
+    },
+    {
+     "box": [
+      -73.77,
+      -44.87,
+      0.12,
+      16,
+      4.6
+     ],
+     "az": 87.8,
+     "color": "#6a707a",
+     "z": 36.6
+    },
+    {
+     "box": [
+      -73.9,
+      -41.37,
+      0.14,
+      5,
+      4.6
+     ],
+     "az": 87.8,
+     "color": "#2e3337",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -83.92,
+      -36.19,
+      17.5,
+      0.12,
+      1.6
+     ],
+     "az": 87.8,
+     "color": "#7d8288",
+     "z": 39.6
+    },
+    {
+     "box": [
+      -23.53,
+      -32.23,
+      36.5,
+      0.6,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -5.59,
+      -31.54,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -41.47,
+      -32.92,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -24.22,
+      -14.24,
+      36.5,
+      0.6,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -6.28,
+      -13.55,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -42.16,
+      -14.93,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -6.17,
+      -16.45,
+      0.6,
+      30.8,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -6.75,
+      -1.36,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -5.59,
+      -31.54,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -42.05,
+      -17.83,
+      0.6,
+      30.8,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -42.63,
+      -2.74,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -41.47,
+      -32.92,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -161.14,
+      -38.51,
+      45,
+      0.6,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -138.96,
+      -37.66,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -183.32,
+      -39.37,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -165.83,
+      -20.68,
+      37,
+      0.6,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -147.64,
+      -19.98,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -184.01,
+      -21.38,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -183.92,
+      -23.78,
+      0.6,
+      31.8,
+      0.6
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -184.52,
+      -8.19,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -183.32,
+      -39.37,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.8,
+     "color": "#d5d2cd",
+     "z": 30.0
     },
     {
      "box": [
@@ -39257,7 +39810,7 @@
     "Sentinel-2 pictures of 26 Feb 2021 and 17 Nov 2026 (roof unchanged)",
     "Google Open Buildings 2.5D (plan and height check)"
    ],
-   "blocker": "S and W sides: no photo that shows them, drawn plain. The coloured shop front between the wing and the mall is left out, and so are the awnings at the foot of the N wall and the blue sign on it (seen in 2014 and 2025, its text changes). The glass drum is seen from the E only; its frame is counted by eye (width and height within about 3 m) and its oval plan is read from the ring on top. Ramps, frames and cars on the roof deck are left out.",
+   "blocker": "S and W sides: no photo that shows them, drawn plain. The coloured shop front between the wing and the mall is left out, and so are the awnings at the foot of the N wall and the blue sign on it (seen in 2014 and 2025, its text changes). The glass drum is seen from the E only; its frame is counted by eye (width and height within about 3 m) and its oval plan is read from the ring on top. The box on the roof is 12.5 m high (its NE corner reads 13 m, error about 2 m). The frames over the ramps are drawn as plain beams 4.5 m over the deck; posts are drawn at their ends only, as no others can be read. The curved ramps and the cars on the deck are left out.",
    "at": [
     14.5371929,
     120.9829808
@@ -39268,7 +39821,7 @@
    "name": "South Wing",
    "seen": "full",
    "h": 30.0,
-   "top": 40.3,
+   "top": 42.5,
    "src": "photo",
    "plain": "#a7a4a8",
    "outline": [
@@ -39277,8 +39830,16 @@
      120.9830856
     ],
     [
-     14.5339739,
-     120.9811661
+     14.5339753,
+     120.9811995
+    ],
+    [
+     14.533813,
+     120.9811954
+    ],
+    [
+     14.5338121,
+     120.9811731
     ],
     [
      14.5331469,
@@ -40461,8 +41022,16 @@
        0.0
       ],
       [
-       -206.82,
-       -8.67
+       -203.22,
+       -8.52
+      ],
+      [
+       -203.67,
+       -26.45
+      ],
+      [
+       -206.07,
+       -26.55
       ],
       [
        -202.99,
@@ -41015,11 +41584,11 @@
    "roof": [
     {
      "box": [
-      -114.1,
-      -47.82,
-      68,
-      20,
-      5.2
+      -103.91,
+      -46.14,
+      60.5,
+      18.5,
+      12.5
      ],
      "az": 87.6,
      "color": "#c4c3c4",
@@ -41028,16 +41597,282 @@
     },
     {
      "box": [
-      -94.61,
-      -47.0,
-      27,
-      18,
+      -89.17,
+      -45.52,
+      29.0,
+      16.5,
       0.15
      ],
      "az": 87.6,
      "color": "#2e3436",
-     "z": 35.2,
+     "z": 42.5,
      "top": "#33393c"
+    },
+    {
+     "box": [
+      -73.63,
+      -44.87,
+      0.12,
+      16.5,
+      4.6
+     ],
+     "az": 87.6,
+     "color": "#6a707a",
+     "z": 36.6
+    },
+    {
+     "box": [
+      -73.77,
+      -41.13,
+      0.14,
+      5.0,
+      4.6
+     ],
+     "az": 87.6,
+     "color": "#2e3337",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -79.57,
+      -35.8,
+      9.0,
+      0.12,
+      3.2
+     ],
+     "az": 87.6,
+     "color": "#aeb1b3",
+     "z": 38.2
+    },
+    {
+     "box": [
+      -89.46,
+      -36.22,
+      9.2,
+      0.12,
+      3.2
+     ],
+     "az": 87.6,
+     "color": "#aeb1b3",
+     "z": 38.2
+    },
+    {
+     "box": [
+      -97.25,
+      -36.54,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -100.45,
+      -36.68,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -103.65,
+      -36.81,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -106.85,
+      -36.95,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -110.04,
+      -37.08,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -113.24,
+      -37.21,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -116.44,
+      -37.35,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -119.64,
+      -37.48,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -122.83,
+      -37.62,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -126.03,
+      -37.75,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -129.23,
+      -37.88,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -132.42,
+      -38.02,
+      2.4,
+      0.12,
+      1.8
+     ],
+     "az": 87.6,
+     "color": "#3b4248",
+     "z": 39.8
+    },
+    {
+     "box": [
+      -22.7,
+      -67.31,
+      35,
+      0.6,
+      0.6
+     ],
+     "az": 87.6,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -5.52,
+      -66.59,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.6,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -39.89,
+      -68.03,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.6,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -164.04,
+      -74.23,
+      38,
+      0.6,
+      0.6
+     ],
+     "az": 87.6,
+     "color": "#d5d2cd",
+     "z": 34.2,
+     "top": "#dedbd6"
+    },
+    {
+     "box": [
+      -145.35,
+      -73.45,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.6,
+     "color": "#d5d2cd",
+     "z": 30.0
+    },
+    {
+     "box": [
+      -182.72,
+      -75.02,
+      0.6,
+      0.6,
+      4.2
+     ],
+     "az": 87.6,
+     "color": "#d5d2cd",
+     "z": 30.0
     },
     {
      "box": [
@@ -41393,7 +42228,7 @@
     "Sentinel-2 pictures of 26 Feb 2021 and 17 Nov 2026 (roof unchanged)",
     "Google Open Buildings 2.5D (plan and height check)"
    ],
-   "blocker": "S and W sides: no photo, drawn plain. The N wall is seen only above about 14 m; the coloured shop front that hides its foot is left out. The round logo on the E wall beside the drum is left out. The glass drum is seen from the E only; its frame is counted by eye (width and height within about 3 m) and its oval plan is read from the ring on top. Ramps, frames and cars on the roof deck are left out.",
+   "blocker": "S and W sides: no photo, drawn plain. The N wall is seen only above about 14 m; the coloured shop front that hides its foot is left out. The round logo on the E wall beside the drum is left out. The row of windows on the roof box runs about 12 m farther W than the box is drawn: what carries it there is not readable. The glass drum is seen from the E only; its frame is counted by eye (width and height within about 3 m) and its oval plan is read from the ring on top. The box on the roof is 12.5 m high (its NE corner reads 13 m, error about 2 m). The frames over the ramps are drawn as plain beams 4.5 m over the deck; posts are drawn at their ends only, as no others can be read. The curved ramps and the cars on the deck are left out.",
    "at": [
     14.5340523,
     120.9830856
@@ -41403,8 +42238,8 @@
    "batch": "PAS-T002",
    "name": "SM Mall of Asia Arena",
    "seen": "full",
-   "h": 45,
-   "top": 45,
+   "h": 43.5,
+   "top": 43.5,
    "src": "photo",
    "plain": "#8f8d8a",
    "outline": [
@@ -41488,7 +42323,7 @@
      "roof": "#5d6266"
     },
     {
-     "top": 29.6,
+     "top": 24.8,
      "bottom": 6,
      "ring": [
       [
@@ -41500,12 +42335,12 @@
        -7.01
       ],
       [
-       -93.92,
-       -153.29
+       -93.88,
+       -154.29
       ],
       [
-       8.99,
-       -149.16
+       9.03,
+       -150.16
       ]
      ],
      "taper": [
@@ -41518,12 +42353,12 @@
        -7.21
       ],
       [
-       -93.92,
-       -153.29
+       -93.88,
+       -154.29
       ],
       [
-       5.4,
-       -149.3
+       5.44,
+       -150.3
       ]
      ],
      "roof": "#44535c"
@@ -41640,8 +42475,8 @@
      "roof": "#7b7f85"
     },
     {
-     "top": 31.8,
-     "bottom": 29.14,
+     "top": 29.37,
+     "bottom": 24.7,
      "look": "rim",
      "ring": [
       [
@@ -41654,11 +42489,11 @@
       ],
       [
        2.04,
-       -150.44
+       -150.34
       ],
       [
-       6.04,
-       -150.28
+       6.03,
+       -150.18
       ]
      ],
      "sides": {
@@ -41667,8 +42502,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.8
+      "down": 89.44,
+      "drop": 3.92
      },
      "lines": [
       {
@@ -41676,11 +42511,11 @@
        "pts": [
         [
          0,
-         30.2
+         27.8
         ],
         [
          4,
-         28.44
+         26.68
         ]
        ],
        "width": 2.0,
@@ -41692,11 +42527,11 @@
        "pts": [
         [
          0,
-         29.3
+         26.8
         ],
         [
          4,
-         31.1
+         28.72
         ]
        ],
        "width": 1.4,
@@ -41706,8 +42541,8 @@
      ]
     },
     {
-     "top": 34.05,
-     "bottom": 26.94,
+     "top": 31.76,
+     "bottom": 25.78,
      "look": "rim",
      "ring": [
       [
@@ -41720,11 +42555,11 @@
       ],
       [
        -2.96,
-       -150.64
+       -150.54
       ],
       [
        2.04,
-       -150.44
+       -150.34
       ]
      ],
      "sides": {
@@ -41732,8 +42567,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 2.25
+      "down": 89.61,
+      "drop": 4.58
      },
      "lines": [
       {
@@ -41741,11 +42576,11 @@
        "pts": [
         [
          0,
-         28.44
+         26.68
         ],
         [
          5,
-         26.24
+         25.28
         ]
        ],
        "width": 2.0,
@@ -41757,11 +42592,11 @@
        "pts": [
         [
          0,
-         31.1
+         28.72
         ],
         [
          5,
-         33.35
+         31.12
         ]
        ],
        "width": 1.4,
@@ -41771,8 +42606,8 @@
      ]
     },
     {
-     "top": 36.3,
-     "bottom": 25.06,
+     "top": 34.16,
+     "bottom": 24.38,
      "look": "rim",
      "ring": [
       [
@@ -41784,12 +42619,12 @@
        -0.56
       ],
       [
-       -7.95,
-       -150.84
+       -7.96,
+       -150.74
       ],
       [
        -2.96,
-       -150.64
+       -150.54
       ]
      ],
      "sides": {
@@ -41797,8 +42632,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 2.25
+      "down": 89.8,
+      "drop": 4.8
      },
      "lines": [
       {
@@ -41806,11 +42641,11 @@
        "pts": [
         [
          0,
-         26.24
+         25.28
         ],
         [
          5,
-         24.36
+         23.88
         ]
        ],
        "width": 2.8,
@@ -41822,11 +42657,11 @@
        "pts": [
         [
          0,
-         33.35
+         31.12
         ],
         [
          5,
-         35.6
+         33.52
         ]
        ],
        "width": 1.4,
@@ -41836,8 +42671,8 @@
      ]
     },
     {
-     "top": 38.55,
-     "bottom": 23.26,
+     "top": 36.56,
+     "bottom": 22.98,
      "look": "rim",
      "ring": [
       [
@@ -41850,11 +42685,11 @@
       ],
       [
        -12.95,
-       -151.04
+       -150.94
       ],
       [
-       -7.95,
-       -150.84
+       -7.96,
+       -150.74
       ]
      ],
      "sides": {
@@ -41862,8 +42697,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 2.25
+      "down": 89.98,
+      "drop": 5.03
      },
      "lines": [
       {
@@ -41871,11 +42706,11 @@
        "pts": [
         [
          0,
-         24.36
+         23.88
         ],
         [
          5,
-         22.56
+         22.48
         ]
        ],
        "width": 2.8,
@@ -41887,11 +42722,11 @@
        "pts": [
         [
          0,
-         35.6
+         33.52
         ],
         [
          5,
-         37.85
+         35.92
         ]
        ],
        "width": 1.4,
@@ -41901,7 +42736,7 @@
      ]
     },
     {
-     "top": 40.5,
+     "top": 38.65,
      "bottom": 21.5,
      "look": "rim",
      "ring": [
@@ -41927,8 +42762,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.95
+      "down": 91.1,
+      "drop": 2.26
      },
      "lines": [
       {
@@ -41936,7 +42771,7 @@
        "pts": [
         [
          0,
-         22.56
+         22.48
         ],
         [
          6,
@@ -41952,11 +42787,11 @@
        "pts": [
         [
          0,
-         37.85
+         35.92
         ],
         [
          6,
-         39.8
+         38.0
         ]
        ],
        "width": 1.4,
@@ -41966,7 +42801,7 @@
      ]
     },
     {
-     "top": 40.5,
+     "top": 38.38,
      "bottom": 21.5,
      "look": "rim",
      "ring": [
@@ -41990,12 +42825,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "87.7",
-      "drop": 1.95
+      "down": 91.1,
+      "drop": 2.22
      }
     },
     {
-     "top": 40.5,
+     "top": 38.14,
      "bottom": 21.5,
      "look": "rim",
      "ring": [
@@ -42019,12 +42854,12 @@
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.95
+      "down": 91.1,
+      "drop": 4.1
      }
     },
     {
-     "top": 40.5,
+     "top": 36.02,
      "bottom": 21.5,
      "look": "rim",
      "ring": [
@@ -42048,12 +42883,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "87.7",
-      "drop": 1.95
+      "down": 91.1,
+      "drop": 2.22
      }
     },
     {
-     "top": 40.5,
+     "top": 35.79,
      "bottom": 21.5,
      "look": "rim",
      "ring": [
@@ -42066,23 +42901,23 @@
        -146.89
       ],
       [
-       -18.94,
-       -151.28
+       -18.95,
+       -151.18
       ],
       [
        -12.95,
-       -151.04
+       -150.94
       ]
      ],
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.95
+      "down": 91.1,
+      "drop": 2.07
      }
     },
     {
-     "top": 42.28,
+     "top": 40.56,
      "bottom": 19.83,
      "look": "rim",
      "ring": [
@@ -42108,8 +42943,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.78
+      "down": 91.98,
+      "drop": 2.11
      },
      "lines": [
       {
@@ -42133,11 +42968,11 @@
        "pts": [
         [
          0,
-         39.8
+         38.0
         ],
         [
          6.5,
-         41.58
+         39.9
         ]
        ],
        "width": 1.4,
@@ -42147,7 +42982,7 @@
      ]
     },
     {
-     "top": 42.28,
+     "top": 40.27,
      "bottom": 19.83,
      "look": "rim",
      "ring": [
@@ -42171,12 +43006,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "87.7",
-      "drop": 1.78
+      "down": 91.98,
+      "drop": 2.07
      }
     },
     {
-     "top": 42.28,
+     "top": 40.02,
      "bottom": 19.83,
      "look": "rim",
      "ring": [
@@ -42200,12 +43035,12 @@
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.78
+      "down": 91.98,
+      "drop": 4.07
      }
     },
     {
-     "top": 42.28,
+     "top": 37.76,
      "bottom": 19.83,
      "look": "rim",
      "ring": [
@@ -42229,12 +43064,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "87.7",
-      "drop": 1.78
+      "down": 91.98,
+      "drop": 2.07
      }
     },
     {
-     "top": 42.28,
+     "top": 37.51,
      "bottom": 19.83,
      "look": "rim",
      "ring": [
@@ -42248,22 +43083,22 @@
       ],
       [
        -25.44,
-       -151.54
+       -151.44
       ],
       [
-       -18.94,
-       -151.28
+       -18.95,
+       -151.18
       ]
      ],
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.78
+      "down": 91.98,
+      "drop": 1.9
      }
     },
     {
-     "top": 43.52,
+     "top": 41.89,
      "bottom": 18.23,
      "look": "rim",
      "ring": [
@@ -42289,8 +43124,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.23
+      "down": 94.16,
+      "drop": 4.19
      },
      "lines": [
       {
@@ -42314,11 +43149,11 @@
        "pts": [
         [
          0,
-         41.58
+         39.9
         ],
         [
          6.5,
-         42.82
+         41.22
         ]
        ],
        "width": 1.4,
@@ -42352,7 +43187,7 @@
      ]
     },
     {
-     "top": 43.52,
+     "top": 38.96,
      "bottom": 18.23,
      "look": "rim",
      "ring": [
@@ -42376,12 +43211,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "87.7",
-      "drop": 1.23
+      "down": 94.16,
+      "drop": 1.52
      }
     },
     {
-     "top": 43.52,
+     "top": 38.7,
      "bottom": 18.23,
      "look": "rim",
      "ring": [
@@ -42394,23 +43229,23 @@
        -147.41
       ],
       [
-       -31.93,
-       -151.8
+       -31.94,
+       -151.7
       ],
       [
        -25.44,
-       -151.54
+       -151.44
       ]
      ],
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 1.23
+      "down": 94.16,
+      "drop": 1.35
      }
     },
     {
-     "top": 44.26,
+     "top": 42.69,
      "bottom": 17.06,
      "look": "rim",
      "ring": [
@@ -42436,8 +43271,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 0.74
+      "down": 97.89,
+      "drop": 3.77
      },
      "lines": [
       {
@@ -42461,11 +43296,11 @@
        "pts": [
         [
          0,
-         42.82
+         41.22
         ],
         [
          6,
-         43.56
+         42.01
         ]
        ],
        "width": 1.4,
@@ -42499,7 +43334,7 @@
      ]
     },
     {
-     "top": 44.26,
+     "top": 39.67,
      "bottom": 17.06,
      "look": "rim",
      "ring": [
@@ -42523,12 +43358,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "87.7",
-      "drop": 0.74
+      "down": 97.89,
+      "drop": 1.02
      }
     },
     {
-     "top": 44.26,
+     "top": 39.4,
      "bottom": 17.06,
      "look": "rim",
      "ring": [
@@ -42542,22 +43377,22 @@
       ],
       [
        -37.93,
-       -152.04
+       -151.94
       ],
       [
-       -31.93,
-       -151.8
+       -31.94,
+       -151.7
       ]
      ],
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 0.74
+      "down": 97.89,
+      "drop": 0.85
      }
     },
     {
-     "top": 44.8,
+     "top": 43.27,
      "bottom": 16.38,
      "look": "rim",
      "ring": [
@@ -42570,12 +43405,12 @@
        -2.01
       ],
       [
-       -43.92,
-       -152.29
+       -43.93,
+       -152.19
       ],
       [
        -37.93,
-       -152.04
+       -151.94
       ]
      ],
      "sides": {
@@ -42583,8 +43418,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 0.54
+      "down": 101.79,
+      "drop": 4.0
      },
      "lines": [
       {
@@ -42608,11 +43443,11 @@
        "pts": [
         [
          0,
-         43.56
+         42.01
         ],
         [
          6,
-         44.1
+         42.59
         ]
        ],
        "width": 1.4,
@@ -42646,7 +43481,7 @@
      ]
     },
     {
-     "top": 44.92,
+     "top": 43.41,
      "bottom": 16.08,
      "look": "rim",
      "ring": [
@@ -42660,11 +43495,11 @@
       ],
       [
        -49.92,
-       -152.53
+       -152.43
       ],
       [
-       -43.92,
-       -152.29
+       -43.93,
+       -152.19
       ]
      ],
      "sides": {
@@ -42672,8 +43507,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "87.7",
-      "drop": 0.12
+      "down": 136.44,
+      "drop": 3.61
      },
      "lines": [
       {
@@ -42697,11 +43532,11 @@
        "pts": [
         [
          0,
-         44.1
+         42.59
         ],
         [
          6,
-         44.22
+         42.71
         ]
        ],
        "width": 1.4,
@@ -42735,7 +43570,7 @@
      ]
     },
     {
-     "top": 44.92,
+     "top": 43.41,
      "bottom": 16.5,
      "look": "rim",
      "ring": [
@@ -42748,12 +43583,12 @@
        -2.49
       ],
       [
-       -55.91,
-       -152.77
+       -55.92,
+       -152.67
       ],
       [
        -49.92,
-       -152.53
+       -152.43
       ]
      ],
      "sides": {
@@ -42761,8 +43596,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 0.08
+      "down": 208.01,
+      "drop": 3.57
      },
      "lines": [
       {
@@ -42786,11 +43621,11 @@
        "pts": [
         [
          0,
-         44.22
+         42.71
         ],
         [
          6,
-         44.14
+         42.63
         ]
        ],
        "width": 1.4,
@@ -42824,7 +43659,7 @@
      ]
     },
     {
-     "top": 44.84,
+     "top": 43.32,
      "bottom": 17.47,
      "look": "rim",
      "ring": [
@@ -42838,11 +43673,11 @@
       ],
       [
        -62.41,
-       -153.03
+       -152.93
       ],
       [
-       -55.91,
-       -152.77
+       -55.92,
+       -152.67
       ]
      ],
      "sides": {
@@ -42850,8 +43685,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 0.52
+      "down": 251.91,
+      "drop": 3.98
      },
      "lines": [
       {
@@ -42875,11 +43710,11 @@
        "pts": [
         [
          0,
-         44.14
+         42.63
         ],
         [
          6.5,
-         43.62
+         42.07
         ]
        ],
        "width": 1.4,
@@ -42913,7 +43748,7 @@
      ]
     },
     {
-     "top": 44.32,
+     "top": 42.75,
      "bottom": 18.7,
      "look": "rim",
      "ring": [
@@ -42926,12 +43761,12 @@
        -2.97
       ],
       [
-       -67.9,
-       -153.25
+       -67.91,
+       -153.15
       ],
       [
        -62.41,
-       -153.03
+       -152.93
       ]
      ],
      "sides": {
@@ -42939,8 +43774,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.16
+      "down": 261.73,
+      "drop": 4.55
      },
      "lines": [
       {
@@ -42964,11 +43799,11 @@
        "pts": [
         [
          0,
-         43.62
+         42.07
         ],
         [
          5.5,
-         42.46
+         40.84
         ]
        ],
        "width": 1.4,
@@ -42978,7 +43813,7 @@
      ]
     },
     {
-     "top": 43.16,
+     "top": 41.5,
      "bottom": 20.2,
      "look": "rim",
      "ring": [
@@ -43004,8 +43839,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.56
+      "down": 263.04,
+      "drop": 1.84
      },
      "lines": [
       {
@@ -43029,11 +43864,11 @@
        "pts": [
         [
          0,
-         42.46
+         40.84
         ],
         [
          6,
-         40.9
+         39.17
         ]
        ],
        "width": 1.4,
@@ -43043,7 +43878,7 @@
      ]
     },
     {
-     "top": 43.16,
+     "top": 41.24,
      "bottom": 20.2,
      "look": "rim",
      "ring": [
@@ -43067,12 +43902,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "267.7",
-      "drop": 1.56
+      "down": 263.04,
+      "drop": 1.89
      }
     },
     {
-     "top": 43.16,
+     "top": 40.94,
      "bottom": 20.2,
      "look": "rim",
      "ring": [
@@ -43096,12 +43931,12 @@
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.56
+      "down": 263.04,
+      "drop": 3.93
      }
     },
     {
-     "top": 43.16,
+     "top": 38.59,
      "bottom": 20.2,
      "look": "rim",
      "ring": [
@@ -43125,12 +43960,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "267.7",
-      "drop": 1.56
+      "down": 263.04,
+      "drop": 1.84
      }
     },
     {
-     "top": 43.16,
+     "top": 38.33,
      "bottom": 20.2,
      "look": "rim",
      "ring": [
@@ -43144,22 +43979,22 @@
       ],
       [
        -73.9,
-       -153.49
+       -153.39
       ],
       [
-       -67.9,
-       -153.25
+       -67.91,
+       -153.15
       ]
      ],
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.56
+      "down": 263.04,
+      "drop": 1.66
      }
     },
     {
-     "top": 41.6,
+     "top": 39.81,
      "bottom": 21.8,
      "look": "rim",
      "ring": [
@@ -43185,8 +44020,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 2.56
+      "down": 264.15,
+      "drop": 2.84
      },
      "lines": [
       {
@@ -43210,11 +44045,11 @@
        "pts": [
         [
          0,
-         40.9
+         39.17
         ],
         [
          8,
-         38.34
+         36.44
         ]
        ],
        "width": 1.4,
@@ -43224,7 +44059,7 @@
      ]
     },
     {
-     "top": 41.6,
+     "top": 39.57,
      "bottom": 21.8,
      "look": "rim",
      "ring": [
@@ -43248,12 +44083,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "267.7",
-      "drop": 2.56
+      "down": 264.15,
+      "drop": 2.88
      }
     },
     {
-     "top": 41.6,
+     "top": 39.29,
      "bottom": 21.8,
      "look": "rim",
      "ring": [
@@ -43277,12 +44112,12 @@
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 2.56
+      "down": 264.15,
+      "drop": 4.8
      }
     },
     {
-     "top": 41.6,
+     "top": 37.09,
      "bottom": 21.8,
      "look": "rim",
      "ring": [
@@ -43306,12 +44141,12 @@
      "sides": {},
      "roof": "#2a3036",
      "slope": {
-      "down": "267.7",
-      "drop": 2.56
+      "down": 264.15,
+      "drop": 2.84
      }
     },
     {
-     "top": 41.6,
+     "top": 36.85,
      "bottom": 21.8,
      "look": "rim",
      "ring": [
@@ -43324,23 +44159,23 @@
        -150.41
       ],
       [
-       -81.89,
-       -153.81
+       -81.9,
+       -153.71
       ],
       [
        -73.9,
-       -153.49
+       -153.39
       ]
      ],
      "sides": {},
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 2.56
+      "down": 264.15,
+      "drop": 2.67
      }
     },
     {
-     "top": 39.04,
+     "top": 37.08,
      "bottom": 24.28,
      "look": "rim",
      "ring": [
@@ -43354,11 +44189,11 @@
       ],
       [
        -88.89,
-       -154.09
+       -153.99
       ],
       [
-       -81.89,
-       -153.81
+       -81.9,
+       -153.71
       ]
      ],
      "sides": {
@@ -43366,8 +44201,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 2.44
+      "down": 264.71,
+      "drop": 5.26
      },
      "lines": [
       {
@@ -43379,7 +44214,7 @@
         ],
         [
          7,
-         26.0
+         25.7
         ]
        ],
        "width": 2.8,
@@ -43391,11 +44226,11 @@
        "pts": [
         [
          0,
-         38.34
+         36.44
         ],
         [
          7,
-         35.9
+         33.84
         ]
        ],
        "width": 1.4,
@@ -43412,7 +44247,7 @@
     "Sentinel-2 pictures of 26 Feb 2021 and 17 Nov 2026 (roof unchanged)",
     "Google Open Buildings 2.5D (plan and height check)"
    ],
-   "blocker": "S and W sides: no photo, drawn plain. Height: 45 m to the crown, between Pasay_002 (45 m over a street 3.5 m above the sea) and the aerial and satellite heights (38 to 41 m). How far the lip of the front stands out is not measurable: front and roof edge are drawn in one plane. The slanted glass walls below the eye are drawn without their frames (in deep shade). What the screen shows changes; it is drawn switched off. Posts under the canopies are not readable and left out.",
+   "blocker": "S and W sides: no photo, drawn plain. Height: the crown is 43.5 m at the N front and falls to 40 m at the S end, the E eave from 27.5 to 25.5 m (aerial; Pasay_002 reads about 44 m at the N front, satellite 38 to 41 m). How far the lip of the front stands out is not measurable: front and roof edge are drawn in one plane. The slanted glass walls below the eye are drawn without their frames (in deep shade). What the screen shows changes; it is drawn switched off. Posts under the canopies are not readable and left out.",
    "at": [
     14.5329459,
     120.9841903
@@ -43421,8 +44256,8 @@
   "way/372728664": {
    "batch": "PAS-T002",
    "seen": "full",
-   "h": 39,
-   "top": 39,
+   "h": 34.6,
+   "top": 34.6,
    "src": "photo",
    "plain": "#8f8d8a",
    "outline": [
@@ -43460,8 +44295,8 @@
    },
    "tiers": [
     {
-     "top": 36.6,
-     "bottom": 26.54,
+     "top": 34.5,
+     "bottom": 26.0,
      "look": "rim",
      "ring": [
       [
@@ -43473,12 +44308,12 @@
        -3.97
       ],
       [
-       -92.88,
-       -154.25
+       -92.89,
+       -154.15
       ],
       [
        -88.89,
-       -154.09
+       -153.99
       ]
      ],
      "sides": {
@@ -43486,8 +44321,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.44
+      "down": 265.01,
+      "drop": 4.05
      },
      "lines": [
       {
@@ -43495,11 +44330,11 @@
        "pts": [
         [
          0,
-         26.0
+         25.7
         ],
         [
          4,
-         27.44
+         26.9
         ]
        ],
        "width": 2.8,
@@ -43511,11 +44346,11 @@
        "pts": [
         [
          0,
-         35.9
+         33.84
         ],
         [
          4,
-         34.46
+         32.3
         ]
        ],
        "width": 1.4,
@@ -43525,8 +44360,8 @@
      ]
     },
     {
-     "top": 35.16,
-     "bottom": 28.14,
+     "top": 32.96,
+     "bottom": 27.6,
      "look": "rim",
      "ring": [
       [
@@ -43539,11 +44374,11 @@
       ],
       [
        -97.88,
-       -154.45
+       -154.35
       ],
       [
-       -92.88,
-       -154.25
+       -92.89,
+       -154.15
       ]
      ],
      "sides": {
@@ -43551,8 +44386,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.6
+      "down": 264.86,
+      "drop": 4.07
      },
      "lines": [
       {
@@ -43560,11 +44395,11 @@
        "pts": [
         [
          0,
-         27.44
+         26.9
         ],
         [
          5,
-         29.76
+         28.71
         ]
        ],
        "width": 2.8,
@@ -43576,11 +44411,11 @@
        "pts": [
         [
          0,
-         34.46
+         32.3
         ],
         [
          5,
-         32.86
+         30.59
         ]
        ],
        "width": 1.4,
@@ -43590,8 +44425,8 @@
      ]
     },
     {
-     "top": 33.56,
-     "bottom": 30.46,
+     "top": 31.25,
+     "bottom": 26.63,
      "look": "rim",
      "ring": [
       [
@@ -43604,11 +44439,11 @@
       ],
       [
        -102.88,
-       -154.65
+       -154.55
       ],
       [
        -97.88,
-       -154.45
+       -154.35
       ]
      ],
      "sides": {
@@ -43616,8 +44451,8 @@
      },
      "roof": "#989490",
      "slope": {
-      "down": "267.7",
-      "drop": 1.56
+      "down": 264.96,
+      "drop": 3.86
      },
      "lines": [
       {
@@ -43625,11 +44460,11 @@
        "pts": [
         [
          0,
-         29.76
+         28.71
         ],
         [
          5,
-         32.2
+         30.6
         ]
        ],
        "width": 2.0,
@@ -43641,11 +44476,11 @@
        "pts": [
         [
          0,
-         32.86
+         30.59
         ],
         [
          5,
-         31.3
+         28.93
         ]
        ],
        "width": 1.4,
@@ -43662,7 +44497,7 @@
     "Sentinel-2 pictures of 26 Feb 2021 and 17 Nov 2026 (roof unchanged)",
     "Google Open Buildings 2.5D (plan and height check)"
    ],
-   "blocker": "This map outline is only the W edge of the arena roof, standing over the road; the rest of the arena is way/372728665. S and W sides: no photo, drawn plain. Height: 45 m to the crown, between Pasay_002 (45 m over a street 3.5 m above the sea) and the aerial and satellite heights (38 to 41 m). How far the lip of the front stands out is not measurable: front and roof edge are drawn in one plane. The slanted glass walls below the eye are drawn without their frames (in deep shade). What the screen shows changes; it is drawn switched off. Posts under the canopies are not readable and left out.",
+   "blocker": "This map outline is only the W edge of the arena roof, standing over the road; the rest of the arena is way/372728665. S and W sides: no photo, drawn plain. Height: the crown is 43.5 m at the N front and falls to 40 m at the S end, the E eave from 27.5 to 25.5 m (aerial; Pasay_002 reads about 44 m at the N front, satellite 38 to 41 m). How far the lip of the front stands out is not measurable: front and roof edge are drawn in one plane. The slanted glass walls below the eye are drawn without their frames (in deep shade). What the screen shows changes; it is drawn switched off. Posts under the canopies are not readable and left out.",
    "at": [
     14.5329459,
     120.9841903
