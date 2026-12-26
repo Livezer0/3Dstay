@@ -4,11 +4,11 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 454 |
+| Front and roof | 457 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 498 |
+| The front, not the roof | 496 |
 | Only the lower floors | 103 |
-| Nothing usable | 1325 |
+| Nothing usable | 1324 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
@@ -446,7 +446,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 303
+## Not sure about the roof only: 301
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -488,7 +488,6 @@ Without a name on the map (42):
 | Joya Towers & Lofts Tower 1 | Mandaluyong | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.565168,121.037612) |  |
 | Makati Commerce Tower | Makati | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.559979,121.011011) |  |
 | Brent Tower | Ortigas | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.569092,121.055179) |  |
-| Victoria de Tomas Morato | Quezon City | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.636539,121.036295) |  |
 | West Gallery Place | BGC | 169 m | [open](https://www.google.com/maps/search/?api=1&query=14.548801,121.051082) |  |
 | AvantGarde Residences | Ortigas | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.583537,121.063373) |  |
 | Grand Hyatt Manila Residences South | BGC | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.555885,121.051662) |  |
@@ -651,7 +650,6 @@ Without a name on the map (42):
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |
 | Astoria Plaza | Ortigas | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.577505,121.059559) |  |
-| South Insula | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634935,121.036481) |  |
 | Vivere Suites | Alabang | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.420217,121.039344) |  |
 | Prince Plaza II | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.554185,121.022500) |  |
 | Solaris One | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.558102,121.017376) |  |
