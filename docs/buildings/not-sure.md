@@ -4,17 +4,17 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 450 |
+| Front and roof | 456 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 498 |
+| The front, not the roof | 496 |
 | Only the lower floors | 104 |
-| Nothing usable | 1328 |
+| Nothing usable | 1324 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 403
+## Not sure about anything: 400
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -81,7 +81,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Victoria Station I | Quezon City | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.634919,121.043032) |  |
 | University Tower | Malate | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.575239,120.986698) |  |
 | One Taft Residences | Malate | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.571807,120.990301) |  |
-| Malate Bayview Mansion | Malate | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.570431,120.985488) |  |
 | Tower B | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.588414,121.045600) |  |
 | Citadines Salcedo Makati | Makati | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.558988,121.023442) |  |
 | Bristol at Parkway Place | Alabang | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.414640,121.038395) |  |
@@ -363,7 +362,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.539912,120.985625) |  |
 | Crystal Bay Tower | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.542064,120.989885) |  |
 | Crownpointe Condominium | Cubao | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.601695,121.037919) |  |
-| Standford Tower | Malate | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.570034,120.984083) |  |
 | Wack Wack Heights | Ortigas | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.589644,121.046040) |  |
 | NEX 54 | Ortigas | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.572526,121.046522) |  |
 | Royal Peak Plaza 华诚中心 | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.523927,120.997536) |  |
@@ -373,7 +371,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Ananda Square | Las Piñas | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.439854,121.002283) |  |
 | Cluster E | Parañaque | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.517817,120.980764) |  |
 | Wynn Plaza | Malate | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.575494,120.990078) | [Commons](https://commons.wikimedia.org/wiki/Category:Wynn_Plaza_%28Malate%2C_Manila%29) |
-| Malate Crown Plaza | Malate | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.568724,120.986622) |  |
 | Richtown Tower | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.609186,120.979990) |  |
 | Aina's Space | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.608596,120.987242) |  |
 | Frabelle South Tower | Alabang | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.418188,121.035537) |  |
@@ -448,7 +445,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 302
+## Not sure about the roof only: 301
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -565,7 +562,6 @@ Without a name on the map (42):
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549560,121.044306) |  |
 | Palm Towers | Makati | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.563471,121.010004) |  |
 | Greenfield Tower | Ortigas | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.576408,121.053427) |  |
-| Royal Plaza | Malate | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.570957,120.987928) |  |
 | Insular Life Corporate Centre | Alabang | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.419111,121.038432) | [Commons](https://commons.wikimedia.org/wiki/Category:Insular_Life_Corporate_Centre) |
 | BPI-Philam Life Makati | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.559796,121.017305) |  |
 | City Garden Grand Hotel | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.564766,121.029146) | [Commons](https://commons.wikimedia.org/wiki/Category:City_Garden_Hotel_-_City_Garden_Grand_Hotel_%28Poblacion%2C_Makati%29) |
