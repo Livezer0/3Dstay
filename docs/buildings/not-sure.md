@@ -1,12 +1,12 @@
 # Buildings whose design is not confirmed
 
-Of the 2,407 buildings of 24 m and up in the model:
+Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 441 |
+| Front and roof | 437 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 514 |
+| The front, not the roof | 520 |
 | Only the lower floors | 103 |
 | Nothing usable | 1321 |
 
@@ -445,7 +445,7 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 312
+## Not sure about the roof only: 315
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -653,6 +653,7 @@ Without a name on the map (41):
 | Philippine AXA Life Tower | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.561449,121.014188) |  |
 | The Columns Ayala Avenue | Makati | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
+| Brio Tower | BGC | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.562853,121.042642) |  |
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |
 | Astoria Plaza | Ortigas | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.577505,121.059559) |  |
@@ -692,6 +693,7 @@ Without a name on the map (41):
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
 | Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
+| PET Plans Tower | BGC | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.562093,121.042763) |  |
 | Gilmore Heights | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.611290,121.035753) |  |
 | Tower 1 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.610342,121.046673) |  |
 | Tower 3 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.609971,121.046935) |  |
@@ -735,6 +737,7 @@ Without a name on the map (41):
 | Platinum 2000 | Cubao | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.605996,121.055977) |  |
 | Adriatico Square | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.572667,120.984258) |  |
 | iPacific Residences | Binondo | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.600996,120.970582) |  |
+| Parc House Ⅱ | BGC | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.564036,121.045006) |  |
 | Mahogany Tower | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.585482,120.996474) |  |
 | SEC Headquarters | Makati | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.558980,121.026142) |  |
 | Avida Towers 9th Avenue | BGC | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.560359,121.055004) |  |
