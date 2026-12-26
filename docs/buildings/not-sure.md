@@ -1,12 +1,12 @@
 # Buildings whose design is not confirmed
 
-Of the 2,407 buildings of 24 m and up in the model:
+Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 445 |
+| Front and roof | 444 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 505 |
+| The front, not the roof | 507 |
 | Only the lower floors | 104 |
 | Nothing usable | 1325 |
 
@@ -447,7 +447,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 305
+## Not sure about the roof only: 307
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -483,6 +483,7 @@ Without a name on the map (42):
 | Soho Central Private Residences | Ortigas | 177 m | [open](https://www.google.com/maps/search/?api=1&query=14.579190,121.055457) |  |
 | Ayala Triangle Gardens Tower 2 | Makati | 175 m | [open](https://www.google.com/maps/search/?api=1&query=14.557636,121.025481) |  |
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
+| The Beacon | Makati | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.551797,121.014457) |  |
 | BSA Twin Towers | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.585952,121.058323) | [Commons](https://commons.wikimedia.org/wiki/Category:BSA_Twin_Towers) |
 | Jollibee Tower | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.587940,121.062095) |  |
 | Solaire Resort North | Quezon City | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.650012,121.034853) |  |
@@ -524,6 +525,7 @@ Without a name on the map (42):
 | The Meranti | BGC | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.546756,121.052471) |  |
 | Paragon Plaza | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.576205,121.050547) |  |
 | Grand Central Residences | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.581005,121.052841) |  |
+| One Legaspi Park | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.555049,121.017316) |  |
 | McKinley Park Residences | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553561,121.046786) |  |
 | Bellagio 1 | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.552724,121.043518) |  |
 | 27 Annapolis | Cubao | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.604930,121.053567) |  |
