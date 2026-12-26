@@ -11,7 +11,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | Grand Hyatt Manila | hotel | 258 | 66 | OSM height | [way/580263354](https://www.openstreetmap.org/way/580263354) |
+| 1 | Grand Hyatt Manila | hotel | 260 | 66 | published | [way/580263354](https://www.openstreetmap.org/way/580263354) |
 | 2 | Shangri-La at the Fort | hotel | 250 | 61 | OSM height | [way/469845356](https://www.openstreetmap.org/way/469845356) |
 | 3 | The Suites at One Bonifacio High Street | apartments | 227 | 63 | OSM height | [way/203910666](https://www.openstreetmap.org/way/203910666) |
 | 4 | Fort Victoria | apartments | 191 | 6 | OSM height | [way/35826504](https://www.openstreetmap.org/way/35826504) |
@@ -50,12 +50,12 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 6 | A.T. Yuchengco Centre | office | 146 | 6 | OSM height | [way/145147832](https://www.openstreetmap.org/way/145147832) |
 | 7 | The Big Apple | apartments | 143 | 43 | measured in an aerial photo | [way/533345975](https://www.openstreetmap.org/way/533345975) |
 | 8 | Parkwest Tower | apartments | 142 | 36 | measured in an aerial photo | [way/533345978](https://www.openstreetmap.org/way/533345978) |
-| 9 | The Curve | office | 141 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
-| 10 | World Plaza | office | 138 | ~45 | measured in an aerial photo | [way/32487609](https://www.openstreetmap.org/way/32487609) |
-| 11 | Forbeswood Parklane | apartments | 138 | 5 | OSM height | [way/182107192](https://www.openstreetmap.org/way/182107192) |
-| 12 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
-| 13 | South of Market | apartments | 134 | 2 | OSM height | [way/24998709](https://www.openstreetmap.org/way/24998709) |
-| 14 | Orè Central | office | 133 | 9 | OSM height | [way/363498126](https://www.openstreetmap.org/way/363498126) |
+| 9 | World Plaza | office | 138 | ~45 | measured in an aerial photo | [way/32487609](https://www.openstreetmap.org/way/32487609) |
+| 10 | Forbeswood Parklane | apartments | 138 | 5 | OSM height | [way/182107192](https://www.openstreetmap.org/way/182107192) |
+| 11 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
+| 12 | South of Market | apartments | 134 | 2 | OSM height | [way/24998709](https://www.openstreetmap.org/way/24998709) |
+| 13 | Orè Central | office | 133 | 9 | OSM height | [way/363498126](https://www.openstreetmap.org/way/363498126) |
+| 14 | The Curve | office | 132 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
 | 15 | NAC Tower | office | 131 | 6 | OSM height | [way/203893622](https://www.openstreetmap.org/way/203893622) |
 | 16 | Park Triangle Corporate Plaza, North Tower | office | 128 | 30 | OSM height | [way/783121691](https://www.openstreetmap.org/way/783121691) |
 | 17 | Six/NEO | office | 127 | 28 | OSM height | [way/66405543](https://www.openstreetmap.org/way/66405543) |
@@ -72,11 +72,11 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 28 | Eco Tower | office | 118 | 31 | measured in an aerial photo | [way/69685415](https://www.openstreetmap.org/way/69685415) |
 | 29 | Arthaland Century Pacific Tower | office | 117 | 30 | measured in an aerial photo | [way/182331875](https://www.openstreetmap.org/way/182331875) |
 | 30 | Globe Telecom Headquarters | office | 116 | ~38 | measured in an aerial photo | [way/35826310](https://www.openstreetmap.org/way/35826310) |
-| 31 | Brio Tower | apartments | 115 | 37 | measured in an aerial photo | [way/1022449215](https://www.openstreetmap.org/way/1022449215) |
-| 32 | Fort Legend Towers | office | 115 | 30 | OSM height | [way/32487698](https://www.openstreetmap.org/way/32487698) |
-| 33 | Avida Towers Turf BGC | residential | 113 | 36 | published floors | [way/538751520](https://www.openstreetmap.org/way/538751520) |
-| 34 | JPMorgan Chase & Co. | office | 113 | 5 | OSM height | [way/723036371](https://www.openstreetmap.org/way/723036371) |
-| 35 | Bonifacio One Technology Tower | office | 112 | 29 | measured in an aerial photo | [way/38063488](https://www.openstreetmap.org/way/38063488) |
+| 31 | Bonifacio One Technology Tower | office | 116 | 29 | measured in an aerial photo | [way/38063488](https://www.openstreetmap.org/way/38063488) |
+| 32 | Brio Tower | apartments | 115 | 37 | measured in an aerial photo | [way/1022449215](https://www.openstreetmap.org/way/1022449215) |
+| 33 | Fort Legend Towers | office | 115 | 30 | OSM height | [way/32487698](https://www.openstreetmap.org/way/32487698) |
+| 34 | Avida Towers Turf BGC | residential | 113 | 36 | published floors | [way/538751520](https://www.openstreetmap.org/way/538751520) |
+| 35 | JPMorgan Chase & Co. | office | 113 | 5 | OSM height | [way/723036371](https://www.openstreetmap.org/way/723036371) |
 | 36 | Cork  Elite | office | 111 | 30 | measured in an aerial photo | [way/131229047](https://www.openstreetmap.org/way/131229047) |
 | 37 | W City Center | commercial | 110 | ~35 | measured in an aerial photo | [way/531995980](https://www.openstreetmap.org/way/531995980) |
 | 38 | The Aston | apartments | 108 | 30 | measured in an aerial photo | [way/112311962](https://www.openstreetmap.org/way/112311962) |
@@ -89,9 +89,9 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 45 | PET Plans Tower | office | 104 | 29 | measured in an aerial photo | [way/30756170](https://www.openstreetmap.org/way/30756170) |
 | 46 | Ascendas Tower | office | 103 | 27 | OSM height | [way/51354823](https://www.openstreetmap.org/way/51354823) |
 | 47 | Twenty-five Seven McKinley | office | 100 | 24 | measured in an aerial photo | [way/360977065](https://www.openstreetmap.org/way/360977065) |
-| 48 | Bonifacio Stop Over Corporate Center | office | 100 | ~32 | measured in an aerial photo | [way/538344758](https://www.openstreetmap.org/way/538344758) |
-| 49 | Marajo Tower | office | 99 | 26 | OSM height | [way/30446142](https://www.openstreetmap.org/way/30446142) |
-| 50 | The Sapphire Residences | apartments | 99 | 2 | OSM height | [way/32487836](https://www.openstreetmap.org/way/32487836) |
+| 48 | Marajo Tower | office | 99 | 26 | OSM height | [way/30446142](https://www.openstreetmap.org/way/30446142) |
+| 49 | The Sapphire Residences | apartments | 99 | 2 | OSM height | [way/32487836](https://www.openstreetmap.org/way/32487836) |
+| 50 | Bonifacio Stop Over Corporate Center | office | 97 | ~31 | measured in an aerial photo | [way/538344758](https://www.openstreetmap.org/way/538344758) |
 | 51 | One Global Place | office | 96 | 25 | OSM height | [way/32487518](https://www.openstreetmap.org/way/32487518) |
 | 52 | International Finance Center |  | 95 | ~31 | satellite, rough | [way/928477280](https://www.openstreetmap.org/way/928477280) |
 | 53 | Twenty-four Seven McKinley | office | 92 | 24 | OSM height | [way/222123034](https://www.openstreetmap.org/way/222123034) |
@@ -115,14 +115,14 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 71 | Picadilly Star | office | 82 | 25 | OSM height | [way/30446143](https://www.openstreetmap.org/way/30446143) |
 | 72 | Bonifacio Ridge Condominium | apartments | 78 | ~25 | measured in an aerial photo | [way/32487438](https://www.openstreetmap.org/way/32487438) |
 | 73 | Milestone at Fifth Avenue | office | 76 | 20 | OSM height | [way/940894325](https://www.openstreetmap.org/way/940894325) |
-| 74 | One Park Drive | apartments | 75 | 24 | OSM floors | [way/538697026](https://www.openstreetmap.org/way/538697026) |
-| 75 | Four/Neo | office | 73 | 19 | OSM height | [way/32487557](https://www.openstreetmap.org/way/32487557) |
-| 76 | Inoza Tower | office | 73 | 6 | OSM height | [way/485453812](https://www.openstreetmap.org/way/485453812) |
-| 77 | Sun Life Centre | office | 69 | 18 | OSM height | [way/51355717](https://www.openstreetmap.org/way/51355717) |
-| 78 | Bauhinia Tower | apartments | 69 | 18 | OSM height | [way/80323778](https://www.openstreetmap.org/way/80323778) |
-| 79 | HHIC Building | office | 69 | 18 | OSM height | [way/101376478](https://www.openstreetmap.org/way/101376478) |
-| 80 | Mahogany | apartments | 65 | 17 | OSM height | [way/27671996](https://www.openstreetmap.org/way/27671996) |
-| 81 | Panorama Tower | office | 65 | 17 | OSM height | [way/317143972](https://www.openstreetmap.org/way/317143972) |
+| 74 | Panorama Tower | office | 76 | 17 | measured in an aerial photo | [way/317143972](https://www.openstreetmap.org/way/317143972) |
+| 75 | One Park Drive | apartments | 75 | 24 | OSM floors | [way/538697026](https://www.openstreetmap.org/way/538697026) |
+| 76 | Four/Neo | office | 73 | 19 | OSM height | [way/32487557](https://www.openstreetmap.org/way/32487557) |
+| 77 | Inoza Tower | office | 73 | 6 | OSM height | [way/485453812](https://www.openstreetmap.org/way/485453812) |
+| 78 | Sun Life Centre | office | 69 | 18 | OSM height | [way/51355717](https://www.openstreetmap.org/way/51355717) |
+| 79 | Bauhinia Tower | apartments | 69 | 18 | OSM height | [way/80323778](https://www.openstreetmap.org/way/80323778) |
+| 80 | HHIC Building | office | 69 | 18 | OSM height | [way/101376478](https://www.openstreetmap.org/way/101376478) |
+| 81 | Mahogany | apartments | 65 | 17 | OSM height | [way/27671996](https://www.openstreetmap.org/way/27671996) |
 | 82 | Jasmine | apartments | 65 | 17 | OSM height | [way/846377964](https://www.openstreetmap.org/way/846377964) |
 | 83 | W Tower Residences | apartments | 64 | ~21 | measured in an aerial photo | [way/118204424](https://www.openstreetmap.org/way/118204424) |
 | 84 | 2 Citi Plaza | commercial | 63 | 20 | OSM floors | [way/428836646](https://www.openstreetmap.org/way/428836646) |
