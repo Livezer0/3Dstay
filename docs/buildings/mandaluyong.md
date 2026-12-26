@@ -39,10 +39,10 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 4 | Serenity Suites | hotel | 124 | ~40 | measured in an aerial photo | [way/925196221](https://www.openstreetmap.org/way/925196221) |
 | 5 | Raymond Tower Boni | parking | 117 | ~38 | measured in an aerial photo | [way/701466778](https://www.openstreetmap.org/way/701466778) |
 | 6 | Centuria Medical Center | hospital | 111 | 31 | measured in an aerial photo | [way/532013383](https://www.openstreetmap.org/way/532013383) |
-| 7 | Amorsolo East | residential | 110 | 30 | measured in an aerial photo | [way/24547950](https://www.openstreetmap.org/way/24547950) |
-| 8 | A.Venue Hotel Suites | hotel | 105 | ~34 | estimate | [way/113539122](https://www.openstreetmap.org/way/113539122) |
-| 9 | Bauhinia Tower | apartments | 104 | 28 | OSM height | [relation/15905165](https://www.openstreetmap.org/relation/15905165) |
-| 10 | The Stratford Residences | construction | 100 | 74 | measured in an aerial photo | [way/301875277](https://www.openstreetmap.org/way/301875277) |
+| 7 | A.Venue Hotel Suites | hotel | 105 | ~34 | estimate | [way/113539122](https://www.openstreetmap.org/way/113539122) |
+| 8 | Bauhinia Tower | apartments | 104 | 28 | OSM height | [relation/15905165](https://www.openstreetmap.org/relation/15905165) |
+| 9 | The Stratford Residences | construction | 100 | 74 | measured in an aerial photo | [way/301875277](https://www.openstreetmap.org/way/301875277) |
+| 10 | Amorsolo East | residential | 97 | 30 | measured in an aerial photo | [way/24547950](https://www.openstreetmap.org/way/24547950) |
 | 11 | Sycamore Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120795](https://www.openstreetmap.org/way/102120795) |
 | 12 | Paloverde Tower | apartments | 95 | 31 | measured in an aerial photo | [way/102120797](https://www.openstreetmap.org/way/102120797) |
 | 13 | Makati City Hall |  | 78 | 22 | OSM height | [way/844522094](https://www.openstreetmap.org/way/844522094) |
@@ -59,33 +59,33 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 |---|---|---|---|---|---|---|
 | 1 | The Boni Tower | residential | 59 | 16 | measured in an aerial photo | [way/538562472](https://www.openstreetmap.org/way/538562472) |
 | 2 | Marajo Group Building |  | 52 | 14 | OSM height | [way/929035705](https://www.openstreetmap.org/way/929035705) |
-| 3 | Proscenium Theater | apartments | 50 | ~16 | measured in an aerial photo | [way/538171379](https://www.openstreetmap.org/way/538171379) |
-| 4 | Lub d Manila | hotel | 48 | 13 | measured in an aerial photo | [way/309392249](https://www.openstreetmap.org/way/309392249) |
-| 5 | Makati City Building II |  | 45 | 12 | OSM height | [way/291200710](https://www.openstreetmap.org/way/291200710) |
-| 6 | First Metro Strata | apartments | 44 | 12 | OSM height | [way/153739392](https://www.openstreetmap.org/way/153739392) |
-| 7 | SNAGAH Building | university | 44 | 12 | OSM height | [way/377896243](https://www.openstreetmap.org/way/377896243) |
-| 8 | Princeville Condominium | residential | 44 | 12 | OSM height | [way/798178532](https://www.openstreetmap.org/way/798178532) |
-| 9 | Blue Cross Building | office | 44 | 11 | measured in an aerial photo | [way/98572691](https://www.openstreetmap.org/way/98572691) |
-| 10 | One Valero Suites | apartments | 43 | 12 | measured in an aerial photo | [way/309399098](https://www.openstreetmap.org/way/309399098) |
-| 11 | Chang An Building | commercial | 41 | 12 | measured in an aerial photo | [way/98572700](https://www.openstreetmap.org/way/98572700) |
-| 12 | U Hotels Makati | hotel | 41 | 9 | measured in an aerial photo | [way/309400671](https://www.openstreetmap.org/way/309400671) |
-| 13 | One Sapphire Condominium | apartments | 41 | 11 | OSM height | [way/166091096](https://www.openstreetmap.org/way/166091096) |
-| 14 | Isabelle Royale Hotel | hotel | 40 | 12 | measured in an aerial photo | [way/291339552](https://www.openstreetmap.org/way/291339552) |
-| 15 | Hop Inn | hotel | 38 | 10 | measured in an aerial photo | [way/208167741](https://www.openstreetmap.org/way/208167741) |
-| 16 | Leez Inn | hotel | 38 | 11 | measured in an aerial photo | [way/291339534](https://www.openstreetmap.org/way/291339534) |
-| 17 | San Francisco Gardens | residential | 37 | 10 | OSM height | [way/32775503](https://www.openstreetmap.org/way/32775503) |
-| 18 | The Bonifacio Residences | residential | 37 | 10 | measured in an aerial photo | [way/929366514](https://www.openstreetmap.org/way/929366514) |
-| 19 | Maxx Hotel Makati | hotel | 36 | 10 | measured in an aerial photo | [way/929035707](https://www.openstreetmap.org/way/929035707) |
-| 20 | Sannovex Building | office | 35 | 11 | OSM floors | [way/1534969182](https://www.openstreetmap.org/way/1534969182) |
-| 21 | Lica Mall | commercial | 31 | ~10 | satellite, rough | [way/148833155](https://www.openstreetmap.org/way/148833155) |
+| 3 | Lub d Manila | hotel | 48 | 13 | measured in an aerial photo | [way/309392249](https://www.openstreetmap.org/way/309392249) |
+| 4 | Makati City Building II |  | 45 | 12 | OSM height | [way/291200710](https://www.openstreetmap.org/way/291200710) |
+| 5 | First Metro Strata | apartments | 44 | 12 | OSM height | [way/153739392](https://www.openstreetmap.org/way/153739392) |
+| 6 | SNAGAH Building | university | 44 | 12 | OSM height | [way/377896243](https://www.openstreetmap.org/way/377896243) |
+| 7 | Princeville Condominium | residential | 44 | 12 | OSM height | [way/798178532](https://www.openstreetmap.org/way/798178532) |
+| 8 | Blue Cross Building | office | 44 | 11 | measured in an aerial photo | [way/98572691](https://www.openstreetmap.org/way/98572691) |
+| 9 | One Valero Suites | apartments | 43 | 12 | measured in an aerial photo | [way/309399098](https://www.openstreetmap.org/way/309399098) |
+| 10 | Chang An Building | commercial | 41 | 12 | measured in an aerial photo | [way/98572700](https://www.openstreetmap.org/way/98572700) |
+| 11 | U Hotels Makati | hotel | 41 | 9 | measured in an aerial photo | [way/309400671](https://www.openstreetmap.org/way/309400671) |
+| 12 | One Sapphire Condominium | apartments | 41 | 11 | OSM height | [way/166091096](https://www.openstreetmap.org/way/166091096) |
+| 13 | Isabelle Royale Hotel | hotel | 40 | 12 | measured in an aerial photo | [way/291339552](https://www.openstreetmap.org/way/291339552) |
+| 14 | Hop Inn | hotel | 38 | 10 | measured in an aerial photo | [way/208167741](https://www.openstreetmap.org/way/208167741) |
+| 15 | Leez Inn | hotel | 38 | 11 | measured in an aerial photo | [way/291339534](https://www.openstreetmap.org/way/291339534) |
+| 16 | San Francisco Gardens | residential | 37 | 10 | OSM height | [way/32775503](https://www.openstreetmap.org/way/32775503) |
+| 17 | The Bonifacio Residences | residential | 37 | 10 | measured in an aerial photo | [way/929366514](https://www.openstreetmap.org/way/929366514) |
+| 18 | Maxx Hotel Makati | hotel | 36 | 10 | measured in an aerial photo | [way/929035707](https://www.openstreetmap.org/way/929035707) |
+| 19 | Sannovex Building | office | 35 | 11 | OSM floors | [way/1534969182](https://www.openstreetmap.org/way/1534969182) |
+| 20 | Lica Mall | commercial | 31 | ~10 | satellite, rough | [way/148833155](https://www.openstreetmap.org/way/148833155) |
+| 21 | Proscenium Theater | apartments | 30 | 7 | measured in an aerial photo | [way/538171379](https://www.openstreetmap.org/way/538171379) |
 | 22 | Century City Mall | retail | 30 | 5 | OSM height | [way/301875276](https://www.openstreetmap.org/way/301875276) |
 | 23 | Makati City Hall of Justice |  | 29 | ~9 | satellite, rough | [way/208167702](https://www.openstreetmap.org/way/208167702) |
 | 24 | Mandaluyong City Jail – Male Dormitory | prison | 29 | 9 | OSM floors | [way/470125599](https://www.openstreetmap.org/way/470125599) |
 | 25 | Building 8 | apartments | 29 | 9 | OSM floors | [way/1079338231](https://www.openstreetmap.org/way/1079338231) |
 | 26 | Building 7 | apartments | 29 | 9 | OSM floors | [way/1079338398](https://www.openstreetmap.org/way/1079338398) |
-| 27 | SC Johnson | office | 29 | ~9 | satellite, rough | [way/291338390](https://www.openstreetmap.org/way/291338390) |
-| 28 | East Garden Villas |  | 28 | ~9 | satellite, rough | [way/835084019](https://www.openstreetmap.org/way/835084019) |
-| 29 | North Garden VIllas | apartments | 26 | ~8 | satellite, rough | [way/835084021](https://www.openstreetmap.org/way/835084021) |
+| 27 | East Garden Villas |  | 28 | ~9 | satellite, rough | [way/835084019](https://www.openstreetmap.org/way/835084019) |
+| 28 | North Garden VIllas | apartments | 26 | ~8 | satellite, rough | [way/835084021](https://www.openstreetmap.org/way/835084021) |
+| 29 | SC Johnson | office | 26 | 5 | measured in an aerial photo | [way/291338390](https://www.openstreetmap.org/way/291338390) |
 
 ## Other named buildings: 311
 

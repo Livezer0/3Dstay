@@ -4,11 +4,11 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 438 |
+| Front and roof | 436 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 513 |
+| The front, not the roof | 516 |
 | Only the lower floors | 104 |
-| Nothing usable | 1325 |
+| Nothing usable | 1324 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
@@ -447,7 +447,7 @@ Without a name on the map (42):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 313
+## Not sure about the roof only: 314
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -642,6 +642,7 @@ Without a name on the map (42):
 | Ritz Tower 2 | Makati | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.552987,121.027410) |  |
 | Ritz Tower 1 | Makati | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.552677,121.027748) |  |
 | Manhattan Heights Tower C | Cubao | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.620624,121.057233) |  |
+| Amorsolo East | Mandaluyong | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.565565,121.035601) |  |
 | Sonata Private Residences | Ortigas | 96 m | [open](https://www.google.com/maps/search/?api=1&query=14.581424,121.058526) |  |
 | One Global Place | BGC | 96 m | [open](https://www.google.com/maps/search/?api=1&query=14.548306,121.047011) |  |
 | Pines Peak Tower 2 | Ortigas | 95 m | [open](https://www.google.com/maps/search/?api=1&query=14.574778,121.050334) |  |
