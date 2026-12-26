@@ -129,13 +129,13 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 42 | L & S Building | commercial | 38 | 10 | measured in an aerial photo | [way/103494320](https://www.openstreetmap.org/way/103494320) |
 | 43 | Cherry Mobile | office | 38 | 5 | OSM height | [way/308702723](https://www.openstreetmap.org/way/308702723) |
 | 44 | Paragon Tower |  | 37 | 9 | measured in an aerial photo | [way/90125779](https://www.openstreetmap.org/way/90125779) |
-| 45 | Hop Inn |  | 36 | 10 | measured in an aerial photo | [way/308678669](https://www.openstreetmap.org/way/308678669) |
-| 46 | Palm Plaza Hotel |  | 36 | ~12 | measured in an aerial photo | [way/38744069](https://www.openstreetmap.org/way/38744069) |
-| 47 | Hotel Kimberly | commercial | 36 | 9 | OSM floors | [way/268207654](https://www.openstreetmap.org/way/268207654) |
-| 48 | Bellagio Residences | residential | 36 | 10 | OSM height | [way/290091496](https://www.openstreetmap.org/way/290091496) |
-| 49 | Red Planet |  | 36 | 10 | OSM height | [way/308694310](https://www.openstreetmap.org/way/308694310) |
-| 50 | Bel-Air Apartments | residential | 35 | 2 | OSM floors | [way/89771803](https://www.openstreetmap.org/way/89771803) |
-| 51 | Physicians' Tower |  | 35 | 8 | measured in an aerial photo | [way/90160332](https://www.openstreetmap.org/way/90160332) |
+| 45 | Palm Plaza Hotel |  | 36 | ~12 | measured in an aerial photo | [way/38744069](https://www.openstreetmap.org/way/38744069) |
+| 46 | Hotel Kimberly | commercial | 36 | 9 | OSM floors | [way/268207654](https://www.openstreetmap.org/way/268207654) |
+| 47 | Bellagio Residences | residential | 36 | 10 | OSM height | [way/290091496](https://www.openstreetmap.org/way/290091496) |
+| 48 | Red Planet |  | 36 | 10 | OSM height | [way/308694310](https://www.openstreetmap.org/way/308694310) |
+| 49 | Bel-Air Apartments | residential | 35 | 2 | OSM floors | [way/89771803](https://www.openstreetmap.org/way/89771803) |
+| 50 | Physicians' Tower |  | 35 | 8 | measured in an aerial photo | [way/90160332](https://www.openstreetmap.org/way/90160332) |
+| 51 | Hop Inn |  | 34 | 10 | measured in an aerial photo | [way/308678669](https://www.openstreetmap.org/way/308678669) |
 | 52 | Don Alfonso Sycip Condominium |  | 34 | ~11 | measured in an aerial photo | [way/89777068](https://www.openstreetmap.org/way/89777068) |
 | 53 | BPI | commercial | 34 | ~11 | satellite, rough | [way/268207665](https://www.openstreetmap.org/way/268207665) |
 | 54 | Wash |  | 34 | ~11 | satellite, rough | [way/1355320571](https://www.openstreetmap.org/way/1355320571) |
