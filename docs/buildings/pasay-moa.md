@@ -47,12 +47,12 @@ None recorded.
 | 20 | Reach | commercial | 46 | ~15 | satellite, rough | [way/929007745](https://www.openstreetmap.org/way/929007745) |
 | 21 | South Wing |  | 45 | ~15 | measured in an aerial photo | [way/28734455](https://www.openstreetmap.org/way/28734455) |
 | 22 | Conrad Manila |  | 45 | ~14 | measured in an aerial photo | [way/327234835](https://www.openstreetmap.org/way/327234835) |
-| 23 | Hong Ji Gardens | residential | 44 | 14 | OSM floors | [way/241125080](https://www.openstreetmap.org/way/241125080) |
-| 24 | S Residences Tower 1 | residential | 44 | 14 | OSM floors | [way/927685939](https://www.openstreetmap.org/way/927685939) |
-| 25 | S Residences Tower 3 | residential | 44 | 14 | OSM floors | [way/927685941](https://www.openstreetmap.org/way/927685941) |
-| 26 | MOA Square | commercial | 44 | 8 | measured in an aerial photo | [way/707188468](https://www.openstreetmap.org/way/707188468) |
-| 27 | SM Mall of Asia Arena |  | 44 | ~14 | measured in an aerial photo | [way/372728665](https://www.openstreetmap.org/way/372728665) |
-| 28 | North Wing |  | 42 | 10 | measured in an aerial photo | [way/28734393](https://www.openstreetmap.org/way/28734393) |
+| 23 | North Wing |  | 44 | 10 | measured in an aerial photo | [way/28734393](https://www.openstreetmap.org/way/28734393) |
+| 24 | Hong Ji Gardens | residential | 44 | 14 | OSM floors | [way/241125080](https://www.openstreetmap.org/way/241125080) |
+| 25 | S Residences Tower 1 | residential | 44 | 14 | OSM floors | [way/927685939](https://www.openstreetmap.org/way/927685939) |
+| 26 | S Residences Tower 3 | residential | 44 | 14 | OSM floors | [way/927685941](https://www.openstreetmap.org/way/927685941) |
+| 27 | MOA Square | commercial | 44 | 8 | measured in an aerial photo | [way/707188468](https://www.openstreetmap.org/way/707188468) |
+| 28 | SM Mall of Asia Arena |  | 44 | ~14 | measured in an aerial photo | [way/372728665](https://www.openstreetmap.org/way/372728665) |
 | 29 | One Wheels Condominium | office | 40 | ~13 | satellite, rough | [way/1381656317](https://www.openstreetmap.org/way/1381656317) |
 | 30 | Hop Inn Hotel Aseana | hotel | 40 | ~13 | measured in an aerial photo | [way/699343210](https://www.openstreetmap.org/way/699343210) |
 | 31 | Copacabana Apartment Hotel | hotel | 39 | 11 | OSM height | [way/35356285](https://www.openstreetmap.org/way/35356285) |
