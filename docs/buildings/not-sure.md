@@ -588,7 +588,7 @@ Without a name on the map (40):
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |
-| JPMorgan Chase & Co. | BGC | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.559273,121.054876) |  |
+| JPMorgan Chase & Co. | BGC | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.559300,121.054839) |  |
 | Cyber Omega | Ortigas | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.579601,121.060048) |  |
 | Four Seasons Riviera Tower 1-2 | Binondo | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.596444,120.973140) |  |
 | Tower 1 | Makati | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.560014,121.009816) |  |
@@ -649,8 +649,8 @@ Without a name on the map (40):
 | West Tower | Ortigas | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.582577,121.061333) |  |
 | Seda Vertis North | Quezon City | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.650469,121.035552) |  |
 | Chinatown Steel Towers Condo Corporation | Binondo | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.599238,120.970316) |  |
-| BGC Corporate Center | BGC | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.551430,121.053182) |  |
 | Philippine AXA Life Tower | Makati | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.561449,121.014188) |  |
+| BGC Corporate Center | BGC | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.551430,121.053182) |  |
 | The Columns Ayala Avenue | Makati | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
 | Brio Tower | BGC | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.562853,121.042642) |  |

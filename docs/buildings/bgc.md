@@ -92,7 +92,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 48 | Bonifacio Stop Over Corporate Center | office | 97 | ~31 | measured in an aerial photo | [way/538344758](https://www.openstreetmap.org/way/538344758) |
 | 49 | One Global Place | office | 96 | 25 | OSM height | [way/32487518](https://www.openstreetmap.org/way/32487518) |
 | 50 | International Finance Center |  | 95 | ~31 | satellite, rough | [way/928477280](https://www.openstreetmap.org/way/928477280) |
-| 51 | BGC Corporate Center | office | 94 | 23 | measured in an aerial photo | [way/428836645](https://www.openstreetmap.org/way/428836645) |
+| 51 | BGC Corporate Center | office | 93 | 23 | measured in an aerial photo | [way/428836645](https://www.openstreetmap.org/way/428836645) |
 | 52 | Brio Tower | apartments | 92 | 29 | measured in an aerial photo | [way/1022449215](https://www.openstreetmap.org/way/1022449215) |
 | 53 | Twenty-four Seven McKinley | office | 92 | 24 | OSM height | [way/222123034](https://www.openstreetmap.org/way/222123034) |
 | 54 | Udenna Building | office | 92 | 6 | OSM height | [way/1069827303](https://www.openstreetmap.org/way/1069827303) |
@@ -163,8 +163,8 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 26 | Three Parkade |  | 40 | ~13 | satellite, rough | [way/203893616](https://www.openstreetmap.org/way/203893616) |
 | 27 | Alveo High Street South Block | office | 38 | 10 | OSM height | [way/69740688](https://www.openstreetmap.org/way/69740688) |
 | 28 | Capital House | office | 38 | 12 | OSM floors | [way/538697024](https://www.openstreetmap.org/way/538697024) |
-| 29 | W Global Center | commercial | 38 | 8 | measured in an aerial photo | [way/145147831](https://www.openstreetmap.org/way/145147831) |
-| 30 | Jacinta II Building | office | 37 | 10 | OSM height | [way/60619246](https://www.openstreetmap.org/way/60619246) |
+| 29 | Jacinta II Building | office | 37 | 10 | OSM height | [way/60619246](https://www.openstreetmap.org/way/60619246) |
+| 30 | W Global Center | commercial | 36 | 8 | measured in an aerial photo | [way/145147831](https://www.openstreetmap.org/way/145147831) |
 | 31 | Princess Traveller's Inn 1 | apartments | 35 | 9 | measured in an aerial photo | [way/264880693](https://www.openstreetmap.org/way/264880693) |
 | 32 | C2 | retail | 33 | ~11 | satellite, rough | [way/178125949](https://www.openstreetmap.org/way/178125949) |
 | 33 | Metropolitan Manila Development Authority |  | 32 | 10 | OSM floors | [way/26513604](https://www.openstreetmap.org/way/26513604) |
