@@ -609,11 +609,11 @@ Without a name on the map (41):
 | Eton Parkview Greenbelt | Makati | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.553332,121.017082) |  |
 | New Coast Hotel Manila | Malate | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.573326,120.982522) |  |
 | Hokka Tower 2 | Binondo | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.596846,120.969994) |  |
+| The Columns Ayala Avenue | Makati | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | The Sentinel Residences | Cubao | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.613160,121.054417) |  |
 | World Trade Exchange Building | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.597405,120.974970) |  |
 | Amaia Skies Avenida | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604806,120.981316) |  |
 | Cityplace Square | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604128,120.972854) |  |
-| The Columns Ayala Avenue | Makati | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.561901,121.016294) |  |
 | Ortigas Residences | Ortigas | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.581052,121.058223) |  |
 | Seibu Tower | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.547242,121.047572) |  |
 | Fort Palm Springs | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553993,121.044109) |  |
