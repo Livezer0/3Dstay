@@ -127,43 +127,31 @@
    },
    "ring": [
     [
-     14.5597028,
-     121.0170573
+     14.5597659,
+     121.0169441
     ],
     [
-     14.5598815,
-     121.0168005
+     14.5599688,
+     121.0166585
     ],
     [
-     14.5599,
-     121.0168062
+     14.5600285,
+     121.0166579
     ],
     [
-     14.5599275,
-     121.0167755
+     14.5601722,
+     121.0167914
     ],
     [
-     14.5600858,
-     121.0168103
+     14.560269,
+     121.0168017
     ],
     [
-     14.5601636,
-     121.016813
-    ],
-    [
-     14.560206,
-     121.016834
-    ],
-    [
-     14.5599823,
-     121.0171609
-    ],
-    [
-     14.5597534,
-     121.0170365
+     14.5600429,
+     121.0171265
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The tower itself, with the fold in its north-west front.",
+   "note": "GT Tower International, measured in four photos and the satellite heights: The tower itself, with the fold in its north-west front.",
    "replaces": [
     "way/28044227",
     "way/580255691",
@@ -178,28 +166,28 @@
     "part_of": "way/1061369099",
     "height": "217.3",
     "roof:shape": "skillion",
-    "roof:direction": "125.5",
+    "roof:direction": "126.1",
     "roof:height": "36.3"
    },
    "ring": [
     [
-     14.5598833,
-     121.0167835
+     14.5599741,
+     121.0166337
     ],
     [
-     14.5596904,
-     121.0170608
+     14.5597579,
+     121.0169381
     ],
     [
-     14.5596992,
-     121.0170672
+     14.5597659,
+     121.0169441
     ],
     [
-     14.5598921,
-     121.01679
+     14.5599822,
+     121.0166397
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The taller glass blade, along H.V. dela Costa Street."
+   "note": "GT Tower International, measured in four photos and the satellite heights: The taller glass blade, along H.V. dela Costa Street."
   },
   {
    "id": 9000000103,
@@ -208,28 +196,28 @@
     "part_of": "way/1061369099",
     "height": "191",
     "roof:shape": "skillion",
-    "roof:direction": "11.8",
+    "roof:direction": "42.2",
     "roof:height": "20"
    },
    "ring": [
     [
-     14.5599132,
-     121.0167639
+     14.5600157,
+     121.0166309
     ],
     [
-     14.5600877,
-     121.0168012
+     14.5600084,
+     121.0166392
     ],
     [
-     14.5600855,
-     121.0168121
+     14.5601722,
+     121.0167914
     ],
     [
-     14.559911,
-     121.0167748
+     14.5601795,
+     121.0167831
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The lower glass blade, along Ayala Avenue."
+   "note": "GT Tower International, measured in four photos and the satellite heights: The lower glass blade, along Ayala Avenue."
   },
   {
    "id": 9000000104,
@@ -240,23 +228,23 @@
    },
    "ring": [
     [
-     14.5598946,
-     121.0167877
+     14.5599822,
+     121.0166397
     ],
     [
-     14.559882,
-     121.0168058
+     14.5599688,
+     121.0166585
     ],
     [
-     14.5599015,
-     121.01681
+     14.5600285,
+     121.0166579
     ],
     [
-     14.5599225,
-     121.0167797
+     14.5600084,
+     121.0166392
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The dark slot between the blades."
+   "note": "GT Tower International, measured in four photos and the satellite heights: The dark slot between the blades."
   },
   {
    "id": 9000000105,
@@ -267,23 +255,23 @@
    },
    "ring": [
     [
-     14.5600827,
-     121.0168639
+     14.5601502,
+     121.0168023
     ],
     [
-     14.5599832,
-     121.0169103
+     14.5600512,
+     121.0168322
     ],
     [
-     14.5600193,
-     121.0170309
+     14.5600697,
+     121.0170021
     ],
     [
-     14.5601189,
-     121.0169845
+     14.5601688,
+     121.0169723
     ]
    ],
-   "note": "GT Tower International, measured in three photos: Plant room on the roof, upper step."
+   "note": "GT Tower International, measured in four photos and the satellite heights: Plant room on the roof, upper step."
   },
   {
    "id": 9000000106,
@@ -294,23 +282,23 @@
    },
    "ring": [
     [
-     14.5601143,
-     121.0168407
+     14.5601827,
+     121.0167817
     ],
     [
-     14.5600827,
-     121.016862
+     14.5601504,
+     121.0167998
     ],
     [
-     14.5601189,
-     121.0169827
+     14.560169,
+     121.0169699
     ],
     [
-     14.5601505,
-     121.0169613
+     14.5602013,
+     121.0169516
     ]
    ],
-   "note": "GT Tower International, measured in three photos: Plant room on the roof, lower step."
+   "note": "GT Tower International, measured in four photos and the satellite heights: Plant room on the roof, lower step."
   },
   {
    "id": 9000000116,
@@ -321,23 +309,23 @@
    },
    "ring": [
     [
-     14.5598202,
-     121.0167943
+     14.5599133,
+     121.0166285
     ],
     [
-     14.5596572,
-     121.0170285
+     14.5597312,
+     121.0168856
     ],
     [
-     14.5596926,
-     121.0170544
+     14.5597611,
+     121.0169307
     ],
     [
-     14.5598555,
-     121.0168202
+     14.5599431,
+     121.0166737
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The low white front on H.V. dela Costa Street."
+   "note": "GT Tower International, measured in four photos and the satellite heights: The low white front on H.V. dela Costa Street."
   },
   {
    "id": 9000000117,
@@ -348,27 +336,23 @@
    },
    "ring": [
     [
-     14.560206,
-     121.016834
+     14.5602695,
+     121.016804
     ],
     [
-     14.5603722,
-     121.0169047
+     14.5600596,
+     121.0170995
     ],
     [
-     14.560051,
-     121.0173251
+     14.5601093,
+     121.0171367
     ],
     [
-     14.5598176,
-     121.0171738
-    ],
-    [
-     14.5599823,
-     121.0171609
+     14.5603193,
+     121.0168412
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The base behind the tower."
+   "note": "GT Tower International, measured in four photos and the satellite heights: The base behind the tower."
   },
   {
    "id": 9000000118,
@@ -379,23 +363,23 @@
    },
    "ring": [
     [
-     14.5596809,
-     121.0170744
+     14.5597476,
+     121.0169534
     ],
     [
-     14.5596625,
-     121.0171008
+     14.559727,
+     121.0169823
     ],
     [
-     14.5596772,
-     121.0171116
+     14.5597394,
+     121.0170011
     ],
     [
-     14.5596956,
-     121.0170852
+     14.55976,
+     121.0169722
     ]
    ],
-   "note": "GT Tower International, measured in three photos: The free-standing white pier at the south-east end."
+   "note": "GT Tower International, measured in four photos and the satellite heights: The free-standing white pier at the south-east end."
   },
   {
    "id": 9000000110,
@@ -406,23 +390,23 @@
    },
    "ring": [
     [
-     14.5599327,
-     121.0166495
+     14.5600187,
+     121.0166337
     ],
     [
-     14.5599407,
-     121.0166512
+     14.5600261,
+     121.0166406
     ],
     [
-     14.5599178,
-     121.0167639
+     14.5600383,
+     121.0166268
     ],
     [
-     14.5599098,
-     121.0167622
+     14.5600309,
+     121.01662
     ]
    ],
-   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+   "note": "GT Tower International, measured in two photos: One of the stepped white piers at the foot of the lower blade."
   },
   {
    "id": 9000000111,
@@ -433,23 +417,23 @@
    },
    "ring": [
     [
-     14.5599664,
-     121.0166795
+     14.5600549,
+     121.0166674
     ],
     [
-     14.5599743,
-     121.0166812
+     14.5600623,
+     121.0166742
     ],
     [
-     14.5599559,
-     121.0167721
+     14.5600745,
+     121.0166605
     ],
     [
-     14.5599479,
-     121.0167704
+     14.5600671,
+     121.0166536
     ]
    ],
-   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+   "note": "GT Tower International, measured in two photos: One of the stepped white piers at the foot of the lower blade."
   },
   {
    "id": 9000000112,
@@ -460,23 +444,23 @@
    },
    "ring": [
     [
-     14.56,
-     121.0167094
+     14.5600911,
+     121.016701
     ],
     [
-     14.560008,
-     121.0167111
+     14.5600985,
+     121.0167079
     ],
     [
-     14.559994,
-     121.0167802
+     14.5601107,
+     121.0166941
     ],
     [
-     14.559986,
-     121.0167785
+     14.5601033,
+     121.0166873
     ]
    ],
-   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+   "note": "GT Tower International, measured in two photos: One of the stepped white piers at the foot of the lower blade."
   },
   {
    "id": 9000000113,
@@ -487,23 +471,23 @@
    },
    "ring": [
     [
-     14.5600337,
-     121.0167394
+     14.5601273,
+     121.0167347
     ],
     [
-     14.5600417,
-     121.0167411
+     14.5601347,
+     121.0167415
     ],
     [
-     14.5600321,
-     121.0167883
+     14.5601469,
+     121.0167278
     ],
     [
-     14.5600241,
-     121.0167866
+     14.5601395,
+     121.0167209
     ]
    ],
-   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+   "note": "GT Tower International, measured in two photos: One of the stepped white piers at the foot of the lower blade."
   },
   {
    "id": 9000000114,
@@ -514,23 +498,23 @@
    },
    "ring": [
     [
-     14.5600673,
-     121.0167693
+     14.5601635,
+     121.0167683
     ],
     [
-     14.5600753,
-     121.016771
+     14.5601709,
+     121.0167752
     ],
     [
-     14.5600701,
-     121.0167965
+     14.5601831,
+     121.0167614
     ],
     [
-     14.5600622,
-     121.0167948
+     14.5601757,
+     121.0167546
     ]
    ],
-   "note": "GT Tower International, measured in three photos: One of the stepped white fins at the foot of the lower blade."
+   "note": "GT Tower International, measured in two photos: One of the stepped white piers at the foot of the lower blade."
   },
   {
    "id": 9000000303,

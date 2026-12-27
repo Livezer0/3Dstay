@@ -4,17 +4,17 @@ Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 432 |
+| Front and roof | 430 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 527 |
+| The front, not the roof | 532 |
 | Only the lower floors | 103 |
-| Nothing usable | 1319 |
+| Nothing usable | 1316 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 399
+## Not sure about anything: 397
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -55,7 +55,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | The Orient Square | Ortigas | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.585351,121.061281) |  |
 | Victoria Sports Tower A | Quezon City | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.635965,121.042409) | [Commons](https://commons.wikimedia.org/wiki/Category:Victoria_Sports_Tower%2C_Station_2_%28EDSA%2C_South_Triangle%2C_Diliman%2C_Quezon_City%29) |
 | Tower 3 | Ortigas | 159 m | [open](https://www.google.com/maps/search/?api=1&query=14.572278,121.049838) |  |
-| Kroma Tower | Makati | 157 m | [open](https://www.google.com/maps/search/?api=1&query=14.558618,121.016623) |  |
 | Jazz Mall | Makati | 153 m | [open](https://www.google.com/maps/search/?api=1&query=14.563295,121.021549) |  |
 | Eton Tower Makati | Makati | 153 m | [open](https://www.google.com/maps/search/?api=1&query=14.557664,121.018022) |  |
 | BSA Tower | Makati | 153 m | [open](https://www.google.com/maps/search/?api=1&query=14.553980,121.022085) |  |
@@ -233,7 +232,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Sunjoy Tower 2 | Binondo | 91 m | [open](https://www.google.com/maps/search/?api=1&query=14.601243,120.970752) |  |
 | The Biltmore | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.552714,121.017974) |  |
 | Cirrus Residences | Pasig | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.596098,121.083783) |  |
-| 6750 Ayala Avenue | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.553194,121.025534) |  |
 | Three Salcedo Place | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.560875,121.023409) |  |
 | Alpha Salcedo | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.561184,121.022708) |  |
 | The Linear | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.559194,121.007698) |  |
@@ -444,7 +442,7 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 321
+## Not sure about the roof only: 325
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -522,6 +520,7 @@ Without a name on the map (41):
 | Four Seasons | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.560399,121.023721) |  |
 | Parkwest Tower | BGC | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.557660,121.051231) |  |
 | University Tower España | Binondo | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.607056,120.990455) |  |
+| Kroma Tower | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.558618,121.016623) |  |
 | One McKinley Place | BGC | 149 m | [open](https://www.google.com/maps/search/?api=1&query=14.549118,121.045369) | [Commons](https://commons.wikimedia.org/wiki/Category:One_McKinley_Place) |
 | Oxford Parksuites | Binondo | 149 m | [open](https://www.google.com/maps/search/?api=1&query=14.607432,120.978340) |  |
 | The Meranti | BGC | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.546756,121.052471) |  |
@@ -614,6 +613,7 @@ Without a name on the map (41):
 | World Trade Exchange Building | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.597405,120.974970) |  |
 | Amaia Skies Avenida | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604806,120.981316) |  |
 | Cityplace Square | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604128,120.972854) |  |
+| Greenbelt Hamilton | Makati | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.556159,121.016151) |  |
 | Ortigas Residences | Ortigas | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.581052,121.058223) |  |
 | Seibu Tower | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.547242,121.047572) |  |
 | Fort Palm Springs | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553993,121.044109) |  |
@@ -632,6 +632,7 @@ Without a name on the map (41):
 | Salcedo Square | Makati | 103 m | [open](https://www.google.com/maps/search/?api=1&query=14.560335,121.019137) |  |
 | M Place @ South Triangle | Quezon City | 102 m | [open](https://www.google.com/maps/search/?api=1&query=14.639298,121.033112) |  |
 | TechZone | Makati | 102 m | [open](https://www.google.com/maps/search/?api=1&query=14.559153,121.009147) |  |
+| 6750 Ayala Avenue | Makati | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.553194,121.025534) |  |
 | Avida Towers 34th | BGC | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.554625,121.054355) |  |
 | Bonifacio Stop Over Corporate Center | BGC | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.554793,121.045333) |  |
 | The Malayan Plaza | Ortigas | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.586625,121.060110) |  |
@@ -660,6 +661,7 @@ Without a name on the map (41):
 | Chinatown Steel Towers Condo Corporation | Binondo | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.599238,120.970316) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
+| MAN Tower | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.556630,121.016090) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |
 | Astoria Plaza | Ortigas | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.577505,121.059559) |  |
 | South Insula | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634935,121.036481) |  |

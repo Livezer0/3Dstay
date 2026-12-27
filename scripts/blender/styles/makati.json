@@ -1767,7 +1767,7 @@
    "wall": "#7c858d",
    "glass": "#232d38",
    "finish": "mirror",
-   "rear": [35, 69, 118],
+   "rear": [36, 126],
    "pattern": "curtain",
    "seen": "full",
    "belts": 5,
