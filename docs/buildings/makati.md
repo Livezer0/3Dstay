@@ -105,7 +105,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 43 | Makati Prime Tower | residential | 119 | 34 | measured in an aerial photo | [way/221967864](https://www.openstreetmap.org/way/221967864) |
 | 44 | BDO Towers Valero | office | 119 | 33 | OSM height | [way/35394225](https://www.openstreetmap.org/way/35394225) |
 | 45 | Parkford Suites Legazpi | apartments | 118 | 35 | measured in an aerial photo | [way/9000000003](https://www.openstreetmap.org/way/9000000003) |
-| 46 | Citadines Benavidez Makati | hotel | 118 | 32 | measured in an aerial photo | [way/36701388](https://www.openstreetmap.org/way/36701388) |
+| 46 | Citadines Benavidez Makati | hotel | 117 | 32 | measured in an aerial photo | [way/36701388](https://www.openstreetmap.org/way/36701388) |
 | 47 | Tiffany Place | residential | 116 | 31 | OSM height | [way/35116733](https://www.openstreetmap.org/way/35116733) |
 | 48 | Valero Grand Suites | hotel | 116 | 31 | OSM height | [way/35423080](https://www.openstreetmap.org/way/35423080) |
 | 49 | Avida Towers Asten | residential | 116 | 6 | OSM height | [way/262829345](https://www.openstreetmap.org/way/262829345) |

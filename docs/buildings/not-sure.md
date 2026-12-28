@@ -589,8 +589,8 @@ Without a name on the map (41):
 | Cityland Shaw Tower | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.579580,121.056129) | [Commons](https://commons.wikimedia.org/wiki/Category:Cityland_Shaw_Tower) |
 | Gateway Garden Heights | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.570493,121.048719) |  |
 | The Address | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.586377,121.049287) |  |
-| Citadines Benavidez Makati | Makati | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.551969,121.017416) |  |
 | F1 City Center | BGC | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.553570,121.049390) |  |
+| Citadines Benavidez Makati | Makati | 117 m | [open](https://www.google.com/maps/search/?api=1&query=14.552006,121.017405) |  |
 | Supreme Garden Residences | Binondo | 117 m | [open](https://www.google.com/maps/search/?api=1&query=14.608365,120.976196) |  |
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
@@ -707,7 +707,7 @@ Without a name on the map (41):
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
 | Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
-| Citi Center | Makati | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.558488,121.025376) |  |
+| Citi Center | Makati | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.558470,121.025311) |  |
 | The Makati Tuscany | Makati | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.553882,121.026317) |  |
 | Gilmore Heights | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.611290,121.035753) |  |
 | Tower 1 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.610342,121.046673) |  |
