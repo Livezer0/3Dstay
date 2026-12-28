@@ -1,10 +1,10 @@
 # Buildings whose design is not confirmed
 
-Of the 2,409 buildings of 24 m and up in the model:
+Of the 2,410 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 479 |
+| Front and roof | 480 |
 | An identical tower next to it | 27 |
 | The front, not the roof | 494 |
 | Only the lower floors | 102 |

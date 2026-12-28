@@ -18,8 +18,8 @@ None recorded.
 | 1 | Diamond Bay Tower | residential | 77 | 4 | OSM height | [way/1063059597](https://www.openstreetmap.org/way/1063059597) |
 | 2 | Antel Seaview Tower C | residential | 71 | 20 | OSM height | [way/295828571](https://www.openstreetmap.org/way/295828571) |
 | 3 | Three Ecom Center | commercial | 67 | ~22 | measured in an aerial photo | [way/356703485](https://www.openstreetmap.org/way/356703485) |
-| 4 | Antel Seaview Tower A | residential | 66 | 20 | measured in an aerial photo | [way/295828569](https://www.openstreetmap.org/way/295828569) |
-| 5 | Antel Seaview Tower B | residential | 66 | 20 | measured in an aerial photo | [way/295828570](https://www.openstreetmap.org/way/295828570) |
+| 4 | Antel Seaview Tower A | residential | 65 | 20 | measured in an aerial photo | [way/295828569](https://www.openstreetmap.org/way/295828569) |
+| 5 | Antel Seaview Tower B | residential | 65 | 20 | measured in an aerial photo | [way/295828570](https://www.openstreetmap.org/way/295828570) |
 | 6 | Four-Ecom Center | commercial | 64 | 15 | measured in an aerial photo | [way/356703484](https://www.openstreetmap.org/way/356703484) |
 | 7 | TRYP by Wyndham | hotel | 62 | ~20 | measured in an aerial photo | [way/601588568](https://www.openstreetmap.org/way/601588568) |
 | 8 | Shore 2 Residences | residential | 62 | 17 | measured in an aerial photo | [way/927673846](https://www.openstreetmap.org/way/927673846) |
