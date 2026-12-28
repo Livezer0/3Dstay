@@ -32,12 +32,12 @@ None recorded.
 | 2 | SM Retail Headquarters | commercial | 59 | ~19 | measured in an aerial photo | [way/985064141](https://www.openstreetmap.org/way/985064141) |
 | 3 | Panglao |  | 57 | 18 | measured in an aerial photo | [way/927689960](https://www.openstreetmap.org/way/927689960) |
 | 4 | Boracay |  | 57 | 18 | OSM floors | [way/927689959](https://www.openstreetmap.org/way/927689959) |
-| 5 | Toyota Manila Bay |  | 54 | ~17 | measured in an aerial photo | [way/693445694](https://www.openstreetmap.org/way/693445694) |
-| 6 | One E-com Center | office | 52 | ~17 | measured in an aerial photo | [relation/5416937](https://www.openstreetmap.org/relation/5416937) |
-| 7 | Two E-com Center | office | 51 | 4 | OSM floors | [way/38209726](https://www.openstreetmap.org/way/38209726) |
-| 8 | Aseana Two |  | 49 | ~16 | satellite, rough | [way/236008655](https://www.openstreetmap.org/way/236008655) |
-| 9 | I.Land Bay Plaza | commercial | 49 | ~16 | satellite, rough | [way/1317079314](https://www.openstreetmap.org/way/1317079314) |
-| 10 | Aseana One |  | 49 | ~16 | satellite, rough | [way/158324447](https://www.openstreetmap.org/way/158324447) |
+| 5 | One E-com Center | office | 52 | ~17 | measured in an aerial photo | [relation/5416937](https://www.openstreetmap.org/relation/5416937) |
+| 6 | Two E-com Center | office | 51 | 4 | OSM floors | [way/38209726](https://www.openstreetmap.org/way/38209726) |
+| 7 | Aseana Two |  | 49 | ~16 | satellite, rough | [way/236008655](https://www.openstreetmap.org/way/236008655) |
+| 8 | I.Land Bay Plaza | commercial | 49 | ~16 | satellite, rough | [way/1317079314](https://www.openstreetmap.org/way/1317079314) |
+| 9 | Aseana One |  | 49 | ~16 | satellite, rough | [way/158324447](https://www.openstreetmap.org/way/158324447) |
+| 10 | Toyota Manila Bay |  | 48 | ~15 | measured in an aerial photo | [way/693445694](https://www.openstreetmap.org/way/693445694) |
 | 11 | Oceanaire | residential | 48 | 8 | OSM floors | [way/356577528](https://www.openstreetmap.org/way/356577528) |
 | 12 | Pixel Residences | residential | 48 | 15 | OSM floors | [way/710769425](https://www.openstreetmap.org/way/710769425) |
 | 13 | Harton Corporate Center | office | 48 | 15 | OSM floors | [way/1382197311](https://www.openstreetmap.org/way/1382197311) |
