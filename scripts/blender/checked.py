@@ -34,7 +34,9 @@ A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
   "lines": [{"side": "NE", "pts": [[metres along the side, height], ...], "width": 1.1, "color": "#...", "out": 0.35}]
            bands of cladding across a wall, slanting ones too; with "fill": true a plate with these corners
   "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle
-  "taper": [[east, north], ...] the corners at the tier's top, one for each in "ring": a steep mansard, all in the roof's colour}
+  "taper": [[east, north], ...] the corners at the tier's top, one for each in "ring": a steep mansard, all in the roof's colour
+  "facets": [{"pts": [[east, north, height], ...], "look": "blue", "lines": [[[east, north, height], [...], width, colour], ...]}]
+           flat pieces of a leaning, folded wall, drawn instead of upright ones; heights over the street, corners in any turn}
 """
 
 import json
@@ -301,6 +303,44 @@ def mansard(roofs, low, high, z0, z1, paint):
     roofs.face([(x, y, z1) for x, y in high], [(x / 10, y / 10) for x, y in high], paint)
 
 
+def facets(mb, mats, spec, tier, ring, cx, cy):
+    """Leaning, folded glass walls: every piece by its own corners, with thin bars standing out from it."""
+    mx, my = sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
+    for piece in tier["facets"]:
+        pts = [(cx + e, cy + n, z) for e, n, z in piece["pts"]]
+        nx = ny = nz = 0.0
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            nx += (a[1] - b[1]) * (a[2] + b[2])
+            ny += (a[2] - b[2]) * (a[0] + b[0])
+            nz += (a[0] - b[0]) * (a[1] + b[1])
+        size = math.sqrt(nx * nx + ny * ny + nz * nz)
+        if size < 0.01:
+            continue
+        n = (nx / size, ny / size, nz / size)
+        px, py = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        if n[0] * (px - mx) + n[1] * (py - my) < 0:  # turn it to face away from the tower's middle
+            pts, n = pts[::-1], tuple(-v for v in n)
+        flat = math.hypot(n[0], n[1]) or 1.0
+        u = (-n[1] / flat, n[0] / flat)
+        mat = mats.facade_for({**spec["looks"][piece["look"]], "checked": 1})
+        mb.face(pts, [((x * u[0] + y * u[1]) / 8, z / 8) for x, y, z in pts], mat)
+        for a, b, width, colour in piece.get("lines", []):
+            d = [q - p for p, q in zip(a, b)]
+            length = math.sqrt(sum(v * v for v in d)) or 1.0
+            d = [v / length for v in d]
+            side = (n[1] * d[2] - n[2] * d[1], n[2] * d[0] - n[0] * d[2], n[0] * d[1] - n[1] * d[0])
+            low, high = [], []
+            for p, k in ((a, -1), (b, -1), (b, 1), (a, 1)):
+                q = (cx + p[0] + side[0] * k * width / 2, cy + p[1] + side[1] * k * width / 2, p[2] + side[2] * k * width / 2)
+                low.append(q)
+                high.append(tuple(v + 0.3 * m for v, m in zip(q, n)))
+            bar = mats.relief_mat("slab", colour)
+            mb.face(high, [(0, 0), (length / 4, 0), (length / 4, width / 3), (0, width / 3)], bar)
+            for i in range(4):
+                j = (i + 1) % 4
+                mb.quad(low[i], low[j], high[j], high[i], bar)
+
+
 def draw(bd, mb, roofs, mats, outline, spec):
     """bd: the build_district module, for its geometry helpers. Returns the height to list the building at."""
     low = 0.0
@@ -313,6 +353,12 @@ def draw(bd, mb, roofs, mats, outline, spec):
             raise ValueError(f"checked/{spec['batch']}: a tier of {spec.get('name')} is empty ({z0}-{z1} m)")
         if tier.get("taper"):
             mansard(roofs, ring, tier_ring(bd, outline, {"ring": tier["taper"]}, at), z0, z1, mats.roof_paint(tier.get("roof") or "#8a8a86"))
+            if mb.log is not None:
+                mb.log.append((ring, z0, z1))
+            low = z1
+            continue
+        if tier.get("facets"):
+            facets(mb, mats, spec, tier, ring, cx, cy)
             if mb.log is not None:
                 mb.log.append((ring, z0, z1))
             low = z1

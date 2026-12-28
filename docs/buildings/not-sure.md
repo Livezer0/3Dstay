@@ -4,17 +4,17 @@ Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 474 |
+| Front and roof | 479 |
 | An identical tower next to it | 27 |
 | The front, not the roof | 494 |
 | Only the lower floors | 102 |
-| Nothing usable | 1312 |
+| Nothing usable | 1307 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 400
+## Not sure about anything: 398
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -356,8 +356,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Dexterton | BGC | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.558853,121.055643) |  |
 | Bay Garden | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.541110,120.989681) |  |
 | Bay Garden | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.542777,120.989683) |  |
-| Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.541754,120.985041) |  |
-| Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.541857,120.985512) |  |
 | Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.540865,120.985457) |  |
 | Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.539912,120.985625) |  |
 | Crystal Bay Tower | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.542064,120.989885) |  |
