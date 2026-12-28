@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { Pt } from "@/lib/city";
 import type { NamedFootprint } from "./buildingIndex";
 import type { Ground } from "./ground";
+import { isHome, longAxis } from "./homes";
 import { dice, lookedAt, NearInstances } from "./nearInstances";
 import { Shape, type Rgb } from "./shapes";
 
@@ -120,7 +121,7 @@ class Roofs {
       this.findRoofs();
       // the buildings in view come first
       const away = this.buildings.map((b) => (b.pts[0][0] - look.x) ** 2 + (b.pts[0][1] - look.z) ** 2);
-      this.todo = this.buildings.map((_, i) => i).filter((i) => this.buildings[i].h >= 6.5 && !this.buildings[i].checked && this.buildings[i].kind !== "roof").sort((a, b) => away[b] - away[a]);
+      this.todo = this.buildings.map((_, i) => i).filter((i) => this.buildings[i].h >= 6.5 && !this.buildings[i].checked && !isHome(this.buildings[i]) && this.buildings[i].kind !== "roof").sort((a, b) => away[b] - away[a]);
     }
     if (this.todo.length > 0) {
       const until = performance.now() + SLICE_MS;
@@ -240,26 +241,3 @@ class Roofs {
 const TANKS = ["#d9d3c2", "#b9bdc0", "#a9afb3", "#356a9c", "#d9d3c2", "#8f9598"].map((c) => new THREE.Color(c));
 const UP = new THREE.Vector3(0, 1, 0);
 const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3();
-
-/** The rectangle around a footprint that lies along its longest wall. */
-function longAxis(pts: Pt[]) {
-  let best = 0, ux = 1, uz = 0, area = 0;
-  for (let i = 0, k = pts.length - 1; i < pts.length; k = i++) {
-    const dx = pts[i][0] - pts[k][0], dz = pts[i][1] - pts[k][1], l = Math.hypot(dx, dz);
-    area += pts[k][0] * pts[i][1] - pts[i][0] * pts[k][1];
-    if (l > best) {
-      best = l;
-      ux = dx / l;
-      uz = dz / l;
-    }
-  }
-  if (best === 0) return null;
-  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
-  for (const [x, z] of pts) {
-    const u = x * ux + z * uz, v = -x * uz + z * ux;
-    u0 = Math.min(u0, u); u1 = Math.max(u1, u);
-    v0 = Math.min(v0, v); v1 = Math.max(v1, v);
-  }
-  const u = (u0 + u1) / 2, v = (v0 + v1) / 2;
-  return { cx: u * ux - v * uz, cz: u * uz + v * ux, ux, uz, hl: (u1 - u0) / 2, hw: (v1 - v0) / 2, area: Math.abs(area) / 2 };
-}

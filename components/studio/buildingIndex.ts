@@ -123,10 +123,10 @@ function distanceToRing(x: number, z: number, pts: Pt[]): number {
 /** Which building stands at a point, looked up in a 1 m picture of the footprints: for millions of points at once. */
 export class FootprintRaster {
   private readonly cells: Uint16Array;
-  private readonly w: number;
-  private readonly h: number;
-  private readonly x0: number;
-  private readonly z0: number;
+  readonly w: number;
+  readonly h: number;
+  readonly x0: number;
+  readonly z0: number;
 
   constructor(items: readonly NamedFootprint[]) {
     let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
