@@ -10,21 +10,29 @@ import { atmosphere } from "./atmosphere";
 export function farFacade(m: THREE.MeshStandardMaterial, glass: boolean): THREE.MeshStandardMaterial {
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uNight = atmosphere.uNight;
+    sh.uniforms.uNoise = atmosphere.uNoise;
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nattribute float own;\nflat varying float vOwn;\nvarying vec2 vWall;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvOwn = own;\nvWall = uv;");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", `#include <common>\nflat varying float vOwn;\nvarying vec2 vWall;\nuniform float uNight;\n${FACADE_GLSL}`)
+      .replace("#include <common>", `#include <common>\nflat varying float vOwn;\nvarying vec2 vWall;\nuniform float uNight;\nuniform sampler2D uNoise;\n${FACADE_GLSL}`)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-        float pane = farPanes( vWall, vOwn, ${glass ? "1.0" : "0.0"} );
+        // rain leaves streaks under the slabs and one painted stretch is never quite like the next
+        float stain = mix( 0.8, 1.06, texture2D( uNoise, vec2( vWall.x / 34.0 + vOwn * 9.0, vWall.y / 190.0 ) ).g );
+        // the lift shaft and the stairs: a strip without windows, set back a little
+        float bay = farBand( vWall.x / 22.0 + vOwn * 3.0, fwidth( vWall.x ) / 22.0, 0.0, 0.13 ) * step( 0.35, fract( vOwn * 17.9 ) );
+        stain *= 1.0 - 0.2 * bay;
+        float pane = farPanes( vWall, vOwn, ${glass ? "1.0" : "0.0"} ) * ( 1.0 - bay * ${glass ? "0.0" : "0.85"} );
         vec3 paneCol = mix( vec3( 0.075, 0.1, 0.125 ), vec3( 0.13, 0.15, 0.155 ), fract( vOwn * 23.7 ) );
+        // a glass pane mirrors the sky, the more so the flatter one looks at it
+        paneCol += vec3( 0.045, 0.06, 0.075 );
         // some rooms have their curtains closed
         vec2 room = floor( vWall / vec2( 4.0, 3.2 ) );
         float near_ = 1.0 - smoothstep( 1.0, 3.0, max( fwidth( vWall.x ), fwidth( vWall.y ) ) );
         paneCol *= mix( 1.15, 0.6 + 1.5 * pow( farHash( room + vOwn * 91.0 ), 2.0 ), near_ );
-        diffuseColor.rgb = mix( diffuseColor.rgb * mix( 1.0, 0.5, uNight ) * mix( 0.78, 1.0, smoothstep( 0.0, 26.0, vWall.y ) ), paneCol, pane );`,
+        diffuseColor.rgb = mix( diffuseColor.rgb * stain * mix( 1.0, 0.5, uNight ) * mix( 0.78, 1.0, smoothstep( 0.0, 26.0, vWall.y ) ), paneCol, pane );`,
       )
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix( 0.85, 0.24, pane );")
       .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = pane * 0.45;")

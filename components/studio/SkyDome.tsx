@@ -28,7 +28,8 @@ float cloudField( vec2 p ) {
   float big = texture2D( uNoise, p * 0.21 + 0.37 ).r;
   float base = texture2D( uNoise, p ).r;
   float fine = texture2D( uNoise, p * 3.7 + 0.13 ).g;
-  return base * 0.62 + big * 0.38 + ( fine - 0.5 ) * 0.16;
+  float curls = texture2D( uNoise, p * 11.3 + 0.71 ).g;
+  return base * 0.62 + big * 0.38 + ( fine - 0.5 ) * 0.2 + ( curls - 0.5 ) * 0.055;
 }
 void main() {
   vec3 d = normalize( vDir );
@@ -42,17 +43,17 @@ void main() {
     vec3 sum = vec3( 0.0 );
     // each pixel starts its walk through the cloud at another height, so that the steps do not show as lines
     float start = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) );
-    for ( int i = 0; i < 7; i ++ ) {
-      float h = ( float( i ) + start ) / 7.0; // 0 at the flat base, 1 at the top
-      vec2 q = p * ( 1.0 + h * 0.09 );
+    for ( int i = 0; i < 10; i ++ ) {
+      float h = ( float( i ) + start ) / 10.0; // 0 at the flat base, 1 at the top
+      vec2 q = p * ( 1.0 + h * 0.06 );
       float n = cloudField( q );
       float cut = 1.0 - uCloudCover + h * h * 0.2 + 0.04 * ( 1.0 - h );
-      float dens = smoothstep( cut, cut + 0.16, n );
+      float dens = smoothstep( cut, cut + 0.15, n );
       if ( dens > 0.001 ) {
-        float lit = clamp( 0.35 + h * 0.75 + ( n - cloudField( q + toSun ) ) * 2.2, 0.0, 1.0 );
+        float lit = clamp( 0.12 + h * 0.85 + ( n - cloudField( q + toSun ) ) * 3.0, 0.0, 1.0 );
         vec3 cc = mix( uCloudShade, uCloudLit, lit );
         cc += uGlow * pow( max( c, 0.0 ), 10.0 ) * 0.35; // bright rims towards the sun
-        float a = dens * 0.42;
+        float a = dens * 0.32;
         sum += trans * a * cc;
         trans *= 1.0 - a;
       }

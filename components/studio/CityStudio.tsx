@@ -736,6 +736,17 @@ function Clock() {
   return null;
 }
 
+const LOW_HAZE = 1.7; // Manila's air near the ground: towers 5 km away are already blue-grey
+const HIGH_HAZE = 0.6; // from above the city one looks through less of it
+
+/** Among the buildings the air is thick; it clears as the camera climbs above the city. */
+function LowHaze({ density }: { density: number }) {
+  useFrame(({ scene, camera }) => {
+    if (scene.fog instanceof THREE.FogExp2) scene.fog.density = density * THREE.MathUtils.lerp(LOW_HAZE, HIGH_HAZE, THREE.MathUtils.smoothstep(camera.position.y, 200, 1200));
+  });
+  return null;
+}
+
 /** Thins the haze as the camera climbs, so that the whole metro stays clear from far above. */
 function HighHaze({ density }: { density: number }) {
   useFrame(({ scene, camera }) => {
@@ -1043,6 +1054,7 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, c
         <fog attach="fog" args={[light.fog, radius * 1.2, radius * 4]} />
       )}
       {isAll && hasGround && <HighHaze density={light.haze * 0.24} />}
+      {!isAll && hasGround && <LowHaze density={light.haze} />}
       <SkyDome radius={60000} />
       {light.stars > 0.05 && <Stars radius={30000} depth={8000} count={320} factor={380} saturation={0} fade speed={0.3} />}
       {/* heights above the sea, lowered to the scene's own zero */}

@@ -43,7 +43,7 @@ const WATER_M = 25; // smaller pieces of a river's surface follow the ground at 
 const PICTURE = "/geo/metro-manila.webp"; // satellite view, 36 x 36 km round the origin
 const PICTURE_HALF = 18000;
 
-const TINT: Record<LightPreset, string> = { day: "#ffffff", dusk: "#f3dfd0", night: "#59616f" };
+const TINT: Record<LightPreset, string> = { day: "#ffffff", dusk: "#e9e5e2", night: "#59616f" };
 
 /**
  * Reads the haze, position and colour of a pixel from inside its triangle. The land is seen almost edge-on

@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { toLocal } from "@/lib/city";
-import { atmosphere, LAMP_LIGHT_GLSL } from "./atmosphere";
 import type { Ground } from "./ground";
+import { flatHouse, gableHouse, houseMaterial, isPitched } from "./houses";
 import { roofColour } from "./roofColours";
 import { zoneShape, type Zone } from "./Surroundings";
 import type { Poly, SurroundingsData } from "./surroundingsGeometry";
@@ -50,17 +50,11 @@ export default function Outskirts({ data, ground, center, main, others, slug }: 
 
   const meshes = useMemo(() => {
     if (!filler) return null;
-    const flat = new THREE.BoxGeometry(1, 1, 1);
-    flat.translate(0, 0.5, 0);
-    const idx = Array.from(flat.index?.array ?? []);
-    idx.splice(18, 6); // no floor
-    flat.setIndex(idx);
-    flat.clearGroups();
     const material = houseMaterial();
     const n = filler.houses.length / 6;
-    const pitched = (i: number) => filler.houses[i * 6 + 5] < 7.5 && filler.houses[i * 6 + 3] < 22 && (i * 0.618) % 1 < 0.72;
+    const pitched = (i: number) => isPitched(i, filler.houses[i * 6 + 3], filler.houses[i * 6 + 5]);
     const mat = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
-    return [flat, gableHouse()].map((geo, kind) => {
+    return [flatHouse(), gableHouse()].map((geo, kind) => {
       const mine = Array.from({ length: n }, (_, i) => i).filter((i) => pitched(i) === (kind === 1));
       const m = new THREE.InstancedMesh(geo, material, Math.max(1, mine.length));
       mine.forEach((i, k) => {
@@ -94,67 +88,6 @@ export default function Outskirts({ data, ground, center, main, others, slug }: 
       <Trees trees={filler.trees} ground={ground} detailed={false} />
     </group>
   );
-}
-
-/** A house 1 m wide, deep and high: walls up to 0.7 and a pitched roof along its length, reaching a little past the walls. */
-function gableHouse(): THREE.BufferGeometry {
-  const E = 0.7, o = 0.54;
-  const pos: number[] = [];
-  const quad = (a: number[], b: number[], c: number[], d: number[]) => pos.push(...a, ...b, ...c, ...a, ...c, ...d);
-  const wall = (x1: number, z1: number, x2: number, z2: number) => quad([x1, 0, z1], [x2, 0, z2], [x2, E, z2], [x1, E, z1]);
-  wall(-0.5, 0.5, 0.5, 0.5);
-  wall(0.5, 0.5, 0.5, -0.5);
-  wall(0.5, -0.5, -0.5, -0.5);
-  wall(-0.5, -0.5, -0.5, 0.5);
-  pos.push(0.5, E, 0.5, 0.5, E, -0.5, 0.5, 1, 0, -0.5, E, -0.5, -0.5, E, 0.5, -0.5, 1, 0);
-  const low = 1 - (1 - E) * (o / 0.5);
-  quad([-o, low, o], [o, low, o], [o, 1, 0], [-o, 1, 0]);
-  quad([o, low, -o], [-o, low, -o], [-o, 1, 0], [o, 1, 0]);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  geo.computeVertexNormals();
-  return geo;
-}
-
-function houseMaterial() {
-  const m = new THREE.MeshStandardMaterial({ roughness: 0.9 });
-  m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
-    sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying float vRoof;\nvarying float vUp;\nvarying float vAlong;\nvarying float vHouse;\nvarying vec3 vAt;")
-      .replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        vRoof = step( 0.2, normal.y );
-        vUp = position.y;
-        vAlong = abs( normal.z ) > 0.5 ? position.x * length( instanceMatrix[ 0 ].xyz ) : position.z * length( instanceMatrix[ 2 ].xyz );
-        vHouse = fract( instanceMatrix[ 3 ].x * 0.137 + instanceMatrix[ 3 ].z * 0.291 );
-        vAt = vec3( instanceMatrix[ 3 ].x + position.x * 6.0, position.y * length( instanceMatrix[ 1 ].xyz ) - 1.6, instanceMatrix[ 3 ].z + position.z * 9.0 );`,
-      );
-    sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vRoof;\nvarying float vUp;\nvarying float vAlong;\nvarying float vHouse;\nvarying vec3 vAt;\nuniform float uNight;\nuniform sampler2D uNoise;\n" + LAMP_LIGHT_GLSL)
-      .replace(
-        "#include <color_fragment>",
-        `#include <color_fragment>
-        // plastered walls from grey to cream with a row of windows on each floor; roofs keep their own colour, streaked by rain
-        vec3 wall = mix( vec3( 0.26, 0.26, 0.25 ), vec3( 0.6, 0.58, 0.53 ), vHouse ) * mix( 0.62, 1.0, smoothstep( 0.0, 4.0, vAt.y ) );
-        vec2 cell = vec2( fract( vAlong / 2.7 + 0.5 ), fract( vAt.y / 3.0 ) );
-        float pane = step( 0.27, cell.x ) * step( cell.x, 0.73 ) * step( 0.32, cell.y ) * step( cell.y, 0.76 ) * step( 0.0, vAt.y );
-        float far = smoothstep( 260.0, 700.0, length( vViewPosition ) );
-        wall *= mix( 1.0 - 0.72 * pane, 0.84, far );
-        vec3 sheet = diffuseColor.rgb * mix( 0.72, 1.16, texture2D( uNoise, vAt.xz / 11.0 ).g );
-        diffuseColor.rgb = mix( wall, sheet, vRoof );`,
-      )
-      // street lamps on the walls after dark, a little of it on the roofs
-      .replace(
-        "#include <emissivemap_fragment>",
-        `#include <emissivemap_fragment>
-        float lamps = smoothstep( 0.2, 0.75, texture2D( uNoise, vAt.xz / 170.0 ).r ) * mix( exp( - max( vAt.y, 0.0 ) / 4.5 ), 0.16, vRoof );
-        totalEmissiveRadiance += diffuseColor.rgb * lampLight( vAt.xz, uNoise ) * lamps * 1.5 * uNight;`,
-      );
-  };
-  m.customProgramCacheKey = () => "outskirts";
-  return m;
 }
 
 /**
