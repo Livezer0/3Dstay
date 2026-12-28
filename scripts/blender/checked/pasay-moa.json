@@ -6487,10 +6487,10 @@
    "roof": [
     {
      "box": [
-      -28.91,
-      -19.03,
-      18.7,
-      8,
+      -17.08,
+      -65.47,
+      26.7,
+      15.5,
       1.6
      ],
      "az": 80.5,
@@ -6500,9 +6500,9 @@
     },
     {
      "box": [
-      -28.34,
-      -22.69,
-      18.2,
+      -17.33,
+      -65.46,
+      26.2,
       0.6,
       2.8
      ],
@@ -6512,8 +6512,8 @@
     },
     {
      "box": [
-      -26.8,
-      -14.98,
+      -13.52,
+      -57.37,
       0.7,
       0.7,
       2.8
@@ -6524,8 +6524,8 @@
     },
     {
      "box": [
-      -32.22,
-      -15.89,
+      -18.84,
+      -58.26,
       0.7,
       0.7,
       2.8
@@ -6536,15 +6536,27 @@
     },
     {
      "box": [
-      -33.84,
-      -21.38,
-      12.8,
+      -24.76,
+      -59.25,
+      0.7,
+      0.7,
+      2.8
+     ],
+     "az": 80.5,
+     "color": "#c9cfd0",
+     "z": 39.7
+    },
+    {
+     "box": [
+      -17.18,
+      -70.3,
+      12.7,
       5,
-      3.3
+      3.7
      ],
      "az": 80.5,
      "color": "#e2e4e2",
-     "z": 44.4,
+     "z": 44.0,
      "top": "#c6c9c8"
     }
    ],
@@ -6553,7 +6565,7 @@
     "Bay City aerial, Pasay area (10 Feb 2022, Patrickroque01, CC BY-SA 4.0)",
     "Google Open Buildings 2.5D (plan check)"
    ],
-   "blocker": "E and S sides: no photo, drawn plain. The street floor is behind trees and a gate roof. Height: the Bay City photo shows 12 to 14 m from the lower dark red band down to the foot of the wall, so the main roof is at 39.7 m; the first version (45.7 m) came from Pasay_003 alone, where the foot is hidden. The satellite heights read 31 to 36 m. The W wall is seen at a narrow angle: rows and count of its small windows are read, their exact width is not. The cars parked on the E part of the roof and the depth of the roof rooms are left out; the roof rooms are seen from the front only and drawn 5 to 8 m deep. Depth: 66 m in the photo, about 73 m in the satellite heights, 75 m on the map; built 70 m deep. The photo and the satellite heights both put it 3 m W of the map outline.",
+   "blocker": "E and S sides: no photo, drawn plain. The street floor is behind trees and a gate roof. Height: the Bay City photo shows 12 to 14 m from the lower dark red band down to the foot of the wall, so the main roof is at 39.7 m; the first version (45.7 m) came from Pasay_003 alone, where the foot is hidden. The satellite heights read 31 to 36 m. The W wall is seen at a narrow angle: rows and count of its small windows are read, their exact width is not. The cars parked on the roof and the small machines round the white box are left out. The roof room and the white box stand 54 and 64 m behind the N front (two photos crossed, error about 4 m). They are seen from the front only: how deep they are is not known, they are drawn up to the S end of the roof; the W end of the room is hidden behind the raised W part and drawn up to it. Depth: 66 m in the photo, about 73 m in the satellite heights, 75 m on the map; built 70 m deep. The photo and the satellite heights both put it 3 m W of the map outline.",
    "at": [
     14.5439438,
     120.9910329
