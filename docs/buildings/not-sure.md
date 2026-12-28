@@ -1,20 +1,20 @@
 # Buildings whose design is not confirmed
 
-Of the 2,409 buildings of 24 m and up in the model:
+Of the 2,410 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 439 |
+| Front and roof | 442 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 531 |
+| The front, not the roof | 530 |
 | Only the lower floors | 100 |
-| Nothing usable | 1311 |
+| Nothing usable | 1310 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 397
+## Not sure about anything: 396
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -256,7 +256,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | JD Center | Binondo | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.597329,120.969260) |  |
 | Pacific Icon Residences 2 | Binondo | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.611831,120.988204) |  |
 | Somerset Millenium | Makati | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.552746,121.017767) |  |
-| World Plaza | BGC | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.553038,121.048687) |  |
 | Antel Global Business Center | Ortigas | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.583910,121.062839) |  |
 | Pacific Skyloft Residences | Binondo | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.612772,120.990322) |  |
 | The Luxe Residences | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.550899,121.046269) |  |
@@ -441,7 +440,7 @@ Without a name on the map (40):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 319
+## Not sure about the roof only: 317
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -536,7 +535,6 @@ Without a name on the map (40):
 | South Tower | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.583648,121.049581) |  |
 | Activa Office Building | Cubao | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.622751,121.050284) |  |
 | 8 Adriatico | Malate | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.577854,120.982810) |  |
-| World Plaza | BGC | 138 m | [open](https://www.google.com/maps/search/?api=1&query=14.553259,121.047733) |  |
 | Robinsons Place Residence | Malate | 137 m | [open](https://www.google.com/maps/search/?api=1&query=14.576172,120.984057) |  |
 | Swire Elan Hotel Suites Modern | Cubao | 136 m | [open](https://www.google.com/maps/search/?api=1&query=14.603826,121.050955) |  |
 | Tower A | Cubao | 136 m | [open](https://www.google.com/maps/search/?api=1&query=14.614848,121.039071) |  |
@@ -586,6 +584,7 @@ Without a name on the map (40):
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |
 | JPMorgan Chase & Co. | BGC | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.559300,121.054839) |  |
+| World Plaza | BGC | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.553304,121.047762) |  |
 | Cyber Omega | Ortigas | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.579601,121.060048) |  |
 | One Maridien | BGC | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.548772,121.050254) |  |
 | Four Seasons Riviera Tower 1-2 | Binondo | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.596444,120.973140) |  |
@@ -593,7 +592,6 @@ Without a name on the map (40):
 | The Ellis | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.560655,121.018861) |  |
 | PSBank Center | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.557579,121.022407) |  |
 | BSA Suites | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.555977,121.019221) |  |
-| Cork  Elite | BGC | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.553423,121.048711) |  |
 | The Verve Residences Two | BGC | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.549046,121.049384) |  |
 | Bandong Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.597914,120.973744) |  |
 | 671 Madrid Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.599631,120.968284) |  |
@@ -720,7 +718,6 @@ Without a name on the map (40):
 | Bayview International Tower 2 & 3 | Parañaque | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.519251,120.994082) |  |
 | Bayview International Tower 1 | Parañaque | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.518936,120.994065) |  |
 | Seda BGC, tall block | BGC | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.550938,121.052704) |  |
-| Four/Neo | BGC | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.553391,121.047177) |  |
 | Inoza Tower | BGC | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.559879,121.055982) |  |
 | Octagon Center | Ortigas | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.582084,121.060366) |  |
 | Imperial Bayfront Tower | Malate | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.573127,120.983718) |  |

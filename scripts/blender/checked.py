@@ -12,6 +12,7 @@ checked/<slug>.json: {"buildings": {"way/123": {
   "src":     where the height comes from: photo | published | osm-height | satellite
   "floors":  published or counted number of storeys
   "replaces": ["way/456", ...], other shapes the map has for the same building, left out of the model
+  "rename":  the right name when the map has another building's name here ("" when it has none); "floors" then replaces the map's
   "outline": [[lat, lon], ...], only when the map's outline is wrong
   "at":      [lat, lon] all metres below are measured from; without it from the middle of the outline's corners
   "looks":   {"tower": {facade, wall, glass, pattern, accent, accent_as: bands}, ...}, keys as in styles/

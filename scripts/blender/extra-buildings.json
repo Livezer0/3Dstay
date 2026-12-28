@@ -784,5 +784,35 @@
    ],
    "note": "ELJ Communications Center: the tall part stands on a low base; outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m, and its height."
   }
+ ],
+ "bgc": [
+  {
+   "id": 9000000401,
+   "tags": {
+    "building": "office",
+    "name": "Arthaland Century Pacific Tower",
+    "height": "136",
+    "building:levels": "32"
+   },
+   "ring": [
+    [
+     14.5528277,
+     121.047242
+    ],
+    [
+     14.55273,
+     121.0475392
+    ],
+    [
+     14.5530314,
+     121.0477883
+    ],
+    [
+     14.5531534,
+     121.0474954
+    ]
+   ],
+   "note": "The map has this tower only as a part (way/538344761) of World Plaza's outline and puts its name on another lot; placed from three photos (BGC-T008)."
+  }
  ]
 }

@@ -3489,6 +3489,10 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     total = checked.draw(sys.modules[__name__], b_mb, r_mb, mats, ring, spec)
                     counts["buildings"] += 1
                     counts["checked"] = counts.get("checked", 0) + 1
+                    if "rename" in spec:  # the map has another building's name and floors here
+                        t = {k: v for k, v in t.items() if k not in ("name", "alt_name", "building:levels")}
+                        t.update({"name": spec["rename"]} if spec["rename"] else {})
+                        t.update({"building:levels": str(spec["floors"])} if spec.get("floors") else {})
                     records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
                     note_shape(shapes, f"{otype}/{oid}", b_mb.log, ring, total)
                     return
