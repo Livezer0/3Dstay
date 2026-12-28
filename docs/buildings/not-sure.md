@@ -4,9 +4,9 @@ Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 421 |
+| Front and roof | 418 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 544 |
+| The front, not the roof | 547 |
 | Only the lower floors | 103 |
 | Nothing usable | 1313 |
 
@@ -439,12 +439,13 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 336
+## Not sure about the roof only: 339
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
 | Trump Tower at Century City | Makati | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.565174,121.028301) |  |
 | Shangri-La at the Fort | BGC | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.552482,121.046780) |  |
+| South Tower | Makati | 249 m | [open](https://www.google.com/maps/search/?api=1&query=14.558948,121.027127) |  |
 | Discovery Primea | Makati | 239 m | [open](https://www.google.com/maps/search/?api=1&query=14.553550,121.026781) |  |
 | The Suites at One Bonifacio High Street | BGC | 227 m | [open](https://www.google.com/maps/search/?api=1&query=14.551503,121.046363) |  |
 | One Shangri-La Place | Ortigas | 217 m | [open](https://www.google.com/maps/search/?api=1&query=14.581667,121.055666) | [Commons](https://commons.wikimedia.org/wiki/Category:One_Shangri-La_Place_Towers) |
@@ -456,8 +457,10 @@ Without a name on the map (41):
 | The Podium | Ortigas | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.585027,121.059267) |  |
 | Light 2 Residences Tower 1 | Ortigas | 205 m | [open](https://www.google.com/maps/search/?api=1&query=14.574747,121.049782) |  |
 | T One Garden Residences | Binondo | 205 m | [open](https://www.google.com/maps/search/?api=1&query=14.604630,120.976215) |  |
+| North Tower | Makati | 205 m | [open](https://www.google.com/maps/search/?api=1&query=14.559555,121.027400) |  |
 | One San Miguel Avenue | Ortigas | 203 m | [open](https://www.google.com/maps/search/?api=1&query=14.578119,121.057640) | [Commons](https://commons.wikimedia.org/wiki/Category:One_San_Miguel_Avenue) |
 | 1328 Soler Residences | Binondo | 200 m | [open](https://www.google.com/maps/search/?api=1&query=14.603223,120.978033) |  |
+| Ayala Triangle Gardens Tower 2 | Makati | 199 m | [open](https://www.google.com/maps/search/?api=1&query=14.557636,121.025481) |  |
 | Alphaland Makati Place | Makati | 196 m | [open](https://www.google.com/maps/search/?api=1&query=14.562749,121.016102) |  |
 | The Seasons Residences | BGC | 195 m | [open](https://www.google.com/maps/search/?api=1&query=14.558492,121.052608) |  |
 | RCBC Plaza | Makati | 192 m | [open](https://www.google.com/maps/search/?api=1&query=14.560828,121.016336) |  |
@@ -476,7 +479,6 @@ Without a name on the map (41):
 | Pacific Plaza South Tower | BGC | 179 m | [open](https://www.google.com/maps/search/?api=1&query=14.547354,121.044999) | [Commons](https://commons.wikimedia.org/wiki/Category:Pacific_Plaza_Towers) |
 | Soho Central Private Residences | Ortigas | 177 m | [open](https://www.google.com/maps/search/?api=1&query=14.579190,121.055457) |  |
 | Sakura Tower | Mandaluyong | 176 m | [open](https://www.google.com/maps/search/?api=1&query=14.566989,121.038893) |  |
-| Ayala Triangle Gardens Tower 2 | Makati | 175 m | [open](https://www.google.com/maps/search/?api=1&query=14.557636,121.025481) |  |
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
 | Two Roxas Triangle | Makati | 173 m | [open](https://www.google.com/maps/search/?api=1&query=14.559935,121.028106) |  |
 | The Beacon | Makati | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.551797,121.014457) |  |
@@ -515,17 +517,17 @@ Without a name on the map (41):
 | Banhao Tower | Binondo | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.597782,120.970155) |  |
 | Lorraine Tower | Mandaluyong | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.566001,121.038252) |  |
 | Icho Tower | Mandaluyong | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.576924,121.044155) |  |
-| Salcedo Park Twin Towers | Makati | 151 m | [open](https://www.google.com/maps/search/?api=1&query=14.561742,121.024395) | [Commons](https://commons.wikimedia.org/wiki/Category:Salcedo_Park_Twin_Towers) |
 | Forbes Tower | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.559815,121.025600) | [Commons](https://commons.wikimedia.org/wiki/Category:Forbes_Tower_West) |
-| Four Seasons | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.560399,121.023721) |  |
 | Parkwest Tower | BGC | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.557660,121.051231) |  |
 | University Tower España | Binondo | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.607056,120.990455) |  |
 | Kroma Tower | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.558618,121.016623) |  |
+| Zuellig Building | Makati | 149 m | [open](https://www.google.com/maps/search/?api=1&query=14.557953,121.026599) |  |
 | One McKinley Place | BGC | 149 m | [open](https://www.google.com/maps/search/?api=1&query=14.549118,121.045369) | [Commons](https://commons.wikimedia.org/wiki/Category:One_McKinley_Place) |
 | Oxford Parksuites | Binondo | 149 m | [open](https://www.google.com/maps/search/?api=1&query=14.607432,120.978340) |  |
 | The Meranti | BGC | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.546756,121.052471) |  |
 | Paragon Plaza | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.576205,121.050547) |  |
 | Grand Central Residences | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.581005,121.052841) |  |
+| Four Seasons | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.560371,121.023672) |  |
 | One Legaspi Park | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.555049,121.017316) |  |
 | McKinley Park Residences | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553561,121.046786) |  |
 | Bellagio 1 | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.552724,121.043518) |  |
@@ -540,6 +542,7 @@ Without a name on the map (41):
 | Tower B | Cubao | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.614339,121.039193) |  |
 | Burgundy Corporate Tower | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.560077,121.012963) |  |
 | Makati Executive Tower III | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.557872,121.008692) | [Commons](https://commons.wikimedia.org/wiki/Category:Makati_Executive_Towers_%28Pio_del_Pilar%2C_Makati_City%29) |
+| Salcedo Park Twin Towers | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.561742,121.024395) | [Commons](https://commons.wikimedia.org/wiki/Category:Salcedo_Park_Twin_Towers) |
 | University Towers P. Noval | Binondo | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.606102,120.989695) |  |
 | South Tower | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.583648,121.049581) |  |
 | Activa Office Building | Cubao | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.622751,121.050284) |  |

@@ -215292,6 +215292,2806 @@
     "OpenStreetMap: outline"
    ],
    "blocker": "E and S sides: no photo, plain. W side: slab with a window slot in groups of three storeys and upright fins, read down to 45 m in Makati_008; lower down KL Tower's neighbour hides it and the same pattern is carried down. The narrow S strip of the W side is lower (about 110 m) and set back about 2 m, read in the wide photo. N part: a rounded green glass bay under a rounded pale parapet, seen only above 94 m; its E and N ends are fitted to the edges in Makati_008 and the wide photo and to the satellite plan, within about 2 m. It widens downwards in two steps; the photo shows the lower step up to 1 m farther out than drawn. Below 94 m KL Tower hides it and the lower step is carried straight down. Storey lines of the glass are drawn at 3.2 m, the pitch of the W side. White box on the roof: placed from both photos within about 2 m. Foot: hidden, no podium drawn. No published height or storey count found; the photos give 115 m within about 2 m."
+  },
+  "way/914506294": {
+   "batch": "T015",
+   "name": "Park Central South Tower",
+   "seen": "front",
+   "src": "photo",
+   "at": [
+    14.5589475,
+    121.0271275
+   ],
+   "outline": [
+    [
+     14.5591688,
+     121.0274094
+    ],
+    [
+     14.5590115,
+     121.0268687
+    ],
+    [
+     14.5588858,
+     121.0269072
+    ],
+    [
+     14.5588565,
+     121.0268067
+    ],
+    [
+     14.5587222,
+     121.0268478
+    ],
+    [
+     14.558879,
+     121.0273868
+    ],
+    [
+     14.5590133,
+     121.0273456
+    ],
+    [
+     14.5590431,
+     121.0274479
+    ]
+   ],
+   "tiers": [
+    {
+     "bottom": 0,
+     "top": 235.0,
+     "look": "gl",
+     "ring": [
+      [
+       30.37,
+       24.46
+      ],
+      [
+       -27.89,
+       7.07
+      ],
+      [
+       -23.74,
+       -6.82
+      ],
+      [
+       34.52,
+       10.56
+      ]
+     ],
+     "sides": {
+      "73.4": "gl",
+      "163.4": null,
+      "253.4": "we",
+      "343.4": null
+     },
+     "floor_m": 3.5,
+     "roof": "#8b8f92",
+     "lines": [
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         8.8,
+         8.0
+        ],
+        [
+         9.5,
+         8.0
+        ],
+        [
+         9.5,
+         235.0
+        ],
+        [
+         8.8,
+         235.0
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      },
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         4.3,
+         8.0
+        ],
+        [
+         5.0,
+         8.0
+        ],
+        [
+         5.0,
+         235.0
+        ],
+        [
+         4.3,
+         235.0
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      }
+     ]
+    },
+    {
+     "bottom": 0,
+     "top": 236.0,
+     "look": "gl",
+     "ring": [
+      [
+       23.5,
+       7.27
+      ],
+      [
+       -34.57,
+       -10.06
+      ],
+      [
+       -30.14,
+       -24.91
+      ],
+      [
+       27.93,
+       -7.58
+      ]
+     ],
+     "sides": {
+      "73.4": "gl",
+      "163.4": "ss",
+      "253.4": "we",
+      "343.4": null
+     },
+     "floor_m": 3.5,
+     "roof": "#8b8f92",
+     "lines": [
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         9.3,
+         8.0
+        ],
+        [
+         10.0,
+         8.0
+        ],
+        [
+         10.0,
+         236.0
+        ],
+        [
+         9.3,
+         236.0
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      },
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         5.3,
+         8.0
+        ],
+        [
+         6.0,
+         8.0
+        ],
+        [
+         6.0,
+         236.0
+        ],
+        [
+         5.3,
+         236.0
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      }
+     ]
+    },
+    {
+     "bottom": 236.0,
+     "top": 245.0,
+     "look": "gl",
+     "ring": [
+      [
+       4.82,
+       1.7
+      ],
+      [
+       -34.57,
+       -10.06
+      ],
+      [
+       -30.14,
+       -24.91
+      ],
+      [
+       9.25,
+       -13.15
+      ]
+     ],
+     "sides": {
+      "73.4": "gl",
+      "163.4": null,
+      "253.4": "we",
+      "343.4": null
+     },
+     "floors": 2,
+     "roof": "#8b8f92"
+    }
+   ],
+   "roof": [
+    {
+     "box": [
+      -8.17,
+      -3.74,
+      4,
+      3,
+      4.0
+     ],
+     "az": 253.4,
+     "color": "#4a5058",
+     "top": "#4a5058",
+     "z": 245.0
+    }
+   ],
+   "h": 245.0,
+   "top": 249.0,
+   "floors": 69,
+   "plain": "#7d8791",
+   "main": "far",
+   "looks": {
+    "gl": {
+     "facade": "concrete",
+     "wall": "#607890",
+     "glass": "#4a6078",
+     "pattern": "curtain"
+    },
+    "we": {
+     "facade": "concrete",
+     "wall": "#76879b",
+     "glass": "#5f7288",
+     "pattern": "curtain"
+    },
+    "ss": {
+     "facade": "concrete",
+     "wall": "#838d98",
+     "glass": "#838d98",
+     "pattern": "plain"
+    },
+    "far": {
+     "facade": "concrete",
+     "wall": "#5d6e82",
+     "glass": "#4a6078",
+     "pattern": "curtain"
+    }
+   },
+   "refs": [
+    "drone photos Makati_002, 004 and 012 (E ends, steps of the roof)",
+    "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/T010/cameras.json",
+    "photo \"Makati from SW 2024\" on Wikimedia Commons (CC BY-SA 4.0), camera: corrections/T012/cameras.json: W ends and roof edge",
+    "OpenStreetMap: outline",
+    "Philippine Daily Inquirer (business.inquirer.net/?p=371740): the South Tower topped off, 69 levels, 248 m",
+    "CTBUH (skyscrapercenter.com) gives 217 m and 57 floors for this tower and 276 m, 69 floors for the North Tower: the photos show the taller one in the S"
+   ],
+   "blocker": "N side: no photo, plain. S side: only a pale sliver is seen at a flat angle in Makati_002, drawn as a plain pale wall. E ends: dark glass with a few upright lines, read above 170 m, below that One Roxas Triangle stands in front and the same look is carried down. W ends: grey glass in the wide photo down to about 75 m, below that Ayala Triangle Gardens Tower 2 stands in front. Two bright patches on the W ends in the 2024 photo (at about 135 and 85 m) look like building work and are left out. A notch about 4 m deep in the roof of the N slab is seen in Makati_002 and left out, as its depth W is not known. Foot and podium: hidden, none drawn. Storeys drawn at 3.5 m. Published 248 m; the photos give 245 m for the roof and 249 m for the box on it."
+  },
+  "way/914506295": {
+   "batch": "T015",
+   "name": "Park Central North Tower",
+   "seen": "front",
+   "src": "photo",
+   "at": [
+    14.5595552,
+    121.0273998
+   ],
+   "outline": [
+    [
+     14.5597765,
+     121.0276817
+    ],
+    [
+     14.5596192,
+     121.027141
+    ],
+    [
+     14.5594935,
+     121.0271795
+    ],
+    [
+     14.5594642,
+     121.027079
+    ],
+    [
+     14.5593299,
+     121.0271202
+    ],
+    [
+     14.5594867,
+     121.0276591
+    ],
+    [
+     14.559621,
+     121.027618
+    ],
+    [
+     14.5596508,
+     121.0277202
+    ]
+   ],
+   "tiers": [
+    {
+     "bottom": 0,
+     "top": 195.0,
+     "look": "gl",
+     "ring": [
+      [
+       30.37,
+       24.46
+      ],
+      [
+       -27.89,
+       7.07
+      ],
+      [
+       -23.74,
+       -6.82
+      ],
+      [
+       34.52,
+       10.56
+      ]
+     ],
+     "sides": {
+      "73.4": "gl",
+      "163.4": null,
+      "253.4": "we",
+      "343.4": null
+     },
+     "floor_m": 3.5,
+     "roof": "#8b8f92",
+     "lines": [
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         8.8,
+         8.0
+        ],
+        [
+         9.5,
+         8.0
+        ],
+        [
+         9.5,
+         195.0
+        ],
+        [
+         8.8,
+         195.0
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      },
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         4.3,
+         8.0
+        ],
+        [
+         5.0,
+         8.0
+        ],
+        [
+         5.0,
+         195.0
+        ],
+        [
+         4.3,
+         195.0
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      }
+     ]
+    },
+    {
+     "bottom": 0,
+     "top": 192.5,
+     "look": "gl",
+     "ring": [
+      [
+       23.5,
+       7.27
+      ],
+      [
+       -34.57,
+       -10.06
+      ],
+      [
+       -30.14,
+       -24.91
+      ],
+      [
+       27.93,
+       -7.58
+      ]
+     ],
+     "sides": {
+      "73.4": "gl",
+      "163.4": "ss",
+      "253.4": "we",
+      "343.4": null
+     },
+     "floor_m": 3.5,
+     "roof": "#8b8f92",
+     "lines": [
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         9.3,
+         8.0
+        ],
+        [
+         10.0,
+         8.0
+        ],
+        [
+         10.0,
+         192.5
+        ],
+        [
+         9.3,
+         192.5
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      },
+      {
+       "side": "73.4",
+       "fill": true,
+       "pts": [
+        [
+         5.3,
+         8.0
+        ],
+        [
+         6.0,
+         8.0
+        ],
+        [
+         6.0,
+         192.5
+        ],
+        [
+         5.3,
+         192.5
+        ]
+       ],
+       "color": "#66788a",
+       "out": 0.2
+      }
+     ]
+    },
+    {
+     "bottom": 192.5,
+     "top": 201.0,
+     "look": "gl",
+     "ring": [
+      [
+       4.82,
+       1.7
+      ],
+      [
+       -34.57,
+       -10.06
+      ],
+      [
+       -30.14,
+       -24.91
+      ],
+      [
+       9.25,
+       -13.15
+      ]
+     ],
+     "sides": {
+      "73.4": "gl",
+      "163.4": null,
+      "253.4": "we",
+      "343.4": null
+     },
+     "floors": 2,
+     "roof": "#8b8f92"
+    }
+   ],
+   "roof": [
+    {
+     "box": [
+      -8.17,
+      -3.74,
+      4,
+      3.0,
+      3.6
+     ],
+     "az": 253.4,
+     "color": "#4a5058",
+     "top": "#4a5058",
+     "z": 201.0
+    }
+   ],
+   "h": 201.0,
+   "top": 204.6,
+   "floors": 56,
+   "plain": "#7d8791",
+   "main": "far",
+   "looks": {
+    "gl": {
+     "facade": "concrete",
+     "wall": "#607890",
+     "glass": "#4a6078",
+     "pattern": "curtain"
+    },
+    "we": {
+     "facade": "concrete",
+     "wall": "#76879b",
+     "glass": "#5f7288",
+     "pattern": "curtain"
+    },
+    "ss": {
+     "facade": "concrete",
+     "wall": "#838d98",
+     "glass": "#838d98",
+     "pattern": "plain"
+    },
+    "far": {
+     "facade": "concrete",
+     "wall": "#5d6e82",
+     "glass": "#4a6078",
+     "pattern": "curtain"
+    }
+   },
+   "refs": [
+    "drone photos Makati_002, 004 and 012 (E ends, steps of the roof)",
+    "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/T010/cameras.json",
+    "photo \"Makati from SW 2024\" on Wikimedia Commons (CC BY-SA 4.0), camera: corrections/T012/cameras.json: W ends and roof edge",
+    "OpenStreetMap: outline",
+    "Wikipedia (Park Central Towers): 56 storeys for the lower tower (infobox North 56, South 69)",
+    "CTBUH (skyscrapercenter.com) gives 276 m, 69 floors for this tower; the photos show 201 m"
+   ],
+   "blocker": "N side and S side: no photo, plain. E ends: dark glass, read above 175 m, below that Two Roxas Triangle stands in front and the look is carried down. W ends: the N slab is in the sun in the wide photo down to about 110 m, the S slab in the shadow of the South Tower. A lower step of 2 to 5 m at the N edge (at about 186 m) shows in Makati_002 and 004; it may belong to another building behind and is left out. Foot and podium: hidden, none drawn. The tower stands 3 m farther N than on the map: three drone photos and the wide photo agree. Height conflict: CTBUH's 276 m is not possible, this tower is 44 m lower than the South Tower in three photos. CTBUH's 217 m and 57 floors (listed under South) may be this one: the photos give 201 m for the roof, 204.6 m for the box, within about 2 m."
+  },
+  "way/914505605": {
+   "batch": "T015",
+   "name": "Ayala Triangle Gardens Tower 2",
+   "seen": "front",
+   "src": "photo",
+   "at": [
+    14.5576362,
+    121.0254814
+   ],
+   "outline": [
+    [
+     14.5573208,
+     121.0254255
+    ],
+    [
+     14.5573959,
+     121.0255137
+    ],
+    [
+     14.5575442,
+     121.0256242
+    ],
+    [
+     14.5576862,
+     121.0257123
+    ],
+    [
+     14.5578599,
+     121.0257791
+    ],
+    [
+     14.5579341,
+     121.0257791
+    ],
+    [
+     14.5579613,
+     121.0257708
+    ],
+    [
+     14.5579658,
+     121.025742
+    ],
+    [
+     14.5579432,
+     121.0257049
+    ],
+    [
+     14.5578771,
+     121.0256195
+    ],
+    [
+     14.557973,
+     121.0255648
+    ],
+    [
+     14.5578934,
+     121.0254692
+    ],
+    [
+     14.5577749,
+     121.025368
+    ],
+    [
+     14.5576663,
+     121.0252919
+    ],
+    [
+     14.5574574,
+     121.0251991
+    ],
+    [
+     14.5573651,
+     121.0251935
+    ],
+    [
+     14.5573352,
+     121.0252065
+    ],
+    [
+     14.557319,
+     121.0252306
+    ],
+    [
+     14.5573235,
+     121.0252529
+    ],
+    [
+     14.5573443,
+     121.0252882
+    ],
+    [
+     14.5574194,
+     121.0253726
+    ]
+   ],
+   "tiers": [
+    {
+     "bottom": 0,
+     "top": 181.0,
+     "look": "gl",
+     "ring": [
+      [
+       -6.01,
+       -34.87
+      ],
+      [
+       3.49,
+       -26.57
+      ],
+      [
+       15.39,
+       -10.17
+      ],
+      [
+       24.89,
+       5.53
+      ],
+      [
+       32.09,
+       24.73
+      ],
+      [
+       32.09,
+       32.93
+      ],
+      [
+       31.19,
+       35.93
+      ],
+      [
+       28.09,
+       36.43
+      ],
+      [
+       24.09,
+       33.93
+      ],
+      [
+       14.89,
+       26.63
+      ],
+      [
+       8.99,
+       37.23
+      ],
+      [
+       -1.31,
+       28.43
+      ],
+      [
+       -12.21,
+       15.33
+      ],
+      [
+       -20.41,
+       3.33
+      ],
+      [
+       -30.41,
+       -19.77
+      ],
+      [
+       -31.01,
+       -29.97
+      ],
+      [
+       -29.61,
+       -33.27
+      ],
+      [
+       -27.01,
+       -35.07
+      ],
+      [
+       -24.61,
+       -34.57
+      ],
+      [
+       -20.81,
+       -32.27
+      ],
+      [
+       -11.71,
+       -23.97
+      ]
+     ],
+     "sides": {
+      "9.2": "gl",
+      "60.9": "gl",
+      "73.3": "gl",
+      "90.0": "gl",
+      "110.6": "gl",
+      "121.2": "gl",
+      "126.0": "gl",
+      "137.6": "gl",
+      "138.9": "gl",
+      "148.8": "gl",
+      "168.2": "gl",
+      "214.7": "gl",
+      "242.4": "gl",
+      "247.0": "gl",
+      "273.4": "gl",
+      "293.4": "gl",
+      "304.3": "gl",
+      "309.8": "gl",
+      "319.5": "gl",
+      "321.6": "gl",
+      "328.0": "gl"
+     },
+     "floor_m": 4.4,
+     "roof": "#8d9698"
+    },
+    {
+     "bottom": 181.0,
+     "top": 191.0,
+     "look": "gl",
+     "ring": [
+      [
+       -3.72,
+       -24.48
+      ],
+      [
+       3.39,
+       -18.58
+      ],
+      [
+       12.24,
+       -6.84
+      ],
+      [
+       19.28,
+       4.41
+      ],
+      [
+       24.55,
+       18.21
+      ],
+      [
+       24.47,
+       24.14
+      ],
+      [
+       23.75,
+       26.31
+      ],
+      [
+       21.4,
+       26.7
+      ],
+      [
+       18.4,
+       24.94
+      ],
+      [
+       11.5,
+       19.75
+      ],
+      [
+       6.93,
+       27.47
+      ],
+      [
+       -0.79,
+       21.21
+      ],
+      [
+       -8.91,
+       11.85
+      ],
+      [
+       -15.01,
+       3.26
+      ],
+      [
+       -22.35,
+       -13.33
+      ],
+      [
+       -22.7,
+       -20.69
+      ],
+      [
+       -21.61,
+       -23.09
+      ],
+      [
+       -19.62,
+       -24.42
+      ],
+      [
+       -17.81,
+       -24.08
+      ],
+      [
+       -14.96,
+       -22.46
+      ],
+      [
+       -8.15,
+       -16.55
+      ]
+     ],
+     "sides": {
+      "9.5": "gl",
+      "59.4": "gl",
+      "71.9": "gl",
+      "89.2": "gl",
+      "110.9": "gl",
+      "122.0": "gl",
+      "127.0": "gl",
+      "139.1": "gl",
+      "140.3": "gl",
+      "150.4": "cw",
+      "169.5": "cw",
+      "213.7": "cw",
+      "240.8": "cw",
+      "245.5": "cw",
+      "272.7": "cw",
+      "293.9": "cw",
+      "305.3": "cw",
+      "311.0": "cw",
+      "321.0": "cw",
+      "323.1": "cw",
+      "329.5": "cw"
+     },
+     "floors": 2,
+     "roof": "#a3a8a6"
+    }
+   ],
+   "roof": [
+    {
+     "drum": [
+      1.92,
+      2.29,
+      20,
+      3.4
+     ],
+     "z": 191.0,
+     "color": "#b9bfbd"
+    },
+    {
+     "drum": [
+      1.92,
+      2.29,
+      27,
+      1.2
+     ],
+     "z": 194.4,
+     "color": "#d7ddd8"
+    },
+    {
+     "drum": [
+      1.92,
+      2.29,
+      17,
+      0.1
+     ],
+     "z": 195.6,
+     "color": "#6f8f86"
+    },
+    {
+     "box": [
+      -13.43,
+      -19.82,
+      2.8,
+      2.6,
+      8.0
+     ],
+     "az": 104.8,
+     "color": "#59636a",
+     "top": "#59636a",
+     "z": 191.0
+    }
+   ],
+   "h": 191.0,
+   "top": 199.0,
+   "floors": 40,
+   "plain": "#8aa0ac",
+   "main": "far",
+   "looks": {
+    "gl": {
+     "facade": "concrete",
+     "wall": "#7fa0b4",
+     "glass": "#55788e",
+     "pattern": "curtain"
+    },
+    "cw": {
+     "facade": "concrete",
+     "wall": "#d5d3c8",
+     "glass": "#d5d3c8",
+     "pattern": "plain"
+    },
+    "far": {
+     "facade": "concrete",
+     "wall": "#7fa0b4",
+     "glass": "#55788e",
+     "pattern": "curtain"
+    }
+   },
+   "refs": [
+    "drone photos Makati_002, 004 and 012 (NE side above 160 m, crown, round roof deck, box)",
+    "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/T010/cameras.json",
+    "photo \"Makati from SW 2024\" on Wikimedia Commons (CC BY-SA 4.0), camera: corrections/T012/cameras.json: W side down to about 60 m, round deck, crown",
+    "Google Open Buildings 2.5D (2018, 2020, 2022): place and plan (2020 and 2022): place, plan",
+    "CTBUH (skyscrapercenter.com, Ayala Triangle Gardens North): 40 floors, 200.6 m, finished in 2021",
+    "OpenStreetMap: outline"
+   ],
+   "blocker": "Plan: the map's leaf shape; its ends agree with the photos and the satellite heights within about 3 m. All round the same blue-grey glass: read on the W and NE, on the S and N only the edges are seen. Storey lines are too fine to read. The crown is a smaller leaf of the same shape at 191 m, its outline read from its two ends in Makati_002, 004 and 012 within about 3 m; its W side is bright in the wide photo and drawn pale. Round deck 27 m wide at 195.6 m. What carries the deck is judged (a plain drum). Dark upright band on the NE side: seen, its place on the curve not certain, left out. Foot and podium: behind trees, none drawn. Published 200.6 m; the photos give 195.6 m for the deck and 199 m for the box on the roof."
+  },
+  "way/368385871": {
+   "batch": "T015",
+   "name": "Zuellig Building",
+   "seen": "front",
+   "src": "photo",
+   "at": [
+    14.5579533,
+    121.0265994
+   ],
+   "outline": [
+    [
+     14.5581494,
+     121.0264427
+    ],
+    [
+     14.5579965,
+     121.0262905
+    ],
+    [
+     14.5576618,
+     121.0266525
+    ],
+    [
+     14.5577532,
+     121.0267555
+    ],
+    [
+     14.5577749,
+     121.0267379
+    ],
+    [
+     14.5578527,
+     121.0268622
+    ],
+    [
+     14.5582734,
+     121.0266228
+    ],
+    [
+     14.5581648,
+     121.0264307
+    ]
+   ],
+   "tiers": [
+    {
+     "bottom": 0,
+     "top": 149.3,
+     "look": "zg",
+     "ring": [
+      [
+       -16.88,
+       21.68
+      ],
+      [
+       -33.28,
+       4.77
+      ],
+      [
+       5.72,
+       -32.23
+      ],
+      [
+       16.82,
+       -22.12
+      ],
+      [
+       14.92,
+       -19.73
+      ],
+      [
+       28.33,
+       -11.12
+      ],
+      [
+       2.53,
+       35.38
+      ],
+      [
+       -18.17,
+       23.38
+      ]
+     ],
+     "sides": {
+      "51.6": "zg",
+      "61.0": "zg",
+      "137.7": "zg",
+      "147.3": "zg",
+      "223.5": "zg",
+      "232.6": "zg",
+      "314.1": "zg",
+      "329.9": "zg"
+     },
+     "floors": 33,
+     "roof": "#8e9296",
+     "parapet": 0.8,
+     "rim": "#98a5b0",
+     "lines": [
+      {
+       "side": "223.5",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         138.4
+        ],
+        [
+         53.6,
+         138.4
+        ],
+        [
+         53.6,
+         139.6
+        ],
+        [
+         0.0,
+         139.6
+        ]
+       ],
+       "color": "#d2d8dc",
+       "out": 0.35
+      },
+      {
+       "side": "223.5",
+       "fill": true,
+       "pts": [
+        [
+         1.5,
+         139.8
+        ],
+        [
+         52.5,
+         139.8
+        ],
+        [
+         52.5,
+         147.6
+        ],
+        [
+         1.5,
+         147.6
+        ]
+       ],
+       "color": "#3c4854",
+       "out": 0.08
+      },
+      {
+       "side": "223.5",
+       "fill": true,
+       "pts": [
+        [
+         14.0,
+         145.0
+        ],
+        [
+         26.0,
+         145.0
+        ],
+        [
+         26.0,
+         147.4
+        ],
+        [
+         14.0,
+         147.4
+        ]
+       ],
+       "color": "#cfd4d6",
+       "out": 0.12
+      },
+      {
+       "side": "223.5",
+       "fill": true,
+       "pts": [
+        [
+         28.5,
+         145.0
+        ],
+        [
+         39.0,
+         145.0
+        ],
+        [
+         39.0,
+         147.4
+        ],
+        [
+         28.5,
+         147.4
+        ]
+       ],
+       "color": "#cfd4d6",
+       "out": 0.12
+      },
+      {
+       "side": "223.5",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         148.1
+        ],
+        [
+         53.6,
+         148.1
+        ],
+        [
+         53.6,
+         149.3
+        ],
+        [
+         0.0,
+         149.3
+        ]
+       ],
+       "color": "#a9b4bd",
+       "out": 0.2
+      }
+     ]
+    }
+   ],
+   "roof": [],
+   "h": 149.3,
+   "top": 149.3,
+   "floors": 33,
+   "plain": "#97aeb9",
+   "main": "far",
+   "looks": {
+    "zg": {
+     "facade": "concrete",
+     "wall": "#97aeb9",
+     "glass": "#687f90",
+     "pattern": "curtain"
+    },
+    "far": {
+     "facade": "concrete",
+     "wall": "#97aeb9",
+     "glass": "#687f90",
+     "pattern": "curtain"
+    }
+   },
+   "refs": [
+    "drone photos Makati_002, 004 and 012 (NE side to about 40 m, flat top)",
+    "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/T010/cameras.json",
+    "photo \"Makati from SW 2024\" on Wikimedia Commons (CC BY-SA 4.0), camera: corrections/T012/cameras.json: SW side with its open top storeys, roof",
+    "Google Open Buildings 2.5D (2018, 2020, 2022): place and plan: place and plan",
+    "street photos mapillary/027 and metro_manila/makati/034 of 3dpic (Mapillary, kaart_4, CC BY-SA 4.0): glass walls down to the street",
+    "Wikipedia (Zuellig Building): 33 storeys",
+    "OpenStreetMap: outline"
+   ],
+   "blocker": "NE side: glass, read in Makati_002 above the trees. SW side: only its W third is in the sun in the wide photo, the rest lies in the shadow of Ayala Triangle Gardens Tower 2; the ledge at 139 m and the dark open storeys above it with two pale openings are read there within about 2 m. NW and SE sides: glass at the street in two photos, higher up not seen, the same glass is carried up. Storey lines are not drawn one by one. Entrance canopies and the low annex on Makati Avenue: seen in part, not drawn. Roof: grey, no plant readable at 1.7 m a pixel. Published 155 m; the photos give 149 to 150 m over our ground map (three cameras)."
+  },
+  "way/32946219": {
+   "batch": "T015",
+   "name": "Four Seasons",
+   "seen": "front",
+   "src": "photo",
+   "at": [
+    14.5603707,
+    121.0236715
+   ],
+   "outline": [
+    [
+     14.5605119,
+     121.023532
+    ],
+    [
+     14.5602391,
+     121.0235988
+    ],
+    [
+     14.5602643,
+     121.0237071
+    ],
+    [
+     14.5603171,
+     121.0236942
+    ],
+    [
+     14.560336,
+     121.0237755
+    ],
+    [
+     14.560556,
+     121.0237216
+    ]
+   ],
+   "tiers": [
+    {
+     "bottom": 0,
+     "top": 147.0,
+     "look": "fs",
+     "ring": [
+      [
+       -15.03,
+       15.6
+      ],
+      [
+       -7.84,
+       -14.55
+      ],
+      [
+       3.84,
+       -11.76
+      ],
+      [
+       2.44,
+       -5.93
+      ],
+      [
+       11.2,
+       -3.84
+      ],
+      [
+       5.39,
+       20.48
+      ]
+     ],
+     "sides": {
+      "76.6": null,
+      "166.6": "gs",
+      "256.6": "fs",
+      "346.6": null
+     },
+     "floor_m": 3.1,
+     "roof": "#bdb5a8",
+     "parapet": 0.8,
+     "rim": "#e6e2d8",
+     "lines": [
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         4.6,
+         55.0
+        ],
+        [
+         27.4,
+         55.0
+        ],
+        [
+         27.4,
+         139.6
+        ],
+        [
+         4.6,
+         139.6
+        ]
+       ],
+       "color": "#c4bba9",
+       "out": 0.05
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         5.5,
+         143.0
+        ],
+        [
+         27.0,
+         143.0
+        ],
+        [
+         27.0,
+         145.6
+        ],
+        [
+         5.5,
+         145.6
+        ]
+       ],
+       "color": "#5f5a55",
+       "out": 0.06
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         139.8
+        ],
+        [
+         31.0,
+         139.8
+        ],
+        [
+         31.0,
+         142.0
+        ],
+        [
+         0.0,
+         142.0
+        ]
+       ],
+       "color": "#f4f0e6",
+       "out": 0.3
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         145.8
+        ],
+        [
+         31.0,
+         145.8
+        ],
+        [
+         31.0,
+         147.0
+        ],
+        [
+         0.0,
+         147.0
+        ]
+       ],
+       "color": "#f4f0e6",
+       "out": 0.3
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         0.0
+        ],
+        [
+         4.0,
+         147.0
+        ],
+        [
+         0.0,
+         147.0
+        ]
+       ],
+       "color": "#f1ede3",
+       "out": 0.3
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         28.0,
+         0.0
+        ],
+        [
+         31.0,
+         0.0
+        ],
+        [
+         31.0,
+         147.0
+        ],
+        [
+         28.0,
+         147.0
+        ]
+       ],
+       "color": "#f1ede3",
+       "out": 0.3
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         3.0,
+         50.0
+        ],
+        [
+         29.0,
+         50.0
+        ],
+        [
+         29.0,
+         52.6
+        ],
+        [
+         3.0,
+         52.6
+        ]
+       ],
+       "color": "#4f4a48",
+       "out": 0.06
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         3.0,
+         53.0
+        ],
+        [
+         28.5,
+         53.0
+        ],
+        [
+         28.5,
+         55.0
+        ],
+        [
+         3.0,
+         55.0
+        ]
+       ],
+       "color": "#f4f0e6",
+       "out": 0.25
+      },
+      {
+       "side": "256.6",
+       "fill": true,
+       "pts": [
+        [
+         3.0,
+         44.0
+        ],
+        [
+         28.5,
+         44.0
+        ],
+        [
+         28.5,
+         49.6
+        ],
+        [
+         3.0,
+         49.6
+        ]
+       ],
+       "color": "#f4f0e6",
+       "out": 0.25
+      }
+     ]
+    }
+   ],
+   "roof": [],
+   "h": 147.0,
+   "top": 147.0,
+   "plain": "#c9c5bb",
+   "main": "far",
+   "looks": {
+    "fs": {
+     "facade": "concrete",
+     "wall": "#e9e4d8",
+     "glass": "#e9e4d8",
+     "pattern": "plain"
+    },
+    "gs": {
+     "facade": "concrete",
+     "wall": "#8f8c94",
+     "glass": "#8f8c94",
+     "pattern": "plain"
+    },
+    "far": {
+     "facade": "concrete",
+     "wall": "#e9e4d8",
+     "glass": "#c4bba9",
+     "pattern": "ribbon"
+    }
+   },
+   "refs": [
+    "photo \"Makati from SW 2024\" on Wikimedia Commons (CC BY-SA 4.0), camera: corrections/T012/cameras.json: W front from the roof to about 20 m, roof",
+    "Google Open Buildings 2.5D (2018, 2020, 2022): place and plan: place, plan and depth",
+    "OpenStreetMap: outline"
+   ],
+   "blocker": "Rests on one far photo and the satellite heights. N and E sides: no photo, plain. S side: in shadow, drawn as a plain grey wall. W front: light frame, beige field, two dark slots (at 144 and 51 m) with light bands above and below; the fine storey bands of the beige field are not readable one by one and left out. Below 44 m the front lies in the shadow of other buildings, only its N end shows; the frame is carried down. The step at the SE corner comes from the roof in the wide photo and the satellite plan, within about 3 m. A street photo labelled Four Seasons (mapillary/203: stone base with round-arched floors above) is not proven to be this building and not used. Foot: hidden, no podium drawn. No published height or storey count found; the photo gives 147 m within about 3 m."
+  },
+  "way/28595003": {
+   "batch": "T015",
+   "name": "Salcedo Park Twin Towers",
+   "seen": "front",
+   "src": "photo",
+   "at": [
+    14.561742,
+    121.0243948
+   ],
+   "outline": [
+    [
+     14.5614288,
+     121.0245439
+    ],
+    [
+     14.5617282,
+     121.0246988
+    ],
+    [
+     14.5619236,
+     121.0247397
+    ],
+    [
+     14.5619517,
+     121.0247026
+    ],
+    [
+     14.5619806,
+     121.0241652
+    ],
+    [
+     14.5619833,
+     121.0241262
+    ],
+    [
+     14.5615781,
+     121.0241132
+    ],
+    [
+     14.561569,
+     121.0241503
+    ],
+    [
+     14.5615346,
+     121.0243137
+    ]
+   ],
+   "tiers": [
+    {
+     "bottom": 0,
+     "top": 136.0,
+     "look": "be",
+     "ring": [
+      [
+       -29.41,
+       -0.86
+      ],
+      [
+       -4.97,
+       -2.6
+      ],
+      [
+       -2.83,
+       27.32
+      ],
+      [
+       -20.79,
+       28.6
+      ],
+      [
+       -21.5,
+       18.63
+      ],
+      [
+       -27.98,
+       19.09
+      ]
+     ],
+     "sides": {
+      "4.1": null,
+      "94.1": "be",
+      "184.1": "sh",
+      "274.1": "be"
+     },
+     "floor_m": 3.1,
+     "roof": "#6b5a50",
+     "parapet": 0.8,
+     "rim": "#f3ecdc",
+     "lines": [
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         8.0
+        ],
+        [
+         24.9,
+         8.0
+        ],
+        [
+         24.9,
+         129.0
+        ],
+        [
+         15.3,
+         129.0
+        ]
+       ],
+       "color": "#6c737c",
+       "out": 0.06
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         127.2
+        ],
+        [
+         24.9,
+         127.2
+        ],
+        [
+         24.9,
+         128.2
+        ],
+        [
+         15.3,
+         128.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         122.2
+        ],
+        [
+         24.9,
+         122.2
+        ],
+        [
+         24.9,
+         123.2
+        ],
+        [
+         15.3,
+         123.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         117.2
+        ],
+        [
+         24.9,
+         117.2
+        ],
+        [
+         24.9,
+         118.2
+        ],
+        [
+         15.3,
+         118.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         112.2
+        ],
+        [
+         24.9,
+         112.2
+        ],
+        [
+         24.9,
+         113.2
+        ],
+        [
+         15.3,
+         113.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         107.2
+        ],
+        [
+         24.9,
+         107.2
+        ],
+        [
+         24.9,
+         108.2
+        ],
+        [
+         15.3,
+         108.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         102.2
+        ],
+        [
+         24.9,
+         102.2
+        ],
+        [
+         24.9,
+         103.2
+        ],
+        [
+         15.3,
+         103.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         97.2
+        ],
+        [
+         24.9,
+         97.2
+        ],
+        [
+         24.9,
+         98.2
+        ],
+        [
+         15.3,
+         98.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         92.2
+        ],
+        [
+         24.9,
+         92.2
+        ],
+        [
+         24.9,
+         93.2
+        ],
+        [
+         15.3,
+         93.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         87.2
+        ],
+        [
+         24.9,
+         87.2
+        ],
+        [
+         24.9,
+         88.2
+        ],
+        [
+         15.3,
+         88.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         82.2
+        ],
+        [
+         24.9,
+         82.2
+        ],
+        [
+         24.9,
+         83.2
+        ],
+        [
+         15.3,
+         83.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         77.2
+        ],
+        [
+         24.9,
+         77.2
+        ],
+        [
+         24.9,
+         78.2
+        ],
+        [
+         15.3,
+         78.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         72.2
+        ],
+        [
+         24.9,
+         72.2
+        ],
+        [
+         24.9,
+         73.2
+        ],
+        [
+         15.3,
+         73.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         67.2
+        ],
+        [
+         24.9,
+         67.2
+        ],
+        [
+         24.9,
+         68.2
+        ],
+        [
+         15.3,
+         68.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         62.2
+        ],
+        [
+         24.9,
+         62.2
+        ],
+        [
+         24.9,
+         63.2
+        ],
+        [
+         15.3,
+         63.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         57.2
+        ],
+        [
+         24.9,
+         57.2
+        ],
+        [
+         24.9,
+         58.2
+        ],
+        [
+         15.3,
+         58.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         52.2
+        ],
+        [
+         24.9,
+         52.2
+        ],
+        [
+         24.9,
+         53.2
+        ],
+        [
+         15.3,
+         53.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         47.2
+        ],
+        [
+         24.9,
+         47.2
+        ],
+        [
+         24.9,
+         48.2
+        ],
+        [
+         15.3,
+         48.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         42.2
+        ],
+        [
+         24.9,
+         42.2
+        ],
+        [
+         24.9,
+         43.2
+        ],
+        [
+         15.3,
+         43.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         37.2
+        ],
+        [
+         24.9,
+         37.2
+        ],
+        [
+         24.9,
+         38.2
+        ],
+        [
+         15.3,
+         38.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         32.2
+        ],
+        [
+         24.9,
+         32.2
+        ],
+        [
+         24.9,
+         33.2
+        ],
+        [
+         15.3,
+         33.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         27.2
+        ],
+        [
+         24.9,
+         27.2
+        ],
+        [
+         24.9,
+         28.2
+        ],
+        [
+         15.3,
+         28.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         22.2
+        ],
+        [
+         24.9,
+         22.2
+        ],
+        [
+         24.9,
+         23.2
+        ],
+        [
+         15.3,
+         23.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         17.2
+        ],
+        [
+         24.9,
+         17.2
+        ],
+        [
+         24.9,
+         18.2
+        ],
+        [
+         15.3,
+         18.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         15.3,
+         12.2
+        ],
+        [
+         24.9,
+         12.2
+        ],
+        [
+         24.9,
+         13.2
+        ],
+        [
+         15.3,
+         13.2
+        ]
+       ],
+       "color": "#c9c5bb",
+       "out": 0.2
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         25.9,
+         8.0
+        ],
+        [
+         28.7,
+         8.0
+        ],
+        [
+         28.7,
+         136.0
+        ],
+        [
+         25.9,
+         136.0
+        ]
+       ],
+       "color": "#eeeae0",
+       "out": 0.35
+      },
+      {
+       "side": "94.1",
+       "fill": true,
+       "pts": [
+        [
+         6.0,
+         129.4
+        ],
+        [
+         14.5,
+         129.4
+        ],
+        [
+         14.5,
+         136.0
+        ],
+        [
+         6.0,
+         136.0
+        ]
+       ],
+       "color": "#ddd5c6",
+       "out": 0.12
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         8.0
+        ],
+        [
+         10.0,
+         8.0
+        ],
+        [
+         10.0,
+         136.0
+        ],
+        [
+         0.0,
+         136.0
+        ]
+       ],
+       "color": "#b9bdb6",
+       "out": 0.05
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         25.0,
+         8.0
+        ],
+        [
+         30.0,
+         8.0
+        ],
+        [
+         30.0,
+         136.0
+        ],
+        [
+         25.0,
+         136.0
+        ]
+       ],
+       "color": "#f3ecdc",
+       "out": 0.2
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         12.0,
+         8.0
+        ],
+        [
+         16.5,
+         8.0
+        ],
+        [
+         16.5,
+         127.0
+        ],
+        [
+         12.0,
+         127.0
+        ]
+       ],
+       "color": "#cdbc9c",
+       "out": 0.05
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         10.0,
+         127.0
+        ],
+        [
+         30.0,
+         127.0
+        ],
+        [
+         30.0,
+         136.0
+        ],
+        [
+         10.0,
+         136.0
+        ]
+       ],
+       "color": "#f3ecdc",
+       "out": 0.25
+      }
+     ]
+    },
+    {
+     "bottom": 0,
+     "top": 136.0,
+     "look": "be",
+     "ring": [
+      [
+       -3.87,
+       -22.23
+      ],
+      [
+       20.57,
+       -23.98
+      ],
+      [
+       24.63,
+       -16.25
+      ],
+      [
+       25.95,
+       2.2
+      ],
+      [
+       4.51,
+       3.74
+      ],
+      [
+       4.08,
+       -2.25
+      ],
+      [
+       -2.4,
+       -1.79
+      ]
+     ],
+     "sides": {
+      "4.1": null,
+      "94.1": null,
+      "117.7": null,
+      "184.1": "sh",
+      "274.1": "be"
+     },
+     "floor_m": 3.1,
+     "roof": "#5d5450",
+     "parapet": 0.8,
+     "rim": "#f3ecdc",
+     "lines": [
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         8.0
+        ],
+        [
+         6.0,
+         8.0
+        ],
+        [
+         6.0,
+         136.0
+        ],
+        [
+         0.0,
+         136.0
+        ]
+       ],
+       "color": "#cfd6d0",
+       "out": 0.05
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         20.5,
+         8.0
+        ],
+        [
+         26.5,
+         8.0
+        ],
+        [
+         26.5,
+         136.0
+        ],
+        [
+         20.5,
+         136.0
+        ]
+       ],
+       "color": "#cdbc9c",
+       "out": 0.05
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         6.0,
+         8.0
+        ],
+        [
+         11.5,
+         8.0
+        ],
+        [
+         11.5,
+         136.0
+        ],
+        [
+         6.0,
+         136.0
+        ]
+       ],
+       "color": "#f3ecdc",
+       "out": 0.2
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         6.0,
+         129.0
+        ],
+        [
+         26.5,
+         129.0
+        ],
+        [
+         26.5,
+         136.0
+        ],
+        [
+         6.0,
+         136.0
+        ]
+       ],
+       "color": "#f3ecdc",
+       "out": 0.25
+      }
+     ]
+    },
+    {
+     "bottom": 0,
+     "top": 134.0,
+     "look": "be",
+     "ring": [
+      [
+       -26.88,
+       -7.56
+      ],
+      [
+       -11.42,
+       -8.66
+      ],
+      [
+       -10.95,
+       -2.18
+      ],
+      [
+       -26.42,
+       -1.07
+      ]
+     ],
+     "sides": {
+      "4.1": null,
+      "94.1": null,
+      "184.1": "sh",
+      "274.1": "be"
+     },
+     "floor_m": 3.1,
+     "roof": "#6b5a50",
+     "lines": [
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         8.0
+        ],
+        [
+         6.5,
+         8.0
+        ],
+        [
+         6.5,
+         128.0
+        ],
+        [
+         0.0,
+         128.0
+        ]
+       ],
+       "color": "#cdbc9c",
+       "out": 0.05
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         0.0,
+         128.0
+        ],
+        [
+         6.5,
+         128.0
+        ],
+        [
+         6.5,
+         134.0
+        ],
+        [
+         0.0,
+         134.0
+        ]
+       ],
+       "color": "#f3ecdc",
+       "out": 0.2
+      },
+      {
+       "side": "274.1",
+       "fill": true,
+       "pts": [
+        [
+         5.1,
+         8.0
+        ],
+        [
+         6.5,
+         8.0
+        ],
+        [
+         6.5,
+         128.0
+        ],
+        [
+         5.1,
+         128.0
+        ]
+       ],
+       "color": "#f3ecdc",
+       "out": 0.2
+      }
+     ]
+    }
+   ],
+   "roof": [
+    {
+     "box": [
+      -16.06,
+      3.5,
+      17,
+      1.6,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      -14.65,
+      23.35,
+      17,
+      1.6,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      -23.03,
+      13.97,
+      1.6,
+      18.3,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      -7.67,
+      12.88,
+      1.6,
+      18.3,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      16.28,
+      -17.36,
+      14.5,
+      1.6,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      17.59,
+      1.0,
+      14.5,
+      1.6,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      10.51,
+      -7.72,
+      1.6,
+      16.8,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    },
+    {
+     "box": [
+      23.37,
+      -8.64,
+      1.6,
+      16.8,
+      5.5
+     ],
+     "az": 94.1,
+     "color": "#f3ecdc",
+     "top": "#f3ecdc",
+     "z": 136.0
+    }
+   ],
+   "h": 136.0,
+   "top": 141.5,
+   "plain": "#cfc6b2",
+   "main": "far",
+   "looks": {
+    "be": {
+     "facade": "concrete",
+     "wall": "#dfd3ba",
+     "glass": "#dfd3ba",
+     "pattern": "plain"
+    },
+    "sh": {
+     "facade": "concrete",
+     "wall": "#9a958f",
+     "glass": "#9a958f",
+     "pattern": "plain"
+    },
+    "far": {
+     "facade": "concrete",
+     "wall": "#dfd3ba",
+     "glass": "#6c737c",
+     "pattern": "punched"
+    }
+   },
+   "refs": [
+    "photo \"Makati from SW 2024\" on Wikimedia Commons (CC BY-SA 4.0), camera: corrections/T012/cameras.json: W sides, roofs with their open white frames",
+    "drone photos Makati_002, 004 and 012 (E side of the W tower above 40 m)",
+    "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/T010/cameras.json",
+    "Google Open Buildings 2.5D (2018, 2020, 2022): place and plan: place and plan of both towers",
+    "OpenStreetMap: outline"
+   ],
+   "blocker": "N sides: no photo, plain. S sides: in shadow, plain grey. E side of the E tower: hidden in Makati_002, 004 and 012, plain. E side of the W tower: beige wall, one dark window column with light bands 5.0 m apart and a white pier, read in Makati_002 from 130 to 40 m and carried down to 8 m. W sides: light and tan upright strips, read above 60 m, no windows readable. The step at the NW corner of both towers and the open frames on the roofs (about 5 m high) are read in the wide photo within about 3 m; the lower part at the SW corner of the W tower (134 m) is read there too, but the satellite heights show nothing at its W end, so its place is certain within about 5 m only; the outline of the E tower rests on the wide photo and the satellite heights. Podium: hidden in every photo, not drawn; the satellite heights show something of about 25 to 40 m at the NE corner of the plot, blurred by the towers. No published height in a primary source found; the photos give 136 m for the roofs and about 141 m for the frames."
   }
  }
 }
