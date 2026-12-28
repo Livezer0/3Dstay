@@ -11,29 +11,30 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 
 None recorded.
 
-## High-rises (60 to 150 m): 8
+## High-rises (60 to 150 m): 9
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Diamond Bay Tower | residential | 77 | 4 | OSM height | [way/1063059597](https://www.openstreetmap.org/way/1063059597) |
 | 2 | Antel Seaview Tower C | residential | 71 | 20 | OSM height | [way/295828571](https://www.openstreetmap.org/way/295828571) |
-| 3 | Antel Seaview Tower A | residential | 70 | 20 | measured in an aerial photo | [way/295828569](https://www.openstreetmap.org/way/295828569) |
-| 4 | Antel Seaview Tower B | residential | 70 | 20 | measured in an aerial photo | [way/295828570](https://www.openstreetmap.org/way/295828570) |
-| 5 | Four-Ecom Center | commercial | 64 | 15 | measured in an aerial photo | [way/356703484](https://www.openstreetmap.org/way/356703484) |
-| 6 | Three Ecom Center | commercial | 63 | ~20 | measured in an aerial photo | [way/356703485](https://www.openstreetmap.org/way/356703485) |
-| 7 | Shore 2 Residences | residential | 62 | 17 | measured in an aerial photo | [way/927673846](https://www.openstreetmap.org/way/927673846) |
-| 8 | Shore Residences |  | 62 | 20 | measured in an aerial photo | [way/538667184](https://www.openstreetmap.org/way/538667184) |
+| 3 | Three Ecom Center | commercial | 67 | ~22 | measured in an aerial photo | [way/356703485](https://www.openstreetmap.org/way/356703485) |
+| 4 | Antel Seaview Tower A | residential | 66 | 20 | measured in an aerial photo | [way/295828569](https://www.openstreetmap.org/way/295828569) |
+| 5 | Antel Seaview Tower B | residential | 66 | 20 | measured in an aerial photo | [way/295828570](https://www.openstreetmap.org/way/295828570) |
+| 6 | Four-Ecom Center | commercial | 64 | 15 | measured in an aerial photo | [way/356703484](https://www.openstreetmap.org/way/356703484) |
+| 7 | TRYP by Wyndham | hotel | 62 | ~20 | measured in an aerial photo | [way/601588568](https://www.openstreetmap.org/way/601588568) |
+| 8 | Shore 2 Residences | residential | 62 | 17 | measured in an aerial photo | [way/927673846](https://www.openstreetmap.org/way/927673846) |
+| 9 | Shore Residences |  | 62 | 20 | measured in an aerial photo | [way/538667184](https://www.openstreetmap.org/way/538667184) |
 
 ## Mid-rises (24 to 60 m): 55
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
-| 1 | TRYP by Wyndham | hotel | 60 | ~19 | measured in an aerial photo | [way/601588568](https://www.openstreetmap.org/way/601588568) |
-| 2 | SM Retail Headquarters | commercial | 59 | ~19 | measured in an aerial photo | [way/985064141](https://www.openstreetmap.org/way/985064141) |
-| 3 | Panglao |  | 57 | 18 | measured in an aerial photo | [way/927689960](https://www.openstreetmap.org/way/927689960) |
-| 4 | Boracay |  | 57 | 18 | OSM floors | [way/927689959](https://www.openstreetmap.org/way/927689959) |
-| 5 | One E-com Center | office | 52 | ~17 | measured in an aerial photo | [relation/5416937](https://www.openstreetmap.org/relation/5416937) |
-| 6 | Two E-com Center | office | 51 | 4 | OSM floors | [way/38209726](https://www.openstreetmap.org/way/38209726) |
+| 1 | SM Retail Headquarters | commercial | 59 | ~19 | measured in an aerial photo | [way/985064141](https://www.openstreetmap.org/way/985064141) |
+| 2 | Panglao |  | 57 | 18 | measured in an aerial photo | [way/927689960](https://www.openstreetmap.org/way/927689960) |
+| 3 | Boracay |  | 57 | 18 | OSM floors | [way/927689959](https://www.openstreetmap.org/way/927689959) |
+| 4 | One E-com Center | office | 52 | ~17 | measured in an aerial photo | [relation/5416937](https://www.openstreetmap.org/relation/5416937) |
+| 5 | Two E-com Center | office | 51 | 4 | OSM floors | [way/38209726](https://www.openstreetmap.org/way/38209726) |
+| 6 | Lanson Place |  | 49 | ~16 | measured in an aerial photo | [way/903692037](https://www.openstreetmap.org/way/903692037) |
 | 7 | Aseana Two |  | 49 | ~16 | satellite, rough | [way/236008655](https://www.openstreetmap.org/way/236008655) |
 | 8 | I.Land Bay Plaza | commercial | 49 | ~16 | satellite, rough | [way/1317079314](https://www.openstreetmap.org/way/1317079314) |
 | 9 | Aseana One |  | 49 | ~16 | satellite, rough | [way/158324447](https://www.openstreetmap.org/way/158324447) |
@@ -84,8 +85,8 @@ None recorded.
 | 54 | Entertainment Mall | retail | 25 | 5 | OSM floors | [relation/2121803](https://www.openstreetmap.org/relation/2121803) |
 | 55 | SMX Convention Center | commercial | 24 | 3 | measured in an aerial photo | [way/28500639](https://www.openstreetmap.org/way/28500639) |
 
-## Other named buildings: 75
+## Other named buildings: 74
 
-88 Courtyard Hotel, Archdiocesan Shrine of Jesus, the Way, the Truth and the Life, Ascott-DD Meridian Park Manila, Baclaran Church, Baclaran Pumping Station, BPI, Building A, Building B, Building C, Building D, Building E, Building F, Building G, Building H, Building I, Building J, Building K, Building L, Bulwagan ng Katarungan ng Lungsod ng Pasay, Bulwagan ng Lungsod ng Pasay, Bumper Car, Burger King, C-Side Commercial Center, Candle Chapel, Casa Ibarra, Cecillion Tower, Centerstage Family KTV & Restobar, Convent, Diplomat Condominium, East Ocean Palace 東海, Esplanade Seaside Terminal, food trip, Ford Manila Bay, Genba Business Management Co., Ltd., Honda Cars Manila Bay, Jetti, Jetti Business Center, Jollibee, JVMI 1, JVMI 2, K1 Center, Krispy Kreme, Landbank, Landers Aseana, Lanson Place, Le Parc Event Hall, McDonald's, McDonald's Bluebay Walk, Met Park Sports Center, Metropolitan Technological Park Building, Micar Shopping Center, MOA/Corporate Building C, MOA/Corporate Building F, Nissan, Pamantasan ng Lungsod ng Pasay, Pasay City Central Police Station, Petron, Queensland Hotel, Raf Mansion, Red Planet Hotels, Redemptorist–Aseana, RePhil, San Juan de Dios Educational Foundation Inc. - Hospital, Seaside Seafoods Market, Shell, Smokees Fashion Center, St. John Paul II Church, Station 1, Station 2, Station 3, Subaru Manila Bay, The Heritage Hotel, Uniqlo, Victory Food Market, Yellow Cab Pizza
+88 Courtyard Hotel, Archdiocesan Shrine of Jesus, the Way, the Truth and the Life, Ascott-DD Meridian Park Manila, Baclaran Church, Baclaran Pumping Station, BPI, Building A, Building B, Building C, Building D, Building E, Building F, Building G, Building H, Building I, Building J, Building K, Building L, Bulwagan ng Katarungan ng Lungsod ng Pasay, Bulwagan ng Lungsod ng Pasay, Bumper Car, Burger King, C-Side Commercial Center, Candle Chapel, Casa Ibarra, Cecillion Tower, Centerstage Family KTV & Restobar, Convent, Diplomat Condominium, East Ocean Palace 東海, Esplanade Seaside Terminal, food trip, Ford Manila Bay, Genba Business Management Co., Ltd., Honda Cars Manila Bay, Jetti, Jetti Business Center, Jollibee, JVMI 1, JVMI 2, K1 Center, Krispy Kreme, Landbank, Landers Aseana, Le Parc Event Hall, McDonald's, McDonald's Bluebay Walk, Met Park Sports Center, Metropolitan Technological Park Building, Micar Shopping Center, MOA/Corporate Building C, MOA/Corporate Building F, Nissan, Pamantasan ng Lungsod ng Pasay, Pasay City Central Police Station, Petron, Queensland Hotel, Raf Mansion, Red Planet Hotels, Redemptorist–Aseana, RePhil, San Juan de Dios Educational Foundation Inc. - Hospital, Seaside Seafoods Market, Shell, Smokees Fashion Center, St. John Paul II Church, Station 1, Station 2, Station 3, Subaru Manila Bay, The Heritage Hotel, Uniqlo, Victory Food Market, Yellow Cab Pizza
 
 _Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_

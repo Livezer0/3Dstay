@@ -26,10 +26,10 @@
     "bike_lane_m": 4923,
     "flyover_m": 1325,
     "styled": 18,
-    "checked": 26,
+    "checked": 27,
     "sites": 19,
     "parts_built": 77,
-    "buildings_with_parts": 30,
+    "buildings_with_parts": 29,
     "measured_walls": 1,
     "channel_m": 570,
     "raised_parts": 2,
@@ -40,7 +40,7 @@
     "lot_trees": 2127,
     "car_parks": 58,
     "parked_cars": 3370,
-    "roof_items": 962,
+    "roof_items": 956,
     "sidewalk_km": 65.5,
     "crossings": 732,
     "lamps": 695,
@@ -48,7 +48,7 @@
     "median_km": 7.3,
     "shrubs": 1582
   },
-  "sizeBytes": 3822092,
-  "generatedAt": "2026-12-28T04:15:53Z",
+  "sizeBytes": 3891960,
+  "generatedAt": "2026-12-28T04:34:44Z",
   "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }
