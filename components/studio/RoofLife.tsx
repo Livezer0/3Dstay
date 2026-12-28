@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import type { Pt } from "@/lib/city";
+import { pointInPolygon, type Pt } from "@/lib/city";
 import type { NamedFootprint } from "./buildingIndex";
 import type { Ground } from "./ground";
 import { dice, lookedAt, NearInstances } from "./nearInstances";
@@ -157,11 +157,15 @@ class Roofs {
       const u = (i + 0.5 - nx / 2) * step, v = (j + 0.5 - nz / 2) * step;
       return [cx + ux * u - uz * v, cz + uz * u + ux * v];
     };
+    // a checked building can reach over this one's plot on the map: its roof gets nothing made up
+    const checked = this.buildings.filter((o) => o.checked && Math.hypot(o.pts[0][0] - cx, o.pts[0][1] - cz) < 150);
     const level = new Float32Array(nx * nz).fill(NaN);
     const levels = new Map<number, number>();
     for (let i = 0; i < nx; i++) {
       for (let j = 0; j < nz; j++) {
-        const y = this.roofAt(...at(i, j));
+        const spot = at(i, j);
+        if (checked.some((o) => pointInPolygon(spot, o.pts))) continue;
+        const y = this.roofAt(...spot);
         if (y === null) continue;
         level[i * nz + j] = y;
         const key = Math.round(y * 2);

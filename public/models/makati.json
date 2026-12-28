@@ -22,10 +22,10 @@
     "street_bridges": 12,
     "building_parts": 225,
     "flyover_m": 6391,
-    "parts_built": 153,
-    "buildings_with_parts": 93,
-    "checked": 60,
-    "styled": 222,
+    "parts_built": 151,
+    "buildings_with_parts": 91,
+    "checked": 66,
+    "styled": 216,
     "measured_walls": 19,
     "sites": 54,
     "channel_m": 4996,
@@ -46,7 +46,7 @@
     "median_km": 25.0,
     "shrubs": 5364
   },
-  "sizeBytes": 13945700,
-  "generatedAt": "2026-12-27T05:54:34Z",
+  "sizeBytes": 13928796,
+  "generatedAt": "2026-12-28T01:02:32Z",
   "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }

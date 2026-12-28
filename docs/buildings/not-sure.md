@@ -4,9 +4,9 @@ Of the 2,409 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 430 |
+| Front and roof | 424 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 532 |
+| The front, not the roof | 538 |
 | Only the lower floors | 103 |
 | Nothing usable | 1316 |
 
@@ -442,7 +442,7 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 325
+## Not sure about the roof only: 330
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -570,6 +570,7 @@ Without a name on the map (41):
 | Victoria de Makati | Makati | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.558092,121.010515) |  |
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549181,121.044200) |  |
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549560,121.044306) |  |
+| Greenbelt Parkplace | Makati | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.554818,121.018979) |  |
 | Palm Towers | Makati | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.563471,121.010004) |  |
 | Greenfield Tower | Ortigas | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.576408,121.053427) |  |
 | Royal Plaza | Malate | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.570957,120.987928) |  |
@@ -600,6 +601,7 @@ Without a name on the map (41):
 | The Ellis | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.560655,121.018861) |  |
 | PSBank Center | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.557579,121.022407) |  |
 | BSA Suites | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.555977,121.019221) |  |
+| Greenbelt Chancellor | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.555285,121.018195) |  |
 | Citadel Inn | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.563063,121.029261) |  |
 | Bonifacio One Technology Tower | BGC | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.553958,121.045625) |  |
 | Bandong Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.597914,120.973744) |  |
@@ -614,7 +616,9 @@ Without a name on the map (41):
 | Amaia Skies Avenida | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604806,120.981316) |  |
 | Cityplace Square | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604128,120.972854) |  |
 | Greenbelt Hamilton | Makati | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.556159,121.016151) |  |
+| Greenbelt Excelsior | Makati | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.555802,121.019070) |  |
 | Ortigas Residences | Ortigas | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.581052,121.058223) |  |
+| Greenbelt Radissons Condotel | Makati | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.552843,121.017548) |  |
 | Seibu Tower | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.547242,121.047572) |  |
 | Fort Palm Springs | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553993,121.044109) |  |
 | Entrata | Alabang | 105 m | [open](https://www.google.com/maps/search/?api=1&query=14.419463,121.042739) |  |
@@ -632,6 +636,7 @@ Without a name on the map (41):
 | Salcedo Square | Makati | 103 m | [open](https://www.google.com/maps/search/?api=1&query=14.560335,121.019137) |  |
 | M Place @ South Triangle | Quezon City | 102 m | [open](https://www.google.com/maps/search/?api=1&query=14.639298,121.033112) |  |
 | TechZone | Makati | 102 m | [open](https://www.google.com/maps/search/?api=1&query=14.559153,121.009147) |  |
+| The Frabella I | Makati | 101 m | [open](https://www.google.com/maps/search/?api=1&query=14.555990,121.018065) |  |
 | 6750 Ayala Avenue | Makati | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.553194,121.025534) |  |
 | Avida Towers 34th | BGC | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.554625,121.054355) |  |
 | Bonifacio Stop Over Corporate Center | BGC | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.554793,121.045333) |  |
