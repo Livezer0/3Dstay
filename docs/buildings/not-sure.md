@@ -527,12 +527,12 @@ Without a name on the map (41):
 | The Meranti | BGC | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.546756,121.052471) |  |
 | Paragon Plaza | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.576205,121.050547) |  |
 | Grand Central Residences | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.581005,121.052841) |  |
-| Four Seasons | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.560371,121.023672) |  |
 | One Legaspi Park | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.555049,121.017316) |  |
 | McKinley Park Residences | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553561,121.046786) |  |
 | Bellagio 1 | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.552724,121.043518) |  |
 | 27 Annapolis | Cubao | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.604930,121.053567) |  |
 | Regencia Development Solution | Binondo | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.596954,120.968906) |  |
+| Four Seasons | Makati | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.560395,121.023671) |  |
 | A.T. Yuchengco Centre | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.548315,121.047443) |  |
 | One Filinvest | Ortigas | 145 m | [open](https://www.google.com/maps/search/?api=1&query=14.590251,121.061456) |  |
 | Avida Towers Centera Tower 1 | Ortigas | 144 m | [open](https://www.google.com/maps/search/?api=1&query=14.576370,121.051948) |  |
