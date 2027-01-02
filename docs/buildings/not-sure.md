@@ -4,9 +4,9 @@ Of the 2,410 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 442 |
+| Front and roof | 444 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 530 |
+| The front, not the roof | 528 |
 | Only the lower floors | 100 |
 | Nothing usable | 1310 |
 
@@ -440,7 +440,7 @@ Without a name on the map (40):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 317
+## Not sure about the roof only: 315
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -517,7 +517,6 @@ Without a name on the map (40):
 | The Meranti | BGC | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.546756,121.052471) |  |
 | Paragon Plaza | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.576205,121.050547) |  |
 | Grand Central Residences | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.581005,121.052841) |  |
-| McKinley Park Residences | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553561,121.046786) |  |
 | Bellagio 1 | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.552724,121.043518) |  |
 | 27 Annapolis | Cubao | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.604930,121.053567) |  |
 | Regencia Development Solution | Binondo | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.596954,120.968906) |  |
@@ -667,7 +666,6 @@ Without a name on the map (40):
 | Nobel Plaza | Makati | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.559959,121.018920) |  |
 | Mandarin Oriental Hotel | Makati | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.557317,121.024859) |  |
 | 45 San Miguel Avenue | Ortigas | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.582397,121.060356) |  |
-| Three/Neo | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.553228,121.046678) |  |
 | Two/Neo | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.551012,121.045924) |  |
 | The Encino | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.547683,121.052893) |  |
 | Kensington Place | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.553155,121.043915) |  |
