@@ -26,7 +26,7 @@
     "bike_lane_m": 4923,
     "flyover_m": 1325,
     "styled": 18,
-    "checked": 27,
+    "checked": 29,
     "sites": 19,
     "parts_built": 77,
     "buildings_with_parts": 29,
@@ -48,7 +48,7 @@
     "median_km": 7.3,
     "shrubs": 1582
   },
-  "sizeBytes": 3879320,
-  "generatedAt": "2026-12-28T09:15:19Z",
+  "sizeBytes": 3954796,
+  "generatedAt": "2027-01-02T05:02:31Z",
   "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }
