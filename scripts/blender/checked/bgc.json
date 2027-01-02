@@ -705790,7 +705790,7 @@
   },
   "way/183477166": {
    "batch": "BGC-T012",
-   "name": "",
+   "name": "Avant Apartments at The Fort",
    "seen": "front",
    "src": "photo",
    "at": [
@@ -719138,7 +719138,7 @@
     "cameras: building-fixes/kit/photos.json",
     "OpenStreetMap: outline; satellite heights for the plan and for the low W part"
    ],
-   "blocker": "S side: in no photo, plain. The name is on no map or photo, so none is given (it may be one of the Bellagio towers). The map's outline is longer to the W than the tower; what stands there is at most one storey high in the photo from the NW, drawn as a plain 4.5 m base. A narrow light wall behind the grey block is seen but not placed, so it is left out. The tip of the curved end lies about 3 m inside the map's outline in the photos; the map's outline is kept."
+   "blocker": "S side: in no photo, plain. The name comes from this project's own list of names, no photo shows it. The map's outline is longer to the W than the tower; what stands there is at most one storey high in the photo from the NW, drawn as a plain 4.5 m base. A narrow light wall behind the grey block is seen but not placed, so it is left out. The tip of the curved end lies about 3 m inside the map's outline in the photos; the map's outline is kept."
   },
   "way/1070584579": {
    "batch": "BGC-T012",
