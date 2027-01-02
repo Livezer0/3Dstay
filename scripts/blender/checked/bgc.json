@@ -54740,12 +54740,6 @@
      "glass": "#2a3b41",
      "pattern": "plain"
     },
-    "wg": {
-     "facade": "concrete",
-     "wall": "#47545c",
-     "glass": "#6d7d86",
-     "pattern": "ribbon"
-    },
     "pl": {
      "facade": "concrete",
      "wall": "#46575c",
@@ -54898,7 +54892,7 @@
         [
          0.0,
          1.0,
-         "wg"
+         "gl"
         ]
        ]
       },
@@ -54973,7 +54967,7 @@
         [
          0.0,
          1.0,
-         "wg"
+         "top"
         ]
        ]
       },
@@ -55034,7 +55028,7 @@
     "camera P1 (bgc-pse-tower photo of 2025): E side and the SE corner",
     "drone video still pv3cqGnol4E (MV Virtual Tour, 2023; reference only): N and W sides near"
    ],
-   "blocker": "The lowest 17 m are hidden in every photo: plain. S and E sides: dark band at the top and storey bands below, read in the SE aerial down to about 75 m and carried down. A darker upright strip on the S side is seen there, its edges not certain within 3 m, left out. The E wall stands 2 m farther W than before (P1 and the SE aerial, within about 1 m). The W side is seen for 29 m, up to the white tower next to it; the building is ended there (on the map it is 7 m deeper), so that it does not stand inside that tower. The sign and the lights on the dark band are left out. Height 132.5 m from the photos; the architect gives 137 m."
+   "blocker": "The lowest 17 m are hidden in every photo: plain. S and E sides: dark band at the top and storey bands below, read in the SE aerial down to about 75 m and carried down. A darker upright strip on the S side is seen there, its edges not certain within 3 m, left out. The E wall stands 2 m farther W than before (P1 and the SE aerial, within about 1 m). W side: the same glass and dark top band as the N side (drone video still of 2023). It is seen for 29 m, up to the white tower next to it; the building is ended there (on the map it is 7 m deeper), so that it does not stand inside that tower. The sign and the lights on the dark band are left out. Height 132.5 m from the photos; the architect gives 137 m."
   },
   "way/580263354": {
    "batch": "FIX1",
