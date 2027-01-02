@@ -7,35 +7,34 @@ Heights come from OpenStreetMap's `height` tag, from its floor count, from publi
 known landmarks, or are estimates (marked `estimate`, floors marked `~`). Missing or wrong names can
 be fixed on openstreetmap.org and will show up after the next rebuild.
 
-## Skyscrapers (150 m and taller): 23
+## Skyscrapers (150 m and taller): 22
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Grand Hyatt Manila | hotel | 260 | 66 | published | [way/580263354](https://www.openstreetmap.org/way/580263354) |
 | 2 | Shangri-La at the Fort | hotel | 232 | 61 | measured in an aerial photo | [way/469845356](https://www.openstreetmap.org/way/469845356) |
 | 3 | The Suites at One Bonifacio High Street | apartments | 226 | 63 | measured in an aerial photo | [way/203910666](https://www.openstreetmap.org/way/203910666) |
-| 4 | Fort Victoria | apartments | 191 | 6 | OSM height | [way/35826504](https://www.openstreetmap.org/way/35826504) |
-| 5 | Infinity Tower | apartments | 190 | 49 | measured in an aerial photo | [way/32080498](https://www.openstreetmap.org/way/32080498) |
-| 6 | The Financial Centre | office | 185 | 24 | OSM height | [way/323731649](https://www.openstreetmap.org/way/323731649) |
-| 7 | The Seasons Residences | construction | 184 | 51 | measured in an aerial photo | [way/713418274](https://www.openstreetmap.org/way/713418274) |
-| 8 | Eight Forbes Town Road | apartments | 184 | ~59 | measured in an aerial photo | [way/80323776](https://www.openstreetmap.org/way/80323776) |
-| 9 | Pacific Plaza North Tower | apartments | 179 | 52 | measured in an aerial photo | [way/27442841](https://www.openstreetmap.org/way/27442841) |
-| 10 | Pacific Plaza South Tower | apartments | 179 | 52 | measured in an aerial photo | [way/27442849](https://www.openstreetmap.org/way/27442849) |
-| 11 | Uptown Parksuites | apartments | 172 | 48 | measured in an aerial photo | [way/538697027](https://www.openstreetmap.org/way/538697027) |
-| 12 | West Gallery Place | apartments | 169 | 50 | measured in an aerial photo | [way/1070584575](https://www.openstreetmap.org/way/1070584575) |
-| 13 | East Gallery Place | apartments | 168 | 50 | measured in an aerial photo | [way/538341464](https://www.openstreetmap.org/way/538341464) |
-| 14 | Grand Hyatt Manila Residences South | hotel | 164 | 45 | measured in an aerial photo | [way/746423902](https://www.openstreetmap.org/way/746423902) |
-| 15 | One Uptown Residence | apartments | 163 | 45 | OSM height | [way/713418275](https://www.openstreetmap.org/way/713418275) |
-| 16 | Seven/Neo | office | 162 | 38 | measured in an aerial photo | [way/359969680](https://www.openstreetmap.org/way/359969680) |
-| 17 | High Street South Corporate Plaza | office | 160 | 3 | OSM height | [way/408450256](https://www.openstreetmap.org/way/408450256) |
-| 18 | Two Maridien | apartments | 160 | 4 | OSM height | [way/1070584579](https://www.openstreetmap.org/way/1070584579) |
-| 19 | West Tower | apartments | 158 | 50 | measured in an aerial photo | [way/72861481](https://www.openstreetmap.org/way/72861481) |
-| 20 | Bellagio 3 | residential | 157 | 40 | measured in an aerial photo | [way/183472019](https://www.openstreetmap.org/way/183472019) |
-| 21 | Park Triangle Residences | apartments | 156 | 49 | measured in an aerial photo | [way/1071370324](https://www.openstreetmap.org/way/1071370324) |
-| 22 | Uptown Ritz Residences | apartments | 155 | 45 | measured in an aerial photo | [way/538347432](https://www.openstreetmap.org/way/538347432) |
-| 23 | Uptown Arts Residence | apartments | 151 | 45 | measured in an aerial photo | [way/613886947](https://www.openstreetmap.org/way/613886947) |
+| 4 | Infinity Tower | apartments | 190 | 49 | measured in an aerial photo | [way/32080498](https://www.openstreetmap.org/way/32080498) |
+| 5 | The Financial Centre | office | 185 | 24 | OSM height | [way/323731649](https://www.openstreetmap.org/way/323731649) |
+| 6 | The Seasons Residences | construction | 184 | 51 | measured in an aerial photo | [way/713418274](https://www.openstreetmap.org/way/713418274) |
+| 7 | Eight Forbes Town Road | apartments | 184 | ~59 | measured in an aerial photo | [way/80323776](https://www.openstreetmap.org/way/80323776) |
+| 8 | Pacific Plaza North Tower | apartments | 178 | 52 | measured in an aerial photo | [way/27442841](https://www.openstreetmap.org/way/27442841) |
+| 9 | Pacific Plaza South Tower | apartments | 176 | 52 | measured in an aerial photo | [way/27442849](https://www.openstreetmap.org/way/27442849) |
+| 10 | Uptown Parksuites | apartments | 172 | 48 | measured in an aerial photo | [way/538697027](https://www.openstreetmap.org/way/538697027) |
+| 11 | West Gallery Place | apartments | 169 | 50 | measured in an aerial photo | [way/1070584575](https://www.openstreetmap.org/way/1070584575) |
+| 12 | East Gallery Place | apartments | 168 | 50 | measured in an aerial photo | [way/538341464](https://www.openstreetmap.org/way/538341464) |
+| 13 | Grand Hyatt Manila Residences South | hotel | 164 | 45 | measured in an aerial photo | [way/746423902](https://www.openstreetmap.org/way/746423902) |
+| 14 | One Uptown Residence | apartments | 163 | 45 | OSM height | [way/713418275](https://www.openstreetmap.org/way/713418275) |
+| 15 | Seven/Neo | office | 162 | 38 | measured in an aerial photo | [way/359969680](https://www.openstreetmap.org/way/359969680) |
+| 16 | High Street South Corporate Plaza | office | 160 | 3 | OSM height | [way/408450256](https://www.openstreetmap.org/way/408450256) |
+| 17 | Fort Victoria | apartments | 158 | 49 | measured in an aerial photo | [way/35826504](https://www.openstreetmap.org/way/35826504) |
+| 18 | West Tower | apartments | 158 | 50 | measured in an aerial photo | [way/72861481](https://www.openstreetmap.org/way/72861481) |
+| 19 | Bellagio 3 | residential | 157 | 40 | measured in an aerial photo | [way/183472019](https://www.openstreetmap.org/way/183472019) |
+| 20 | Park Triangle Residences | apartments | 156 | 49 | measured in an aerial photo | [way/1071370324](https://www.openstreetmap.org/way/1071370324) |
+| 21 | Uptown Ritz Residences | apartments | 155 | 45 | measured in an aerial photo | [way/538347432](https://www.openstreetmap.org/way/538347432) |
+| 22 | Uptown Arts Residence | apartments | 151 | 45 | measured in an aerial photo | [way/613886947](https://www.openstreetmap.org/way/613886947) |
 
-## High-rises (60 to 150 m): 95
+## High-rises (60 to 150 m): 96
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -48,14 +47,14 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 7 | The Big Apple | apartments | 143 | 43 | measured in an aerial photo | [way/533345975](https://www.openstreetmap.org/way/533345975) |
 | 8 | McKinley Park Residences | apartments | 142 | ~46 | measured in an aerial photo | [way/32487590](https://www.openstreetmap.org/way/32487590) |
 | 9 | Parkwest Tower | apartments | 142 | 36 | measured in an aerial photo | [way/533345978](https://www.openstreetmap.org/way/533345978) |
-| 10 | Forbeswood Parklane | apartments | 138 | 5 | OSM height | [way/182107192](https://www.openstreetmap.org/way/182107192) |
-| 11 | Arthaland Century Pacific Tower | office | 136 | 32 | measured in an aerial photo | [way/9000000401](https://www.openstreetmap.org/way/9000000401) |
-| 12 | Orè Central | office | 135 | 30 | measured in an aerial photo | [way/363498126](https://www.openstreetmap.org/way/363498126) |
-| 13 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
-| 14 | South of Market | apartments | 134 | 2 | OSM height | [way/24998709](https://www.openstreetmap.org/way/24998709) |
-| 15 | The Curve | office | 132 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
-| 16 | East Tower | apartments | 132 | 41 | measured in an aerial photo | [way/72861479](https://www.openstreetmap.org/way/72861479) |
-| 17 | NAC Tower | office | 131 | 6 | OSM height | [way/203893622](https://www.openstreetmap.org/way/203893622) |
+| 10 | Arthaland Century Pacific Tower | office | 136 | 32 | measured in an aerial photo | [way/9000000401](https://www.openstreetmap.org/way/9000000401) |
+| 11 | Orè Central | office | 135 | 30 | measured in an aerial photo | [way/363498126](https://www.openstreetmap.org/way/363498126) |
+| 12 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
+| 13 | South of Market | apartments | 134 | 2 | OSM height | [way/24998709](https://www.openstreetmap.org/way/24998709) |
+| 14 | The Curve | office | 132 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
+| 15 | East Tower | apartments | 132 | 41 | measured in an aerial photo | [way/72861479](https://www.openstreetmap.org/way/72861479) |
+| 16 | NAC Tower | office | 131 | 6 | OSM height | [way/203893622](https://www.openstreetmap.org/way/203893622) |
+| 17 | Two Maridien | apartments | 130 | 40 | measured in an aerial photo | [way/1070584579](https://www.openstreetmap.org/way/1070584579) |
 | 18 | Park Triangle Corporate Plaza, North Tower | office | 128 | 30 | OSM height | [way/783121691](https://www.openstreetmap.org/way/783121691) |
 | 19 | Six/NEO | office | 127 | 28 | OSM height | [way/66405543](https://www.openstreetmap.org/way/66405543) |
 | 20 | Philippine Stock Exchange |  | 126 | 30 | measured in an aerial photo | [way/1069827306](https://www.openstreetmap.org/way/1069827306) |
@@ -80,62 +79,63 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 39 | BGC Corporate Center Two | office | 112 | ~36 | measured in an aerial photo | [way/182331875](https://www.openstreetmap.org/way/182331875) |
 | 40 | Park Triangle Corporate Plaza, South Tower | office | 111 | ~36 | measured in an aerial photo | [way/763323141](https://www.openstreetmap.org/way/763323141) |
 | 41 | The Verve Residences Two | apartments | 111 | ~36 | measured in an aerial photo | [way/1070584578](https://www.openstreetmap.org/way/1070584578) |
-| 42 | Three/Neo | office | 109 | 22 | measured in an aerial photo | [way/32487545](https://www.openstreetmap.org/way/32487545) |
-| 43 | W City Center | commercial | 108 | 27 | measured in an aerial photo | [way/531995980](https://www.openstreetmap.org/way/531995980) |
-| 44 | The Aston | apartments | 108 | 30 | measured in an aerial photo | [way/112311962](https://www.openstreetmap.org/way/112311962) |
-| 45 | Seibu Tower | apartments | 107 | 28 | OSM height | [way/32080481](https://www.openstreetmap.org/way/32080481) |
-| 46 | Fort Palm Springs | apartments | 107 | ~35 | OSM height | [way/32487630](https://www.openstreetmap.org/way/32487630) |
-| 47 | The Fort Residences | apartments | 107 | 1 | OSM height | [way/51355119](https://www.openstreetmap.org/way/51355119) |
-| 48 | Blue Sapphire Residences | apartments | 107 | 2 | OSM height | [way/74687617](https://www.openstreetmap.org/way/74687617) |
-| 49 | Crescent Park Residences | apartments | 107 | 2 | OSM height | [way/74846182](https://www.openstreetmap.org/way/74846182) |
-| 50 | Ascendas Tower | office | 103 | 27 | OSM height | [way/51354823](https://www.openstreetmap.org/way/51354823) |
-| 51 | Twenty-five Seven McKinley | office | 100 | 24 | measured in an aerial photo | [way/360977065](https://www.openstreetmap.org/way/360977065) |
-| 52 | Marajo Tower | office | 99 | 26 | OSM height | [way/30446142](https://www.openstreetmap.org/way/30446142) |
-| 53 | The Sapphire Residences | apartments | 99 | 2 | OSM height | [way/32487836](https://www.openstreetmap.org/way/32487836) |
-| 54 | Bonifacio Stop Over Corporate Center | office | 97 | ~31 | measured in an aerial photo | [way/538344758](https://www.openstreetmap.org/way/538344758) |
-| 55 | One Global Place | office | 96 | 25 | OSM height | [way/32487518](https://www.openstreetmap.org/way/32487518) |
-| 56 | International Finance Center |  | 95 | ~31 | satellite, rough | [way/928477280](https://www.openstreetmap.org/way/928477280) |
-| 57 | BGC Corporate Center | office | 93 | 23 | measured in an aerial photo | [way/428836645](https://www.openstreetmap.org/way/428836645) |
-| 58 | Brio Tower | apartments | 92 | 29 | measured in an aerial photo | [way/1022449215](https://www.openstreetmap.org/way/1022449215) |
-| 59 | Twenty-four Seven McKinley | office | 92 | 24 | OSM height | [way/222123034](https://www.openstreetmap.org/way/222123034) |
-| 60 | Udenna Building | office | 92 | 6 | OSM height | [way/1069827303](https://www.openstreetmap.org/way/1069827303) |
-| 61 | Park Triangle Corporate Center | office | 88 | 25 | measured in an aerial photo | [way/919829861](https://www.openstreetmap.org/way/919829861) |
-| 62 | Penhurst Parkplace | apartments | 88 | 23 | OSM height | [way/32487669](https://www.openstreetmap.org/way/32487669) |
-| 63 | Bench Tower | office | 88 | 23 | OSM height | [way/71124744](https://www.openstreetmap.org/way/71124744) |
-| 64 | Asian Century Center | office | 88 | 6 | OSM height | [way/359973939](https://www.openstreetmap.org/way/359973939) |
-| 65 | Uptown Mall | retail | 88 | 4 | OSM floors | [way/533345980](https://www.openstreetmap.org/way/533345980) |
-| 66 | The Luxe Residences | apartments | 84 | 6 | OSM height | [way/32487789](https://www.openstreetmap.org/way/32487789) |
-| 67 | Two/Neo | office | 84 | 6 | OSM height | [way/32487901](https://www.openstreetmap.org/way/32487901) |
-| 68 | The Encino | apartments | 84 | 17 | OSM height | [way/1070584561](https://www.openstreetmap.org/way/1070584561) |
-| 69 | Kensington Place | apartments | 84 | ~27 | measured in an aerial photo | [way/32487654](https://www.openstreetmap.org/way/32487654) |
-| 70 | Four/Neo | office | 84 | 19 | measured in an aerial photo | [way/32487557](https://www.openstreetmap.org/way/32487557) |
-| 71 | Avida Cityflex Towers | apartments | 84 | ~27 | measured in an aerial photo | [way/783113262](https://www.openstreetmap.org/way/783113262) |
-| 72 | The Grand Hamptons Tower II |  | 82 | 20 | measured in an aerial photo | [way/32487622](https://www.openstreetmap.org/way/32487622) |
-| 73 | The Grand Hamptons Tower I | apartments | 82 | ~26 | measured in an aerial photo | [way/32487627](https://www.openstreetmap.org/way/32487627) |
-| 74 | Picadilly Star | office | 82 | 25 | OSM height | [way/30446143](https://www.openstreetmap.org/way/30446143) |
-| 75 | Net Plaza | office | 82 | ~26 | measured in an aerial photo | [way/32488000](https://www.openstreetmap.org/way/32488000) |
-| 76 | Forbeswood Heights (Evergreen Tower) | apartments | 80 | ~26 | measured in an aerial photo | [way/80323769](https://www.openstreetmap.org/way/80323769) |
-| 77 | PET Plans Tower | office | 80 | 29 | measured in an aerial photo | [way/30756170](https://www.openstreetmap.org/way/30756170) |
-| 78 | Bonifacio Ridge Condominium | apartments | 78 | ~25 | measured in an aerial photo | [way/32487438](https://www.openstreetmap.org/way/32487438) |
-| 79 | Milestone at Fifth Avenue | office | 76 | 20 | OSM height | [way/940894325](https://www.openstreetmap.org/way/940894325) |
-| 80 | Panorama Tower | office | 76 | 17 | measured in an aerial photo | [way/317143972](https://www.openstreetmap.org/way/317143972) |
-| 81 | One Park Drive | apartments | 75 | 24 | OSM floors | [way/538697026](https://www.openstreetmap.org/way/538697026) |
-| 82 | Seda BGC, tall block | hotel | 73 | 20 | measured in an aerial photo | [way/1071370328](https://www.openstreetmap.org/way/1071370328) |
-| 83 | Inoza Tower | office | 73 | 6 | OSM height | [way/485453812](https://www.openstreetmap.org/way/485453812) |
-| 84 | Forbeswood Heights (Agoho Tower) | apartments | 70 | ~23 | measured in an aerial photo | [way/80323780](https://www.openstreetmap.org/way/80323780) |
-| 85 | Bauhinia Tower | apartments | 70 | 18 | measured in an aerial photo | [way/80323778](https://www.openstreetmap.org/way/80323778) |
-| 86 | HHIC Building | office | 69 | 18 | OSM height | [way/101376478](https://www.openstreetmap.org/way/101376478) |
-| 87 | Sun Life Centre | office | 68 | 14 | measured in an aerial photo | [way/51355717](https://www.openstreetmap.org/way/51355717) |
-| 88 | Parc House Ⅱ | apartments | 68 | 19 | measured in an aerial photo | [way/153741172](https://www.openstreetmap.org/way/153741172) |
-| 89 | Avida Towers 9th Avenue | apartments | 67 | ~22 | measured in an aerial photo | [way/118204422](https://www.openstreetmap.org/way/118204422) |
-| 90 | Mahogany | apartments | 65 | 17 | OSM height | [way/27671996](https://www.openstreetmap.org/way/27671996) |
-| 91 | Jasmine | apartments | 65 | 17 | OSM height | [way/846377964](https://www.openstreetmap.org/way/846377964) |
-| 92 | W Tower Residences | apartments | 64 | ~21 | measured in an aerial photo | [way/118204424](https://www.openstreetmap.org/way/118204424) |
-| 93 | 2 Citi Plaza | commercial | 63 | 20 | OSM floors | [way/428836646](https://www.openstreetmap.org/way/428836646) |
-| 94 | Dexterton | apartments | 63 | 4 | OSM height | [way/485453807](https://www.openstreetmap.org/way/485453807) |
-| 95 | Philplans Corporate Center | office | 60 | 13 | measured in an aerial photo | [way/32928121](https://www.openstreetmap.org/way/32928121) |
+| 42 | Forbeswood Parklane | apartments | 109 | ~35 | measured in an aerial photo | [way/182107192](https://www.openstreetmap.org/way/182107192) |
+| 43 | Three/Neo | office | 109 | 22 | measured in an aerial photo | [way/32487545](https://www.openstreetmap.org/way/32487545) |
+| 44 | W City Center | commercial | 108 | 27 | measured in an aerial photo | [way/531995980](https://www.openstreetmap.org/way/531995980) |
+| 45 | The Aston | apartments | 108 | 30 | measured in an aerial photo | [way/112311962](https://www.openstreetmap.org/way/112311962) |
+| 46 | Seibu Tower | apartments | 107 | 28 | OSM height | [way/32080481](https://www.openstreetmap.org/way/32080481) |
+| 47 | Fort Palm Springs | apartments | 107 | ~35 | OSM height | [way/32487630](https://www.openstreetmap.org/way/32487630) |
+| 48 | The Fort Residences | apartments | 107 | 1 | OSM height | [way/51355119](https://www.openstreetmap.org/way/51355119) |
+| 49 | Blue Sapphire Residences | apartments | 107 | 2 | OSM height | [way/74687617](https://www.openstreetmap.org/way/74687617) |
+| 50 | Crescent Park Residences | apartments | 107 | 2 | OSM height | [way/74846182](https://www.openstreetmap.org/way/74846182) |
+| 51 | Ascendas Tower | office | 103 | 27 | OSM height | [way/51354823](https://www.openstreetmap.org/way/51354823) |
+| 52 | Twenty-five Seven McKinley | office | 100 | 24 | measured in an aerial photo | [way/360977065](https://www.openstreetmap.org/way/360977065) |
+| 53 | Marajo Tower | office | 99 | 26 | OSM height | [way/30446142](https://www.openstreetmap.org/way/30446142) |
+| 54 | The Sapphire Residences | apartments | 99 | 2 | OSM height | [way/32487836](https://www.openstreetmap.org/way/32487836) |
+| 55 | Bonifacio Stop Over Corporate Center | office | 97 | ~31 | measured in an aerial photo | [way/538344758](https://www.openstreetmap.org/way/538344758) |
+| 56 | One Global Place | office | 96 | 25 | OSM height | [way/32487518](https://www.openstreetmap.org/way/32487518) |
+| 57 | International Finance Center |  | 95 | ~31 | satellite, rough | [way/928477280](https://www.openstreetmap.org/way/928477280) |
+| 58 | BGC Corporate Center | office | 93 | 23 | measured in an aerial photo | [way/428836645](https://www.openstreetmap.org/way/428836645) |
+| 59 | Brio Tower | apartments | 92 | 29 | measured in an aerial photo | [way/1022449215](https://www.openstreetmap.org/way/1022449215) |
+| 60 | Twenty-four Seven McKinley | office | 92 | 24 | OSM height | [way/222123034](https://www.openstreetmap.org/way/222123034) |
+| 61 | Udenna Building | office | 92 | 6 | OSM height | [way/1069827303](https://www.openstreetmap.org/way/1069827303) |
+| 62 | Park Triangle Corporate Center | office | 88 | 25 | measured in an aerial photo | [way/919829861](https://www.openstreetmap.org/way/919829861) |
+| 63 | Penhurst Parkplace | apartments | 88 | 23 | OSM height | [way/32487669](https://www.openstreetmap.org/way/32487669) |
+| 64 | Bench Tower | office | 88 | 23 | OSM height | [way/71124744](https://www.openstreetmap.org/way/71124744) |
+| 65 | Asian Century Center | office | 88 | 6 | OSM height | [way/359973939](https://www.openstreetmap.org/way/359973939) |
+| 66 | Uptown Mall | retail | 88 | 4 | OSM floors | [way/533345980](https://www.openstreetmap.org/way/533345980) |
+| 67 | The Luxe Residences | apartments | 84 | 6 | OSM height | [way/32487789](https://www.openstreetmap.org/way/32487789) |
+| 68 | Two/Neo | office | 84 | 6 | OSM height | [way/32487901](https://www.openstreetmap.org/way/32487901) |
+| 69 | The Encino | apartments | 84 | 17 | OSM height | [way/1070584561](https://www.openstreetmap.org/way/1070584561) |
+| 70 | Kensington Place | apartments | 84 | ~27 | measured in an aerial photo | [way/32487654](https://www.openstreetmap.org/way/32487654) |
+| 71 | Four/Neo | office | 84 | 19 | measured in an aerial photo | [way/32487557](https://www.openstreetmap.org/way/32487557) |
+| 72 | Avida Cityflex Towers | apartments | 84 | ~27 | measured in an aerial photo | [way/783113262](https://www.openstreetmap.org/way/783113262) |
+| 73 | The Grand Hamptons Tower II |  | 82 | 20 | measured in an aerial photo | [way/32487622](https://www.openstreetmap.org/way/32487622) |
+| 74 | The Grand Hamptons Tower I | apartments | 82 | ~26 | measured in an aerial photo | [way/32487627](https://www.openstreetmap.org/way/32487627) |
+| 75 | Picadilly Star | office | 82 | 25 | OSM height | [way/30446143](https://www.openstreetmap.org/way/30446143) |
+| 76 | Net Plaza | office | 82 | ~26 | measured in an aerial photo | [way/32488000](https://www.openstreetmap.org/way/32488000) |
+| 77 | Forbeswood Heights (Evergreen Tower) | apartments | 80 | ~26 | measured in an aerial photo | [way/80323769](https://www.openstreetmap.org/way/80323769) |
+| 78 | PET Plans Tower | office | 80 | 29 | measured in an aerial photo | [way/30756170](https://www.openstreetmap.org/way/30756170) |
+| 79 | Bonifacio Ridge Condominium | apartments | 78 | ~25 | measured in an aerial photo | [way/32487438](https://www.openstreetmap.org/way/32487438) |
+| 80 | Milestone at Fifth Avenue | office | 76 | 20 | OSM height | [way/940894325](https://www.openstreetmap.org/way/940894325) |
+| 81 | Panorama Tower | office | 76 | 17 | measured in an aerial photo | [way/317143972](https://www.openstreetmap.org/way/317143972) |
+| 82 | One Park Drive | apartments | 75 | 24 | OSM floors | [way/538697026](https://www.openstreetmap.org/way/538697026) |
+| 83 | Seda BGC, tall block | hotel | 73 | 20 | measured in an aerial photo | [way/1071370328](https://www.openstreetmap.org/way/1071370328) |
+| 84 | Inoza Tower | office | 73 | 6 | OSM height | [way/485453812](https://www.openstreetmap.org/way/485453812) |
+| 85 | Forbeswood Heights (Agoho Tower) | apartments | 70 | ~23 | measured in an aerial photo | [way/80323780](https://www.openstreetmap.org/way/80323780) |
+| 86 | Bauhinia Tower | apartments | 70 | 18 | measured in an aerial photo | [way/80323778](https://www.openstreetmap.org/way/80323778) |
+| 87 | HHIC Building | office | 69 | 18 | OSM height | [way/101376478](https://www.openstreetmap.org/way/101376478) |
+| 88 | Sun Life Centre | office | 68 | 14 | measured in an aerial photo | [way/51355717](https://www.openstreetmap.org/way/51355717) |
+| 89 | Parc House Ⅱ | apartments | 68 | 19 | measured in an aerial photo | [way/153741172](https://www.openstreetmap.org/way/153741172) |
+| 90 | Avida Towers 9th Avenue | apartments | 67 | ~22 | measured in an aerial photo | [way/118204422](https://www.openstreetmap.org/way/118204422) |
+| 91 | Mahogany | apartments | 65 | 17 | OSM height | [way/27671996](https://www.openstreetmap.org/way/27671996) |
+| 92 | Jasmine | apartments | 65 | 17 | OSM height | [way/846377964](https://www.openstreetmap.org/way/846377964) |
+| 93 | W Tower Residences | apartments | 64 | ~21 | measured in an aerial photo | [way/118204424](https://www.openstreetmap.org/way/118204424) |
+| 94 | 2 Citi Plaza | commercial | 63 | 20 | OSM floors | [way/428836646](https://www.openstreetmap.org/way/428836646) |
+| 95 | Dexterton | apartments | 63 | 4 | OSM height | [way/485453807](https://www.openstreetmap.org/way/485453807) |
+| 96 | Philplans Corporate Center | office | 60 | 13 | measured in an aerial photo | [way/32928121](https://www.openstreetmap.org/way/32928121) |
 
-## Mid-rises (24 to 60 m): 50
+## Mid-rises (24 to 60 m): 51
 
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
@@ -177,21 +177,22 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 36 | HSBC Centre | office | 30 | 8 | OSM height | [way/32487732](https://www.openstreetmap.org/way/32487732) |
 | 37 | Hotel Sogo | hotel | 30 | 8 | measured in an aerial photo | [way/153741167](https://www.openstreetmap.org/way/153741167) |
 | 38 | Maybank | commercial | 30 | ~10 | measured in an aerial photo | [way/203893554](https://www.openstreetmap.org/way/203893554) |
-| 39 | Administration Building | university | 30 | 8 | OSM height | [way/28554912](https://www.openstreetmap.org/way/28554912) |
-| 40 | Dormitels.ph Fort BGC |  | 30 | 2 | OSM height | [way/264872371](https://www.openstreetmap.org/way/264872371) |
-| 41 | Rembles Building | apartments | 28 | 8 | measured in an aerial photo | [way/310206451](https://www.openstreetmap.org/way/310206451) |
-| 42 | Ford Global City |  | 28 | ~9 | satellite, rough | [way/104357788](https://www.openstreetmap.org/way/104357788) |
-| 43 | White building with red-brown roof | apartments | 28 | 8 | measured in an aerial photo | [way/264882901](https://www.openstreetmap.org/way/264882901) |
-| 44 | ACQ Tower |  | 27 | ~9 | satellite, rough | [way/127506903](https://www.openstreetmap.org/way/127506903) |
-| 45 | Central Square |  | 26 | 5 | OSM height | [way/205968610](https://www.openstreetmap.org/way/205968610) |
-| 46 | MyTown Los Angeles | apartments | 26 | 8 | OSM floors | [way/1411715800](https://www.openstreetmap.org/way/1411715800) |
-| 47 | Uniqlo |  | 25 | 4 | satellite, rough | [way/443761696](https://www.openstreetmap.org/way/443761696) |
-| 48 | Brownies Unlimited | commercial | 24 | ~8 | satellite, rough | [way/203867375](https://www.openstreetmap.org/way/203867375) |
-| 49 | Palm | apartments | 24 | 8 | OSM height | [way/27671928](https://www.openstreetmap.org/way/27671928) |
-| 50 | The Almond: Section B | apartments | 24 | 5 | OSM height | [way/27672132](https://www.openstreetmap.org/way/27672132) |
+| 39 | One Bonifacio High Street | commercial | 30 | 4 | measured in an aerial photo | [way/1078392706](https://www.openstreetmap.org/way/1078392706) |
+| 40 | Administration Building | university | 30 | 8 | OSM height | [way/28554912](https://www.openstreetmap.org/way/28554912) |
+| 41 | Dormitels.ph Fort BGC |  | 30 | 2 | OSM height | [way/264872371](https://www.openstreetmap.org/way/264872371) |
+| 42 | Rembles Building | apartments | 28 | 8 | measured in an aerial photo | [way/310206451](https://www.openstreetmap.org/way/310206451) |
+| 43 | Ford Global City |  | 28 | ~9 | satellite, rough | [way/104357788](https://www.openstreetmap.org/way/104357788) |
+| 44 | White building with red-brown roof | apartments | 28 | 8 | measured in an aerial photo | [way/264882901](https://www.openstreetmap.org/way/264882901) |
+| 45 | ACQ Tower |  | 27 | ~9 | satellite, rough | [way/127506903](https://www.openstreetmap.org/way/127506903) |
+| 46 | Central Square |  | 26 | 5 | OSM height | [way/205968610](https://www.openstreetmap.org/way/205968610) |
+| 47 | MyTown Los Angeles | apartments | 26 | 8 | OSM floors | [way/1411715800](https://www.openstreetmap.org/way/1411715800) |
+| 48 | Uniqlo |  | 25 | 4 | satellite, rough | [way/443761696](https://www.openstreetmap.org/way/443761696) |
+| 49 | Brownies Unlimited | commercial | 24 | ~8 | satellite, rough | [way/203867375](https://www.openstreetmap.org/way/203867375) |
+| 50 | Palm | apartments | 24 | 8 | OSM height | [way/27671928](https://www.openstreetmap.org/way/27671928) |
+| 51 | The Almond: Section B | apartments | 24 | 5 | OSM height | [way/27672132](https://www.openstreetmap.org/way/27672132) |
 
-## Other named buildings: 191
+## Other named buildings: 190
 
-3, 32nd & Fifth, 452 EDSA, 7-Eleven, A3 Flats, ABBA Building, Academic Bridgeway Building, Academic Building 1, Academic Building 2, Academic Building 3, Active Fun Building, ADOVISO, ALTEAN Apartments, Anilao Building, Astrotel Hotel Guadalupe, B Mansion, B:1, B:2, B:3, B:5, B:6, B:7, B:8, Baden Powell Building, Barangay Post Proper Northside Satellite Office, Bench, BGC RESIDENCES, Bonifacio Stopover, Bonifacio Technology Center, Boracay Building, Building A, Building B, BYD, C1, C3, Caimito Covered Court, Camino Building, Camphut Restaurant and Bar, CATS Motors, Cebu Building, Cembo Barangay Hall, Cembo Community Complex, Cembo Health Center, Cembo Multi-purpose Hall, City of Makati Department of Engineering and Public Works, Commercenter, Creative Arts Center, Criselena Building, Criselena II Building, Dali, De La Salle University - Rufino Campus, Department of Energy, Dinagyang Building, Duyan at the Fort, EA Rañola Machine Shop Inc., EC Nicolas Residences, El Nido Building, Emporio Building, Erico Apartelle, Ermita de San Nicolas Tolentino (San Nicolas Chapel), Every Nation, FCIC-MMDRRMOC, Fiesta Building, Fiesta Market!, Fine International Training Center, First Shoshin Building, Former Manila Water Business Area - Makati-Mandaluyong, Fort Bonifacio Wesleyan Church, Fortridge School of Manila, Garden Bridge, GATE Panama House, Giba and Agustin Residence, Gordon Ramsay Bar & Grill x Idiot, Grand Central Showroom, Guada Apartment, Guadalupe Apartelle, Guadalupe Nuevo Barangay Hall, Guadalupe Primary Health Care Centre, Guadalupe Viejo Barangay Sports Complex, Guadalupe Viejo Community Complex, Harlan + Holden Coffee, Henry Sy Sr. Hall, Highschool Building, Honda Cars Global City, Hotel Sogo, low block, Iglesia ni Cristo, Locale of Guadalupe, Immaculate Conception Chapel, Institute of Traffic Management, Jacinto Residences, Jaguar Motors Corporation, Jollibee, Jose Agagon Residence, Juicesabel, Just Beds Apartelle, Kainan sa 187, Karport, Keneka, Kolin Building, Kuya Klean Laundry Shop, Learning Resource Center, Lexus Manila Gallery, Liberal Party of the Philippines, Live Street, Ludel Apartments, M. A. Montessori Inc., Main Building, Makati City Engineering Department, Makati City Schools Division Office, Maranatha Christian Academy, Market! Market! Car Park, Max's Restaurant, Maybank Performing Arts Theater, Mayson Hardware, McDonald's, Mets Bar and Grill, Mitsukoshi BGC, MMDA Metrobase, MMDA Road Emergency Group, MMFF Cinema, MQP, MRM Building, My Inn Apartelle, My Town Athens, mySTAY BGC North, MyTown Amsterdam, MyTown Hong Kong, MyTown New York, National Shrine of Our Lady of Guadalupe, Nest Nano Suites Fort, O2+ Living - South Cembo, One Bonifacio High Street, One Jervois Place, One Parkade, One Serendra Spa, OVERCOMER 217 Hardware and Construction Supply, Palayan Lamps Corporation, Panay Tinapay, Pembo Multi-Purpose and Mortuary Building, Petron, Phoenix, Pinagkaisahan Barangay Hall, Pineslight School of Makati, Pitogo Community Complex, Point Blue, Police Community Precinct - 7, Purie Hardware, Purok 2 Covered Court, R. P. Lazaro Building, Richarmi Suites, Rizal Building, Rockfort Makati Residences, Rockwell Garage, Rogelio Agagon Building, S&R Membership Shopping, San Lorenzo Ruiz Building, San Lorenzo Ruiz Chapel, San Nicolas Chapel, Santa Ana Place, Saratoga Building, Shell, Shell Select, Sitio 1 Outpost, Sitio 5 Oupost, Space 2000, St. Francis Friendship Home Livelihood & Spirituality Center, St. John Mary Vianney Parish, St. Michael the Archangel Parish Church, Starbucks, Summit School, Taguig People's Park Ampitheater, Talipapa Building, Tatz & Pirz Studio, The Icon Showroom, The Land of Primise Church, The Mind Museum, The Rise Hotel, The Wellington: 32nd & 4th Centre, Tristan Building, Two Parkade, Unioil, Uptown Bonifacio Transport Terminal, Urdaneta Place, V&S Building, Vil Tap Building, Vineyard Center, Wash Me Nene, West Rembo Day Care Center, West Rembo Fire Station/ SPD Police Precinct 1, West Rembo Teachers' Compound Learning Center, WT Building, Yolly Villamater Apartment
+3, 32nd & Fifth, 452 EDSA, 7-Eleven, A3 Flats, ABBA Building, Academic Bridgeway Building, Academic Building 1, Academic Building 2, Academic Building 3, Active Fun Building, ADOVISO, ALTEAN Apartments, Anilao Building, Astrotel Hotel Guadalupe, B Mansion, B:1, B:2, B:3, B:5, B:6, B:7, B:8, Baden Powell Building, Barangay Post Proper Northside Satellite Office, Bench, BGC RESIDENCES, Bonifacio Stopover, Bonifacio Technology Center, Boracay Building, Building A, Building B, BYD, C1, C3, Caimito Covered Court, Camino Building, Camphut Restaurant and Bar, CATS Motors, Cebu Building, Cembo Barangay Hall, Cembo Community Complex, Cembo Health Center, Cembo Multi-purpose Hall, City of Makati Department of Engineering and Public Works, Commercenter, Creative Arts Center, Criselena Building, Criselena II Building, Dali, De La Salle University - Rufino Campus, Department of Energy, Dinagyang Building, Duyan at the Fort, EA Rañola Machine Shop Inc., EC Nicolas Residences, El Nido Building, Emporio Building, Erico Apartelle, Ermita de San Nicolas Tolentino (San Nicolas Chapel), Every Nation, FCIC-MMDRRMOC, Fiesta Building, Fiesta Market!, Fine International Training Center, First Shoshin Building, Former Manila Water Business Area - Makati-Mandaluyong, Fort Bonifacio Wesleyan Church, Fortridge School of Manila, Garden Bridge, GATE Panama House, Giba and Agustin Residence, Gordon Ramsay Bar & Grill x Idiot, Grand Central Showroom, Guada Apartment, Guadalupe Apartelle, Guadalupe Nuevo Barangay Hall, Guadalupe Primary Health Care Centre, Guadalupe Viejo Barangay Sports Complex, Guadalupe Viejo Community Complex, Harlan + Holden Coffee, Henry Sy Sr. Hall, Highschool Building, Honda Cars Global City, Hotel Sogo, low block, Iglesia ni Cristo, Locale of Guadalupe, Immaculate Conception Chapel, Institute of Traffic Management, Jacinto Residences, Jaguar Motors Corporation, Jollibee, Jose Agagon Residence, Juicesabel, Just Beds Apartelle, Kainan sa 187, Karport, Keneka, Kolin Building, Kuya Klean Laundry Shop, Learning Resource Center, Lexus Manila Gallery, Liberal Party of the Philippines, Live Street, Ludel Apartments, M. A. Montessori Inc., Main Building, Makati City Engineering Department, Makati City Schools Division Office, Maranatha Christian Academy, Market! Market! Car Park, Max's Restaurant, Maybank Performing Arts Theater, Mayson Hardware, McDonald's, Mets Bar and Grill, Mitsukoshi BGC, MMDA Metrobase, MMDA Road Emergency Group, MMFF Cinema, MQP, MRM Building, My Inn Apartelle, My Town Athens, mySTAY BGC North, MyTown Amsterdam, MyTown Hong Kong, MyTown New York, National Shrine of Our Lady of Guadalupe, Nest Nano Suites Fort, O2+ Living - South Cembo, One Jervois Place, One Parkade, One Serendra Spa, OVERCOMER 217 Hardware and Construction Supply, Palayan Lamps Corporation, Panay Tinapay, Pembo Multi-Purpose and Mortuary Building, Petron, Phoenix, Pinagkaisahan Barangay Hall, Pineslight School of Makati, Pitogo Community Complex, Point Blue, Police Community Precinct - 7, Purie Hardware, Purok 2 Covered Court, R. P. Lazaro Building, Richarmi Suites, Rizal Building, Rockfort Makati Residences, Rockwell Garage, Rogelio Agagon Building, S&R Membership Shopping, San Lorenzo Ruiz Building, San Lorenzo Ruiz Chapel, San Nicolas Chapel, Santa Ana Place, Saratoga Building, Shell, Shell Select, Sitio 1 Outpost, Sitio 5 Oupost, Space 2000, St. Francis Friendship Home Livelihood & Spirituality Center, St. John Mary Vianney Parish, St. Michael the Archangel Parish Church, Starbucks, Summit School, Taguig People's Park Ampitheater, Talipapa Building, Tatz & Pirz Studio, The Icon Showroom, The Land of Primise Church, The Mind Museum, The Rise Hotel, The Wellington: 32nd & 4th Centre, Tristan Building, Two Parkade, Unioil, Uptown Bonifacio Transport Terminal, Urdaneta Place, V&S Building, Vil Tap Building, Vineyard Center, Wash Me Nene, West Rembo Day Care Center, West Rembo Fire Station/ SPD Police Precinct 1, West Rembo Teachers' Compound Learning Center, WT Building, Yolly Villamater Apartment
 
 _Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)_
