@@ -278223,6 +278223,12 @@
      "wall": "#b1b0aa",
      "glass": "#b1b0aa",
      "pattern": "plain"
+    },
+    "pb": {
+     "facade": "concrete",
+     "wall": "#a8a69f",
+     "glass": "#a8a69f",
+     "pattern": "plain"
     }
    },
    "tiers": [
@@ -287321,7 +287327,7 @@
      "bottom": 0
     },
     {
-     "top": 72.14,
+     "top": 71.14,
      "look": "dk",
      "ring": [
       [
@@ -287333,12 +287339,12 @@
        -37.77
       ],
       [
-       24.8,
-       29.25
+       24.49,
+       28.3
       ],
       [
-       -3.24,
-       38.4
+       -3.55,
+       37.45
       ]
      ],
      "floor_m": 3.1,
@@ -287352,7 +287358,7 @@
      "bottom": 68.74
     },
     {
-     "top": 75.44,
+     "top": 73.24,
      "look": "sl",
      "ring": [
       [
@@ -287364,12 +287370,67 @@
        -40.29
       ],
       [
-       27.32,
-       30.53
+       26.92,
+       29.29
       ],
       [
-       -4.52,
-       40.92
+       -4.93,
+       39.69
+      ]
+     ],
+     "floor_m": 3.1,
+     "sides": {
+      "198.1": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "sl"
+        ]
+       ]
+      },
+      "108.1": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "sl"
+        ]
+       ]
+      },
+      "18.1": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "sl"
+        ]
+       ]
+      },
+      "288.1": null
+     },
+     "roof": "#a7a8a4",
+     "bottom": 71.14
+    },
+    {
+     "top": 76.94,
+     "look": "dk",
+     "ring": [
+      [
+       -13.85,
+       -10.21
+      ],
+      [
+       6.3,
+       -16.78
+      ],
+      [
+       14.0,
+       6.79
+      ],
+      [
+       -6.15,
+       13.37
       ]
      ],
      "floor_m": 3.1,
@@ -287379,39 +287440,63 @@
       "18.1": null,
       "288.1": null
      },
-     "roof": "#a7a8a4",
-     "bottom": 72.14
+     "roof": "#55585c",
+     "bottom": 73.24
     },
     {
-     "top": 82.34,
-     "look": "sl",
+     "top": 83.54,
+     "look": "pb",
      "ring": [
       [
        -15.11,
        -10.85
       ],
       [
-       1.52,
-       -16.28
+       6.94,
+       -18.05
       ],
       [
-       14.71,
-       24.12
+       15.26,
+       7.43
       ],
       [
-       -1.92,
-       29.56
+       -6.79,
+       14.63
       ]
      ],
      "floor_m": 3.1,
      "sides": {
-      "198.1": null,
-      "108.1": null,
-      "18.1": null,
+      "198.1": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "pb"
+        ]
+       ]
+      },
+      "108.1": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "pb"
+        ]
+       ]
+      },
+      "18.1": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "pb"
+        ]
+       ]
+      },
       "288.1": null
      },
-     "roof": "#8f918f",
-     "bottom": 75.44
+     "roof": "#8f8e88",
+     "bottom": 76.94
     }
    ],
    "roof": [],
@@ -287439,7 +287524,7 @@
    ],
    "main": "wh",
    "h": 68.7,
-   "top": 82.3,
+   "top": 83.5,
    "refs": [
     "photo from the PSE Tower to the NNE, August 2025 (Ralff Nestor Nacor, Wikimedia Commons) (E side from its N end to 20 m from the S end, roof edge, plant block)",
     "aerial photo from the SE, 30 November 2026 (Jcninoo, Wikimedia Commons) (S side above 45 m)",
@@ -287447,7 +287532,7 @@
     "Cameras: corrections/BGC-T008/cameras-P1.json (P1, SE) and BGC-T001/cameras-5-drone-photos.json",
     "OpenStreetMap: outline"
    ],
-   "blocker": "W side: no photo; plain. The S 20 m of the E side are outside the photo: the rows of windows go on. S side below 45 m above the sea and the foot all round are behind trees and One Bonifacio High Street; the walls go straight on down. N side: its W 9 m behind The Curve, dark and plain. The plant block on the roof: only its N and E faces are seen, how far it goes W and S (17 by 42 m drawn) is not. Air conditioners on the roof are left out. Map outline moved 11 m W and 5 m N, its cut NE corner is smaller in the photo. Height 69 m over our ground (map: 72.6 m)."
+   "blocker": "W side: no photo; plain. The S 20 m of the E side are outside the photo: the rows of windows go on. S side below 45 m above the sea and the foot all round are behind trees and One Bonifacio High Street; the walls go straight on down. N side: its W 9 m behind The Curve, dark and plain. Plant block on the roof: its N end and E face are fixed by three photos together (about 3 m), its S end is read in the aerial photo to about 3 m, its W face is in no photo (23 by 27 m drawn). Air conditioners on the roof are left out. Map outline moved 11 m W and 5 m N, its cut NE corner is smaller in the photo. Height 69 m over our ground (map: 72.6 m)."
   },
   "way/531995980": {
    "batch": "BGC-T008",
@@ -287477,6 +287562,12 @@
      "facade": "concrete",
      "wall": "#8f8b83",
      "glass": "#8f8b83",
+     "pattern": "plain"
+    },
+    "rf": {
+     "facade": "concrete",
+     "wall": "#70757c",
+     "glass": "#70757c",
      "pattern": "plain"
     }
    },
@@ -296771,6 +296862,84 @@
      },
      "roof": "#cfc8b8",
      "bottom": 100.46
+    },
+    {
+     "top": 107.86,
+     "look": "rf",
+     "ring": [
+      [
+       -19.07,
+       -7.68
+      ],
+      [
+       -10.09,
+       -10.79
+      ],
+      [
+       -7.14,
+       -2.29
+      ],
+      [
+       -4.31,
+       -3.27
+      ],
+      [
+       2.73,
+       17.05
+      ],
+      [
+       -11.91,
+       22.12
+      ],
+      [
+       -18.95,
+       1.81
+      ],
+      [
+       -16.12,
+       0.82
+      ]
+     ],
+     "floor_m": 3.1,
+     "sides": {
+      "109.1": {
+       "strips": [
+        [
+         0.0,
+         0.29508,
+         "rf"
+        ],
+        [
+         0.29508,
+         1.0,
+         "rf"
+        ]
+       ]
+      },
+      "19.1": null,
+      "199.1": {
+       "strips": [
+        [
+         0.0,
+         0.19355,
+         null
+        ],
+        [
+         0.19355,
+         0.80645,
+         "rf"
+        ],
+        [
+         0.80645,
+         1.0,
+         "rf"
+        ]
+       ]
+      },
+      "289.1": null
+     },
+     "roof": "#e3d9c8",
+     "bottom": 100.46
     }
    ],
    "roof": [],
@@ -296824,7 +296993,7 @@
     "Cameras: corrections/BGC-T008/cameras-P1.json (P1, SE) and BGC-T001/cameras-5-drone-photos.json",
     "OpenStreetMap: outline"
    ],
-   "blocker": "N side: no photo; plain. W side: only its N 26 m are seen, the grid goes on S. S side below 60 to 70 m and the S end of the podium are behind Icon Residences: grid and walls go straight on down. The white bands on the E side are read floor by floor in the photo; how far they stand out from the wall (0.8 m drawn, wavy in the photo) is not measured. The roof lies about 8 m below the top of the walls (the upper two rows are a screen); the equipment on it is left out. N and S ends of the podium and its foot are not seen; its S end follows the map. Outline moved 9 m W and 3 m N of the map. No published height was found (map: 112 m, 27 storeys)."
+   "blocker": "N side: no photo; plain. W side: only its N 26 m are seen, the grid goes on S. S side below 60 to 70 m and the S end of the podium are behind Icon Residences: grid and walls go straight on down. The white bands on the E side are read floor by floor in the photo; how far they stand out from the wall (0.8 m drawn, wavy in the photo) is not measured. The roof lies about 8 m below the top of the walls (the upper two rows are a screen); the one large structure on it is drawn as a plain block, 31 m long: its flat top is read in the aerial photo, its height (within about 1 m) from where its edge meets the screen; its W and N sides are hidden and the open dark space under its top is not drawn. Small machines are left out. N and S ends of the podium and its foot are not seen; its S end follows the map. Outline moved 9 m W and 3 m N of the map. No published height was found (map: 112 m, 27 storeys)."
   },
   "way/317139890": {
    "batch": "BGC-T008",
