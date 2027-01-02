@@ -7,7 +7,7 @@ import { centroid } from "@/lib/city";
 import { FootprintRaster, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover } from "./CityStudio";
 import type { Ground } from "./ground";
-import { anchorsOf, BESIDE_M, describeStreet, PAVEMENT_M, StreetIndex, type Anchor, type Street } from "./streets";
+import { anchorsOf, BESIDE_M, describeStreet, PAVEMENT_M, StreetIndex, type Anchor, type Street } from "./streetData";
 
 /**
  * The names of the streets of the open district. Names lie along their street, where the street can be seen

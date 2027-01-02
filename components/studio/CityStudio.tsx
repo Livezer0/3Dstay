@@ -31,7 +31,7 @@ import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
 import StreetLife from "./StreetLife";
 import Streets from "./Streets";
-import { parseStreets, type Street } from "./streets";
+import { parseStreets, type Street } from "./streetData";
 import Surroundings, { type Zone } from "./Surroundings";
 import type { SurroundingsData } from "./surroundingsGeometry";
 import { lightAt, presetAt } from "./timeOfDay";
