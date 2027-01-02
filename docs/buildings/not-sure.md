@@ -4,11 +4,11 @@ Of the 2,410 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 482 |
+| Front and roof | 484 |
 | An identical tower next to it | 27 |
-| The front, not the roof | 494 |
+| The front, not the roof | 495 |
 | Only the lower floors | 102 |
-| Nothing usable | 1305 |
+| Nothing usable | 1302 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
