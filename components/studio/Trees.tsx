@@ -17,9 +17,10 @@ const TILE_M = 900;
  * Every tree of a district. The far version of all of them is instanced meshes per kind; the few hundred
  * nearest the camera are drawn as leafy models instead (a second instanced mesh, refilled as the camera
  * moves), and the shader leaves those out of the far mesh.
+ * With `reach`, tiles further than that many metres from the camera are not drawn.
  * `trees` is the flat list from <slug>.scene.json: x, z, kind, crown radius, height, in decimetres.
  */
-export default function Trees({ trees, ground, detailed = true }: { trees: number[]; ground: Ground; detailed?: boolean }) {
+export default function Trees({ trees, ground, detailed = true, reach = Infinity }: { trees: number[]; ground: Ground; detailed?: boolean; reach?: number }) {
   const own = useMemo(
     () => ({ uNearAt: { value: new THREE.Vector4(0, 0, 0, -1) } }),
     [],
@@ -86,6 +87,10 @@ export default function Trees({ trees, ground, detailed = true }: { trees: numbe
     const look = new THREE.Vector3();
     /** Refills the near meshes when the camera has moved on. */
     const update = (camera: THREE.Camera) => {
+      if (reach !== Infinity) {
+        const from = group.worldToLocal(camera.position.clone());
+        for (const far of farMeshes) if (far.boundingSphere) far.visible = far.boundingSphere.distanceToPoint(from) < reach;
+      }
       if (!detailed) return;
       // around a point a little ahead of the camera, in the model's own metres
       camera.getWorldDirection(look);
@@ -125,7 +130,7 @@ export default function Trees({ trees, ground, detailed = true }: { trees: numbe
       own.uNearAt.value.set(x, 0, z, r);
     };
     return { group, meshes: [...farMeshes, ...kinds.flatMap((k) => k.near ?? [])], mats, depth, update };
-  }, [trees, ground, own, detailed]);
+  }, [trees, ground, own, detailed, reach]);
   useEffect(
     () => () => {
       for (const mesh of set.meshes) {

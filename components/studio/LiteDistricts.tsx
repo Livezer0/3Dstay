@@ -6,11 +6,14 @@ import * as THREE from "three";
 import type { LightPreset } from "@/components/map/camera";
 import { toLocal } from "@/lib/city";
 import type { Area } from "@/lib/types";
-import { atmosphere, LAMP_LIGHT_GLSL } from "./atmosphere";
+import { atmosphere } from "./atmosphere";
 import { farFacade, ownOf } from "./farTower";
 import type { Ground } from "./ground";
+import { flatHouse, gableHouse, houseMaterial, isPitched } from "./houses";
 import { METRO_ORIGIN } from "./metro";
+import { roofColour } from "./roofColours";
 import { CITY_LIGHTS_GLSL } from "./Surroundings";
+import Trees from "./Trees";
 
 /**
  * A light version of a built district, for when another one (or All) is open: its real buildings as plain
@@ -45,8 +48,10 @@ export function parseLite(v: unknown, area: Area, slug: string): LiteDistrict | 
   };
 }
 
-const HOUSES_M = 4200; // low houses are only drawn when the camera is this near to the district
+const HOUSES_M = 6000; // low houses are only drawn when the camera is this near to the district
 const HOUSES_FETCH_M = 7000; // and fetched some way before that
+const TREES_M = 2600; // trees are only fetched and drawn when they are this near
+const TREES_WAIT_MS = 4000;
 const SMALL_PX = 512; // width of the small picture
 
 /** The low houses of a district: x, z, length, width, angle (0.01 rad), height, ... in decimetres. */
@@ -54,6 +59,13 @@ async function fetchHouses(slug: string): Promise<number[]> {
   const res = await fetch(`/models/${slug}.houses.json`);
   const v = res.ok ? ((await res.json()) as unknown) : null;
   return isNums(v) ? v : [];
+}
+
+/** The trees of a district, as in <slug>.scene.json (see Trees). */
+async function fetchTrees(slug: string): Promise<number[]> {
+  const res = await fetch(`/models/${slug}.scene.json`);
+  const v = res.ok ? ((await res.json()) as { trees?: unknown }) : null;
+  return isNums(v?.trees) ? v.trees : [];
 }
 
 /** The picture of a district from above: the small one, and once `sharp` the full one in its place. */
@@ -162,56 +174,37 @@ function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: 
     [towers],
   );
 
-  // Ground, roofs and houses all take their colour from the picture, looked up by position.
+  // Ground and tower roofs take their colour from the picture, looked up by position.
   const pic = useMemo(() => {
-    const make = (house: boolean) => {
-      const tint = preset === "night" ? "#59616f" : preset === "dusk" ? "#f3dfd0" : "#ffffff";
-      const m = new THREE.MeshStandardMaterial({ color: plan ? tint : "#8e8d86", roughness: 0.95 });
-      // grounds of overlapping districts lie on top of each other: the first one wins, without flicker
-      if (!house) Object.assign(m, { polygonOffset: true, polygonOffsetFactor: order, polygonOffsetUnits: order * 4 });
-      if (!plan) return m;
-      m.onBeforeCompile = (sh) => {
-        Object.assign(sh.uniforms, { uPlan: { value: plan }, uBox: { value: new THREE.Vector4(box.x0, box.x1, box.z0, box.z1) }, uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
-        sh.vertexShader = sh.vertexShader
-          .replace("#include <common>", "#include <common>\nattribute float roof;\nvarying vec3 vAt;\nvarying vec3 vSeed;")
-          .replace(
-            "#include <begin_vertex>",
-            `#include <begin_vertex>
-            #ifdef USE_INSTANCING
-              vAt = ( instanceMatrix * vec4( transformed, 1.0 ) ).xyz;
-              vAt.y = transformed.y * length( instanceMatrix[ 1 ].xyz ) - 1.0; // over the street
-              vSeed = vec3( instanceMatrix[ 3 ].xz, step( 0.5, normal.y ) );
-            #else
-              vAt = vec3( transformed.x, roof, transformed.z );
-              vSeed = vec3( 0.0, 0.0, 1.0 );
-            #endif`,
-          );
-        sh.fragmentShader = sh.fragmentShader
-          .replace("#include <common>", `#include <common>\nvarying vec3 vAt;\nvarying vec3 vSeed;\nuniform sampler2D uPlan;\nuniform vec4 uBox;\n${CITY_LIGHTS_GLSL}\n${LAMP_LIGHT_GLSL}`)
-          .replace(
-            "#include <color_fragment>",
-            `#include <color_fragment>
-            vec2 planUv = vec2( ( vAt.x - uBox.x ) / ( uBox.y - uBox.x ), 1.0 - ( vAt.z - uBox.z ) / ( uBox.w - uBox.z ) );
-            vec3 fromPlan = texture2D( uPlan, planUv ).rgb;
-            float h = fract( sin( dot( vSeed.xy, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 );
-            vec3 wall = mix( vec3( 0.46, 0.44, 0.4 ), vec3( 0.66, 0.62, 0.55 ), h );
-            wall = mix( wall, vec3( 0.55, 0.47, 0.33 ), step( 0.86, h ) ) * mix( 0.7, 1.0, smoothstep( 0.0, 5.0, vAt.y ) );
-            diffuseColor.rgb *= mix( wall, fromPlan * mix( 0.72, 1.0, texture2D( uNoise, vAt.xz / 70.0 ).r ), vSeed.z );`,
-          )
-          .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\ntotalEmissiveRadiance += cityLights( vAt.xz, length( vViewPosition ) ) * step( vAt.y, 0.5 );${house ? "\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight( vAt.xz, uNoise ) * mix( exp( - max( vAt.y, 0.0 ) / 4.5 ), 0.16, vSeed.z ) * smoothstep( 0.2, 0.75, texture2D( uNoise, vAt.xz / 170.0 ).r ) * 1.5 * uNight;" : ""}`);
-      };
-      m.customProgramCacheKey = () => (house ? "plan-house" : "plan-picture");
-      return m;
+    // towards evening the light itself is warm already: a picture tinted as well turned the city brown
+    const tint = preset === "night" ? "#59616f" : preset === "dusk" ? "#e6e7ea" : "#ffffff";
+    const m = new THREE.MeshStandardMaterial({ color: plan ? tint : "#8e8d86", roughness: 0.95 });
+    // grounds of overlapping districts lie on top of each other: the first one wins, without flicker
+    Object.assign(m, { polygonOffset: true, polygonOffsetFactor: order, polygonOffsetUnits: order * 4 });
+    if (!plan) return m;
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, { uPlan: { value: plan }, uBox: { value: new THREE.Vector4(box.x0, box.x1, box.z0, box.z1) }, uNight: atmosphere.uNight, uNoise: atmosphere.uNoise });
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float roof;\nvarying vec3 vAt;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvAt = vec3( transformed.x, roof, transformed.z );");
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", `#include <common>\nvarying vec3 vAt;\nuniform sampler2D uPlan;\nuniform vec4 uBox;\n${CITY_LIGHTS_GLSL}`)
+        .replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>
+          vec2 planUv = vec2( ( vAt.x - uBox.x ) / ( uBox.y - uBox.x ), 1.0 - ( vAt.z - uBox.z ) / ( uBox.w - uBox.z ) );
+          vec3 fromPlan = texture2D( uPlan, planUv ).rgb;
+          // the picture's paper is beige; streets and yards between the houses are a darker, neutral grey
+          float grey = dot( fromPlan, vec3( 0.3, 0.5, 0.2 ) );
+          fromPlan = mix( vec3( grey ) * vec3( 0.97, 1.0, 1.03 ), fromPlan, 0.62 ) * mix( 0.62, 1.0, step( 0.5, vAt.y ) );
+          diffuseColor.rgb *= fromPlan * mix( 0.72, 1.0, texture2D( uNoise, vAt.xz / 70.0 ).r ) * mix( 0.8, 1.15, texture2D( uNoise, vAt.xz / 11.0 ).g );`,
+        )
+        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += cityLights( vAt.xz, length( vViewPosition ) ) * step( vAt.y, 0.5 );");
     };
-    return { ground: make(false), house: make(true) };
+    m.customProgramCacheKey = () => "plan-picture";
+    return m;
   }, [plan, box, preset, order]);
-  useEffect(
-    () => () => {
-      pic.ground.dispose();
-      pic.house.dispose();
-    },
-    [pic],
-  );
+  useEffect(() => () => pic.dispose(), [pic]);
 
   const ground = useMemo(() => {
     const g = new THREE.PlaneGeometry(box.x1 - box.x0, box.z1 - box.z0);
@@ -223,42 +216,74 @@ function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: 
   }, [box, land]);
   useEffect(() => () => ground.dispose(), [ground]);
 
-  const houses = useRef<THREE.InstancedMesh>(null);
-  const geo = useMemo(() => {
-    const g = new THREE.BoxGeometry(1, 1, 1);
-    g.translate(0, 0.5, 0);
-    // no floor: drop the -y face (third of the box's six groups of six indices is +y, fourth is -y)
-    const idx = Array.from(g.index?.array ?? []);
-    idx.splice(18, 6);
-    g.setIndex(idx);
-    g.clearGroups();
-    return g;
-  }, []);
-  useEffect(() => () => geo.dispose(), [geo]);
-  const count = low.length / 6;
-  useEffect(() => {
-    const mesh = houses.current;
-    if (!mesh) return;
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    let n = 0;
-    for (let i = 0; i + 5 < low.length; i += 6) {
-      const x = low[i] / 10, z = low[i + 1] / 10;
-      if (hidden?.(x, z)) continue;
-      q.setFromAxisAngle(up, -low[i + 4] / 100);
-      mesh.setMatrixAt(n++, m.compose(p.set(x, land.height(x, z) - 1, z), q, s.set(low[i + 2] / 10, low[i + 5] / 10 + 1, low[i + 3] / 10)));
-    }
-    mesh.count = n;
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
+  // The low houses in the roof colours and shapes that the houses round the open district have.
+  const houses = useMemo(() => {
+    if (!low.length) return null;
+    const material = houseMaterial();
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
+    const kinds: number[][] = [[], []];
+    for (let i = 0; i + 5 < low.length; i += 6) if (!hidden?.(low[i] / 10, low[i + 1] / 10)) kinds[isPitched(i / 6, low[i + 3] / 10, low[i + 5] / 10) ? 1 : 0].push(i);
+    const group = new THREE.Group();
+    [flatHouse(), gableHouse()].forEach((geo, kind) => {
+      const mesh = new THREE.InstancedMesh(geo, material, Math.max(1, kinds[kind].length));
+      kinds[kind].forEach((i, n) => {
+        const x = low[i] / 10, z = low[i + 1] / 10, own = ownOf(x, z);
+        q.setFromAxisAngle(up, -low[i + 4] / 100);
+        mesh.setMatrixAt(n, m.compose(p.set(x, land.height(x, z) - 1.6, z), q, s.set(low[i + 2] / 10, low[i + 5] / 10 + 1.6, low[i + 3] / 10)));
+        mesh.setColorAt(n, c.copy(roofColour(own)).multiplyScalar(0.7 + ((own * 57.3) % 1) * 0.45));
+      });
+      mesh.count = kinds[kind].length;
+      mesh.receiveShadow = true;
+      mesh.raycast = () => {};
+      mesh.computeBoundingSphere();
+      group.add(mesh);
+    });
+    return { group, material };
   }, [low, hidden, land]);
+  useEffect(
+    () => () => {
+      houses?.material.dispose();
+      houses?.group.children.forEach((c) => {
+        const mesh = c as THREE.InstancedMesh;
+        mesh.geometry.dispose();
+        mesh.dispose();
+      });
+    },
+    [houses],
+  );
+
+  const [wantTrees, setWantTrees] = useState(false);
+  const [trees, setTrees] = useState<number[]>([]);
+  useEffect(() => {
+    if (!wantTrees) return;
+    let cancelled = false;
+    // after the open district, which the visitor is waiting for
+    const wait = setTimeout(() => {
+      fetchTrees(d.slug)
+        .then((t) => !cancelled && setTrees(t))
+        .catch(() => undefined);
+    }, TREES_WAIT_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(wait);
+    };
+  }, [d.slug, wantTrees]);
+  const shownTrees = useMemo(() => {
+    if (!hidden) return trees;
+    const out: number[] = [];
+    for (let i = 0; i + 4 < trees.length; i += 5) if (!hidden(trees[i] / 10, trees[i + 1] / 10)) out.push(trees[i], trees[i + 1], trees[i + 2], trees[i + 3], trees[i + 4]);
+    return out;
+  }, [trees, hidden]);
 
   const root = useRef<THREE.Group>(null);
+  const houseGroup = useRef<THREE.Group>(null);
   const at = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ camera, gl }) => {
-    if (!houses.current || !root.current) return;
+    if (!root.current) return;
     root.current.worldToLocal(at.copy(camera.position));
     const away = Math.hypot(Math.max(box.x0 - at.x, at.x - box.x1, 0), Math.max(box.z0 - at.z, at.z - box.z1, 0), at.y);
-    houses.current.visible = away < HOUSES_M;
+    if (houseGroup.current) houseGroup.current.visible = away < HOUSES_M;
+    if (!wantTrees && away < TREES_M) setWantTrees(true);
     if (!wantHouses && away < HOUSES_FETCH_M) setWantHouses(true);
     // the sharp picture as soon as the small one would be stretched on this screen
     if (!sharp && camera instanceof THREE.PerspectiveCamera) {
@@ -269,11 +294,12 @@ function One({ d, land, order, mats, preset, hidden }: { d: LiteDistrict; land: 
 
   return (
     <group ref={root}>
-      <mesh geometry={ground} material={pic.ground} receiveShadow raycast={() => null} />
+      <mesh geometry={ground} material={pic} receiveShadow raycast={() => null} />
       {towers.wall && <mesh geometry={towers.wall} material={mats.wall} castShadow receiveShadow raycast={() => null} />}
       {towers.glass && <mesh geometry={towers.glass} material={mats.glass} castShadow receiveShadow raycast={() => null} />}
-      {towers.roof && <mesh geometry={towers.roof} material={pic.ground} castShadow receiveShadow raycast={() => null} />}
-      <instancedMesh ref={houses} args={[geo, undefined, Math.max(1, count)]} material={pic.house} receiveShadow raycast={() => null} />
+      {towers.roof && <mesh geometry={towers.roof} material={pic} castShadow receiveShadow raycast={() => null} />}
+{houses && <primitive ref={houseGroup} object={houses.group} />}
+      {shownTrees.length > 0 && <Trees trees={shownTrees} ground={land} detailed={false} reach={TREES_M} />}
     </group>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useGLTF } from "@react-three/drei";
-import type { ThreeEvent } from "@react-three/fiber";
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { centroid, toLocal } from "@/lib/city";
@@ -10,7 +10,9 @@ import { atmosphere } from "./atmosphere";
 import { describeBuilding, focusFor, FootprintRaster, type BuildingPick, type FootprintIndex, type NamedFootprint } from "./buildingIndex";
 import type { BuildingHover } from "./CityStudio";
 import type { Ground } from "./ground";
+import { buildHomes, fillYards, HomePieces, isHome } from "./homes";
 import { glassFacade, plainFacade, wornRoof } from "./glass";
+import { lookedAt } from "./nearInstances";
 import { isMirror, useNeighbourReflections, type Spot } from "./mirrorGlass";
 import { reportProgress } from "./modelProgress";
 import RoofLife from "./RoofLife";
@@ -148,6 +150,10 @@ function layOnGround(scene: THREE.Object3D, ground: Ground, buildings: NamedFoot
     scene.traverse((o) => {
       if (o instanceof THREE.Mesh) meshes.push(o);
     });
+    // the small houses are drawn anew (homes.ts): the model's own are left out, but for the colour a photo gave their roof
+    const homes = buildings.map(isHome);
+    const roofs = new Map<number, THREE.Color>();
+    const paved: THREE.BufferGeometry[] = [];
     let turn = performance.now();
     for (const mesh of meshes) {
       const old = mesh.geometry;
@@ -156,7 +162,15 @@ function layOnGround(scene: THREE.Object3D, ground: Ground, buildings: NamedFoot
         const p = old.getAttribute("position");
         old.setAttribute("above", new THREE.BufferAttribute(Float32Array.from({ length: p.count }, (_, i) => p.getY(i)), 1));
       }
-      if (isBuildingMesh(mesh)) raise(old, ground, plots, feet);
+      if (materialsOf(mesh).some((m) => TAKEN.test(m.name))) paved.push(old.clone());
+      if (isBuildingMesh(mesh)) {
+        const gone = raise(old, ground, plots, feet, homes);
+        const m = materialsOf(mesh)[0];
+        if (gone.size > 0 && m?.name.startsWith("roof_paint")) {
+          const colour = meanColour(m);
+          for (const i of gone) if (colour) roofs.set(i, colour);
+        }
+      }
       else {
         // street furniture and trees are small: they only need moving, not cutting
         const furniture = name.includes("furniture") || name.includes("tree");
@@ -168,13 +182,85 @@ function layOnGround(scene: THREE.Object3D, ground: Ground, buildings: NamedFoot
         turn = performance.now();
       }
     }
+    const pieces = new HomePieces();
+    const drawn = await buildHomes(buildings, feet, roofs, pieces);
+    fillYards(buildings, new Yards(plots, paved), (x, z) => ground.height(x, z), pieces);
+    if (drawn.length > 0) scene.add(...drawn);
+    scene.add(pieces.group);
+    homePieces.set(scene, pieces);
   })();
   laying.set(scene, work);
   return work;
 }
 
-/** Moves each building of a merged mesh up in one piece. */
-function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, feet: number[]) {
+/** Surfaces on which nothing made up may stand. */
+const TAKEN = /^(road_|sidewalk|park|water|channel|ground_(grass|asphalt|stall|sand|site)|kerb|bridge|rail|concrete|soil)/;
+
+/** How far past the outermost buildings yards are looked for. */
+const YARD_M = 40;
+
+/** The square metres between buildings, streets and parks. */
+class Yards {
+  private readonly taken: Uint8Array;
+  private readonly w: number;
+
+  constructor(private readonly plots: FootprintRaster, paved: THREE.BufferGeometry[]) {
+    this.w = plots.w + 2 * YARD_M;
+    this.taken = new Uint8Array(this.w * (plots.h + 2 * YARD_M));
+    for (const g of paved) {
+      const p = g.getAttribute("position"), n = g.index ? g.index.count : p.count;
+      for (let i = 0; i + 2 < n; i += 3) {
+        const [a, b, c] = [0, 1, 2].map((k) => (g.index ? g.index.getX(i + k) : i + k));
+        const [ax, az, bx, bz, cx, cz] = [p.getX(a), p.getZ(a), p.getX(b), p.getZ(b), p.getX(c), p.getZ(c)];
+        const size = (bx - ax) * (cz - az) - (cx - ax) * (bz - az);
+        if (Math.abs(size) < 1e-3) continue;
+        for (let z = Math.floor(Math.min(az, bz, cz)); z <= Math.max(az, bz, cz); z++) {
+          for (let x = Math.floor(Math.min(ax, bx, cx)); x <= Math.max(ax, bx, cx); x++) {
+            const k = this.key(x, z);
+            if (k < 0 || this.taken[k]) continue;
+            const u = ((x + 0.5 - ax) * (cz - az) - (cx - ax) * (z + 0.5 - az)) / size, v = ((bx - ax) * (z + 0.5 - az) - (x + 0.5 - ax) * (bz - az)) / size;
+            if (u >= -0.02 && v >= -0.02 && u + v <= 1.02) this.taken[k] = 1;
+          }
+        }
+      }
+      g.dispose();
+    }
+  }
+
+  /** The place of a square metre in the list, -1 outside. */
+  private key(x: number, z: number): number {
+    const i = Math.floor(x) - this.plots.x0 + YARD_M, j = Math.floor(z) - this.plots.z0 + YARD_M, k = j * this.w + i;
+    return i >= 0 && j >= 0 && i < this.w && k < this.taken.length ? k : -1;
+  }
+
+  free(x: number, z: number): boolean {
+    const k = this.key(x, z);
+    return k >= 0 && !this.taken[k] && !this.plots.covers(x, z);
+  }
+
+  take(x: number, z: number) {
+    const k = this.key(x, z);
+    if (k >= 0) this.taken[k] = 1;
+  }
+}
+
+const homePieces = new WeakMap<THREE.Object3D, HomePieces>();
+
+/** The average colour of a material's texture. */
+function meanColour(m: THREE.MeshStandardMaterial): THREE.Color | null {
+  const image: unknown = m.map?.image;
+  if (!(image instanceof ImageBitmap || image instanceof HTMLImageElement || image instanceof HTMLCanvasElement)) return null;
+  const c = document.createElement("canvas");
+  c.width = c.height = 1;
+  const g = c.getContext("2d");
+  if (!g) return null;
+  g.drawImage(image, 0, 0, 1, 1);
+  const [r, gr, b] = g.getImageData(0, 0, 1, 1).data;
+  return new THREE.Color().setRGB(r / 255, gr / 255, b / 255, THREE.SRGBColorSpace);
+}
+
+/** Moves each building of a merged mesh up in one piece, and takes out the triangles of those marked in `drop`. Returns the buildings taken out. */
+function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, feet: number[], drop: boolean[]): Set<number> {
   const pos = g.getAttribute("position");
   const index = g.index;
   const count = index ? index.count : pos.count;
@@ -183,9 +269,14 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
   // for the facade shaders (glass.ts): the height over the street in decimetres, and a random number per building
   const wall = new Int16Array(pos.count * 2);
   const at = [0, 0, 0];
+  const gone = new Set<number>(), left: number[] = [];
+  const owner = new Int32Array(pos.count).fill(-1);
   for (let i = 0; i + 2 < count; i += 3) {
     for (let k = 0; k < 3; k++) at[k] = index ? index.getX(i + k) : i + k;
-    if (done[at[0]] && done[at[1]] && done[at[2]]) continue;
+    if (done[at[0]] && done[at[1]] && done[at[2]]) {
+      if (!drop[owner[at[0]]]) left.push(at[0], at[1], at[2]);
+      continue;
+    }
     const [a, b, c] = at;
     const x = (pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3, z = (pos.getZ(a) + pos.getZ(b) + pos.getZ(c)) / 3;
     // a point 1 m inside the wall: the plots are drawn in cells of 1 m, so nearer to it the cell can be the neighbour's
@@ -197,9 +288,12 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
     const which = plots.find(x - nx / len, z - nz / len);
     const foot = which < 0 ? ground.height(x, z) : feet[which];
     const own = which < 0 ? 16384 : Math.floor(((Math.sin(which * 12.9898 + 4.1) * 43758.5453) % 1 + 1) * 16383);
+    if (drop[which]) gone.add(which);
+    else left.push(a, b, c);
     for (const k of at) {
       if (done[k]) continue;
       done[k] = 1;
+      owner[k] = which;
       const y = pos.getY(k);
       wall[k * 2] = Math.round(y * 10);
       wall[k * 2 + 1] = own;
@@ -209,7 +303,9 @@ function raise(g: THREE.BufferGeometry, ground: Ground, plots: FootprintRaster, 
   for (let i = 0; i < pos.count; i++) pos.setY(i, data[i]);
   pos.needsUpdate = true;
   g.setAttribute("wall", new THREE.BufferAttribute(wall, 2));
+  if (gone.size > 0) g.setIndex(left);
   g.boundingBox = g.boundingSphere = null;
+  return gone;
 }
 
 function LaidModel({
@@ -234,7 +330,7 @@ function LaidModel({
   // and hover raycasts only against buildings and roofs (with a bounds tree, so they stay fast).
   useEffect(() => {
     scene.traverse((o) => {
-      if (!(o instanceof THREE.Mesh)) return;
+      if (!(o instanceof THREE.Mesh) || o instanceof THREE.InstancedMesh) return;
       const name = o.name.toLowerCase();
       if (isBuildingMesh(o)) {
         if (!o.geometry.boundsTree) o.geometry.computeBoundsTree();
@@ -264,6 +360,13 @@ function LaidModel({
       }
     });
   }, [scene]);
+
+  const pieces = homePieces.get(scene);
+  useFrame(({ camera }) => {
+    if (!pieces) return;
+    const look = lookedAt(camera, scene, (x, z) => ground.height(x, z), 330);
+    pieces.update(look.x, look.z);
+  });
 
   // Lit windows (materials with an emissive map) follow the light preset.
   useEffect(() => {
@@ -387,7 +490,7 @@ function foliage(m: THREE.MeshStandardMaterial) {
 }
 
 /** Tints for lawns, which are never as green as the script draws them. */
-const DULL: Record<string, string> = { park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4" };
+const DULL: Record<string, string> = { park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4", ground: "#a8a59f", ground_yard: "#a3a3a6" };
 
 /** Paving, concrete, soil and grass: they get stains and grain too (roads and water have their own). */
 const WORN = /^(ground|park|sidewalk|concrete|rail_guideway|kerb_|channel_wall|grass_|bridge_parapet)/;
