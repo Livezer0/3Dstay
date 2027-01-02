@@ -49,9 +49,9 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 9 | Parkwest Tower | apartments | 142 | 36 | measured in an aerial photo | [way/533345978](https://www.openstreetmap.org/way/533345978) |
 | 10 | Forbeswood Parklane | apartments | 138 | 5 | OSM height | [way/182107192](https://www.openstreetmap.org/way/182107192) |
 | 11 | Arthaland Century Pacific Tower | office | 136 | 32 | measured in an aerial photo | [way/9000000401](https://www.openstreetmap.org/way/9000000401) |
-| 12 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
-| 13 | South of Market | apartments | 134 | 2 | OSM height | [way/24998709](https://www.openstreetmap.org/way/24998709) |
-| 14 | Orè Central | office | 133 | 30 | measured in an aerial photo | [way/363498126](https://www.openstreetmap.org/way/363498126) |
+| 12 | Orè Central | office | 135 | 30 | measured in an aerial photo | [way/363498126](https://www.openstreetmap.org/way/363498126) |
+| 13 | The Metropolitan | construction | 134 | 36 | measured in an aerial photo | [way/1063192665](https://www.openstreetmap.org/way/1063192665) |
+| 14 | South of Market | apartments | 134 | 2 | OSM height | [way/24998709](https://www.openstreetmap.org/way/24998709) |
 | 15 | The Curve | office | 132 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
 | 16 | East Tower | apartments | 132 | 41 | measured in an aerial photo | [way/72861479](https://www.openstreetmap.org/way/72861479) |
 | 17 | NAC Tower | office | 131 | 6 | OSM height | [way/203893622](https://www.openstreetmap.org/way/203893622) |
