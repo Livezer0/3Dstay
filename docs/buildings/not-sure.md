@@ -527,7 +527,7 @@ Without a name on the map (40):
 | Paragon Plaza | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.576205,121.050547) |  |
 | Grand Central Residences | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.581005,121.052841) |  |
 | One Legaspi Park | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.555049,121.017316) |  |
-| Eton Tower Makati | Makati | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.557678,121.018012) |  |
+| Eton Tower Makati | Makati | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.557660,121.017985) |  |
 | McKinley Park Residences | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553561,121.046786) |  |
 | Bellagio 1 | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.552724,121.043518) |  |
 | 27 Annapolis | Cubao | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.604930,121.053567) |  |
@@ -650,7 +650,7 @@ Without a name on the map (40):
 | The Malayan Plaza | Ortigas | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.586625,121.060110) |  |
 | Avida Towers Centera Tower 2 | Ortigas | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.576973,121.051197) |  |
 | Torre Venezia | Quezon City | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.635921,121.029222) |  |
-| Multinational Bancorporation Centre | Makati | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.559473,121.017756) |  |
+| Multinational Bancorporation Centre | Makati | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.559510,121.017793) |  |
 | Marajo Tower | BGC | 99 m | [open](https://www.google.com/maps/search/?api=1&query=14.549556,121.045913) |  |
 | Makati City Hall | Makati | 99 m | [open](https://www.google.com/maps/search/?api=1&query=14.570485,121.027221) |  |
 | Portovita North Tower | Cubao | 98 m | [open](https://www.google.com/maps/search/?api=1&query=14.619530,121.058483) |  |
