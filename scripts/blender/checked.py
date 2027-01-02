@@ -38,7 +38,8 @@ A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
            bands of cladding across a wall, slanting ones too; with "fill": true a plate with these corners
   "balconies": [{"side": "270", "at": [[from, to], ...] in metres along the side, "depth": 0.9, "edge": depth at their ends,
            "rail": 1.0, "color": slab, "rail_color": "#..."}]  one with a rounded front at every storey of the tier
-  "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle}
+  "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle,
+  "mansard": [metres its steep sides lean in, metres they rise to a flat top]}
 """
 
 import json
@@ -325,6 +326,15 @@ def tank(roofs, x, y, z, a, length, d, mat):
     roofs.face(ends[0][::-1], [(q, up) for q, up in ring[::-1]], mat)
 
 
+def leaning(ring, i, lean):
+    """Corner i of a ring moved in so that both its walls stand `lean` metres farther in."""
+    (ax, ay), (bx, by), (cx, cy) = ring[i - 1], ring[i], ring[(i + 1) % len(ring)]
+    p, q = math.hypot(bx - ax, by - ay) or 1.0, math.hypot(cx - bx, cy - by) or 1.0
+    n, m = (-(by - ay) / p, (bx - ax) / p), (-(cy - by) / q, (cx - bx) / q)
+    k = lean / max(0.3, 1 + n[0] * m[0] + n[1] * m[1])
+    return bx + (n[0] + m[0]) * k, by + (n[1] + m[1]) * k
+
+
 def draw(bd, mb, roofs, mats, outline, spec):
     """bd: the build_district module, for its geometry helpers. Returns the height to list the building at."""
     low = 0.0
@@ -344,6 +354,14 @@ def draw(bd, mb, roofs, mats, outline, spec):
             mx, my = bd.centroid(ring)
             for a, b in zip(ring, ring[1:] + ring[:1]):
                 roofs.face([(*a, z1), (*b, z1), (mx, my, z1 + tier["cone"])], [(x / 10, y / 10) for x, y in (a, b, (mx, my))], paint)
+        elif tier.get("mansard"):  # steep roof sides leaning in to a smaller flat top
+            lean, rise = tier["mansard"]
+            inner = [leaning(ring, i, lean) for i in range(len(ring))]
+            for i in range(len(ring)):
+                j = (i + 1) % len(ring)
+                roofs.face([(*ring[i], z1), (*ring[j], z1), (*inner[j], z1 + rise), (*inner[i], z1 + rise)],
+                           [(x / 10, y / 10) for x, y in (ring[i], ring[j], inner[j], inner[i])], paint)
+            roofs.face([(x, y, z1 + rise) for x, y in inner], [(x / 10, y / 10) for x, y in inner], paint)
         else:
             roofs.face([(x, y, z) for (x, y), z in zip(ring, walls.tops)], [(x / 10, y / 10) for x, y in ring], paint)
         if z0 > 0.5 and tier.get("bottom") is not None:  # a block that hangs over open air

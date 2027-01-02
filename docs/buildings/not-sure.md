@@ -4,11 +4,11 @@ Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 417 |
+| Front and roof | 414 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 551 |
+| The front, not the roof | 555 |
 | Only the lower floors | 103 |
-| Nothing usable | 1309 |
+| Nothing usable | 1308 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
@@ -435,7 +435,7 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 344
+## Not sure about the roof only: 345
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -474,6 +474,7 @@ Without a name on the map (41):
 | Westin Manila Sonata Place | Ortigas | 180 m | [open](https://www.google.com/maps/search/?api=1&query=14.580911,121.058764) |  |
 | Pacific Plaza North Tower | BGC | 179 m | [open](https://www.google.com/maps/search/?api=1&query=14.548168,121.045096) | [Commons](https://commons.wikimedia.org/wiki/Category:Pacific_Plaza_Towers) |
 | Pacific Plaza South Tower | BGC | 179 m | [open](https://www.google.com/maps/search/?api=1&query=14.547354,121.044999) | [Commons](https://commons.wikimedia.org/wiki/Category:Pacific_Plaza_Towers) |
+| The Shang Grand Tower | Makati | 178 m | [open](https://www.google.com/maps/search/?api=1&query=14.554788,121.021416) |  |
 | Soho Central Private Residences | Ortigas | 177 m | [open](https://www.google.com/maps/search/?api=1&query=14.579190,121.055457) |  |
 | Sakura Tower | Mandaluyong | 176 m | [open](https://www.google.com/maps/search/?api=1&query=14.566989,121.038893) |  |
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
