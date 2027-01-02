@@ -57,12 +57,12 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 17 | Two Maridien | apartments | 130 | 40 | measured in an aerial photo | [way/1070584579](https://www.openstreetmap.org/way/1070584579) |
 | 18 | Park Triangle Corporate Plaza, North Tower | office | 128 | 30 | OSM height | [way/783121691](https://www.openstreetmap.org/way/783121691) |
 | 19 | Six/NEO | office | 127 | 28 | OSM height | [way/66405543](https://www.openstreetmap.org/way/66405543) |
-| 20 | Philippine Stock Exchange |  | 126 | 30 | measured in an aerial photo | [way/1069827306](https://www.openstreetmap.org/way/1069827306) |
-| 21 | World Commerce Place | office | 126 | 28 | measured in an aerial photo | [way/763416701](https://www.openstreetmap.org/way/763416701) |
-| 22 | The Verve Residences One | apartments | 126 | ~41 | measured in an aerial photo | [way/1070584580](https://www.openstreetmap.org/way/1070584580) |
-| 23 | One World Place |  | 122 | 31 | OSM height | [way/469658015](https://www.openstreetmap.org/way/469658015) |
-| 24 | Ecoprime Tower | office | 122 | 32 | OSM height | [way/763323140](https://www.openstreetmap.org/way/763323140) |
-| 25 | Avant Apartments at The Fort | apartments | 121 | ~39 | measured in an aerial photo | [way/183477166](https://www.openstreetmap.org/way/183477166) |
+| 20 | Avant Apartments at The Fort | apartments | 126 | ~41 | measured in an aerial photo | [way/183477166](https://www.openstreetmap.org/way/183477166) |
+| 21 | Philippine Stock Exchange |  | 126 | 30 | measured in an aerial photo | [way/1069827306](https://www.openstreetmap.org/way/1069827306) |
+| 22 | World Commerce Place | office | 126 | 28 | measured in an aerial photo | [way/763416701](https://www.openstreetmap.org/way/763416701) |
+| 23 | The Verve Residences One | apartments | 126 | ~41 | measured in an aerial photo | [way/1070584580](https://www.openstreetmap.org/way/1070584580) |
+| 24 | One World Place |  | 122 | 31 | OSM height | [way/469658015](https://www.openstreetmap.org/way/469658015) |
+| 25 | Ecoprime Tower | office | 122 | 32 | OSM height | [way/763323140](https://www.openstreetmap.org/way/763323140) |
 | 26 | F1 City Center |  | 121 | ~39 | measured in an aerial photo | [way/35826309](https://www.openstreetmap.org/way/35826309) |
 | 27 | Menarco Tower | office | 120 | 7 | OSM height | [way/452965288](https://www.openstreetmap.org/way/452965288) |
 | 28 | Pioneer House BGC | construction | 120 | 27 | OSM height | [way/781744845](https://www.openstreetmap.org/way/781744845) |
@@ -80,7 +80,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 40 | BGC Corporate Center Two | office | 112 | ~36 | measured in an aerial photo | [way/182331875](https://www.openstreetmap.org/way/182331875) |
 | 41 | Park Triangle Corporate Plaza, South Tower | office | 111 | ~36 | measured in an aerial photo | [way/763323141](https://www.openstreetmap.org/way/763323141) |
 | 42 | The Verve Residences Two | apartments | 111 | ~36 | measured in an aerial photo | [way/1070584578](https://www.openstreetmap.org/way/1070584578) |
-| 43 | Forbeswood Parklane | apartments | 109 | ~35 | measured in an aerial photo | [way/182107192](https://www.openstreetmap.org/way/182107192) |
+| 43 | Forbeswood Parklane | apartments | 111 | ~36 | measured in an aerial photo | [way/182107192](https://www.openstreetmap.org/way/182107192) |
 | 44 | Three/Neo | office | 109 | 22 | measured in an aerial photo | [way/32487545](https://www.openstreetmap.org/way/32487545) |
 | 45 | W City Center | commercial | 108 | 27 | measured in an aerial photo | [way/531995980](https://www.openstreetmap.org/way/531995980) |
 | 46 | The Aston | apartments | 108 | 30 | measured in an aerial photo | [way/112311962](https://www.openstreetmap.org/way/112311962) |

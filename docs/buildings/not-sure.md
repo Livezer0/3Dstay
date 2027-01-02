@@ -543,6 +543,7 @@ Without a name on the map (40):
 | West of Ayala | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.559927,121.012664) |  |
 | St Giles Hotel | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.564181,121.029511) |  |
 | Six/NEO | BGC | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.549400,121.046546) |  |
+| Avant Apartments at The Fort | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549364,121.044840) |  |
 | Victoria de Makati | Makati | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.558092,121.010515) |  |
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549181,121.044200) |  |
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549560,121.044306) |  |
@@ -553,7 +554,6 @@ Without a name on the map (40):
 | Insular Life Corporate Centre | Alabang | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.419111,121.038432) | [Commons](https://commons.wikimedia.org/wiki/Category:Insular_Life_Corporate_Centre) |
 | BPI-Philam Life Makati | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.559796,121.017305) |  |
 | City Garden Grand Hotel | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.564766,121.029146) | [Commons](https://commons.wikimedia.org/wiki/Category:City_Garden_Hotel_-_City_Garden_Grand_Hotel_%28Poblacion%2C_Makati%29) |
-| Avant Apartments at The Fort | BGC | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.549364,121.044840) |  |
 | Three Adriatico Place | Malate | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.575209,120.983547) |  |
 | F1 City Center | BGC | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.553527,121.049335) |  |
 | Skyline Tower 1 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.615462,121.039241) |  |
@@ -584,9 +584,9 @@ Without a name on the map (40):
 | Bandong Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.597914,120.973744) |  |
 | 671 Madrid Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.599631,120.968284) |  |
 | One Sierra | Ortigas | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.578407,121.051071) |  |
+| Forbeswood Parklane | BGC | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.550662,121.044739) |  |
 | New Coast Hotel Manila | Malate | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.573326,120.982522) |  |
 | Hokka Tower 2 | Binondo | 110 m | [open](https://www.google.com/maps/search/?api=1&query=14.596846,120.969994) |  |
-| Forbeswood Parklane | BGC | 109 m | [open](https://www.google.com/maps/search/?api=1&query=14.550662,121.044739) |  |
 | The Sentinel Residences | Cubao | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.613160,121.054417) |  |
 | World Trade Exchange Building | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.597405,120.974970) |  |
 | Amaia Skies Avenida | Binondo | 108 m | [open](https://www.google.com/maps/search/?api=1&query=14.604806,120.981316) |  |
