@@ -78,6 +78,8 @@ interface DistrictProps {
   /** Building outlines from <slug>.buildings.json, in the model's own coordinates (null while loading). */
   buildings: NamedFootprint[] | null;
   names: FootprintIndex | null;
+  /** The site draws this area's street lamps itself (StreetDetails): the model's own are hidden. */
+  ownLamps: boolean;
   onBuildingHover: BuildingHover;
   onBuildingPick: BuildingPick;
   /** The model is in place and shows. */
@@ -315,6 +317,7 @@ function LaidModel({
   windows,
   lightKey,
   names,
+  ownLamps,
   ground,
   buildings,
   onBuildingHover,
@@ -344,9 +347,9 @@ function LaidModel({
         else if (m.name.startsWith("facade")) plainFacade(m);
         else if (isBuildingMesh(o) && m.name.startsWith("roof_")) wornRoof(m);
         if (m.name.startsWith("water")) makeWater(m, "river");
-        else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt") });
-        else if (WORN.test(m.name)) wear(m, { painted: /^kerb_(red|yellow)/.test(m.name) });
-        const dull = DULL[m.name];
+        else if (m.name.startsWith("road_")) wear(m, { lanes: m.name.startsWith("road_asphalt") || m.name.startsWith("road_concrete") ? lanesOf(m.name) : 0, asphalt: m.name.startsWith("road_asphalt"), road: 1 });
+        else if (WORN.test(m.name)) wear(m, { painted: /^kerb_(red|yellow)/.test(m.name), road: /^(sidewalk|ground$|ground_yard)/.test(m.name) ? 0.6 : 0 });
+        const dull = DULL[m.name] ?? (/^road_concrete_/.test(m.name) ? GREYER[meta.name] : undefined);
         if (dull && !m.userData.dull) {
           m.userData.dull = true;
           m.color.set(dull);
@@ -359,7 +362,13 @@ function LaidModel({
         }
       }
     });
-  }, [scene]);
+  }, [scene, meta.name]);
+
+  useEffect(() => {
+    scene.traverse((o) => {
+      if (o instanceof THREE.Mesh) for (const m of materialsOf(o)) if (m.name === "lamp_post") m.visible = !ownLamps;
+    });
+  }, [scene, ownLamps]);
 
   const pieces = homePieces.get(scene);
   useFrame(({ camera }) => {
@@ -490,7 +499,10 @@ function foliage(m: THREE.MeshStandardMaterial) {
 }
 
 /** Tints for lawns, which are never as green as the script draws them. */
-const DULL: Record<string, string> = { park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4", ground: "#a8a59f", ground_yard: "#a3a3a6" };
+const DULL: Record<string, string> = { park: "#d2c3b0", ground_grass: "#d2c3b0", grass_median: "#d6c8b4", ground: "#a6a8ad", ground_yard: "#a3a4a9", sidewalk: "#c6c4c0", sidewalk_concrete: "#c2c0bb" };
+
+/** Where the model draws streets in pale concrete for want of a word in the map, but the street photos show grey asphalt. */
+const GREYER: Record<string, string> = { "pasay-moa": "#b4b4b6" };
 
 /** Paving, concrete, soil and grass: they get stains and grain too (roads and water have their own). */
 const WORN = /^(ground|park|sidewalk|concrete|rail_guideway|kerb_|channel_wall|grass_|bridge_parapet)/;

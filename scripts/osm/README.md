@@ -19,3 +19,9 @@ folder gets the same data from an OpenStreetMap file instead, for every district
 
 The eleven districts added on 22 December 2026, and Pasay MOA, were built this way from OpenStreetMap's own
 world file of 17 December 2026 (`s3://osm-pds/planet-latest.osm.pbf`). Data © OpenStreetMap contributors, ODbL.
+
+## Street details
+
+    python3 scripts/osm/street_details.py metro-manila.osm.pbf            # every district, about 20 seconds
+
+Writes `public/models/<district>.details.json` (traffic lights, arrows, bike lanes, lamps, railings; see `docs/street-photos.md`).

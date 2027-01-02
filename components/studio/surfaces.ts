@@ -140,11 +140,12 @@ export function makeWater(m: THREE.MeshStandardMaterial, kind: WaterKind) {
  * Wear for streets and concrete. `lanes` > 0 adds the darker or polished wheel tracks and the oil line
  * of each lane (the road's texture runs 0-1 across it), and repair patches; everything gets broad
  * stains and fine grain, so no surface repeats its texture tile by tile.
+ * `road`: how even the surface is, 0 (soil) to 1 (a street).
  */
-export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false, painted = false, strength = 1 }: { lanes?: number; asphalt?: boolean; painted?: boolean; strength?: number }) {
+export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false, road = 0, painted = false, strength = 1 }: { lanes?: number; asphalt?: boolean; road?: number; painted?: boolean; strength?: number }) {
   if (m.userData.worn) return;
   m.userData.worn = true;
-  const own = { uLanes: { value: lanes }, uAsphalt: { value: asphalt ? 1 : 0 }, uWear: { value: strength }, uPainted: { value: painted ? 1 : 0 } };
+  const own = { uLanes: { value: lanes }, uAsphalt: { value: asphalt ? 1 : 0 }, uRoad: { value: road }, uWear: { value: strength }, uPainted: { value: painted ? 1 : 0 } };
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uNoise = atmosphere.uNoise;
     shader.uniforms.uNight = atmosphere.uNight;
@@ -153,18 +154,20 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
     // height over the street, kept from before the model was laid on the hills (ground.ts)
     shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nattribute float above;\nvarying float vAbove;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAbove = above;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uWear;\nuniform float uPainted;\nuniform float uNight;" + LAMP_LIGHT_GLSL)
+      .replace("#include <common>", "#include <common>\nvarying float vAbove;\nvarying vec3 vWPos;\nuniform sampler2D uNoise;\nuniform float uLanes;\nuniform float uAsphalt;\nuniform float uRoad;\nuniform float uWear;\nuniform float uPainted;\nuniform float uNight;" + LAMP_LIGHT_GLSL)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
         float stains = texture2D( uNoise, vWPos.xz / 95.0 ).r;
         float grain = texture2D( uNoise, vWPos.xz / 13.0 ).g;
         float worn = mix( 0.8, 1.16, stains ) * mix( 0.88, 1.12, grain );
+        // a street is evener than paving: in the photos its grey hardly changes from one side to the other
+        worn = mix( worn, mix( 0.97, 1.16, stains ) * mix( 0.96, 1.04, grain ), uRoad );
         // seen from the pavement: gravel, cracks and tufts, which the textures are too coarse to hold
         float near_ = smoothstep( 90.0, 12.0, length( vViewPosition ) );
         float pebbles = texture2D( uNoise, mat2( 0.83, 0.56, - 0.56, 0.83 ) * vWPos.xz / 3.1 ).g;
         float grit = texture2D( uNoise, vWPos.xz / 0.9 ).g;
-        worn *= mix( 1.0, mix( 0.7, 1.26, pebbles ) * mix( 0.78, 1.2, grit ), near_ * mix( 1.0, 0.45, uAsphalt ) );
+        worn *= mix( 1.0, mix( 0.7, 1.26, pebbles ) * mix( 0.78, 1.2, grit ), near_ * mix( 1.0, 0.2, uRoad ) );
         float crack = 1.0 - smoothstep( 0.0, 0.035, abs( texture2D( uNoise, vWPos.xz / 17.0 ).r - 0.52 ) );
         worn *= 1.0 - crack * smoothstep( 0.45, 0.7, stains ) * 0.32 * smoothstep( 160.0, 25.0, length( vViewPosition ) );
         float wearRough = 0.0;
@@ -187,7 +190,7 @@ export function wear(m: THREE.MeshStandardMaterial, { lanes = 0, asphalt = false
         #endif
         // kerb paint is mostly gone: tyres, sun and shoes leave the concrete with some colour in it
         float left = smoothstep( 0.3, 0.75, texture2D( uNoise, vWPos.xz / 23.0 ).r * 0.65 + texture2D( uNoise, vWPos.xz / 2.3 ).g * 0.35 );
-        diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.36, 0.35, 0.325 ), uPainted * ( 0.88 - 0.5 * left ) );
+        diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.36, 0.35, 0.325 ), uPainted * ( 0.62 - 0.5 * left ) );
         diffuseColor.rgb *= mix( 1.0, worn, uWear );`,
       )
       // after dark: pools of warm light under the street lamps (one every 32 m along a road), a dim glow beside it

@@ -13,6 +13,7 @@ import { FOLK, peopleMaterial, SHIRTS, STRIDE_M } from "./people";
 import { Shape, type Rgb } from "./shapes";
 import { boardGeometry, IN_TOWERS, posters, signMaterial, signPicture, tallSigns, wideSigns, type Place } from "./signs";
 import { loadPeople } from "./streetModels";
+import { betweenJunctions } from "./streetPaint";
 import { StreetShadows } from "./streetShadows";
 import type { SceneRoad } from "./Traffic";
 import { paintOf, VEHICLE_SIZE, vehicleGeometry, vehicleMaterial, VEHICLES, type Vehicle } from "./vehicles";
@@ -47,6 +48,8 @@ interface Walk {
   inner: number;
   room: Float32Array;
   busy: number;
+  /** The stretches between junctions: nobody strolls across the middle of a crossing. */
+  open: [number, number][];
   seed: number;
   cx: number;
   cz: number;
@@ -111,6 +114,7 @@ class Life {
 
   /** Sidewalks to walk on, and what is parked along the kerbs of the quieter streets. */
   private layRoads(roads: SceneRoad[], plots: FootprintRaster) {
+    const open = betweenJunctions(roads);
     roads.forEach((road, i) => {
       if (road.y || !road.s) return;
       const w = road.w / 10, sw = road.s / 10, r = dice(i * 31 + 5);
@@ -126,10 +130,15 @@ class Life {
         const len = cum[n - 1];
         if (len < 14) continue;
         const cx = pts[Math.floor(n / 2) * 2], cz = pts[Math.floor(n / 2) * 2 + 1];
-        this.walks.push({ pts, cum, len, out: side, inner: sw * -0.3, room: roomBeside(pts, cum, side, sw, plots), busy: w >= 9 ? 1.5 : 0.8, seed: i * 2 + (side > 0 ? 1 : 0), cx, cz, r: len });
+        this.walks.push({ pts, cum, len, out: side, inner: sw * -0.3, room: roomBeside(pts, cum, side, sw, plots), busy: w >= 9 ? 1.5 : 0.8, open: open[i], seed: i * 2 + (side > 0 ? 1 : 0), cx, cz, r: len });
         // cars half on the sidewalk along narrow streets; motorbikes in rows
         if (w > 9 || (side < 0 && w < 6)) continue;
         for (let d = 9; d < len - 9; ) {
+          // nobody parks on a crossing
+          if (!open[i].some(([a, b]) => d > a + 3 && d < b - 7)) {
+            d += 3;
+            continue;
+          }
           const roll = r();
           if (roll < 0.42) {
             d += 5 + r() * 16;
@@ -258,6 +267,7 @@ class Life {
           const pace = stands ? 0 : 0.85 + b * 0.65, dir = a < 0.5 ? 1 : -1;
           const gone = a * 997 * w.len + t * pace * dir;
           const d = ((gone % w.len) + w.len) % w.len;
+          if (!w.open.some(([from, to]) => d > from - 1 && d < to + 1)) continue;
           const [px, pz, dx, dz] = along(w.pts, w.cum, d);
           const most = w.room[Math.min(w.room.length - 1, Math.round(d))];
           const aside = w.out * (Math.min(w.inner, most) + b * Math.max(0, most - w.inner));

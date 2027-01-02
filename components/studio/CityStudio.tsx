@@ -29,7 +29,9 @@ import { shadowsStale } from "./nearInstances";
 import ModelStatus from "./ModelStatus";
 import Outskirts from "./Outskirts";
 import SkyDome from "./SkyDome";
+import StreetDetails, { hasOwnLamps } from "./StreetDetails";
 import StreetLife from "./StreetLife";
+import { parseFacts, treesOffRoads, withPalms, type StreetFacts } from "./streetPaint";
 import Streets from "./Streets";
 import { parseStreets, type Street } from "./streetData";
 import Surroundings, { type Zone } from "./Surroundings";
@@ -266,6 +268,23 @@ export default function CityStudio(props: CityStudioProps) {
     };
   }, [sceneUrl]);
   const extras = sceneState && sceneState.url === sceneUrl ? sceneState.extras : null;
+
+  // What lies and stands on its streets (<slug>.details.json).
+  const factsUrl = district && area !== "All" && !lowGpu ? `/models/${DISTRICT_SLUG[area]}.details.json` : null;
+  const [factsState, setFactsState] = useState<{ url: string; facts: StreetFacts | null } | null>(null);
+  useEffect(() => {
+    if (!factsUrl) return;
+    let cancelled = false;
+    fetch(factsUrl)
+      .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
+      .then((v) => !cancelled && setFactsState({ url: factsUrl, facts: parseFacts(v) }))
+      .catch(() => !cancelled && setFactsState({ url: factsUrl, facts: null }));
+    return () => {
+      cancelled = true;
+    };
+  }, [factsUrl]);
+  const facts = factsState && factsState.url === factsUrl ? factsState.facts : null;
+  const trees = useMemo(() => (extras && facts ? withPalms(extras.trees, facts) : (extras?.trees ?? NO_TREES)), [extras, facts]);
 
   // Names of its streets (<slug>.streets.json), and the street that was clicked or tapped.
   const streetsUrl = district && area !== "All" ? `/models/${DISTRICT_SLUG[area]}.streets.json` : null;
@@ -509,7 +528,7 @@ export default function CityStudio(props: CityStudioProps) {
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         camera={{ fov: 45, near: 5, far: 90000, position: area === "All" ? [-radius * 2, radius * 2, radius * 2] : [radius * 0.6, radius * 0.5, radius * 0.8] }}
       >
-        <Scene {...props} streets={streets} streetNames={streetNames} pickedStreet={pickedStreet} streetLayer={streetLayer} onPickStreet={setStreetPick} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
+        <Scene {...props} streets={streets} streetNames={streetNames} pickedStreet={pickedStreet} streetLayer={streetLayer} onPickStreet={setStreetPick} terrain={terrain} city={city} center={center} radius={radius} towers={towers} skip={skip} hover={hover} onHover={setHover} labels={labels} labelEls={labelEls} messageEl={messageEl} onBuildingHover={onBuildingHover} focus={focus} onFocus={onFocus} lite={around} extras={extras} facts={facts} trees={trees} standIn={own} modelUrl={modelUrl} onModelReady={setReadyUrl} districtIndex={districtIndex} districtItems={districtItems} buildings={districtWorld} look={look} heights={showHeights} lift={lift} district={district} lowGpu={lowGpu} onTilesError={setTilesError} onGoogleAttribution={setGoogleAttribution} />
       </Canvas>
       {gpuLost && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-neutral-950/70 backdrop-blur-sm">
@@ -676,13 +695,16 @@ interface SceneExtras {
   roads: SceneRoad[];
 }
 
+const NO_TREES: number[] = [];
+
 function parseScene(v: unknown): SceneExtras | null {
   if (typeof v !== "object" || v === null) return null;
   const { trees, roads } = v as { trees?: unknown; roads?: unknown };
   if (!Array.isArray(trees) || !Array.isArray(roads)) return null;
   const isRoad = (r: unknown): r is SceneRoad =>
     typeof r === "object" && r !== null && typeof (r as SceneRoad).w === "number" && typeof (r as SceneRoad).o === "number" && Array.isArray((r as SceneRoad).p);
-  return { trees: trees as number[], roads: roads.filter(isRoad) };
+  const real = roads.filter(isRoad);
+  return { trees: treesOffRoads(trees as number[], real), roads: real };
 }
 
 /** The real ground in studio coordinates: height of the scene's own 0 above the sea, and the ground at a point. */
@@ -706,6 +728,8 @@ interface SceneProps extends CityStudioProps {
   modelUrl: string | null;
   onModelReady: (url: string) => void;
   extras: SceneExtras | null;
+  facts: StreetFacts | null;
+  trees: number[];
   /** The named streets of the open district (null while loading). */
   streets: Street[] | null;
   streetNames: boolean;
@@ -951,7 +975,7 @@ function defaultFootprint([x, z]: Pt): Pt[] {
   return [[x - s, z - s], [x + s, z - s], [x + s, z + s], [x - s, z + s]];
 }
 
-function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, streets, streetNames, pickedStreet, streetLayer, onPickStreet, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
+function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, facts, trees, streets, streetNames, pickedStreet, streetLayer, onPickStreet, city, center, radius, towers, skip, hover, onHover, labels, labelEls, messageEl, onBuildingHover, focus, onFocus, districtIndex, districtItems, buildings, look, heights, lift, district, lowGpu, onTilesError, onGoogleAttribution, googleMapsKey, selectedTowerId, selectedFloor, hour, homeSignal, onSelectTower, onSelectFloor }: SceneProps) {
   const controls = useRef<CameraControls>(null);
   const lightPreset = presetAt(hour);
   const light = lightAt(hour);
@@ -1154,14 +1178,15 @@ function Scene({ area, terrain, lite, standIn, modelUrl, onModelReady, extras, s
           <Suspense fallback={procedural}>
             {ground && (
               <group position-y={-terrain.datum}>
-                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} lightKey={Math.round(hour * 2)} names={districtIndex} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
+                <DistrictModel key={modelUrl} url={modelUrl} onReady={onModelReady} meta={district} ground={ground} buildings={districtItems} center={center} windows={light.windows} lightKey={Math.round(hour * 2)} names={districtIndex} ownLamps={facts !== null && hasOwnLamps(area)} onBuildingHover={onBuildingHover} onBuildingPick={onFocus} />
               </group>
             )}
             {extras && ground && (
               <group position={districtAt}>
-                <Trees trees={extras.trees} ground={ground} />
+                <Trees trees={trees} ground={ground} />
                 <Traffic roads={extras.roads} ground={ground} />
                 {districtItems && !lowGpu && <StreetLife roads={extras.roads} buildings={districtItems} ground={ground} />}
+                {districtItems && facts && <StreetDetails area={area} facts={facts} roads={extras.roads} buildings={districtItems} ground={ground} />}
               </group>
             )}
           </Suspense>
