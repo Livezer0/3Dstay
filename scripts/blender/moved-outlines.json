@@ -1,0 +1,19 @@
+{
+ "_about": "Map outlines that stand in the wrong place, moved by [metres east, metres north]. Only with a photo or a source; read by build_district.py.",
+ "buildings": {
+  "way/768482293": {
+   "move": [
+    -12.0,
+    7.7
+   ],
+   "src": "Manila_006 and Manila_077: its south-east corner read in both stands 12 m farther W and 7.7 m farther N than on the map (rays miss each other by about 3 px, so within 3 m). La Granda Mansion next to it is off the same way."
+  },
+  "way/768482294": {
+   "move": [
+    -12.0,
+    7.7
+   ],
+   "src": "Shares a wall with way/768482293 on the map and is moved with it; not seen itself."
+  }
+ }
+}
