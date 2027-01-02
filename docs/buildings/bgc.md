@@ -12,7 +12,7 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Grand Hyatt Manila | hotel | 260 | 66 | published | [way/580263354](https://www.openstreetmap.org/way/580263354) |
-| 2 | Shangri-La at the Fort | hotel | 233 | 61 | measured in an aerial photo | [way/469845356](https://www.openstreetmap.org/way/469845356) |
+| 2 | Shangri-La at the Fort | hotel | 232 | 61 | measured in an aerial photo | [way/469845356](https://www.openstreetmap.org/way/469845356) |
 | 3 | The Suites at One Bonifacio High Street | apartments | 226 | 63 | measured in an aerial photo | [way/203910666](https://www.openstreetmap.org/way/203910666) |
 | 4 | Fort Victoria | apartments | 191 | 6 | OSM height | [way/35826504](https://www.openstreetmap.org/way/35826504) |
 | 5 | Infinity Tower | apartments | 190 | 49 | measured in an aerial photo | [way/32080498](https://www.openstreetmap.org/way/32080498) |
