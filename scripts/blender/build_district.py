@@ -3489,6 +3489,10 @@ def build(data, bounds, mats, styles=None, cover_path=None):
                     total = checked.draw(sys.modules[__name__], b_mb, r_mb, mats, ring, spec)
                     counts["buildings"] += 1
                     counts["checked"] = counts.get("checked", 0) + 1
+                    if "rename" in spec:  # the map has another building's name and floors here
+                        t = {k: v for k, v in t.items() if k not in ("name", "alt_name", "building:levels")}
+                        t.update({"name": spec["rename"]} if spec["rename"] else {})
+                        t.update({"building:levels": str(spec["floors"])} if spec.get("floors") else {})
                     records.append(building_record(t, ring, total, oid, otype, styles.get(f"{otype}/{oid}")))
                     note_shape(shapes, f"{otype}/{oid}", b_mb.log, ring, total)
                     return
@@ -3875,12 +3879,12 @@ def add_from_photos(data, name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra-buildings.json")
     with open(path) as f:
         extra = json.load(f).get(name, [])
-    gone = {r for e in extra for r in e.get("replaces", [])}
+    gone = {r for e in [*extra, *checked.read().values()] for r in e.get("replaces", [])}
     kept = [el for el in data.get("elements", []) if f"{el.get('type')}/{el.get('id')}" not in gone]
     for e in extra:
         kept.append({"type": "way", "id": e["id"], "tags": e["tags"],
                      "geometry": [{"lat": lat, "lon": lon} for lat, lon in e["ring"] + e["ring"][:1]]})
-    if extra:
+    if extra or gone:
         log(f"added from photos: {len(extra)} shapes, {len(gone)} outdated ones left out")
     return {**data, "elements": kept}
 

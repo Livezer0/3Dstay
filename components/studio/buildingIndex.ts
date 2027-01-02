@@ -144,9 +144,20 @@ export class FootprintRaster {
     // the biggest first: a tower on its podium is the more specific one
     const order = items.map((b, i) => [polygonArea(b.pts), i] as const).sort((a, b) => b[0] - a[0]);
     for (const [, i] of order) this.fill(items[i].pts, i + 1);
+    // where a corrected building and an uncorrected neighbour overlap, the corrected one is right: else part of it would
+    // stand on the neighbour's ground. A building whose middle lies inside it (a tower on its podium) stays on top.
+    for (const [, i] of order) {
+      if (!items[i].checked) continue;
+      this.fill(items[i].pts, i + 1, (id) => {
+        const other = items[id - 1];
+        return other.checked || pointInPolygon(centroid(other.pts), items[i].pts);
+      });
+    }
   }
 
-  private fill(pts: Pt[], id: number) {
+  /** Marks the cells of a building; `keep` says which buildings already there stay. */
+  private fill(pts: Pt[], id: number, keep?: (id: number) => boolean) {
+    const stays = new Map<number, boolean>();
     const z0 = Math.min(...pts.map((p) => p[1])), z1 = Math.max(...pts.map((p) => p[1]));
     for (let j = Math.floor(z0) - this.z0; j <= Math.floor(z1) - this.z0; j++) {
       const z = this.z0 + j + 0.5;
@@ -157,7 +168,14 @@ export class FootprintRaster {
       }
       hits.sort((a, b) => a - b);
       for (let q = 0; q + 1 < hits.length; q += 2) {
-        for (let i = Math.max(0, Math.ceil(hits[q] - this.x0 - 0.5)); i <= hits[q + 1] - this.x0 - 0.5 && i < this.w; i++) this.cells[j * this.w + i] = id;
+        for (let i = Math.max(0, Math.ceil(hits[q] - this.x0 - 0.5)); i <= hits[q + 1] - this.x0 - 0.5 && i < this.w; i++) {
+          const at = j * this.w + i, now = this.cells[at];
+          if (keep && now && now !== id) {
+            if (!stays.has(now)) stays.set(now, keep(now));
+            if (stays.get(now)) continue;
+          }
+          this.cells[at] = id;
+        }
       }
     }
   }

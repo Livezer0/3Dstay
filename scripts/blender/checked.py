@@ -11,6 +11,8 @@ checked/<slug>.json: {"buildings": {"way/123": {
   "h":       main roof over the street in metres; "top": the highest point, when something stands on the roof
   "src":     where the height comes from: photo | published | osm-height | satellite
   "floors":  published or counted number of storeys
+  "replaces": ["way/456", ...], other shapes the map has for the same building, left out of the model
+  "rename":  the right name when the map has another building's name here ("" when it has none); "floors" then replaces the map's
   "outline": [[lat, lon], ...], only when the map's outline is wrong
   "at":      [lat, lon] all metres below are measured from; without it from the middle of the outline's corners
   "looks":   {"tower": {facade, wall, glass, pattern, accent, accent_as: bands}, ...}, keys as in styles/
@@ -39,7 +41,8 @@ A tier: {"top": 64.5, "bottom": the top of the one before, "look": "tower",
   "balconies": [{"side": "270", "at": [[from, to], ...] in metres along the side, "depth": 0.9, "edge": depth at their ends,
            "rail": 1.0, "color": slab, "rail_color": "#..."}]  one with a rounded front at every storey of the tier
   "roof": colour, "parapet": metres, "rim": its colour, "slope": {"down": "NE", "drop": 6}, "cone": metres it rises to its middle,
-  "mansard": [metres its steep sides lean in, metres they rise to a flat top]}
+  "mansard": [metres its steep sides lean in, metres they rise to a flat top]
+  "taper": [[east, north], ...] the corners at the tier's top, one for each in "ring": a steep mansard, all in the roof's colour}
 """
 
 import json
@@ -335,6 +338,18 @@ def leaning(ring, i, lean):
     return bx + (n[0] + m[0]) * k, by + (n[1] + m[1]) * k
 
 
+def mansard(roofs, low, high, z0, z1, paint):
+    """A roof whose sides lean in from one ring of corners to another."""
+    if len(low) != len(high):
+        raise ValueError("a tier's taper needs a corner for each corner of its ring")
+    for i in range(len(low)):
+        j = (i + 1) % len(low)
+        run = math.dist(low[i], low[j])
+        roofs.quad((*low[i], z0), (*low[j], z0), (*high[j], z1), (*high[i], z1), paint,
+                   ((0, 0), (run / 10, 0), (run / 10, (z1 - z0) / 10), (0, (z1 - z0) / 10)))
+    roofs.face([(x, y, z1) for x, y in high], [(x / 10, y / 10) for x, y in high], paint)
+
+
 def draw(bd, mb, roofs, mats, outline, spec):
     """bd: the build_district module, for its geometry helpers. Returns the height to list the building at."""
     low = 0.0
@@ -345,6 +360,12 @@ def draw(bd, mb, roofs, mats, outline, spec):
         z0, z1 = float(tier.get("bottom", low)), float(tier["top"])
         if len(ring) < 3 or z1 <= z0:
             raise ValueError(f"checked/{spec['batch']}: a tier of {spec.get('name')} is empty ({z0}-{z1} m)")
+        if tier.get("taper"):
+            mansard(roofs, ring, tier_ring(bd, outline, {"ring": tier["taper"]}, at), z0, z1, mats.roof_paint(tier.get("roof") or "#8a8a86"))
+            if mb.log is not None:
+                mb.log.append((ring, z0, z1))
+            low = z1
+            continue
         walls = Walls(bd, mb, mats, spec, ring, tier, z0, z1)
         walls.draw()
         if mb.log is not None:
