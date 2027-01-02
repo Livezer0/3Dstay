@@ -4,17 +4,17 @@ Of the 2,410 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 448 |
+| Front and roof | 452 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 526 |
+| The front, not the roof | 527 |
 | Only the lower floors | 99 |
-| Nothing usable | 1309 |
+| Nothing usable | 1304 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 395
+## Not sure about anything: 390
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -107,7 +107,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | North Tower | Ortigas | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.570067,121.066974) |  |
 | The Sapphire Bloc | Ortigas | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.587708,121.062824) |  |
 | 168 Residences - Tower 2 | Binondo | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.605596,120.971189) |  |
-| Philippine Stock Exchange | BGC | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.551273,121.047135) |  |
 | Maple at Verdant Towers | Pasig | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.588350,121.077072) |  |
 | Regency at Salcedo | Makati | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.560621,121.022122) |  |
 | The Stratosphere | Makati | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.558571,121.021877) |  |
@@ -134,7 +133,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | One Legacy Grandsuites | Binondo | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.604344,120.977626) |  |
 | Somerset | Makati | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.561205,121.022438) |  |
 | Salcedo SkySuites | Makati | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.561797,121.023418) |  |
-| Philippine Stock Exchange | BGC | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.551275,121.047087) | [Commons](https://commons.wikimedia.org/wiki/Category:Philippine_Stock_Exchange) |
 | West Residences | San Juan | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.607062,121.034390) |  |
 | The Trade and Financial Tower | BGC | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.553224,121.050631) |  |
 | Ascott Bonifacio Global City Manila | BGC | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.550566,121.046821) |  |
@@ -258,7 +256,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Antel Global Business Center | Ortigas | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.583910,121.062839) |  |
 | Pacific Skyloft Residences | Binondo | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.612772,120.990322) |  |
 | The Luxe Residences | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.550899,121.046269) |  |
-| Evergreen Tower | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.551550,121.044395) |  |
 | Mosaic Tower | Makati | 83 m | [open](https://www.google.com/maps/search/?api=1&query=14.552677,121.018204) |  |
 | Juan Luna Logistics Center | Binondo | 83 m | [open](https://www.google.com/maps/search/?api=1&query=14.604418,120.971376) |  |
 | Gloria | Makati | 83 m | [open](https://www.google.com/maps/search/?api=1&query=14.552363,121.017467) |  |
@@ -326,8 +323,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Meiling Tower | Binondo | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.606139,120.976787) |  |
 | Saint Joseph Multi-Purpose Building | San Juan | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.603448,121.031661) |  |
 | Torre de Florencia | Caloocan | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.654027,120.982935) |  |
-| Bauhinia Tower | BGC | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.552060,121.044428) |  |
-| Agoho Tower | BGC | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.551859,121.044879) |  |
 | Common Goal Tower | Alabang | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.425926,121.025976) |  |
 | D'Ace Plaza | Ortigas | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.573275,121.058979) |  |
 | Marc 2000 Tower | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.570522,120.991076) |  |
@@ -438,7 +433,7 @@ Without a name on the map (40):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 313
+## Not sure about the roof only: 314
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -484,7 +479,6 @@ Without a name on the map (40):
 | Tower B | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.575168,121.051757) |  |
 | Tower A | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.574562,121.051035) |  |
 | 1322 Golden Empire Tower | Malate | 165 m | [open](https://www.google.com/maps/search/?api=1&query=14.576279,120.979814) |  |
-| Bellagio 3 | BGC | 164 m | [open](https://www.google.com/maps/search/?api=1&query=14.551593,121.043802) |  |
 | Grand Hyatt Manila Residences South | BGC | 164 m | [open](https://www.google.com/maps/search/?api=1&query=14.555846,121.051620) |  |
 | One Uptown Residence | BGC | 163 m | [open](https://www.google.com/maps/search/?api=1&query=14.556842,121.052985) |  |
 | UnionBank Plaza | Ortigas | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.587121,121.063466) | [Commons](https://commons.wikimedia.org/wiki/Category:UnionBank_Plaza) |
@@ -684,6 +678,7 @@ Without a name on the map (40):
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
 | Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
+| Forbeswood Heights (Evergreen Tower) | BGC | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.551547,121.044422) |  |
 | PET Plans Tower | BGC | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.562093,121.042763) |  |
 | Gilmore Heights | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.611290,121.035753) |  |
 | Tower 1 | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.610342,121.046673) |  |
@@ -720,9 +715,10 @@ Without a name on the map (40):
 | One Griffinstone | Alabang | 71 m | [open](https://www.google.com/maps/search/?api=1&query=14.418909,121.036640) |  |
 | Future Point Plaza Suites | Quezon City | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.638832,121.031874) |  |
 | Regina Garden ll | Binondo | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.601399,120.973471) |  |
+| Forbeswood Heights (Agoho Tower) | BGC | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.551880,121.044879) |  |
+| Bauhinia Tower | BGC | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.552060,121.044428) |  |
 | Strata 2000 | Ortigas | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.587174,121.062077) |  |
 | Sunville Trading | Binondo | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.597651,120.969780) |  |
-| Sun Life Centre | BGC | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.547818,121.046161) |  |
 | HHIC Building | BGC | 69 m | [open](https://www.google.com/maps/search/?api=1&query=14.558476,121.056946) |  |
 | Studio City Tower 3 | Alabang | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.424968,121.033793) |  |
 | Platinum 2000 | Cubao | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.605996,121.055977) |  |
