@@ -56,9 +56,9 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | 15 | The Curve | office | 132 | 32 | measured in an aerial photo | [way/66405486](https://www.openstreetmap.org/way/66405486) |
 | 16 | East Tower | apartments | 132 | 41 | measured in an aerial photo | [way/72861479](https://www.openstreetmap.org/way/72861479) |
 | 17 | NAC Tower | office | 131 | 6 | OSM height | [way/203893622](https://www.openstreetmap.org/way/203893622) |
-| 18 | Philippine Stock Exchange |  | 128 | 30 | measured in an aerial photo | [way/1069827306](https://www.openstreetmap.org/way/1069827306) |
-| 19 | Park Triangle Corporate Plaza, North Tower | office | 128 | 30 | OSM height | [way/783121691](https://www.openstreetmap.org/way/783121691) |
-| 20 | Six/NEO | office | 127 | 28 | OSM height | [way/66405543](https://www.openstreetmap.org/way/66405543) |
+| 18 | Park Triangle Corporate Plaza, North Tower | office | 128 | 30 | OSM height | [way/783121691](https://www.openstreetmap.org/way/783121691) |
+| 19 | Six/NEO | office | 127 | 28 | OSM height | [way/66405543](https://www.openstreetmap.org/way/66405543) |
+| 20 | Philippine Stock Exchange |  | 126 | 30 | measured in an aerial photo | [way/1069827306](https://www.openstreetmap.org/way/1069827306) |
 | 21 | World Commerce Place | office | 126 | 28 | measured in an aerial photo | [way/763416701](https://www.openstreetmap.org/way/763416701) |
 | 22 | The Verve Residences One | apartments | 126 | ~41 | measured in an aerial photo | [way/1070584580](https://www.openstreetmap.org/way/1070584580) |
 | 23 | One World Place |  | 122 | 31 | OSM height | [way/469658015](https://www.openstreetmap.org/way/469658015) |

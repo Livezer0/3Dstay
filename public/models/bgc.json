@@ -29,7 +29,7 @@
     "sites": 27,
     "measured_walls": 21,
     "osm_coloured": 5,
-    "checked": 73,
+    "checked": 74,
     "raised_parts": 1,
     "beaches": 49,
     "plazas": 2,
@@ -40,7 +40,7 @@
     "lot_trees": 3311,
     "car_parks": 36,
     "parked_cars": 2321,
-    "roof_items": 1598,
+    "roof_items": 1592,
     "sidewalk_km": 113.2,
     "crossings": 753,
     "lamps": 705,
@@ -48,7 +48,7 @@
     "median_km": 20.4,
     "shrubs": 4415
   },
-  "sizeBytes": 9305500,
-  "generatedAt": "2027-01-02T13:45:06Z",
+  "sizeBytes": 9328224,
+  "generatedAt": "2027-01-02T14:15:15Z",
   "attribution": "Map data (c) OpenStreetMap contributors; some heights: Google Open Buildings (CC BY 4.0); ground cover: modified Copernicus Sentinel data 2026, ESA WorldCover (CC BY 4.0)"
 }
