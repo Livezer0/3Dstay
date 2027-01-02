@@ -5,12 +5,16 @@ import { cronSecret } from "@/lib/env";
 const STATUS: Record<RepoErrorCode, number> = {
   not_found: 404,
   not_bookable: 422,
+  invalid_dates: 422,
+  invalid_guest: 422,
   dates_unavailable: 409,
   too_many_guests: 422,
   invalid_transition: 409,
   forbidden: 403,
   unauthenticated: 401,
   storage_failed: 502,
+  rate_limited: 429,
+  payments_unavailable: 503,
   db_error: 500,
 };
 

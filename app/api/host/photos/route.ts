@@ -1,9 +1,10 @@
 import { handleError, jsonError, readJson, str } from "@/lib/api";
+import { genuineFile } from "@/lib/files";
 import { requireOwnedUnit } from "@/lib/host";
 import { getRepo } from "@/lib/repo";
 import { MAX_PHOTOS } from "@/lib/listing";
 
-const TYPES = ["image/jpeg", "image/png", "image/webp"];
+const TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 5 * 1024 * 1024;
 
 /** Add one photo to a unit (form fields: unitId, photo). The dashboard shrinks photos before sending them. */
@@ -18,10 +19,12 @@ export async function POST(request: Request) {
     const repo = getRepo();
     const unit = await requireOwnedUnit(repo, str(form.get("unitId"), 100) ?? "");
     const photo = form.get("photo");
-    if (!(photo instanceof File) || !TYPES.includes(photo.type)) return jsonError("Photos must be JPEG, PNG or WebP", 422);
+    if (!(photo instanceof File) || !TYPES.has(photo.type)) return jsonError("Photos must be JPEG, PNG or WebP", 422);
     if (photo.size === 0 || photo.size > MAX_BYTES) return jsonError("A photo can be up to 5 MB", 422);
+    const genuine = await genuineFile(photo, TYPES);
+    if (!genuine) return jsonError("This file is not a readable photo", 422);
     if (unit.photos.length >= MAX_PHOTOS) return jsonError(`A unit can have up to ${MAX_PHOTOS} photos`, 422);
-    return Response.json({ unit: await repo.addUnitPhoto(unit, photo) }, { status: 201 });
+    return Response.json({ unit: await repo.addUnitPhoto(unit, genuine) }, { status: 201 });
   } catch (err) {
     return handleError(err);
   }

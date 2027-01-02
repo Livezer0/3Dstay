@@ -11,8 +11,7 @@ export async function getDiscoveryData(): Promise<DiscoveryData> {
   return {
     towers,
     listings: units.map((unit) => ({
-      // this goes to every visitor: the host's private calendar address stays here
-      unit: { ...unit, airbnb_ical_url: null, sync_error: null },
+      unit,
       blocked: blocks
         .filter((b) => b.unit_id === unit.id)
         .map((b) => ({ start: b.start_date, end: b.end_date }))

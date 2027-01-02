@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { safeNext } from "@/lib/safe-next";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
 export function LoginForm() {
   const params = useSearchParams();
-  const next = params.get("next") ?? "/host";
-  const safeNext = /^\/(?![/\\])/.test(next) ? next : "/host";
+  const next = safeNext(params.get("next"));
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(params.get("error"));
   const supabase = getBrowserSupabase();
@@ -16,7 +16,7 @@ export function LoginForm() {
   if (!supabase) {
     return (
       <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-        Demo mode: sign-in isn&apos;t needed. <Link href={safeNext} className="font-medium underline">Continue</Link>
+        Demo mode: sign-in isn&apos;t needed. <Link href={next} className="font-medium underline">Continue</Link>
       </p>
     );
   }
@@ -29,7 +29,7 @@ export function LoginForm() {
     setError(null);
     const { error: err } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
     });
     if (err) {
       setError(err.message);

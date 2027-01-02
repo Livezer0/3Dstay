@@ -485,6 +485,7 @@ export const MOCK_UNITS: Unit[] = SEEDS.map(
       photos,
       // A few demo stays point at the local demo feed so iCal sync can be tried offline.
       airbnb_ical_url: type === "stay" && i % 4 === 0 ? `/api/ical/demo-airbnb/${id}` : null,
+      unit_number: `${floor}${String((i % 8) + 1).padStart(2, "0")}`,
       last_synced_at: null,
       sync_status: "never",
       sync_error: null,

@@ -10,8 +10,8 @@ export async function requireHost(repo: Repo): Promise<string> {
 
 export async function requireOwnedUnit(repo: Repo, unitId: string): Promise<Unit> {
   const hostId = await requireHost(repo);
-  const unit = await repo.getUnit(unitId);
-  if (!unit) throw new RepoError("not_found", "Unit not found");
-  if (unit.host_id !== hostId) throw new RepoError("forbidden", "You don't manage this unit");
-  return unit;
+  const own = (await repo.listUnitsByHost(hostId)).find((u) => u.id === unitId);
+  if (own) return own;
+  if (await repo.getUnit(unitId)) throw new RepoError("forbidden", "You don't manage this unit");
+  throw new RepoError("not_found", "Unit not found");
 }

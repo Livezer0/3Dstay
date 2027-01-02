@@ -18,7 +18,10 @@ export interface IcalEvent {
 
 export interface IcalParseResult {
   events: IcalEvent[];
+  /** Left out on purpose: cancelled events. */
   skipped: { uid: string | null; reason: string }[];
+  /** Events that could not be read. While there are any, nothing already blocked may be removed. */
+  problems: { uid: string | null; reason: string }[];
 }
 
 /** Undo RFC 5545 line folding (CRLF/LF followed by a space or tab). */
@@ -72,9 +75,13 @@ export function parseIcal(text: string): IcalParseResult {
   if (!lines.some((l) => l.trim().toUpperCase() === "BEGIN:VCALENDAR")) {
     throw new Error("Not an iCalendar feed (missing BEGIN:VCALENDAR)");
   }
+  if (lines.findLast((l) => l.trim())?.trim().toUpperCase() !== "END:VCALENDAR") {
+    throw new Error("The calendar arrived incomplete (it stops before END:VCALENDAR). Nothing was changed");
+  }
 
   const byUid = new Map<string, IcalEvent>();
   const skipped: IcalParseResult["skipped"] = [];
+  const problems: IcalParseResult["problems"] = [];
   let current: Map<string, ContentLine> | null = null;
   let depth = 0; // nested components inside VEVENT (e.g. VALARM)
 
@@ -83,6 +90,7 @@ export function parseIcal(text: string): IcalParseResult {
     if (!line) continue;
     const upper = line.toUpperCase();
     if (upper === "BEGIN:VEVENT") {
+      if (current) problems.push({ uid: current.get("UID")?.value.trim() || null, reason: "event without END:VEVENT" });
       current = new Map();
       depth = 0;
       continue;
@@ -98,7 +106,7 @@ export function parseIcal(text: string): IcalParseResult {
       const uid = ev.get("UID")?.value.trim() || null;
       const status = ev.get("STATUS")?.value.trim().toUpperCase();
       if (!uid) {
-        skipped.push({ uid: null, reason: "VEVENT without UID" });
+        problems.push({ uid: null, reason: "event without UID" });
         continue;
       }
       if (status === "CANCELLED") {
@@ -109,16 +117,24 @@ export function parseIcal(text: string): IcalParseResult {
       const dtEnd = ev.get("DTEND");
       const start = dtStart ? parseIcalDate(dtStart.value, dtStart.params) : null;
       if (!start) {
-        skipped.push({ uid, reason: "missing or invalid DTSTART" });
+        problems.push({ uid, reason: "unreadable start date" });
         continue;
       }
-      // DTEND is exclusive. All-day events without DTEND last one day (RFC 5545 §3.6.1).
-      let end = dtEnd ? parseIcalDate(dtEnd.value, dtEnd.params) : addDays(start, 1);
-      if (!end) {
-        skipped.push({ uid, reason: "invalid DTEND" });
+      // DTEND is exclusive. All-day events without DTEND last one day (RFC 5545 §3.6.1), or DURATION if given.
+      const duration = ev.get("DURATION")?.value.trim();
+      const days = duration ? /^\+?P(?:(\d{1,3})W|(\d{1,4})D)$/i.exec(duration) : null;
+      let end = dtEnd
+        ? parseIcalDate(dtEnd.value, dtEnd.params)
+        : duration
+          ? days && addDays(start, days[1] ? Number(days[1]) * 7 : Number(days[2]))
+          : addDays(start, 1);
+      if (!end || end < start) {
+        problems.push({ uid, reason: "unreadable end date" });
         continue;
       }
-      if (end <= start) end = addDays(start, 1);
+      if (end === start) end = addDays(start, 1);
+      // only the first of a repeating event is blocked below: say so instead of passing it off as complete
+      if (ev.has("RRULE")) problems.push({ uid, reason: "repeating event" });
       const summary = ev.get("SUMMARY")?.value;
       // Keyed by UID: a repeated UID replaces the earlier occurrence, never merges by dates.
       byUid.set(uid, { uid, start, end, summary: summary ? unescapeText(summary) : null });
@@ -133,7 +149,8 @@ export function parseIcal(text: string): IcalParseResult {
     if (parsed && !current.has(parsed.name)) current.set(parsed.name, parsed);
   }
 
-  return { events: [...byUid.values()], skipped };
+  if (current) problems.push({ uid: null, reason: "event without END:VEVENT" });
+  return { events: [...byUid.values()], skipped, problems };
 }
 
 // ---------------------------------------------------------------------------
@@ -141,7 +158,7 @@ export function parseIcal(text: string): IcalParseResult {
 // ---------------------------------------------------------------------------
 
 function escapeText(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 }
 
 /** Fold lines longer than 75 octets (RFC 5545 §3.1). */

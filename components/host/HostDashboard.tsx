@@ -9,8 +9,12 @@ import { floorsOf, towerIdFor } from "@/lib/buildings";
 import { addDays, formatDate, manilaToday } from "@/lib/dates";
 import { formatPhp } from "@/lib/pricing";
 import { AMENITIES, LISTING_BADGE, LISTING_COLOR, LISTING_LABEL, MAX_PHOTOS, unitPriceLabel } from "@/lib/listing";
+import { onlineBooking } from "@/lib/mode";
+import { ask } from "@/lib/request";
+import { EditUnit, UnitNumberField } from "./EditUnit";
 import { UnitPhotos, uploadPhotos } from "./UnitPhotos";
-import { LISTING_TYPES, type BlockedDate, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
+import { allowedActions, STATUS_LABELS } from "@/lib/payout";
+import { LISTING_TYPES, type BlockedDate, type HostBooking, type Inquiry, type ListingType, type Tower, type Unit } from "@/lib/types";
 
 interface HostData {
   mode: "mock" | "supabase";
@@ -18,6 +22,7 @@ interface HostData {
   units: Unit[];
   blocks: BlockedDate[];
   inquiries: Inquiry[];
+  bookings: HostBooking[];
 }
 
 type LoadState = { kind: "loading" } | { kind: "signed_out" } | { kind: "error"; message: string } | { kind: "ready"; data: HostData };
@@ -32,16 +37,6 @@ const VIEW_OPTIONS = [
   "S · Amenity deck & gardens",
   "Interior / courtyard",
 ];
-
-async function errorMessage(res: Response): Promise<string> {
-  try {
-    const body = (await res.json()) as { error?: string; fields?: Record<string, string> };
-    const fields = body.fields ? Object.values(body.fields).join(" · ") : "";
-    return [body.error, fields].filter(Boolean).join(": ") || `Request failed (${res.status})`;
-  } catch {
-    return `Request failed (${res.status})`;
-  }
-}
 
 export function syncLabel(unit: Unit, now: number): { text: string; tone: "ok" | "error" | "idle" } {
   if (unit.sync_status === "error") return { text: "Sync error", tone: "error" };
@@ -58,11 +53,18 @@ export function HostDashboard() {
   // Set on load (not during prerender) so the page shell stays static.
   const [now, setNow] = useState(0);
 
+  /** Why the newest reload failed, while the page still shows what it had. */
+  const [stale, setStale] = useState<string | null>(null);
+
   const load = useCallback(async () => {
-    const res = await fetch("/api/host/units", { cache: "no-store" });
+    const res = await ask<HostData>("/api/host/units");
     if (res.status === 401) return setState({ kind: "signed_out" });
-    if (!res.ok) return setState({ kind: "error", message: await errorMessage(res) });
-    setState({ kind: "ready", data: (await res.json()) as HostData });
+    if (!res.ok) {
+      setStale(res.error);
+      return setState((s) => (s.kind === "ready" ? s : { kind: "error", message: res.error }));
+    }
+    setStale(null);
+    setState({ kind: "ready", data: res.data });
     setNow(Date.now());
   }, []);
 
@@ -82,11 +84,12 @@ export function HostDashboard() {
       </div>
     );
   }
-  if (state.kind === "error") return <p role="alert" className="rounded-xl bg-rose-50 p-4 text-rose-700">{state.message}</p>;
+  if (state.kind === "error") return <RetryNote message={state.message} onRetry={load} />;
 
   const { data } = state;
   return (
     <div className="space-y-10">
+      {stale && <RetryNote message={`This page may be out of date. ${stale}`} onRetry={load} />}
       {data.mode === "mock" && (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Demo mode: you&apos;re signed in as the demo host and changes live in server memory until restart. Units with a demo Airbnb feed can be synced offline.
@@ -105,6 +108,7 @@ export function HostDashboard() {
                 tower={data.towers.find((t) => t.id === u.tower_id)}
                 blocks={data.blocks.filter((b) => b.unit_id === u.id)}
                 inquiries={data.inquiries.filter((q) => q.unit_id === u.id)}
+                bookings={data.bookings.filter((b) => b.unit_id === u.id)}
                 now={now}
                 onChanged={load}
               />
@@ -117,15 +121,41 @@ export function HostDashboard() {
   );
 }
 
+function RetryNote({ message, onRetry }: { message: string; onRetry: () => Promise<void> }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-rose-50 p-4 text-rose-700">
+      <span>{message}</span>
+      <button type="button" disabled={busy} onClick={async () => { setBusy(true); await onRetry(); setBusy(false); }} className="rounded-full bg-rose-600 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-50">{busy ? "Trying…" : "Try again"}</button>
+    </div>
+  );
+}
+
 const SOURCE_STYLE: Record<BlockedDate["source"], { label: string; cls: string }> = {
   native: { label: "Manila3D booking", cls: "bg-emerald-100 text-emerald-900" },
   manual: { label: "Manual block", cls: "bg-neutral-200 text-neutral-800" },
   airbnb_ical: { label: "Airbnb (imported)", cls: "bg-rose-100 text-rose-900" },
 };
 
-function UnitRow({ unit, tower, blocks, inquiries, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; now: number; onChanged: () => Promise<void> }) {
+function UnitRow({ unit, tower, blocks, inquiries, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
   if (unit.listing_type !== "stay") return <InquiryUnitRow unit={unit} tower={tower} inquiries={inquiries} onChanged={onChanged} />;
-  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} now={now} onChanged={onChanged} />;
+  return <StayUnitRow unit={unit} tower={tower} blocks={blocks} inquiries={inquiries} bookings={bookings} now={now} onChanged={onChanged} />;
+}
+
+function InquiryList({ inquiries }: { inquiries: Inquiry[] }) {
+  return (
+    <ul className="mt-4 divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
+      {inquiries.map((q) => (
+        <li key={q.id} className="py-3 text-sm">
+          <p className="font-medium">{q.name} · <a className="underline" href={`mailto:${q.email}`}>{q.email}</a> · <a className="underline" href={`tel:${q.phone.replace(/\s/g, "")}`}>{q.phone}</a></p>
+          {q.check_in && q.check_out && <p className="text-neutral-600">{formatDate(q.check_in)} → {formatDate(q.check_out)} · {q.guests} guest{q.guests === 1 ? "" : "s"}</p>}
+          {q.preferred_viewing_date && <p className="text-neutral-600">Viewing: {formatDate(q.preferred_viewing_date, { weekday: "short", month: "short", day: "numeric" })}</p>}
+          {q.message && <p className="mt-1 text-neutral-700">“{q.message}”</p>}
+          <p className="text-xs text-neutral-400">{new Date(q.created_at).toLocaleString("en-PH")}</p>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tower?: Tower; inquiries: Inquiry[]; onChanged: () => Promise<void> }) {
@@ -140,25 +170,55 @@ function InquiryUnitRow({ unit, tower, inquiries, onChanged }: { unit: Unit; tow
         <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700">{inquiries.length} inquir{inquiries.length === 1 ? "y" : "ies"}</span>
       </div>
       {inquiries.length > 0 ? (
-        <ul className="mt-4 divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
-          {inquiries.map((q) => (
-            <li key={q.id} className="py-3 text-sm">
-              <p className="font-medium">{q.name} · <a className="underline" href={`mailto:${q.email}`}>{q.email}</a> · <a className="underline" href={`tel:${q.phone.replace(/\s/g, "")}`}>{q.phone}</a></p>
-              {q.preferred_viewing_date && <p className="text-neutral-600">Viewing: {formatDate(q.preferred_viewing_date, { weekday: "short", month: "short", day: "numeric" })}</p>}
-              {q.message && <p className="mt-1 text-neutral-700">“{q.message}”</p>}
-              <p className="text-xs text-neutral-400">{new Date(q.created_at).toLocaleString("en-PH")}</p>
-            </li>
-          ))}
-        </ul>
+        <InquiryList inquiries={inquiries} />
       ) : (
         <p className="mt-3 text-sm text-neutral-500">No inquiries yet.</p>
       )}
+      <EditUnit unit={unit} onChanged={onChanged} />
       <UnitPhotos unit={unit} onChanged={onChanged} />
     </li>
   );
 }
 
-function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; now: number; onChanged: () => Promise<void> }) {
+/** Who booked this unit. Only its own host gets these from the server. */
+function UnitBookings({ bookings, now, onChanged }: { bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
+  const [error, setError] = useState<string | null>(null);
+  const shown = bookings.filter((b) => b.payment_status !== "expired" && b.payment_status !== "cancelled").sort((a, b) => b.check_in.localeCompare(a.check_in));
+
+  async function noShow(b: HostBooking) {
+    if (!window.confirm(`Report that ${b.guest_name} never came? They have 24 hours to object before you are paid.`)) return;
+    setError(null);
+    const res = await ask("/api/host/bookings", { method: "POST", json: { bookingId: b.id, action: "no_show" } });
+    if (!res.ok) setError(res.error);
+    await onChanged();
+  }
+
+  return (
+    <div className="mt-4">
+      <p className="mb-2 text-sm font-semibold">Guests ({shown.length})</p>
+      {shown.length === 0 ? (
+        <p className="text-sm text-neutral-500">No bookings yet.</p>
+      ) : (
+        <ul className="divide-y divide-neutral-100 rounded-2xl bg-neutral-50 px-4">
+          {shown.map((b) => (
+            <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+              <div>
+                <p className="font-medium">{b.guest_name} · {b.guests} guest{b.guests > 1 ? "s" : ""}</p>
+                <p className="text-neutral-600">{formatDate(b.check_in)} → {formatDate(b.check_out)} · {formatPhp(b.total_php)} · {STATUS_LABELS[b.payment_status]}</p>
+              </div>
+              {now > 0 && allowedActions(b).includes("no_show") && manilaToday() > b.check_in && (
+                <button type="button" onClick={() => noShow(b)} className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium hover:bg-neutral-100">Guest never came</button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {error && <p role="alert" className="mt-2 text-sm text-rose-600">{error}</p>}
+    </div>
+  );
+}
+
+function StayUnitRow({ unit, tower, blocks, inquiries, bookings, now, onChanged }: { unit: Unit; tower?: Tower; blocks: BlockedDate[]; inquiries: Inquiry[]; bookings: HostBooking[]; now: number; onChanged: () => Promise<void> }) {
   const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -178,29 +238,36 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
   async function sync() {
     setSyncing(true);
     setMessage(null);
-    const res = await fetch("/api/ical/sync", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unitId: unit.id }) });
-    const body = (await res.json()) as { ok?: boolean; error?: string; summary?: { added: number; updated: number; removed: number; conflicts: string[] } };
-    if (body.ok && body.summary) {
-      const s = body.summary;
+    const res = await ask<{ summary: { added: number; updated: number; removed: number; conflicts: string[] } }>("/api/ical/sync", { method: "POST", json: { unitId: unit.id } });
+    if (res.ok) {
+      const s = res.data.summary;
       setMessage(`+${s.added} new, ${s.updated} changed, ${s.removed} removed${s.conflicts.length ? ` · ⚠️ ${s.conflicts.length} overlap a Manila3D booking` : ""}`);
     } else {
-      setMessage(body.error ?? "Sync failed");
+      setMessage(res.error);
     }
     await onChanged();
     setSyncing(false);
   }
 
+  // The box is empty while a date is cleared or half typed
+  const dayAfter = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? addDays(d, 1) : null);
+  function pickStart(start: string) {
+    setBlockStart(start);
+    const next = dayAfter(start);
+    if (next && blockEnd <= start) setBlockEnd(next);
+  }
+
   async function addBlock(e: FormEvent) {
     e.preventDefault();
     setMessage(null);
-    const res = await fetch("/api/host/blocks", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unitId: unit.id, start: blockStart, end: blockEnd, note: "Blocked by host" }) });
-    if (!res.ok) setMessage(await errorMessage(res));
+    const res = await ask("/api/host/blocks", { method: "POST", json: { unitId: unit.id, start: blockStart, end: blockEnd, note: "Blocked by host" } });
+    if (!res.ok) setMessage(res.error);
     await onChanged();
   }
 
   async function removeBlock(id: string) {
-    const res = await fetch(`/api/host/blocks?unitId=${encodeURIComponent(unit.id)}&blockId=${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (!res.ok) setMessage(await errorMessage(res));
+    const res = await ask(`/api/host/blocks?unitId=${encodeURIComponent(unit.id)}&blockId=${encodeURIComponent(id)}`, { method: "DELETE" });
+    if (!res.ok) setMessage(res.error);
     await onChanged();
   }
 
@@ -249,6 +316,15 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
         </div>
       </div>
 
+      {(!onlineBooking() || inquiries.length > 0) && (
+        <div className="mt-4">
+          <p className="mb-2 text-sm font-semibold">Inquiries ({inquiries.length})</p>
+          {inquiries.length > 0 ? <InquiryList inquiries={inquiries} /> : <p className="text-sm text-neutral-500">No inquiries yet.</p>}
+          {inquiries.length > 0 && !onlineBooking() && <p className="mt-2 text-xs text-neutral-500">Reply by email or phone. Once you agree on a stay, block its dates below so nobody else asks for them.</p>}
+        </div>
+      )}
+      {(onlineBooking() || bookings.length > 0) && <UnitBookings bookings={bookings} now={now} onChanged={onChanged} />}
+
       <div className="mt-4">
         <p className="mb-2 text-sm font-semibold">Upcoming blocked dates</p>
         {upcoming.length === 0 ? (
@@ -267,15 +343,16 @@ function StayUnitRow({ unit, tower, blocks, now, onChanged }: { unit: Unit; towe
         )}
         <form onSubmit={addBlock} className="mt-3 flex flex-wrap items-end gap-2 text-sm">
           <label className="flex flex-col text-xs text-neutral-600">From
-            <input type="date" min={today} value={blockStart} onChange={(e) => { setBlockStart(e.target.value); if (blockEnd <= e.target.value) setBlockEnd(addDays(e.target.value, 1)); }} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
+            <input type="date" required min={today} max="2100-12-31" value={blockStart} onChange={(e) => pickStart(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
           </label>
           <label className="flex flex-col text-xs text-neutral-600">Until (checkout morning)
-            <input type="date" min={addDays(blockStart, 1)} value={blockEnd} onChange={(e) => setBlockEnd(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
+            <input type="date" required min={dayAfter(blockStart) ?? today} max="2100-12-31" value={blockEnd} onChange={(e) => setBlockEnd(e.target.value)} className="rounded-lg border border-neutral-300 px-2 py-1 text-sm" />
           </label>
           <button type="submit" className="rounded-full border border-neutral-300 px-4 py-1.5 font-medium hover:bg-neutral-100">Block dates</button>
         </form>
       </div>
       {message && <p className="mt-3 text-sm text-neutral-700" role="status">{message}</p>}
+      <EditUnit unit={unit} onChanged={onChanged} />
       <UnitPhotos unit={unit} onChanged={onChanged} />
     </li>
   );
@@ -325,10 +402,9 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
     const get = (k: string) => String(fd.get(k) ?? "");
     setSaving(true);
     setError(null);
-    const res = await fetch("/api/host/units", {
+    const res = await ask<{ unit: Unit; syncError: string | null }>("/api/host/units", {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
+      json: {
         ...(tower ? { towerId: tower.id } : { buildingId: building?.id, totalFloors: floors }),
         listingType,
         title: get("title"),
@@ -343,19 +419,24 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
         viewOrientation: get("viewOrientation"),
         airbnbIcalUrl: get("airbnbIcalUrl"),
         amenities: fd.getAll("amenities").map(String),
-      }),
+        unitNumber: get("unitNumber"),
+      },
     });
     if (!res.ok) {
       setSaving(false);
-      return setError(await errorMessage(res));
+      return setError(res.error);
     }
-    const { unit } = (await res.json()) as { unit: Unit };
+    const { unit, syncError } = res.data;
     const problem = await uploadPhotos(unit.id, fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0));
     setSaving(false);
     form.reset();
     setChoice(null);
     // the unit is saved either way; photos can be added again from its card
-    setError(problem ? `The unit is listed, but a photo was not added: ${problem}` : null);
+    const notes = [
+      syncError && `The unit is listed, but its Airbnb calendar was not read completely, so dates booked there may still be open here: ${syncError}`,
+      problem && `The unit is listed, but a photo was not added: ${problem}`,
+    ].filter(Boolean);
+    setError(notes.length > 0 ? notes.join(" · ") : null);
     await onCreated();
   }
 
@@ -419,6 +500,7 @@ function AddUnitForm({ towers, onCreated }: { towers: Tower[]; onCreated: () => 
           <label className="text-sm">Floor area (sqm){listingType === "stay" ? ", optional" : ""}<input name="floorAreaSqm" type="number" min={10} max={2000} required={listingType !== "stay"} placeholder="42" className={input} /></label>
           <label className="text-sm">Max guests<input name="maxGuests" type="number" required min={1} max={20} defaultValue={2} className={input} /></label>
           <label className="text-sm">Bedrooms (0 = studio)<input name="bedrooms" type="number" required min={0} max={10} defaultValue={1} className={input} /></label>
+          <UnitNumberField />
           {listingType === "stay" && (
             <label className="text-sm sm:col-span-2">Airbnb calendar export URL (.ics), optional
               <input name="airbnbIcalUrl" type="url" placeholder="https://www.airbnb.com/calendar/ical/12345.ics?s=…" className={input} />

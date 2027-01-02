@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   const only = url.searchParams.get("unitId");
   try {
     const repo = getRepo();
-    const units = (await repo.listUnits()).filter((u) => u.listing_type === "stay" && u.airbnb_ical_url && (!only || u.id === only));
+    const units = (await repo.listUnitsToSync()).filter((u) => !only || u.id === only);
     const results = [];
     for (const unit of units) results.push(await syncUnit(repo, unit, url.origin));
     return Response.json({

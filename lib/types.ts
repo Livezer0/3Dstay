@@ -50,6 +50,8 @@ export interface Unit {
   amenities: string[];
   photos: string[];
   airbnb_ical_url: string | null;
+  /** The door number. Private like airbnb_ical_url: only the host and paid guests get it. */
+  unit_number: string | null;
   last_synced_at: string | null;
   sync_status: SyncStatus;
   sync_error: string | null;
@@ -80,7 +82,12 @@ export type PaymentStatus =
   | "paid_held_in_escrow"
   | "checked_in"
   | "payout_released"
-  | "disputed";
+  | "disputed"
+  | "cancelled"
+  | "expired"
+  | "no_show"
+  | "refund_pending"
+  | "refunded";
 
 export interface Booking {
   id: string;
@@ -107,6 +114,45 @@ export interface Booking {
   disputed_at: string | null;
   dispute_reason: string | null;
   created_at: string;
+  /** An unpaid booking holds its dates until then. */
+  expires_at: string | null;
+  cancelled_at: string | null;
+  no_show_at: string | null;
+  /** When and why an admin decided a dispute. */
+  resolved_at: string | null;
+  resolution_note: string | null;
+  refunded_at: string | null;
+  /** Who took the payment; null while unpaid and in demo mode. */
+  payment_provider: string | null;
+  payment_reference: string | null;
+  /** Money came that could not pay for this booking (too late, twice, wrong amount), and when it was sent back. */
+  late_payment_at: string | null;
+  late_refunded_at: string | null;
+}
+
+/** What a host may see of a booking of their unit. */
+export type HostBooking = Pick<Booking, "id" | "unit_id" | "guest_name" | "guests" | "check_in" | "check_out" | "nights" | "total_php" | "payment_status" | "checked_in_at" | "no_show_at" | "expires_at">;
+
+/** A dispute or refund for an admin to handle. */
+export interface AdminCase {
+  booking: Omit<Booking, "access_token">;
+  unitTitle: string;
+  towerName: string;
+}
+
+/** A payment that has to go back to the guest. */
+export interface PendingRefund {
+  provider: string;
+  payment_reference: string;
+  booking_id: string;
+  amount_centavos: number;
+  reason: "late" | "duplicate" | "wrong_amount" | "booking";
+  status: "due" | "sending" | "failed";
+  error: string | null;
+  created_at: string;
+  guest_name: string;
+  guest_email: string;
+  guest_phone: string;
 }
 
 /** A unit as shown in discovery: unit + its tower + public availability. */
@@ -128,11 +174,17 @@ export interface Inquiry {
   phone: string;
   message: string;
   preferred_viewing_date: string | null;
+  /** The stay asked about; null for rentals and units for sale. */
+  check_in: string | null;
+  check_out: string | null;
+  guests: number | null;
   created_at: string;
 }
 
 export interface BookingWithUnit {
   booking: Booking;
+  /** The door number, once the stay is paid. */
+  unitNumber: string | null;
   unit: Unit;
   tower: Tower;
 }
