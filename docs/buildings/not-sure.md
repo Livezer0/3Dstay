@@ -1,20 +1,20 @@
 # Buildings whose design is not confirmed
 
-Of the 2,409 buildings of 24 m and up in the model:
+Of the 2,408 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 418 |
+| Front and roof | 417 |
 | An identical tower next to it | 28 |
-| The front, not the roof | 547 |
+| The front, not the roof | 551 |
 | Only the lower floors | 103 |
-| Nothing usable | 1313 |
+| Nothing usable | 1309 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 394
+## Not sure about anything: 390
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -22,7 +22,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | The Royalton | Ortigas | 240 m | [open](https://www.google.com/maps/search/?api=1&query=14.575861,121.064594) |  |
 | Imperium | Ortigas | 240 m | [open](https://www.google.com/maps/search/?api=1&query=14.575677,121.064185) |  |
 | Corporate Finance Plaza | Ortigas | 226 m | [open](https://www.google.com/maps/search/?api=1&query=14.585681,121.060741) |  |
-| BPI Headquarters | Makati | 224 m | [open](https://www.google.com/maps/search/?api=1&query=14.556408,121.020520) |  |
 | The Rise Makati | Makati | 210 m | [open](https://www.google.com/maps/search/?api=1&query=14.562242,121.013839) |  |
 | Angela Apartments 安吉拉公馆 | Malate | 208 m | [open](https://www.google.com/maps/search/?api=1&query=14.565845,120.985412) |  |
 | Two Central | Makati | 200 m | [open](https://www.google.com/maps/search/?api=1&query=14.559981,121.018025) |  |
@@ -39,7 +38,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | The Connor at Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.603291,121.049197) |  |
 | R Square | Malate | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.562419,120.995489) |  |
 | Twin Oaks Place 1 | Ortigas | 173 m | [open](https://www.google.com/maps/search/?api=1&query=14.578894,121.055835) | [Commons](https://commons.wikimedia.org/wiki/Category:Twin_Oaks_Place) |
-| Enterprise Center | Makati | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.556070,121.021008) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Enterprise_Center) |
 | Eton Westend Square | Makati | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.561244,121.011824) |  |
 | Glam Residences | Quezon City | 169 m | [open](https://www.google.com/maps/search/?api=1&query=14.635180,121.042369) |  |
 | Altaire Tower | Makati | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.563094,121.018248) |  |
@@ -71,7 +69,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | SM Light Mall | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.573671,121.049046) |  |
 | Lee Gardens Commercial Center | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.587739,121.046283) |  |
 | East of Galleria | Ortigas | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.588495,121.060827) |  |
-| The Eton Residences | Makati | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553976,121.020306) |  |
 | Avant Apartments at The Fort | BGC | 145 m | [open](https://www.google.com/maps/search/?api=1&query=14.549364,121.044840) |  |
 | Sugi Tower | Ortigas | 144 m | [open](https://www.google.com/maps/search/?api=1&query=14.576256,121.044703) |  |
 | Victoria Station I | Quezon City | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.634919,121.043032) |  |
@@ -165,7 +162,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Blue Sapphire Residences | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553858,121.044413) |  |
 | Crescent Park Residences | BGC | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553292,121.044232) |  |
 | Torre Central | Binondo | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.606812,120.990523) |  |
-| Makati Diamond Residences | Makati | 107 m | [open](https://www.google.com/maps/search/?api=1&query=14.553894,121.020883) |  |
 | Paseo Parkview Suites | Makati | 106 m | [open](https://www.google.com/maps/search/?api=1&query=14.558786,121.022724) |  |
 | The Palisades | Makati | 106 m | [open](https://www.google.com/maps/search/?api=1&query=14.554327,121.021415) |  |
 | Spectrum Ortigas | Ortigas | 106 m | [open](https://www.google.com/maps/search/?api=1&query=14.584706,121.062171) |  |
@@ -439,10 +435,11 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 339
+## Not sure about the roof only: 344
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
+| PBCom Tower | Makati | 258 m | [open](https://www.google.com/maps/search/?api=1&query=14.558389,121.019226) | [Commons](https://commons.wikimedia.org/wiki/Category:PBCom_Tower) |
 | Trump Tower at Century City | Makati | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.565174,121.028301) |  |
 | Shangri-La at the Fort | BGC | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.552482,121.046780) |  |
 | South Tower | Makati | 249 m | [open](https://www.google.com/maps/search/?api=1&query=14.558948,121.027127) |  |
@@ -491,6 +488,7 @@ Without a name on the map (41):
 | Victoria de Tomas Morato | Quezon City | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.636539,121.036295) |  |
 | West Gallery Place | BGC | 169 m | [open](https://www.google.com/maps/search/?api=1&query=14.548801,121.051082) |  |
 | AvantGarde Residences | Ortigas | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.583537,121.063373) |  |
+| Enterprise Center | Makati | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.556070,121.021008) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Enterprise_Center) |
 | Grand Hyatt Manila Residences South | BGC | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.555885,121.051662) |  |
 | Tower B | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.575168,121.051757) |  |
 | Tower A | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.574562,121.051035) |  |
@@ -561,6 +559,7 @@ Without a name on the map (41):
 | Regalia Tower Suites C | Cubao | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.616210,121.053524) |  |
 | NAC Tower | BGC | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.552964,121.051432) |  |
 | Makati Executive Tower II | Makati | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.557313,121.008566) | [Commons](https://commons.wikimedia.org/wiki/Category:Makati_Executive_Towers_%28Pio_del_Pilar%2C_Makati_City%29) |
+| The Eton Residences | Makati | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.553976,121.020306) |  |
 | Chimes Greenhills | Cubao | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.605715,121.055261) |  |
 | 168 Residences - Tower 1 | Binondo | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.605052,120.971552) |  |
 | Hinoki Tower | Mandaluyong | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.576379,121.044028) |  |
@@ -581,6 +580,7 @@ Without a name on the map (41):
 | Philippine AXA Life Tower | Makati | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.561484,121.014203) |  |
 | BPI-Philam Life Makati | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.559796,121.017305) |  |
 | City Garden Grand Hotel | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.564766,121.029146) | [Commons](https://commons.wikimedia.org/wiki/Category:City_Garden_Hotel_-_City_Garden_Grand_Hotel_%28Poblacion%2C_Makati%29) |
+| Makati Diamond Residences | Makati | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.553894,121.020883) |  |
 | Three Adriatico Place | Malate | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.575209,120.983547) |  |
 | Skyline Tower 1 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.615462,121.039241) |  |
 | Skyline Tower 2 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.614777,121.039633) |  |
@@ -777,8 +777,8 @@ Without a name on the map (41):
 | Bellagio Residences | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.612863,120.990240) |  |
 | Garden Island Condoville 2 | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.611395,121.037191) |  |
 
-Without a name on the map (6):
+Without a name on the map (7):
 
-[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229)
+[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229), [Makati 61 m](https://www.google.com/maps/search/?api=1&query=14.558995,121.031915)
 
 _Names, positions and heights © OpenStreetMap contributors (ODbL). Links open the map only; no Google imagery is used in the model._

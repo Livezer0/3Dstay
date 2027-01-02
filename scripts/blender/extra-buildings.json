@@ -569,6 +569,45 @@
     ]
    ],
    "note": "One of the two towers of the hotel on Glorietta 4, which the map leaves out; outline from Google Open Buildings 2.5D (2018 to 2022), to about 3 m, and its height."
+  },
+  {
+   "id": 9000000900,
+   "tags": {
+    "landuse": "construction",
+    "construction": "office",
+    "name": "BPI Headquarters"
+   },
+   "ring": [
+    [
+     14.5569508,
+     121.0205206
+    ],
+    [
+     14.5567192,
+     121.020876
+    ],
+    [
+     14.5566061,
+     121.0208955
+    ],
+    [
+     14.556,
+     121.0204612
+    ],
+    [
+     14.5559765,
+     121.0203544
+    ],
+    [
+     14.5561945,
+     121.020012
+    ]
+   ],
+   "replaces": [
+    "way/1071461656",
+    "way/1071461655"
+   ],
+   "note": "T016: BPI Headquarters is a building site: work began in March 2022, completion is planned for the end of 2029 (BusinessWorld, Wikipedia). The 2024 wide photo shows a crane on an open site, the 2025 drone video still shows no tower where 224 m would stand. The finished tower (45 storeys, 224 m) comes back once it stands."
   }
  ],
  "binondo": [
