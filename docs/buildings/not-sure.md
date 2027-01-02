@@ -543,7 +543,7 @@ Without a name on the map (40):
 | Alpha Grandview Condominium | Malate | 135 m | [open](https://www.google.com/maps/search/?api=1&query=14.571385,120.983438) |  |
 | Fame Residences | Ortigas | 134 m | [open](https://www.google.com/maps/search/?api=1&query=14.577391,121.052293) |  |
 | Urban Deca Tower 8990 | Ortigas | 133 m | [open](https://www.google.com/maps/search/?api=1&query=14.578272,121.050930) |  |
-| The Curve | BGC | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.554460,121.046956) |  |
+| The Curve | BGC | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.554462,121.046949) |  |
 | Vista GL Taft | Malate | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.579353,120.986778) |  |
 | Regalia Tower Suites C | Cubao | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.616210,121.053524) |  |
 | NAC Tower | BGC | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.552964,121.051432) |  |

@@ -51329,7 +51329,7 @@
    "blocker": "E and S sides: no photo; plain walls. The lowest 8 m of the N and W sides are behind trees and houses; the panels are drawn down to the street. Outline 11.2 m W of the map, as four photos show (the same shift as its neighbours); size as on the map. The long brown wall E of it (95 m, 18 to 21 m high) is in no map; only its N face is seen, so it is built as a wall 1.5 m thick, and what stands behind it is not known. The mural and signs on it are left out. The dark top on the roof is an L: its N edge and E end are seen in three photos, its S end (51 m from the N wall) only on the W side, and the E side of its back wing not at all. The map gives 72.6 m for the tower; the photos show 92 m of striped wall and 5 m of dark top; no published height was found."
   },
   "way/38063488": {
-   "batch": "BGC-T003",
+   "batch": "FIX1",
    "name": "Bonifacio One Technology Tower",
    "seen": "front",
    "h": 109.5,
@@ -51422,7 +51422,25 @@
        ]
       },
       "188.3": null,
-      "123.8": null
+      "123.8": {
+       "strips": [
+        [
+         0.0,
+         0.17,
+         "dk"
+        ],
+        [
+         0.17,
+         0.69,
+         "lt"
+        ],
+        [
+         0.69,
+         1.0,
+         "dk"
+        ]
+       ]
+      }
      },
      "roof": "#8b8f92",
      "parapet": 0.8,
@@ -52939,6 +52957,1614 @@
        ],
        "color": "#7b8186",
        "out": 0.05
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         4.57,
+         107.9
+        ],
+        [
+         18.56,
+         107.9
+        ],
+        [
+         18.56,
+         109.5
+        ],
+        [
+         4.57,
+         109.5
+        ]
+       ],
+       "color": "#28323a",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         102.85
+        ],
+        [
+         8.6,
+         102.85
+        ],
+        [
+         8.6,
+         104.95
+        ],
+        [
+         6.7,
+         104.95
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         102.85
+        ],
+        [
+         12.52,
+         102.85
+        ],
+        [
+         12.52,
+         104.95
+        ],
+        [
+         10.62,
+         104.95
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         102.85
+        ],
+        [
+         16.71,
+         102.85
+        ],
+        [
+         16.71,
+         104.95
+        ],
+        [
+         14.81,
+         104.95
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         98.82
+        ],
+        [
+         8.6,
+         98.82
+        ],
+        [
+         8.6,
+         100.92
+        ],
+        [
+         6.7,
+         100.92
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         98.82
+        ],
+        [
+         12.52,
+         98.82
+        ],
+        [
+         12.52,
+         100.92
+        ],
+        [
+         10.62,
+         100.92
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         98.82
+        ],
+        [
+         16.71,
+         98.82
+        ],
+        [
+         16.71,
+         100.92
+        ],
+        [
+         14.81,
+         100.92
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         94.79
+        ],
+        [
+         8.6,
+         94.79
+        ],
+        [
+         8.6,
+         96.89
+        ],
+        [
+         6.7,
+         96.89
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         94.79
+        ],
+        [
+         12.52,
+         94.79
+        ],
+        [
+         12.52,
+         96.89
+        ],
+        [
+         10.62,
+         96.89
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         94.79
+        ],
+        [
+         16.71,
+         94.79
+        ],
+        [
+         16.71,
+         96.89
+        ],
+        [
+         14.81,
+         96.89
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         90.76
+        ],
+        [
+         8.6,
+         90.76
+        ],
+        [
+         8.6,
+         92.86
+        ],
+        [
+         6.7,
+         92.86
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         90.76
+        ],
+        [
+         12.52,
+         90.76
+        ],
+        [
+         12.52,
+         92.86
+        ],
+        [
+         10.62,
+         92.86
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         90.76
+        ],
+        [
+         16.71,
+         90.76
+        ],
+        [
+         16.71,
+         92.86
+        ],
+        [
+         14.81,
+         92.86
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         86.73
+        ],
+        [
+         8.6,
+         86.73
+        ],
+        [
+         8.6,
+         88.83
+        ],
+        [
+         6.7,
+         88.83
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         86.73
+        ],
+        [
+         12.52,
+         86.73
+        ],
+        [
+         12.52,
+         88.83
+        ],
+        [
+         10.62,
+         88.83
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         86.73
+        ],
+        [
+         16.71,
+         86.73
+        ],
+        [
+         16.71,
+         88.83
+        ],
+        [
+         14.81,
+         88.83
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         82.7
+        ],
+        [
+         8.6,
+         82.7
+        ],
+        [
+         8.6,
+         84.8
+        ],
+        [
+         6.7,
+         84.8
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         82.7
+        ],
+        [
+         12.52,
+         82.7
+        ],
+        [
+         12.52,
+         84.8
+        ],
+        [
+         10.62,
+         84.8
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         82.7
+        ],
+        [
+         16.71,
+         82.7
+        ],
+        [
+         16.71,
+         84.8
+        ],
+        [
+         14.81,
+         84.8
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         78.67
+        ],
+        [
+         8.6,
+         78.67
+        ],
+        [
+         8.6,
+         80.77
+        ],
+        [
+         6.7,
+         80.77
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         78.67
+        ],
+        [
+         12.52,
+         78.67
+        ],
+        [
+         12.52,
+         80.77
+        ],
+        [
+         10.62,
+         80.77
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         78.67
+        ],
+        [
+         16.71,
+         78.67
+        ],
+        [
+         16.71,
+         80.77
+        ],
+        [
+         14.81,
+         80.77
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         74.64
+        ],
+        [
+         8.6,
+         74.64
+        ],
+        [
+         8.6,
+         76.74
+        ],
+        [
+         6.7,
+         76.74
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         74.64
+        ],
+        [
+         12.52,
+         74.64
+        ],
+        [
+         12.52,
+         76.74
+        ],
+        [
+         10.62,
+         76.74
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         74.64
+        ],
+        [
+         16.71,
+         74.64
+        ],
+        [
+         16.71,
+         76.74
+        ],
+        [
+         14.81,
+         76.74
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         70.61
+        ],
+        [
+         8.6,
+         70.61
+        ],
+        [
+         8.6,
+         72.71
+        ],
+        [
+         6.7,
+         72.71
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         70.61
+        ],
+        [
+         12.52,
+         70.61
+        ],
+        [
+         12.52,
+         72.71
+        ],
+        [
+         10.62,
+         72.71
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         70.61
+        ],
+        [
+         16.71,
+         70.61
+        ],
+        [
+         16.71,
+         72.71
+        ],
+        [
+         14.81,
+         72.71
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         66.58
+        ],
+        [
+         8.6,
+         66.58
+        ],
+        [
+         8.6,
+         68.68
+        ],
+        [
+         6.7,
+         68.68
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         66.58
+        ],
+        [
+         12.52,
+         66.58
+        ],
+        [
+         12.52,
+         68.68
+        ],
+        [
+         10.62,
+         68.68
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         66.58
+        ],
+        [
+         16.71,
+         66.58
+        ],
+        [
+         16.71,
+         68.68
+        ],
+        [
+         14.81,
+         68.68
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         62.55
+        ],
+        [
+         8.6,
+         62.55
+        ],
+        [
+         8.6,
+         64.65
+        ],
+        [
+         6.7,
+         64.65
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         62.55
+        ],
+        [
+         12.52,
+         62.55
+        ],
+        [
+         12.52,
+         64.65
+        ],
+        [
+         10.62,
+         64.65
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         62.55
+        ],
+        [
+         16.71,
+         62.55
+        ],
+        [
+         16.71,
+         64.65
+        ],
+        [
+         14.81,
+         64.65
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         58.52
+        ],
+        [
+         8.6,
+         58.52
+        ],
+        [
+         8.6,
+         60.62
+        ],
+        [
+         6.7,
+         60.62
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         58.52
+        ],
+        [
+         12.52,
+         58.52
+        ],
+        [
+         12.52,
+         60.62
+        ],
+        [
+         10.62,
+         60.62
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         58.52
+        ],
+        [
+         16.71,
+         58.52
+        ],
+        [
+         16.71,
+         60.62
+        ],
+        [
+         14.81,
+         60.62
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         54.49
+        ],
+        [
+         8.6,
+         54.49
+        ],
+        [
+         8.6,
+         56.59
+        ],
+        [
+         6.7,
+         56.59
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         54.49
+        ],
+        [
+         12.52,
+         54.49
+        ],
+        [
+         12.52,
+         56.59
+        ],
+        [
+         10.62,
+         56.59
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         54.49
+        ],
+        [
+         16.71,
+         54.49
+        ],
+        [
+         16.71,
+         56.59
+        ],
+        [
+         14.81,
+         56.59
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         50.46
+        ],
+        [
+         8.6,
+         50.46
+        ],
+        [
+         8.6,
+         52.56
+        ],
+        [
+         6.7,
+         52.56
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         50.46
+        ],
+        [
+         12.52,
+         50.46
+        ],
+        [
+         12.52,
+         52.56
+        ],
+        [
+         10.62,
+         52.56
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         50.46
+        ],
+        [
+         16.71,
+         50.46
+        ],
+        [
+         16.71,
+         52.56
+        ],
+        [
+         14.81,
+         52.56
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         46.43
+        ],
+        [
+         8.6,
+         46.43
+        ],
+        [
+         8.6,
+         48.53
+        ],
+        [
+         6.7,
+         48.53
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         46.43
+        ],
+        [
+         12.52,
+         46.43
+        ],
+        [
+         12.52,
+         48.53
+        ],
+        [
+         10.62,
+         48.53
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         46.43
+        ],
+        [
+         16.71,
+         46.43
+        ],
+        [
+         16.71,
+         48.53
+        ],
+        [
+         14.81,
+         48.53
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         42.4
+        ],
+        [
+         8.6,
+         42.4
+        ],
+        [
+         8.6,
+         44.5
+        ],
+        [
+         6.7,
+         44.5
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         42.4
+        ],
+        [
+         12.52,
+         42.4
+        ],
+        [
+         12.52,
+         44.5
+        ],
+        [
+         10.62,
+         44.5
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         42.4
+        ],
+        [
+         16.71,
+         42.4
+        ],
+        [
+         16.71,
+         44.5
+        ],
+        [
+         14.81,
+         44.5
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         38.37
+        ],
+        [
+         8.6,
+         38.37
+        ],
+        [
+         8.6,
+         40.47
+        ],
+        [
+         6.7,
+         40.47
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         38.37
+        ],
+        [
+         12.52,
+         38.37
+        ],
+        [
+         12.52,
+         40.47
+        ],
+        [
+         10.62,
+         40.47
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         38.37
+        ],
+        [
+         16.71,
+         38.37
+        ],
+        [
+         16.71,
+         40.47
+        ],
+        [
+         14.81,
+         40.47
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         34.34
+        ],
+        [
+         8.6,
+         34.34
+        ],
+        [
+         8.6,
+         36.44
+        ],
+        [
+         6.7,
+         36.44
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         34.34
+        ],
+        [
+         12.52,
+         34.34
+        ],
+        [
+         12.52,
+         36.44
+        ],
+        [
+         10.62,
+         36.44
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         34.34
+        ],
+        [
+         16.71,
+         34.34
+        ],
+        [
+         16.71,
+         36.44
+        ],
+        [
+         14.81,
+         36.44
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         30.31
+        ],
+        [
+         8.6,
+         30.31
+        ],
+        [
+         8.6,
+         32.41
+        ],
+        [
+         6.7,
+         32.41
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         30.31
+        ],
+        [
+         12.52,
+         30.31
+        ],
+        [
+         12.52,
+         32.41
+        ],
+        [
+         10.62,
+         32.41
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         30.31
+        ],
+        [
+         16.71,
+         30.31
+        ],
+        [
+         16.71,
+         32.41
+        ],
+        [
+         14.81,
+         32.41
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         26.28
+        ],
+        [
+         8.6,
+         26.28
+        ],
+        [
+         8.6,
+         28.38
+        ],
+        [
+         6.7,
+         28.38
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         26.28
+        ],
+        [
+         12.52,
+         26.28
+        ],
+        [
+         12.52,
+         28.38
+        ],
+        [
+         10.62,
+         28.38
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         26.28
+        ],
+        [
+         16.71,
+         26.28
+        ],
+        [
+         16.71,
+         28.38
+        ],
+        [
+         14.81,
+         28.38
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         22.25
+        ],
+        [
+         8.6,
+         22.25
+        ],
+        [
+         8.6,
+         24.35
+        ],
+        [
+         6.7,
+         24.35
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         22.25
+        ],
+        [
+         12.52,
+         22.25
+        ],
+        [
+         12.52,
+         24.35
+        ],
+        [
+         10.62,
+         24.35
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         22.25
+        ],
+        [
+         16.71,
+         22.25
+        ],
+        [
+         16.71,
+         24.35
+        ],
+        [
+         14.81,
+         24.35
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         6.7,
+         18.22
+        ],
+        [
+         8.6,
+         18.22
+        ],
+        [
+         8.6,
+         20.32
+        ],
+        [
+         6.7,
+         20.32
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         10.62,
+         18.22
+        ],
+        [
+         12.52,
+         18.22
+        ],
+        [
+         12.52,
+         20.32
+        ],
+        [
+         10.62,
+         20.32
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
+      },
+      {
+       "side": "123.8",
+       "fill": true,
+       "pts": [
+        [
+         14.81,
+         18.22
+        ],
+        [
+         16.71,
+         18.22
+        ],
+        [
+         16.71,
+         20.32
+        ],
+        [
+         14.81,
+         20.32
+        ]
+       ],
+       "color": "#1c242c",
+       "out": 0.15
       }
      ],
      "bottom": 0
@@ -52977,7 +54603,15 @@
       },
       "288.6": null,
       "197.6": null,
-      "123.8": null
+      "123.8": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "dk"
+        ]
+       ]
+      }
      },
      "roof": "#7d8285",
      "parapet": 0.5,
@@ -53074,12 +54708,14 @@
     "drone photo Taguig_003, Taguig_002, Makati_013 (N side and dark NE corner, foot at 17 m)",
     "drone photo Makati_003 (N side, top of the W side)",
     "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/BGC-T003/cameras-5-drone-photos.json",
-    "OpenStreetMap: outline, 29 floors, 110.8 m"
+    "OpenStreetMap: outline, 29 floors, 110.8 m",
+    "bgc-from-SE-2026-11-30.jpg (Jcninoo, Wikimedia Commons), camera SE in kit/photos.json: SE side",
+    "drone video still pv3cqGnol4E (MV Virtual Tour, 2023; reference only): N and W sides near"
    ],
-   "blocker": "SE and S sides: no photo; plain walls. The lowest 17 m of the N side are behind a brown wall in every photo: plain. W side: seen at a sharp angle and in part only; how far the dark raised part on the roof reaches S is not seen. The unseen S corner is held 10 m back, so that it does not stand inside Bench Tower, which the map draws too far E as well; the low Sapphire Residences beside the W wall is cut by up to 4 m for the same reason. Outline: E corners as on the map but 11.7 m farther W, the same shift as its neighbours; the N wall is 43 m long in four photos (map: 60 m, which includes low parts no photo shows). Roof equipment W of the dark part: five plain blocks, 3 to 5 m high; place and top from three or four photos (within about 1 m), how deep they are is not seen. Heights 109 m (light part) and 116 m (dark part) from the photos; the map says 110.8 m."
+   "blocker": "The lowest 17 m are hidden in every photo: plain. SE side: pale panel with three columns of square windows between dark glass, read in the SE aerial from the roof down to about 62 m and carried down at the same 4.03 m a storey. S side: hidden behind Shangri-La, plain. W side: seen at a sharp angle and in part only; how far the dark raised part on the roof reaches S is not seen. The unseen S corner is held 10 m back, so that it does not stand inside Bench Tower, which the map draws too far E as well; the low Sapphire Residences beside the W wall is cut by up to 4 m for the same reason. Outline: E corners as on the map but 11.7 m farther W, the same shift as its neighbours; the N wall is 43 m long in four photos (map: 60 m, which includes low parts no photo shows). Roof equipment W of the dark part: five plain blocks, 3 to 5 m high; place and top from three or four photos (within about 1 m), how deep they are is not seen. Heights 109 m (light part) and 116 m (dark part) from the photos; the map says 110.8 m."
   },
   "way/66405486": {
-   "batch": "BGC-T003",
+   "batch": "FIX1",
    "name": "The Curve",
    "seen": "front",
    "h": 132.5,
@@ -53123,8 +54759,8 @@
      "look": "pl",
      "ring": [
       [
-       22.9,
-       13.2
+       21.0,
+       13.8
       ],
       [
        -9.5,
@@ -53139,8 +54775,8 @@
        -5.47
       ],
       [
-       13.23,
-       -16.78
+       11.33,
+       -16.18
       ]
      ],
      "floor_m": 4,
@@ -53158,8 +54794,8 @@
      "look": "top",
      "ring": [
       [
-       22.9,
-       13.2
+       21.0,
+       13.8
       ],
       [
        -9.5,
@@ -53174,8 +54810,8 @@
        -5.47
       ],
       [
-       13.23,
-       -16.78
+       11.33,
+       -16.18
       ]
      ],
      "floor_m": 3.9,
@@ -53217,8 +54853,8 @@
      "look": "gl",
      "ring": [
       [
-       22.9,
-       13.2
+       21.0,
+       13.8
       ],
       [
        -9.5,
@@ -53233,8 +54869,8 @@
        -5.47
       ],
       [
-       13.23,
-       -16.78
+       11.33,
+       -16.18
       ]
      ],
      "floor_m": 3.9,
@@ -53266,8 +54902,24 @@
         ]
        ]
       },
-      "197.7": null,
-      "107.9": null
+      "197.7": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "gl"
+        ]
+       ]
+      },
+      "107.9": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "gl"
+        ]
+       ]
+      }
      },
      "bottom": 24.51
     },
@@ -53276,8 +54928,8 @@
      "look": "gl",
      "ring": [
       [
-       22.9,
-       13.2
+       21.0,
+       13.8
       ],
       [
        -9.5,
@@ -53292,8 +54944,8 @@
        -5.47
       ],
       [
-       13.23,
-       -16.78
+       11.33,
+       -16.18
       ]
      ],
      "floor_m": 3.9,
@@ -53325,8 +54977,24 @@
         ]
        ]
       },
-      "197.7": null,
-      "107.9": null
+      "197.7": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "top"
+        ]
+       ]
+      },
+      "107.9": {
+       "strips": [
+        [
+         0.0,
+         1.0,
+         "top"
+        ]
+       ]
+      }
      },
      "roof": "#6f777b",
      "parapet": 0.5,
@@ -53337,36 +55005,39 @@
    "roof": [],
    "outline": [
     [
-     14.5545118,
-     121.0471838
+     14.5545172,
+     121.0471662
     ],
     [
      14.5546086,
      121.0468831
     ],
     [
-     14.5545951,
+     14.554595,
      121.0468553
     ],
     [
      14.5543429,
-     121.0467656
+     121.0467655
     ],
     [
-     14.5542406,
-     121.0470941
+     14.554246,
+     121.0470765
     ]
    ],
    "main": "gl",
    "refs": [
     "drone photo Taguig_003, Taguig_002, Makati_003, Makati_013 (N side; W side at an angle)",
     "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/BGC-T003/cameras-5-drone-photos.json",
-    "OpenStreetMap: outline, 32 floors, 137 m"
+    "OpenStreetMap: outline, 32 floors, 137 m",
+    "bgc-from-SE-2026-11-30.jpg (Jcninoo, Wikimedia Commons), camera SE in kit/photos.json: S and E sides, roof edge",
+    "camera P1 (bgc-pse-tower photo of 2025): E side and the SE corner",
+    "drone video still pv3cqGnol4E (MV Virtual Tour, 2023; reference only): N and W sides near"
    ],
-   "blocker": "E and S sides: no photo; plain walls. The lowest 17 m are behind a low white building in every photo: plain. The W side is seen for 29 m, up to the white tower next to it; the building is ended there (on the map it is 7 m deeper), so that it does not stand inside that tower. Outline 11.1 m W and 2.2 m S of the map, as four photos show (the same shift as its neighbours), shape as on the map. The sign and the lights on the dark band at the top are left out. Height 132.5 m from the photos; the map says 137 m, no published height was found."
+   "blocker": "The lowest 17 m are hidden in every photo: plain. S and E sides: dark band at the top and storey bands below, read in the SE aerial down to about 75 m and carried down. A darker upright strip on the S side is seen there, its edges not certain within 3 m, left out. The E wall stands 2 m farther W than before (P1 and the SE aerial, within about 1 m). The W side is seen for 29 m, up to the white tower next to it; the building is ended there (on the map it is 7 m deeper), so that it does not stand inside that tower. The sign and the lights on the dark band are left out. Height 132.5 m from the photos; the architect gives 137 m."
   },
   "way/580263354": {
-   "batch": "BGC-T003",
+   "batch": "FIX1",
    "name": "Grand Hyatt Manila",
    "seen": "front",
    "h": 226.9,
@@ -53426,6 +55097,12 @@
      "wall": "#a3937a",
      "glass": "#a3937a",
      "pattern": "plain"
+    },
+    "db": {
+     "facade": "concrete",
+     "wall": "#3c525c",
+     "glass": "#2c414b",
+     "pattern": "curtain"
     }
    },
    "tiers": [
@@ -53630,8 +55307,34 @@
         ]
        ]
       },
-      "197.2": null,
-      "107.2": null
+      "197.2": {
+       "strips": [
+        [
+         0.0,
+         0.77,
+         "n"
+        ],
+        [
+         0.77,
+         1.0,
+         "db"
+        ]
+       ]
+      },
+      "107.2": {
+       "strips": [
+        [
+         0.0,
+         0.45,
+         "db"
+        ],
+        [
+         0.45,
+         1.0,
+         "n"
+        ]
+       ]
+      }
      },
      "roof": "#8f9290",
      "parapet": 0.9,
@@ -53707,8 +55410,34 @@
         ]
        ]
       },
-      "197.2": null,
-      "107.2": null
+      "197.2": {
+       "strips": [
+        [
+         0.0,
+         0.77,
+         "n"
+        ],
+        [
+         0.77,
+         1.0,
+         "db"
+        ]
+       ]
+      },
+      "107.2": {
+       "strips": [
+        [
+         0.0,
+         0.45,
+         "db"
+        ],
+        [
+         0.45,
+         1.0,
+         "n"
+        ]
+       ]
+      }
      },
      "roof": "#8f9290",
      "parapet": 0.9,
@@ -53784,8 +55513,34 @@
         ]
        ]
       },
-      "197.2": null,
-      "107.2": null
+      "197.2": {
+       "strips": [
+        [
+         0.0,
+         0.77,
+         "n"
+        ],
+        [
+         0.77,
+         1.0,
+         "db"
+        ]
+       ]
+      },
+      "107.2": {
+       "strips": [
+        [
+         0.0,
+         0.45,
+         "db"
+        ],
+        [
+         0.45,
+         1.0,
+         "n"
+        ]
+       ]
+      }
      },
      "roof": "#8f9290",
      "parapet": 0.9,
@@ -54267,9 +56022,10 @@
     "street photo Taguig 151 (podium corner, 2021; Mapillary), street photo Taguig 156 (podium entrance, 2022; Mapillary)",
     "Drone photos by Patrickroque01 (CC BY-SA 4.0); cameras: corrections/BGC-T003/cameras-5-drone-photos.json",
     "CTBUH: 259.1 m, 66 floors",
-    "OpenStreetMap: outline and height of the podium (37.4 m)"
+    "OpenStreetMap: outline and height of the podium (37.4 m)",
+    "bgc-from-SE-2026-11-30.jpg (Jcninoo, Wikimedia Commons), camera SE in kit/photos.json: S and E sides from the crown to the podium roof"
    ],
-   "blocker": "Podium: two street photos show single corners of it, but not which side, and none shows its height or its whole front: it is the map outline with the map height (37.4 m), plain. E and S sides of the tower: plain walls; the crown is drawn alike on all four sides although only N and W are seen near. N side below about 145 m and W side below 60 m: hidden behind other towers, continued downwards. The step in the NW corner at 161 m is seen in two photos. The blue emblem on the W side of the crown is left out (no real signs). The smaller second tower on the same podium is kept with the outline and height of the map (147 m), plain: the photos show little more than its top."
+   "blocker": "Podium: two street photos show single corners of it, but not which side, and none shows its height or its whole front: it is the map outline with the map height (37.4 m), plain. S and E sides: glass with a fine grid and a darker band round the SE corner, read in the SE aerial down to the podium; two brownish panels at about 120 m are left out. N side below about 145 m and W side below 60 m: hidden behind other towers, continued downwards. The step in the NW corner at 161 m is seen in two photos. The blue emblem on the W side of the crown is left out (no real signs). The smaller second tower on the same podium is kept with the outline and height of the map (147 m), plain: the photos show little more than its top."
   },
   "way/32488000": {
    "batch": "BGC-T004",
