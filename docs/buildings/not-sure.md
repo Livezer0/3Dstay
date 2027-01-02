@@ -1,20 +1,20 @@
 # Buildings whose design is not confirmed
 
-Of the 2,408 buildings of 24 m and up in the model:
+Of the 2,413 buildings of 24 m and up in the model:
 
 | What the photos show | Buildings |
 |---|---|
-| Front and roof | 414 |
-| An identical tower next to it | 28 |
-| The front, not the roof | 555 |
-| Only the lower floors | 103 |
-| Nothing usable | 1308 |
+| Front and roof | 455 |
+| An identical tower next to it | 27 |
+| The front, not the roof | 579 |
+| Only the lower floors | 94 |
+| Nothing usable | 1258 |
 
 This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.csv` has all of them.
 
 **A photo that settles a design** shows the whole building with its roofline, in daylight, taken from across the street or further. Name the file after the building (for example `discovery-primea.jpg`) and put it in the 3dpic repository. Where the last column has a link, Wikimedia Commons already has free photos of it: save one from there.
 
-## Not sure about anything: 390
+## Not sure about anything: 376
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
@@ -30,7 +30,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Fairlane Residences | Ortigas | 193 m | [open](https://www.google.com/maps/search/?api=1&query=14.569649,121.055237) |  |
 | Avenida Home Depot | Binondo | 189 m | [open](https://www.google.com/maps/search/?api=1&query=14.602261,120.981400) |  |
 | SM Green Residences | Malate | 185 m | [open](https://www.google.com/maps/search/?api=1&query=14.567378,120.992479) |  |
-| Infinity Tower | BGC | 183 m | [open](https://www.google.com/maps/search/?api=1&query=14.547033,121.051339) |  |
 | Summit One Tower | Ortigas | 181 m | [open](https://www.google.com/maps/search/?api=1&query=14.586663,121.046520) |  |
 | The Lerato Tower 1 | Makati | 180 m | [open](https://www.google.com/maps/search/?api=1&query=14.562793,121.016975) |  |
 | Cornell Parksuites | Binondo | 179 m | [open](https://www.google.com/maps/search/?api=1&query=14.605614,120.977259) |  |
@@ -55,7 +54,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Tower 3 | Ortigas | 159 m | [open](https://www.google.com/maps/search/?api=1&query=14.572278,121.049838) |  |
 | Jazz Mall | Makati | 153 m | [open](https://www.google.com/maps/search/?api=1&query=14.563295,121.021549) |  |
 | Eton Tower Makati | Makati | 153 m | [open](https://www.google.com/maps/search/?api=1&query=14.557664,121.018022) |  |
-| One Maridien | BGC | 153 m | [open](https://www.google.com/maps/search/?api=1&query=14.548773,121.050253) |  |
 | The World Centre | Makati | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.561604,121.021366) | [Commons](https://commons.wikimedia.org/wiki/Category:The_World_Centre) |
 | Axis Residences Tower B | Ortigas | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.570473,121.050130) |  |
 | Vista Taft | Malate | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.562907,120.994616) |  |
@@ -74,7 +72,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Victoria Station I | Quezon City | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.634919,121.043032) |  |
 | University Tower | Malate | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.575239,120.986698) |  |
 | One Taft Residences | Malate | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.571807,120.990301) |  |
-| Malate Bayview Mansion | Malate | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.570431,120.985488) |  |
 | Tower B | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.588414,121.045600) |  |
 | Citadines Salcedo Makati | Makati | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.558988,121.023442) |  |
 | Bristol at Parkway Place | Alabang | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.414640,121.038395) |  |
@@ -143,7 +140,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | University Tower 2 | Binondo | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.606616,120.990181) |  |
 | Avida Towers Turf BGC | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.554636,121.052206) |  |
 | Tower 2 | Makati | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.560499,121.009690) |  |
-| JPMorgan Chase & Co. | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.559282,121.054887) |  |
 | The Pearl Place | Ortigas | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.579094,121.059654) |  |
 | Sora Tower | Ortigas | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.569702,121.049415) |  |
 | Tower C | Pasig | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.586318,121.081525) |  |
@@ -237,7 +233,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Le Gran | Cubao | 89 m | [open](https://www.google.com/maps/search/?api=1&query=14.607324,121.048435) |  |
 | Kingswood Tower A | Makati | 88 m | [open](https://www.google.com/maps/search/?api=1&query=14.567048,121.012001) | [Commons](https://commons.wikimedia.org/wiki/Category:Kingswood_Makati_Condominium) |
 | Bench Tower | BGC | 88 m | [open](https://www.google.com/maps/search/?api=1&query=14.553579,121.045433) |  |
-| BGC Corporate Center | BGC | 88 m | [open](https://www.google.com/maps/search/?api=1&query=14.551438,121.053252) |  |
 | Uptown Mall | BGC | 88 m | [open](https://www.google.com/maps/search/?api=1&query=14.556515,121.054297) | [Commons](https://commons.wikimedia.org/wiki/Category:Uptown_Mall) |
 | Medical Plaza Ortigas | Ortigas | 88 m | [open](https://www.google.com/maps/search/?api=1&query=14.580371,121.059432) |  |
 | Primark Head Office | Malate | 88 m | [open](https://www.google.com/maps/search/?api=1&query=14.565241,120.994387) |  |
@@ -249,7 +244,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | JD Center | Binondo | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.597329,120.969260) |  |
 | Pacific Icon Residences 2 | Binondo | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.611831,120.988204) |  |
 | Somerset Millenium | Makati | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.552746,121.017767) |  |
-| World Plaza | BGC | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.553038,121.048687) |  |
 | Antel Global Business Center | Ortigas | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.583910,121.062839) |  |
 | Pacific Skyloft Residences | Binondo | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.612772,120.990322) |  |
 | The Luxe Residences | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.550899,121.046269) |  |
@@ -309,7 +303,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Greenhills Mall | Cubao | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.602089,121.048817) |  |
 | Eduarosa Tower | Parañaque | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.518695,120.993917) |  |
 | Coro Hotel | Makati | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.564388,121.030061) |  |
-| Eugenio Lopez Jr. Communication Center | Quezon City | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.639332,121.035745) |  |
 | One Trium Tower | Alabang | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.419445,121.033870) |  |
 | Pinnacle Condominium | Ortigas | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.586763,121.048583) |  |
 | Imperial Plaza Residences | Parañaque | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.509089,120.989343) |  |
@@ -336,7 +329,6 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Emerald Building | Ortigas | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.585654,121.061354) |  |
 | PMI Tower | Makati | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.567160,121.011462) |  |
 | Mahogany | BGC | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.551156,121.055005) |  |
-| Ardenhills Suite | Quezon City | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.640956,121.033500) |  |
 | GMA Network Center | Quezon City | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.633358,121.043991) |  |
 | Le Tromphe | Makati | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.561456,121.019248) |  |
 | Alvion Centre | Makati | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.555495,121.018288) |  |
@@ -345,13 +337,10 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Dexterton | BGC | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.558853,121.055643) |  |
 | Bay Garden | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.541110,120.989681) |  |
 | Bay Garden | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.542777,120.989683) |  |
-| Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.541754,120.985041) |  |
-| Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.541857,120.985512) |  |
 | Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.540865,120.985457) |  |
 | Shore Residences | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.539912,120.985625) |  |
 | Crystal Bay Tower | Pasay MOA | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.542064,120.989885) |  |
 | Crownpointe Condominium | Cubao | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.601695,121.037919) |  |
-| Standford Tower | Malate | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.570034,120.984083) |  |
 | Wack Wack Heights | Ortigas | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.589644,121.046040) |  |
 | NEX 54 | Ortigas | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.572526,121.046522) |  |
 | Royal Peak Plaza 华诚中心 | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.523927,120.997536) |  |
@@ -361,31 +350,25 @@ This page lists the unconfirmed ones of 60 m and up, tallest first. `not-sure.cs
 | Ananda Square | Las Piñas | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.439854,121.002283) |  |
 | Cluster E | Parañaque | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.517817,120.980764) |  |
 | Wynn Plaza | Malate | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.575494,120.990078) | [Commons](https://commons.wikimedia.org/wiki/Category:Wynn_Plaza_%28Malate%2C_Manila%29) |
-| Malate Crown Plaza | Malate | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.568724,120.986622) |  |
 | Richtown Tower | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.609186,120.979990) |  |
 | Aina's Space | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.608596,120.987242) |  |
 | Frabelle South Tower | Alabang | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.418188,121.035537) |  |
 | Landsdale Tower | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.635898,121.028011) |  |
 | Pacific Center Building | Ortigas | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.581193,121.060053) |  |
 
-Without a name on the map (41):
+Without a name on the map (39):
 
-[Ortigas 240 m](https://www.google.com/maps/search/?api=1&query=14.575156,121.063973), [Malate 193 m](https://www.google.com/maps/search/?api=1&query=14.565564,120.985629), [BGC 172 m](https://www.google.com/maps/search/?api=1&query=14.559756,121.054089), [Binondo 129 m](https://www.google.com/maps/search/?api=1&query=14.610761,120.974055), [Makati 112 m](https://www.google.com/maps/search/?api=1&query=14.553600,121.024587), [Binondo 111 m](https://www.google.com/maps/search/?api=1&query=14.600659,120.988516), [Ortigas 98 m](https://www.google.com/maps/search/?api=1&query=14.581608,121.064359), [Binondo 95 m](https://www.google.com/maps/search/?api=1&query=14.602551,120.971603), [Pasig 91 m](https://www.google.com/maps/search/?api=1&query=14.582287,121.078985), [Pasig 89 m](https://www.google.com/maps/search/?api=1&query=14.582726,121.079251), [Quezon City 86 m](https://www.google.com/maps/search/?api=1&query=14.638903,121.045904), [Pasig 86 m](https://www.google.com/maps/search/?api=1&query=14.581849,121.078650), [Parañaque 83 m](https://www.google.com/maps/search/?api=1&query=14.508405,120.981444), [Alabang 81 m](https://www.google.com/maps/search/?api=1&query=14.420225,121.032840), [Pasig 79 m](https://www.google.com/maps/search/?api=1&query=14.582118,121.078307), [Quezon City 78 m](https://www.google.com/maps/search/?api=1&query=14.637500,121.038671), [Quezon City 78 m](https://www.google.com/maps/search/?api=1&query=14.637969,121.038460), [Quezon City 78 m](https://www.google.com/maps/search/?api=1&query=14.637606,121.038323), [Makati 78 m](https://www.google.com/maps/search/?api=1&query=14.561992,121.011410), [Parañaque 77 m](https://www.google.com/maps/search/?api=1&query=14.509330,120.978848), [BGC 76 m](https://www.google.com/maps/search/?api=1&query=14.550991,121.052646), [Binondo 76 m](https://www.google.com/maps/search/?api=1&query=14.602829,120.969618), [Quezon City 74 m](https://www.google.com/maps/search/?api=1&query=14.635749,121.029873), [San Juan 73 m](https://www.google.com/maps/search/?api=1&query=14.611323,121.029666), [Ortigas 73 m](https://www.google.com/maps/search/?api=1&query=14.574877,121.048464), [Parañaque 72 m](https://www.google.com/maps/search/?api=1&query=14.515163,120.995014), [Ortigas 72 m](https://www.google.com/maps/search/?api=1&query=14.578199,121.059480), [Makati 71 m](https://www.google.com/maps/search/?api=1&query=14.562757,121.029248), [Parañaque 70 m](https://www.google.com/maps/search/?api=1&query=14.508219,120.981810), [Binondo 69 m](https://www.google.com/maps/search/?api=1&query=14.605791,120.971990), [Malate 68 m](https://www.google.com/maps/search/?api=1&query=14.565640,120.997616), [Ortigas 68 m](https://www.google.com/maps/search/?api=1&query=14.588119,121.061366), [Malate 64 m](https://www.google.com/maps/search/?api=1&query=14.565593,120.995556), [Binondo 64 m](https://www.google.com/maps/search/?api=1&query=14.594814,120.986334), [Ortigas 63 m](https://www.google.com/maps/search/?api=1&query=14.580860,121.059774), [Parañaque 62 m](https://www.google.com/maps/search/?api=1&query=14.509272,120.994320), [Parañaque 62 m](https://www.google.com/maps/search/?api=1&query=14.509328,120.993534), [Makati 62 m](https://www.google.com/maps/search/?api=1&query=14.563702,121.015194), [Alabang 61 m](https://www.google.com/maps/search/?api=1&query=14.423633,121.040332), [Malate 61 m](https://www.google.com/maps/search/?api=1&query=14.562655,120.987249), [Binondo 61 m](https://www.google.com/maps/search/?api=1&query=14.601881,120.970957)
+[Ortigas 240 m](https://www.google.com/maps/search/?api=1&query=14.575156,121.063973), [Malate 193 m](https://www.google.com/maps/search/?api=1&query=14.565564,120.985629), [Binondo 129 m](https://www.google.com/maps/search/?api=1&query=14.610761,120.974055), [Makati 112 m](https://www.google.com/maps/search/?api=1&query=14.553600,121.024587), [Binondo 111 m](https://www.google.com/maps/search/?api=1&query=14.600659,120.988516), [Ortigas 98 m](https://www.google.com/maps/search/?api=1&query=14.581608,121.064359), [Binondo 95 m](https://www.google.com/maps/search/?api=1&query=14.602551,120.971603), [Pasig 91 m](https://www.google.com/maps/search/?api=1&query=14.582287,121.078985), [Pasig 89 m](https://www.google.com/maps/search/?api=1&query=14.582726,121.079251), [Quezon City 86 m](https://www.google.com/maps/search/?api=1&query=14.638903,121.045904), [Pasig 86 m](https://www.google.com/maps/search/?api=1&query=14.581849,121.078650), [Parañaque 83 m](https://www.google.com/maps/search/?api=1&query=14.508405,120.981444), [Alabang 81 m](https://www.google.com/maps/search/?api=1&query=14.420225,121.032840), [Pasig 79 m](https://www.google.com/maps/search/?api=1&query=14.582118,121.078307), [Quezon City 78 m](https://www.google.com/maps/search/?api=1&query=14.637500,121.038671), [Quezon City 78 m](https://www.google.com/maps/search/?api=1&query=14.637969,121.038460), [Quezon City 78 m](https://www.google.com/maps/search/?api=1&query=14.637606,121.038323), [Makati 78 m](https://www.google.com/maps/search/?api=1&query=14.561992,121.011410), [Parañaque 77 m](https://www.google.com/maps/search/?api=1&query=14.509330,120.978848), [Binondo 76 m](https://www.google.com/maps/search/?api=1&query=14.602829,120.969618), [Quezon City 74 m](https://www.google.com/maps/search/?api=1&query=14.635749,121.029873), [San Juan 73 m](https://www.google.com/maps/search/?api=1&query=14.611323,121.029666), [Ortigas 73 m](https://www.google.com/maps/search/?api=1&query=14.574877,121.048464), [Parañaque 72 m](https://www.google.com/maps/search/?api=1&query=14.515163,120.995014), [Ortigas 72 m](https://www.google.com/maps/search/?api=1&query=14.578199,121.059480), [Makati 71 m](https://www.google.com/maps/search/?api=1&query=14.562757,121.029248), [Parañaque 70 m](https://www.google.com/maps/search/?api=1&query=14.508219,120.981810), [Binondo 69 m](https://www.google.com/maps/search/?api=1&query=14.605791,120.971990), [Malate 68 m](https://www.google.com/maps/search/?api=1&query=14.565640,120.997616), [Ortigas 68 m](https://www.google.com/maps/search/?api=1&query=14.588119,121.061366), [Malate 64 m](https://www.google.com/maps/search/?api=1&query=14.565593,120.995556), [Binondo 64 m](https://www.google.com/maps/search/?api=1&query=14.594814,120.986334), [Ortigas 63 m](https://www.google.com/maps/search/?api=1&query=14.580860,121.059774), [Parañaque 62 m](https://www.google.com/maps/search/?api=1&query=14.509272,120.994320), [Parañaque 62 m](https://www.google.com/maps/search/?api=1&query=14.509328,120.993534), [Makati 62 m](https://www.google.com/maps/search/?api=1&query=14.563702,121.015194), [Alabang 61 m](https://www.google.com/maps/search/?api=1&query=14.423633,121.040332), [Malate 61 m](https://www.google.com/maps/search/?api=1&query=14.562655,120.987249), [Binondo 61 m](https://www.google.com/maps/search/?api=1&query=14.601881,120.970957)
 
-## Not sure about the upper floors and the roof: 58
+## Not sure about the upper floors and the roof: 52
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
 | Fort Victoria | BGC | 191 m | [open](https://www.google.com/maps/search/?api=1&query=14.547230,121.045860) |  |
 | GLAS Tower | Ortigas | 188 m | [open](https://www.google.com/maps/search/?api=1&query=14.587190,121.060667) | [Commons](https://commons.wikimedia.org/wiki/Category:GLAS_Tower) |
-| Uptown Parksuites | BGC | 176 m | [open](https://www.google.com/maps/search/?api=1&query=14.558566,121.053621) |  |
-| Robinsons Equitable Tower | Ortigas | 175 m | [open](https://www.google.com/maps/search/?api=1&query=14.589478,121.059847) |  |
 | Twin Oaks Place 2 | Ortigas | 173 m | [open](https://www.google.com/maps/search/?api=1&query=14.578562,121.056211) | [Commons](https://commons.wikimedia.org/wiki/Category:Twin_Oaks_Place) |
-| The Verve Residences Two | BGC | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.549048,121.049375) |  |
-| The Verve Residences One | BGC | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.548633,121.049224) |  |
 | Aspire Tower | Malate | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.566483,120.985334) | [Commons](https://commons.wikimedia.org/wiki/Category:Aspire_%28Nuvoland_Philippines%2C_Inc.%2C_Premiere%2C_Bagumbayan%2C_Quezon_City%29) |
 | Weston Tower | Ortigas | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.569470,121.054541) |  |
-| Seven/Neo | BGC | 162 m | [open](https://www.google.com/maps/search/?api=1&query=14.550050,121.046574) |  |
 | ADB Avenue Tower | Ortigas | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.588939,121.060363) |  |
 | Tower 1 | Ortigas | 159 m | [open](https://www.google.com/maps/search/?api=1&query=14.571798,121.049639) |  |
 | Joy-Nostalg Centre | Ortigas | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.587554,121.060124) |  |
@@ -422,7 +405,6 @@ Without a name on the map (41):
 | Wack Wack Royal Mansion | Ortigas | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.586526,121.050026) |  |
 | Xavier Hills Condominium Tower 3 | Cubao | 71 m | [open](https://www.google.com/maps/search/?api=1&query=14.611398,121.036607) |  |
 | Valderama Tower | Marikina | 71 m | [open](https://www.google.com/maps/search/?api=1&query=14.635149,121.104918) |  |
-| Antel Seaview Tower B | Pasay MOA | 71 m | [open](https://www.google.com/maps/search/?api=1&query=14.541027,120.993113) |  |
 | Fairfax Tower 1 | Ortigas | 70 m | [open](https://www.google.com/maps/search/?api=1&query=14.578557,121.046968) |  |
 | Glenhaven Tower 3 | Ortigas | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.578792,121.047243) |  |
 | Grand Marina Luxury Residences | Parañaque | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.507973,120.989808) |  |
@@ -435,16 +417,16 @@ Without a name on the map (41):
 | Future Point Plaza 1 | Quezon City | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.638995,121.032117) |  |
 | PYP Mansion | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.617375,121.051037) |  |
 
-## Not sure about the roof only: 345
+## Not sure about the roof only: 353
 
 | Building | Area | Height | Map | Free photos |
 |---|---|---|---|---|
+| Grand Hyatt Manila | BGC | 260 m | [open](https://www.google.com/maps/search/?api=1&query=14.556814,121.051937) |  |
 | PBCom Tower | Makati | 258 m | [open](https://www.google.com/maps/search/?api=1&query=14.558389,121.019226) | [Commons](https://commons.wikimedia.org/wiki/Category:PBCom_Tower) |
 | Trump Tower at Century City | Makati | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.565174,121.028301) |  |
-| Shangri-La at the Fort | BGC | 250 m | [open](https://www.google.com/maps/search/?api=1&query=14.552482,121.046780) |  |
 | South Tower | Makati | 249 m | [open](https://www.google.com/maps/search/?api=1&query=14.558948,121.027127) |  |
 | Discovery Primea | Makati | 239 m | [open](https://www.google.com/maps/search/?api=1&query=14.553550,121.026781) |  |
-| The Suites at One Bonifacio High Street | BGC | 227 m | [open](https://www.google.com/maps/search/?api=1&query=14.551503,121.046363) |  |
+| BSA Twin Towers | Ortigas | 221 m | [open](https://www.google.com/maps/search/?api=1&query=14.585952,121.058323) | [Commons](https://commons.wikimedia.org/wiki/Category:BSA_Twin_Towers) |
 | One Shangri-La Place | Ortigas | 217 m | [open](https://www.google.com/maps/search/?api=1&query=14.581667,121.055666) | [Commons](https://commons.wikimedia.org/wiki/Category:One_Shangri-La_Place_Towers) |
 | Milano Residences | Makati | 216 m | [open](https://www.google.com/maps/search/?api=1&query=14.567064,121.027301) |  |
 | Century Spire Residence | Makati | 216 m | [open](https://www.google.com/maps/search/?api=1&query=14.566373,121.028156) |  |
@@ -459,16 +441,16 @@ Without a name on the map (41):
 | 1328 Soler Residences | Binondo | 200 m | [open](https://www.google.com/maps/search/?api=1&query=14.603223,120.978033) |  |
 | Ayala Triangle Gardens Tower 2 | Makati | 199 m | [open](https://www.google.com/maps/search/?api=1&query=14.557636,121.025481) |  |
 | Alphaland Makati Place | Makati | 196 m | [open](https://www.google.com/maps/search/?api=1&query=14.562749,121.016102) |  |
-| The Seasons Residences | BGC | 195 m | [open](https://www.google.com/maps/search/?api=1&query=14.558492,121.052608) |  |
 | RCBC Plaza | Makati | 192 m | [open](https://www.google.com/maps/search/?api=1&query=14.560828,121.016336) |  |
 | The Proscenium Residences | Mandaluyong | 191 m | [open](https://www.google.com/maps/search/?api=1&query=14.565628,121.039168) |  |
 | The Viridian at Greenhills | Cubao | 190 m | [open](https://www.google.com/maps/search/?api=1&query=14.601812,121.052378) |  |
 | The Exchange Square | Ortigas | 188 m | [open](https://www.google.com/maps/search/?api=1&query=14.582684,121.060458) |  |
 | Primex Tower | Cubao | 186 m | [open](https://www.google.com/maps/search/?api=1&query=14.601791,121.058689) |  |
 | The Financial Centre | BGC | 185 m | [open](https://www.google.com/maps/search/?api=1&query=14.547124,121.050773) |  |
+| The Seasons Residences | BGC | 184 m | [open](https://www.google.com/maps/search/?api=1&query=14.558492,121.052608) |  |
 | Eight Forbes Town Road | BGC | 184 m | [open](https://www.google.com/maps/search/?api=1&query=14.550929,121.044057) |  |
 | Kirov Tower | Mandaluyong | 184 m | [open](https://www.google.com/maps/search/?api=1&query=14.566769,121.038055) |  |
-| Uptown Arts Residence | BGC | 182 m | [open](https://www.google.com/maps/search/?api=1&query=14.559819,121.054021) |  |
+| Robinsons Equitable Tower | Ortigas | 183 m | [open](https://www.google.com/maps/search/?api=1&query=14.589478,121.059847) |  |
 | The Residences at Paragon Centre | Cubao | 182 m | [open](https://www.google.com/maps/search/?api=1&query=14.603625,121.050499) |  |
 | Grand Riviera Suites | Malate | 182 m | [open](https://www.google.com/maps/search/?api=1&query=14.576779,120.979836) |  |
 | Westin Manila Sonata Place | Ortigas | 180 m | [open](https://www.google.com/maps/search/?api=1&query=14.580911,121.058764) |  |
@@ -480,30 +462,26 @@ Without a name on the map (41):
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
 | Two Roxas Triangle | Makati | 173 m | [open](https://www.google.com/maps/search/?api=1&query=14.559935,121.028106) |  |
 | The Beacon | Makati | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.551797,121.014457) |  |
-| BSA Twin Towers | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.585952,121.058323) | [Commons](https://commons.wikimedia.org/wiki/Category:BSA_Twin_Towers) |
 | Jollibee Tower | Ortigas | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.587940,121.062095) |  |
 | Solaire Resort North | Quezon City | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.650012,121.034853) |  |
+| Uptown Parksuites | BGC | 172 m | [open](https://www.google.com/maps/search/?api=1&query=14.558566,121.053621) |  |
 | One Roxas Triangle | Makati | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.559513,121.028864) |  |
 | Makati Commerce Tower | Makati | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.559979,121.011011) |  |
 | Brent Tower | Ortigas | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.569092,121.055179) |  |
-| Victoria de Tomas Morato | Quezon City | 170 m | [open](https://www.google.com/maps/search/?api=1&query=14.636539,121.036295) |  |
-| West Gallery Place | BGC | 169 m | [open](https://www.google.com/maps/search/?api=1&query=14.548801,121.051082) |  |
 | AvantGarde Residences | Ortigas | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.583537,121.063373) |  |
 | Enterprise Center | Makati | 168 m | [open](https://www.google.com/maps/search/?api=1&query=14.556070,121.021008) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Enterprise_Center) |
-| Grand Hyatt Manila Residences South | BGC | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.555885,121.051662) |  |
 | Tower B | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.575168,121.051757) |  |
 | Tower A | Ortigas | 166 m | [open](https://www.google.com/maps/search/?api=1&query=14.574562,121.051035) |  |
 | 1322 Golden Empire Tower | Malate | 165 m | [open](https://www.google.com/maps/search/?api=1&query=14.576279,120.979814) |  |
 | Bellagio 3 | BGC | 164 m | [open](https://www.google.com/maps/search/?api=1&query=14.551593,121.043802) |  |
+| Grand Hyatt Manila Residences South | BGC | 164 m | [open](https://www.google.com/maps/search/?api=1&query=14.555846,121.051620) |  |
 | One Uptown Residence | BGC | 163 m | [open](https://www.google.com/maps/search/?api=1&query=14.556842,121.052985) |  |
 | Edades Tower and Garden Villas | Mandaluyong | 161 m | [open](https://www.google.com/maps/search/?api=1&query=14.566378,121.036371) |  |
 | UnionBank Plaza | Ortigas | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.587121,121.063466) | [Commons](https://commons.wikimedia.org/wiki/Category:UnionBank_Plaza) |
 | Victoria Sports Tower B | Quezon City | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.635667,121.041927) | [Commons](https://commons.wikimedia.org/wiki/Category:Victoria_Sports_Tower%2C_Station_2_%28EDSA%2C_South_Triangle%2C_Diliman%2C_Quezon_City%29) |
-| Pearl of the Orient | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.577018,120.979665) |  |
 | Birch Tower | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.574078,120.984981) | [Commons](https://commons.wikimedia.org/wiki/Category:Birch_Tower) |
 | Torre de Manila | Malate | 160 m | [open](https://www.google.com/maps/search/?api=1&query=14.585274,120.984607) |  |
 | The Exchange Regency | Ortigas | 158 m | [open](https://www.google.com/maps/search/?api=1&query=14.583187,121.063392) |  |
-| Wil Tower | Quezon City | 158 m | [open](https://www.google.com/maps/search/?api=1&query=14.638399,121.037446) |  |
 | Lincoln Tower | Mandaluyong | 158 m | [open](https://www.google.com/maps/search/?api=1&query=14.566269,121.039005) |  |
 | One Corporate Centre | Ortigas | 156 m | [open](https://www.google.com/maps/search/?api=1&query=14.583981,121.063328) |  |
 | Orchard Residences | Binondo | 156 m | [open](https://www.google.com/maps/search/?api=1&query=14.608929,120.978596) |  |
@@ -516,8 +494,8 @@ Without a name on the map (41):
 | Banhao Tower | Binondo | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.597782,120.970155) |  |
 | Lorraine Tower | Mandaluyong | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.566001,121.038252) |  |
 | Icho Tower | Mandaluyong | 152 m | [open](https://www.google.com/maps/search/?api=1&query=14.576924,121.044155) |  |
+| Uptown Arts Residence | BGC | 151 m | [open](https://www.google.com/maps/search/?api=1&query=14.559819,121.054021) |  |
 | Forbes Tower | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.559815,121.025600) | [Commons](https://commons.wikimedia.org/wiki/Category:Forbes_Tower_West) |
-| Parkwest Tower | BGC | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.557660,121.051231) |  |
 | University Tower España | Binondo | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.607056,120.990455) |  |
 | Kroma Tower | Makati | 150 m | [open](https://www.google.com/maps/search/?api=1&query=14.558618,121.016623) |  |
 | Zuellig Building | Makati | 149 m | [open](https://www.google.com/maps/search/?api=1&query=14.557953,121.026599) |  |
@@ -527,7 +505,6 @@ Without a name on the map (41):
 | Paragon Plaza | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.576205,121.050547) |  |
 | Grand Central Residences | Ortigas | 148 m | [open](https://www.google.com/maps/search/?api=1&query=14.581005,121.052841) |  |
 | One Legaspi Park | Makati | 147 m | [open](https://www.google.com/maps/search/?api=1&query=14.555049,121.017316) |  |
-| McKinley Park Residences | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.553561,121.046786) |  |
 | Bellagio 1 | BGC | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.552724,121.043518) |  |
 | 27 Annapolis | Cubao | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.604930,121.053567) |  |
 | Regencia Development Solution | Binondo | 146 m | [open](https://www.google.com/maps/search/?api=1&query=14.596954,120.968906) |  |
@@ -536,17 +513,17 @@ Without a name on the map (41):
 | One Filinvest | Ortigas | 145 m | [open](https://www.google.com/maps/search/?api=1&query=14.590251,121.061456) |  |
 | Avida Towers Centera Tower 1 | Ortigas | 144 m | [open](https://www.google.com/maps/search/?api=1&query=14.576370,121.051948) |  |
 | Joya Lofts and Towers | Mandaluyong | 144 m | [open](https://www.google.com/maps/search/?api=1&query=14.565168,121.037612) |  |
+| The Big Apple | BGC | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.558772,121.051725) |  |
 | GA Tower 2 | Ortigas | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.574357,121.048020) |  |
 | GA Tower 1 | Ortigas | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.574076,121.047813) |  |
 | Tower B | Cubao | 143 m | [open](https://www.google.com/maps/search/?api=1&query=14.614339,121.039193) |  |
 | Burgundy Corporate Tower | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.560077,121.012963) |  |
 | Makati Executive Tower III | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.557872,121.008692) | [Commons](https://commons.wikimedia.org/wiki/Category:Makati_Executive_Towers_%28Pio_del_Pilar%2C_Makati_City%29) |
+| Parkwest Tower | BGC | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.557652,121.051229) |  |
 | Salcedo Park Twin Towers | Makati | 142 m | [open](https://www.google.com/maps/search/?api=1&query=14.561742,121.024395) | [Commons](https://commons.wikimedia.org/wiki/Category:Salcedo_Park_Twin_Towers) |
 | University Towers P. Noval | Binondo | 141 m | [open](https://www.google.com/maps/search/?api=1&query=14.606102,120.989695) |  |
 | South Tower | Ortigas | 140 m | [open](https://www.google.com/maps/search/?api=1&query=14.583648,121.049581) |  |
 | Activa Office Building | Cubao | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.622751,121.050284) |  |
-| 8 Adriatico | Malate | 139 m | [open](https://www.google.com/maps/search/?api=1&query=14.577854,120.982810) |  |
-| World Plaza | BGC | 138 m | [open](https://www.google.com/maps/search/?api=1&query=14.553259,121.047733) |  |
 | Robinsons Place Residence | Malate | 137 m | [open](https://www.google.com/maps/search/?api=1&query=14.576172,120.984057) |  |
 | Swire Elan Hotel Suites Modern | Cubao | 136 m | [open](https://www.google.com/maps/search/?api=1&query=14.603826,121.050955) |  |
 | Tower A | Cubao | 136 m | [open](https://www.google.com/maps/search/?api=1&query=14.614848,121.039071) |  |
@@ -556,8 +533,10 @@ Without a name on the map (41):
 | Alpha Grandview Condominium | Malate | 135 m | [open](https://www.google.com/maps/search/?api=1&query=14.571385,120.983438) |  |
 | Fame Residences | Ortigas | 134 m | [open](https://www.google.com/maps/search/?api=1&query=14.577391,121.052293) |  |
 | Urban Deca Tower 8990 | Ortigas | 133 m | [open](https://www.google.com/maps/search/?api=1&query=14.578272,121.050930) |  |
+| The Curve | BGC | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.554462,121.046949) |  |
 | Vista GL Taft | Malate | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.579353,120.986778) |  |
 | Regalia Tower Suites C | Cubao | 132 m | [open](https://www.google.com/maps/search/?api=1&query=14.616210,121.053524) |  |
+| Crowne Plaza Manila Galleria | Ortigas | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.590597,121.060872) |  |
 | NAC Tower | BGC | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.552964,121.051432) |  |
 | Makati Executive Tower II | Makati | 131 m | [open](https://www.google.com/maps/search/?api=1&query=14.557313,121.008566) | [Commons](https://commons.wikimedia.org/wiki/Category:Makati_Executive_Towers_%28Pio_del_Pilar%2C_Makati_City%29) |
 | The Eton Residences | Makati | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.553976,121.020306) |  |
@@ -566,41 +545,44 @@ Without a name on the map (41):
 | Hinoki Tower | Mandaluyong | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.576379,121.044028) |  |
 | Makati Palace Hotel | Makati | 130 m | [open](https://www.google.com/maps/search/?api=1&query=14.563071,121.029702) |  |
 | Zitan | Ortigas | 129 m | [open](https://www.google.com/maps/search/?api=1&query=14.580423,121.053930) |  |
-| Princeview Parksuites | Binondo | 128 m | [open](https://www.google.com/maps/search/?api=1&query=14.598225,120.976077) | [Commons](https://commons.wikimedia.org/wiki/Category:Princeview_Parksuites_-_Binondo) |
 | West of Ayala | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.559927,121.012664) |  |
 | St Giles Hotel | Makati | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.564181,121.029511) |  |
 | Six/NEO | BGC | 127 m | [open](https://www.google.com/maps/search/?api=1&query=14.549400,121.046546) |  |
 | Victoria de Makati | Makati | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.558092,121.010515) |  |
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549181,121.044200) |  |
 | The Icon | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.549560,121.044306) |  |
+| The Verve Residences One | BGC | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.548632,121.049240) |  |
 | Greenbelt Parkplace | Makati | 126 m | [open](https://www.google.com/maps/search/?api=1&query=14.554818,121.018979) |  |
 | Palm Towers | Makati | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.563471,121.010004) |  |
 | Greenfield Tower | Ortigas | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.576408,121.053427) |  |
-| Royal Plaza | Malate | 125 m | [open](https://www.google.com/maps/search/?api=1&query=14.570957,120.987928) |  |
 | Insular Life Corporate Centre | Alabang | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.419111,121.038432) | [Commons](https://commons.wikimedia.org/wiki/Category:Insular_Life_Corporate_Centre) |
 | Philippine AXA Life Tower | Makati | 124 m | [open](https://www.google.com/maps/search/?api=1&query=14.561484,121.014203) |  |
 | BPI-Philam Life Makati | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.559796,121.017305) |  |
 | City Garden Grand Hotel | Makati | 123 m | [open](https://www.google.com/maps/search/?api=1&query=14.564766,121.029146) | [Commons](https://commons.wikimedia.org/wiki/Category:City_Garden_Hotel_-_City_Garden_Grand_Hotel_%28Poblacion%2C_Makati%29) |
 | Makati Diamond Residences | Makati | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.553894,121.020883) |  |
 | Three Adriatico Place | Malate | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.575209,120.983547) |  |
+| F1 City Center | BGC | 121 m | [open](https://www.google.com/maps/search/?api=1&query=14.553527,121.049335) |  |
 | Skyline Tower 1 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.615462,121.039241) |  |
 | Skyline Tower 2 | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.614777,121.039633) |  |
 | Menarco Tower | BGC | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.553222,121.052895) |  |
 | Goldland Plaza | Cubao | 120 m | [open](https://www.google.com/maps/search/?api=1&query=14.604365,121.049483) |  |
 | Makati Prime Tower | Makati | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.564132,121.030296) |  |
-| Riverview Mansion | Binondo | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.597806,120.979266) |  |
 | BDO Towers Valero | Makati | 119 m | [open](https://www.google.com/maps/search/?api=1&query=14.558957,121.025158) |  |
 | Cityland Shaw Tower | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.579580,121.056129) | [Commons](https://commons.wikimedia.org/wiki/Category:Cityland_Shaw_Tower) |
 | Gateway Garden Heights | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.570493,121.048719) |  |
 | The Address | Ortigas | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.586377,121.049287) |  |
-| F1 City Center | BGC | 118 m | [open](https://www.google.com/maps/search/?api=1&query=14.553570,121.049390) |  |
 | Citadines Benavidez Makati | Makati | 117 m | [open](https://www.google.com/maps/search/?api=1&query=14.552006,121.017405) |  |
 | Supreme Garden Residences | Binondo | 117 m | [open](https://www.google.com/maps/search/?api=1&query=14.608365,120.976196) |  |
+| Globe Telecom Headquarters | BGC | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.553452,121.049909) |  |
+| Bonifacio One Technology Tower | BGC | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.553972,121.045556) |  |
 | Avida Towers Asten | Makati | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.559679,121.008934) |  |
 | Robinsons Cyberscape Beta | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.588030,121.060722) |  |
 | West Tower | Ortigas | 116 m | [open](https://www.google.com/maps/search/?api=1&query=14.569346,121.066880) |  |
+| JPMorgan Chase & Co. | BGC | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.559300,121.054839) |  |
+| Galleria Corporate Center | Ortigas | 115 m | [open](https://www.google.com/maps/search/?api=1&query=14.591469,121.058456) |  |
+| World Plaza | BGC | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.553304,121.047762) |  |
 | Cyber Omega | Ortigas | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.579601,121.060048) |  |
-| Cork  Elite | BGC | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.553395,121.048806) |  |
+| One Maridien | BGC | 114 m | [open](https://www.google.com/maps/search/?api=1&query=14.548772,121.050254) |  |
 | Four Seasons Riviera Tower 1-2 | Binondo | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.596444,120.973140) |  |
 | Tower 1 | Makati | 113 m | [open](https://www.google.com/maps/search/?api=1&query=14.560014,121.009816) |  |
 | The Ellis | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.560655,121.018861) |  |
@@ -608,7 +590,8 @@ Without a name on the map (41):
 | BSA Suites | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.555977,121.019221) |  |
 | Greenbelt Chancellor | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.555285,121.018195) |  |
 | Citadel Inn | Makati | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.563063,121.029261) |  |
-| Bonifacio One Technology Tower | BGC | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.553958,121.045625) |  |
+| Holiday Inn Manila Galleria | Ortigas | 112 m | [open](https://www.google.com/maps/search/?api=1&query=14.589996,121.060194) |  |
+| The Verve Residences Two | BGC | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.549046,121.049384) |  |
 | Bandong Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.597914,120.973744) |  |
 | 671 Madrid Tower | Binondo | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.599631,120.968284) |  |
 | One Sierra | Ortigas | 111 m | [open](https://www.google.com/maps/search/?api=1&query=14.578407,121.051071) |  |
@@ -636,7 +619,6 @@ Without a name on the map (41):
 | One Gateway Place | Ortigas | 104 m | [open](https://www.google.com/maps/search/?api=1&query=14.571088,121.049051) |  |
 | Green Tower | Ortigas | 104 m | [open](https://www.google.com/maps/search/?api=1&query=14.570021,121.051461) |  |
 | Bauhinia Tower | Mandaluyong | 104 m | [open](https://www.google.com/maps/search/?api=1&query=14.572762,121.030399) |  |
-| Crowne Plaza Manila Galleria | Ortigas | 103 m | [open](https://www.google.com/maps/search/?api=1&query=14.590597,121.060872) |  |
 | Sunette Tower | Makati | 103 m | [open](https://www.google.com/maps/search/?api=1&query=14.563785,121.029388) |  |
 | Salcedo Square | Makati | 103 m | [open](https://www.google.com/maps/search/?api=1&query=14.560335,121.019137) |  |
 | M Place @ South Triangle | Quezon City | 102 m | [open](https://www.google.com/maps/search/?api=1&query=14.639298,121.033112) |  |
@@ -644,7 +626,6 @@ Without a name on the map (41):
 | The Frabella I | Makati | 101 m | [open](https://www.google.com/maps/search/?api=1&query=14.555990,121.018065) |  |
 | 6750 Ayala Avenue | Makati | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.553194,121.025534) |  |
 | Avida Towers 34th | BGC | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.554625,121.054355) |  |
-| Bonifacio Stop Over Corporate Center | BGC | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.554793,121.045333) |  |
 | The Malayan Plaza | Ortigas | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.586625,121.060110) |  |
 | Avida Towers Centera Tower 2 | Ortigas | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.576973,121.051197) |  |
 | Torre Venezia | Quezon City | 100 m | [open](https://www.google.com/maps/search/?api=1&query=14.635921,121.029222) |  |
@@ -652,6 +633,7 @@ Without a name on the map (41):
 | Makati City Hall | Makati | 99 m | [open](https://www.google.com/maps/search/?api=1&query=14.570485,121.027221) |  |
 | Portovita North Tower | Cubao | 98 m | [open](https://www.google.com/maps/search/?api=1&query=14.619530,121.058483) |  |
 | Antel Platinum Tower | Makati | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.559193,121.024070) |  |
+| Bonifacio Stop Over Corporate Center | BGC | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.554695,121.045505) |  |
 | Manhattan Heights Tower C | Cubao | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.620624,121.057233) |  |
 | Amorsolo East | Mandaluyong | 97 m | [open](https://www.google.com/maps/search/?api=1&query=14.565565,121.035601) |  |
 | Sonata Private Residences | Ortigas | 96 m | [open](https://www.google.com/maps/search/?api=1&query=14.581424,121.058526) |  |
@@ -669,12 +651,14 @@ Without a name on the map (41):
 | West Tower | Ortigas | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.582577,121.061333) |  |
 | Seda Vertis North | Quezon City | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.650469,121.035552) |  |
 | Chinatown Steel Towers Condo Corporation | Binondo | 94 m | [open](https://www.google.com/maps/search/?api=1&query=14.599238,120.970316) |  |
+| BGC Corporate Center | BGC | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.551430,121.053182) |  |
 | Rysso Tower | Binondo | 93 m | [open](https://www.google.com/maps/search/?api=1&query=14.610534,120.969565) |  |
+| Brio Tower | BGC | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.562853,121.042642) |  |
 | The IBP Tower | Ortigas | 92 m | [open](https://www.google.com/maps/search/?api=1&query=14.584039,121.061353) |  |
+| The Medical City | Pasig | 91 m | [open](https://www.google.com/maps/search/?api=1&query=14.589860,121.069338) |  |
 | MAN Tower | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.556630,121.016090) |  |
 | Symphony Tower 1 | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634173,121.041702) | [Commons](https://commons.wikimedia.org/wiki/Category:The_Symphony_Towers_-_Tower_One) |
 | Astoria Plaza | Ortigas | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.577505,121.059559) |  |
-| South Insula | Quezon City | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.634935,121.036481) |  |
 | Vivere Suites | Alabang | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.420217,121.039344) |  |
 | Prince Plaza II | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.554185,121.022500) |  |
 | Solaris One | Makati | 90 m | [open](https://www.google.com/maps/search/?api=1&query=14.558102,121.017376) |  |
@@ -690,12 +674,12 @@ Without a name on the map (41):
 | Mandarin Oriental Hotel | Makati | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.557317,121.024859) |  |
 | The Asia Tower | Makati | 86 m | [open](https://www.google.com/maps/search/?api=1&query=14.551790,121.018928) |  |
 | 45 San Miguel Avenue | Ortigas | 85 m | [open](https://www.google.com/maps/search/?api=1&query=14.582397,121.060356) |  |
-| Three/Neo | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.553228,121.046678) |  |
 | Two/Neo | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.551012,121.045924) |  |
 | The Encino | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.547683,121.052893) |  |
 | Kensington Place | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.553155,121.043915) |  |
 | Chateau Lorraine | Binondo | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.605085,120.980607) |  |
 | Rich Tower | Binondo | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.601194,120.969182) |  |
+| Avida Cityflex Towers | BGC | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.556241,121.050607) |  |
 | Asian Star Building | Alabang | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.419839,121.037913) |  |
 | Somerset Alabang Manila | Alabang | 84 m | [open](https://www.google.com/maps/search/?api=1&query=14.420129,121.037520) |  |
 | Mondrian Residences | Alabang | 83 m | [open](https://www.google.com/maps/search/?api=1&query=14.419103,121.035291) |  |
@@ -708,9 +692,10 @@ Without a name on the map (41):
 | The Grand Hamptons Tower II | BGC | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.554417,121.044162) |  |
 | The Grand Hamptons Tower I | BGC | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.554285,121.044592) |  |
 | Broadview Towers | Binondo | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.608924,120.979596) |  |
+| Net Plaza | BGC | 82 m | [open](https://www.google.com/maps/search/?api=1&query=14.555348,121.043177) |  |
 | Citynet Central | Ortigas | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.581281,121.052506) |  |
 | Annapolis Wilshire Plaza | Cubao | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.605823,121.055510) |  |
-| Escolta Twin Towers | Binondo | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.597579,120.978844) |  |
+| PET Plans Tower | BGC | 80 m | [open](https://www.google.com/maps/search/?api=1&query=14.562093,121.042763) |  |
 | Citi Center | Makati | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.558470,121.025311) |  |
 | The Makati Tuscany | Makati | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.553882,121.026317) |  |
 | Gilmore Heights | Cubao | 79 m | [open](https://www.google.com/maps/search/?api=1&query=14.611290,121.035753) |  |
@@ -734,13 +719,14 @@ Without a name on the map (41):
 | Vertis North Corporate Center 2 | Quezon City | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.651938,121.035655) |  |
 | Vertis North Corporate Center 3 | Quezon City | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.651902,121.036093) |  |
 | Garden Island Condoville 1 | Cubao | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.611834,121.037143) |  |
+| The Medical City, doctors' tower | Pasig | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.589592,121.069292) |  |
 | Metrobank Plaza | Makati | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.560285,121.028944) |  |
 | Citiland Condominium 10 Tower 2 | Makati | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.560607,121.017472) |  |
 | BDO Plaza | Makati | 75 m | [open](https://www.google.com/maps/search/?api=1&query=14.558629,121.025666) |  |
 | Antel Platinum 1000 | Cubao | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.605616,121.055026) |  |
 | Bayview International Tower 2 & 3 | Parañaque | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.519251,120.994082) |  |
 | Bayview International Tower 1 | Parañaque | 74 m | [open](https://www.google.com/maps/search/?api=1&query=14.518936,120.994065) |  |
-| Four/Neo | BGC | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.553391,121.047177) |  |
+| Seda BGC, tall block | BGC | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.550938,121.052704) |  |
 | Inoza Tower | BGC | 73 m | [open](https://www.google.com/maps/search/?api=1&query=14.559879,121.055982) |  |
 | Octagon Center | Ortigas | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.582084,121.060366) |  |
 | Imperial Bayfront Tower | Malate | 72 m | [open](https://www.google.com/maps/search/?api=1&query=14.573127,120.983718) |  |
@@ -757,17 +743,19 @@ Without a name on the map (41):
 | Platinum 2000 | Cubao | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.605996,121.055977) |  |
 | Adriatico Square | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.572667,120.984258) |  |
 | iPacific Residences | Binondo | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.600996,120.970582) |  |
+| Parc House Ⅱ | BGC | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.564036,121.045006) |  |
 | Mahogany Tower | Malate | 68 m | [open](https://www.google.com/maps/search/?api=1&query=14.585482,120.996474) |  |
 | SEC Headquarters | Makati | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.558980,121.026142) |  |
+| Avida Towers 9th Avenue | BGC | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.560359,121.055004) |  |
 | Centro Escolar University | Makati | 67 m | [open](https://www.google.com/maps/search/?api=1&query=14.557600,121.016827) |  |
 | EDSA Shangri-La Hotel | Ortigas | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.581142,121.056914) |  |
 | Christ Commision Fellowship | Pasig | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.588849,121.077966) |  |
 | San Fernando Tower | Binondo | 66 m | [open](https://www.google.com/maps/search/?api=1&query=14.598908,120.973404) |  |
-| Panorama Tower | BGC | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.555987,121.050103) |  |
 | Jasmine | BGC | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.551574,121.054113) |  |
 | Zeta Tower | Pasig | 65 m | [open](https://www.google.com/maps/search/?api=1&query=14.591036,121.081471) |  |
 | Mango Tower | Malate | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.586181,120.997476) |  |
 | W Tower Residences | BGC | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.558808,121.057037) |  |
+| Rockwell Tower 3 | Pasig | 64 m | [open](https://www.google.com/maps/search/?api=1&query=14.589508,121.068271) |  |
 | Hennessy Tower 3 | Ortigas | 63 m | [open](https://www.google.com/maps/search/?api=1&query=14.579243,121.046065) |  |
 | Crowne Bay Tower | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.526554,120.994109) |  |
 | Tower D | Parañaque | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.514463,120.995515) |  |
@@ -776,10 +764,11 @@ Without a name on the map (41):
 | Willow Tower | Mandaluyong | 62 m | [open](https://www.google.com/maps/search/?api=1&query=14.575295,121.044119) |  |
 | 3 Forty Fifth Residences | Alabang | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.423867,121.040333) |  |
 | Bellagio Residences | Binondo | 61 m | [open](https://www.google.com/maps/search/?api=1&query=14.612863,120.990240) |  |
+| Philplans Corporate Center | BGC | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.560512,121.056266) |  |
 | Garden Island Condoville 2 | Cubao | 60 m | [open](https://www.google.com/maps/search/?api=1&query=14.611395,121.037191) |  |
 
-Without a name on the map (7):
+Without a name on the map (8):
 
-[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229), [Makati 61 m](https://www.google.com/maps/search/?api=1&query=14.558995,121.031915)
+[Malate 172 m](https://www.google.com/maps/search/?api=1&query=14.565613,120.985067), [Ortigas 165 m](https://www.google.com/maps/search/?api=1&query=14.587489,121.063427), [Binondo 146 m](https://www.google.com/maps/search/?api=1&query=14.603619,120.975395), [Binondo 122 m](https://www.google.com/maps/search/?api=1&query=14.603706,120.974823), [Binondo 116 m](https://www.google.com/maps/search/?api=1&query=14.596462,120.973784), [Cubao 105 m](https://www.google.com/maps/search/?api=1&query=14.620200,121.054229), [Pasig 80 m](https://www.google.com/maps/search/?api=1&query=14.583678,121.067415), [Makati 61 m](https://www.google.com/maps/search/?api=1&query=14.558995,121.031915)
 
 _Names, positions and heights © OpenStreetMap contributors (ODbL). Links open the map only; no Google imagery is used in the model._
