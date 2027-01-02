@@ -474,7 +474,7 @@ Without a name on the map (41):
 | Westin Manila Sonata Place | Ortigas | 180 m | [open](https://www.google.com/maps/search/?api=1&query=14.580911,121.058764) |  |
 | Pacific Plaza North Tower | BGC | 179 m | [open](https://www.google.com/maps/search/?api=1&query=14.548168,121.045096) | [Commons](https://commons.wikimedia.org/wiki/Category:Pacific_Plaza_Towers) |
 | Pacific Plaza South Tower | BGC | 179 m | [open](https://www.google.com/maps/search/?api=1&query=14.547354,121.044999) | [Commons](https://commons.wikimedia.org/wiki/Category:Pacific_Plaza_Towers) |
-| The Shang Grand Tower | Makati | 178 m | [open](https://www.google.com/maps/search/?api=1&query=14.554788,121.021416) |  |
+| The Shang Grand Tower | Makati | 178 m | [open](https://www.google.com/maps/search/?api=1&query=14.554744,121.021542) |  |
 | Soho Central Private Residences | Ortigas | 177 m | [open](https://www.google.com/maps/search/?api=1&query=14.579190,121.055457) |  |
 | Sakura Tower | Mandaluyong | 176 m | [open](https://www.google.com/maps/search/?api=1&query=14.566989,121.038893) |  |
 | Verano Greenhills | Cubao | 174 m | [open](https://www.google.com/maps/search/?api=1&query=14.605934,121.055749) |  |
