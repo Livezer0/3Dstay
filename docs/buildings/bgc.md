@@ -12,21 +12,21 @@ be fixed on openstreetmap.org and will show up after the next rebuild.
 | # | Name | Type | Height (m) | Floors | Height from | OpenStreetMap |
 |---|---|---|---|---|---|---|
 | 1 | Grand Hyatt Manila | hotel | 260 | 66 | published | [way/580263354](https://www.openstreetmap.org/way/580263354) |
-| 2 | Shangri-La at the Fort | hotel | 250 | 61 | OSM height | [way/469845356](https://www.openstreetmap.org/way/469845356) |
-| 3 | The Suites at One Bonifacio High Street | apartments | 227 | 63 | OSM height | [way/203910666](https://www.openstreetmap.org/way/203910666) |
+| 2 | Shangri-La at the Fort | hotel | 233 | 61 | measured in an aerial photo | [way/469845356](https://www.openstreetmap.org/way/469845356) |
+| 3 | The Suites at One Bonifacio High Street | apartments | 226 | 63 | measured in an aerial photo | [way/203910666](https://www.openstreetmap.org/way/203910666) |
 | 4 | Fort Victoria | apartments | 191 | 6 | OSM height | [way/35826504](https://www.openstreetmap.org/way/35826504) |
-| 5 | The Financial Centre | office | 185 | 24 | OSM height | [way/323731649](https://www.openstreetmap.org/way/323731649) |
-| 6 | The Seasons Residences | construction | 184 | 51 | measured in an aerial photo | [way/713418274](https://www.openstreetmap.org/way/713418274) |
-| 7 | Eight Forbes Town Road | apartments | 184 | ~59 | measured in an aerial photo | [way/80323776](https://www.openstreetmap.org/way/80323776) |
-| 8 | Infinity Tower | apartments | 183 | 5 | OSM height | [way/32080498](https://www.openstreetmap.org/way/32080498) |
+| 5 | Infinity Tower | apartments | 190 | 49 | measured in an aerial photo | [way/32080498](https://www.openstreetmap.org/way/32080498) |
+| 6 | The Financial Centre | office | 185 | 24 | OSM height | [way/323731649](https://www.openstreetmap.org/way/323731649) |
+| 7 | The Seasons Residences | construction | 184 | 51 | measured in an aerial photo | [way/713418274](https://www.openstreetmap.org/way/713418274) |
+| 8 | Eight Forbes Town Road | apartments | 184 | ~59 | measured in an aerial photo | [way/80323776](https://www.openstreetmap.org/way/80323776) |
 | 9 | Pacific Plaza North Tower | apartments | 179 | 52 | measured in an aerial photo | [way/27442841](https://www.openstreetmap.org/way/27442841) |
 | 10 | Pacific Plaza South Tower | apartments | 179 | 52 | measured in an aerial photo | [way/27442849](https://www.openstreetmap.org/way/27442849) |
-| 11 | East Gallery Place | apartments | 172 | 50 | measured in an aerial photo | [way/538341464](https://www.openstreetmap.org/way/538341464) |
-| 12 | Uptown Parksuites | apartments | 172 | 48 | measured in an aerial photo | [way/538697027](https://www.openstreetmap.org/way/538697027) |
-| 13 | West Gallery Place | apartments | 169 | 50 | measured in an aerial photo | [way/1070584575](https://www.openstreetmap.org/way/1070584575) |
+| 11 | Uptown Parksuites | apartments | 172 | 48 | measured in an aerial photo | [way/538697027](https://www.openstreetmap.org/way/538697027) |
+| 12 | West Gallery Place | apartments | 169 | 50 | measured in an aerial photo | [way/1070584575](https://www.openstreetmap.org/way/1070584575) |
+| 13 | East Gallery Place | apartments | 168 | 50 | measured in an aerial photo | [way/538341464](https://www.openstreetmap.org/way/538341464) |
 | 14 | Grand Hyatt Manila Residences South | hotel | 164 | 45 | measured in an aerial photo | [way/746423902](https://www.openstreetmap.org/way/746423902) |
 | 15 | One Uptown Residence | apartments | 163 | 45 | OSM height | [way/713418275](https://www.openstreetmap.org/way/713418275) |
-| 16 | Seven/Neo | office | 162 | 5 | OSM height | [way/359969680](https://www.openstreetmap.org/way/359969680) |
+| 16 | Seven/Neo | office | 162 | 38 | measured in an aerial photo | [way/359969680](https://www.openstreetmap.org/way/359969680) |
 | 17 | High Street South Corporate Plaza | office | 160 | 3 | OSM height | [way/408450256](https://www.openstreetmap.org/way/408450256) |
 | 18 | Two Maridien | apartments | 160 | 4 | OSM height | [way/1070584579](https://www.openstreetmap.org/way/1070584579) |
 | 19 | West Tower | apartments | 158 | 50 | measured in an aerial photo | [way/72861481](https://www.openstreetmap.org/way/72861481) |
